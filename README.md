@@ -1,7 +1,7 @@
 <h1 align="center">Full Auto (2006) Xbox 360 Recompilation</h1>
 
 <p align="center">
-<img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Image%202.jpg?raw=true" alt="Full Auto Image 2" width="400">
+<img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Gameplay%20Image.jpg" alt="Full Auto Gameplay Image" width="400">
 </p>
 
 <p align="center">
