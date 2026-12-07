@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-NOTICE: Online & Guide functionality are currently in development and will hopefully arrive in Q1 2027.
+NOTICE: This project is currently in development and will hopefully arrive in Q1 2027.
 </p>
 
 <p align="center">
