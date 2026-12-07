@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project dedicated to bringing the explosive vehicular combat classic Full Auto (2006), originally developed by Pseudo Interactive, back to life 20 years later as a native PC experience.
+An Xbox 360 recompilation project dedicated to bringing the explosive vehicular combat classic Full Auto (2006), originally developed by Pseudo Interactive, back to life over 20 years later as a native PC experience.
 </p>
 <p align="center">
 Featuring online and local multiplayer, original achievements, enhanced resolution and frame rate, cloud saves, wheel support, leaderboards, gamepad support, customizable keybinds, and an easy setup with RecompLauncher!
