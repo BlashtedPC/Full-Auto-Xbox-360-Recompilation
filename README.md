@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-NOTICE: This project is currently in development and will hopefully arrive in Q1 2027.
+<strong>NOTICE: This project is currently in development and will hopefully arrive in Q1 2027.</strong>
 </p>
 
 <p align="center">
