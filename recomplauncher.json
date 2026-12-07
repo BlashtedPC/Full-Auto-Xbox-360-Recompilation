@@ -1,0 +1,30 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Full Auto (Xbox 360)",
+  "repo": "BlashtedPC/Full-Auto-Xbox-360-Recompilation",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Xbox 360 copy of Full Auto (.iso)",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "extract": "xdvdfs",
+      "into": "game-files"
+    }
+  ],
+  "start": {
+    "program": ["fullauto.exe"],
+    "args": ["{input:game}"]
+  },
+  "folders": {
+    "saves": [{ "path": "{data}/saves" }]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Saves",
+      "open": "saves",
+      "help": "Open the folder where Full Auto keeps your save files."
+    }
+  ]
+}
