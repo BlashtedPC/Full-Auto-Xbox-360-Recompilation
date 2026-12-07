@@ -21,14 +21,14 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-<strong>Requirements:</strong>
+<s><strong>Requirements:</strong></s>
 </p>
 
-<p align="center">~ Windows 10 or later</p>
+<p align="center"><s>~ Windows 10 or later</s></p>
 
-<p align="center">~ Your own legally acquired Xbox 360 copy of Full Auto</p>
+<p align="center"><s>~ Your own legally acquired Xbox 360 copy of Full Auto</s></p>
 
-<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</p>
+<p align="center"><s>~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</s></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
