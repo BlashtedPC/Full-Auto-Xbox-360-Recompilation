@@ -1,7 +1,7 @@
-# Full-Auto-Xbox-360-Recompilation
+<p align="center"># Full-Auto-Xbox-360-Recompilation</p>
 
 <p align="center">
-<img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Image%202.jpg" alt="Full Auto Image 2" width="400">
+<img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Image%202.jpg" alt="Full Auto Image 2" width="600">
 </p>
 
 NOTICE: Online & Guide functionality are currently in development and will hopefully arrive in Q1 2027.
