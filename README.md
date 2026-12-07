@@ -1,5 +1,9 @@
 # Full-Auto-Xbox-360-Recompilation
 
+<p align="center">
+<img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Image%202.jpg" alt="Full Auto Image 2" width="400">
+</p>
+
 NOTICE: Online & Guide functionality are currently in development and will hopefully arrive in Q1 2027.
 
 An Xbox 360 recompilation project dedicated to bringing the Xbox 360 racer Full Auto (2006), originally developed by Pseudo Interactive, back to life 20 years later as a native PC experience.
