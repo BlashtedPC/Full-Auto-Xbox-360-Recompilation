@@ -33,13 +33,13 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (Xbox 360) in the Catalog, click Easy Setup, then select the .iso game file from your local folder. Done!
+<s><strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (Xbox 360) in the Catalog, click Easy Setup, then select the .iso game file from your local folder. Done!</s>
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-<em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>&lt;EXE placeholder&gt;</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</em>
+<s><em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>&lt;EXE placeholder&gt;</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</em></s>
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
