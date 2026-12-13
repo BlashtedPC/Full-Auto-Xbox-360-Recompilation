@@ -28,7 +28,7 @@
 
 <h2 align="center">Miscellaneous Additions</h2>
 
-- See the live or upcoming challenge and the message of the day on the main menu.
+- See the message of the day on the main menu.
 - Check the **Active Matches** count above the message of the day. It includes waiting unranked & ranked lobbies and games in progress.
 - Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
