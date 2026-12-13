@@ -14,7 +14,7 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. 
 - Play against AI on your local PC in solo mode, race up to 8 players online through online matchmaking, create your own match, or join a ranked lobby.
-- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher.
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration. 
 - Unlock the original Full Auto achievements through RexLiveless and RecompLauncher. 
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
