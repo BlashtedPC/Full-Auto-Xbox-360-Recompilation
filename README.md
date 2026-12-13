@@ -20,6 +20,7 @@
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Play with a compatible controller or use the keyboard and mouse to participate in racers. Remap keyboard controls inspired by modern racers in RecompLauncher.
+- Race with your own steering wheel and experience immersive force feedback for a more authentic driving experience.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
