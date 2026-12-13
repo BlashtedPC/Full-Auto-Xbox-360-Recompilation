@@ -10,15 +10,28 @@
   Originally developed by Pseudo Interactive, the Xbox 360 racing classic Full Auto (2006) returns as a native PC experience.
 </p>
 
-<p align="center">
-An Xbox 360 recompilation project dedicated to bringing the explosive vehicular combat classic Full Auto (2006), originally developed by Pseudo Interactive, back to life over 20 years later as a native PC experience.
-</p>
-<p align="center">
-Featuring online and local multiplayer, original achievements, enhanced resolution and frame rate, cloud saves, wheel support, leaderboards, gamepad support, customizable keybinds, and an easy setup with RecompLauncher!
-</p>
-<p align="center">
-Also featuring <strong>RexLiveless Guide integration</strong>, bringing the classic Xbox 360 social experience to PC with profile customization, online matchmaking, friends lists, messaging, notifications, game invites, customizable Guide themes such as Blades, and more!
-</p>
+<h2 align="center">RexLiveless, Multiplayer, Leaderboards, and Achievements</h2>
+
+- The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. 
+- Play against AI on your local PC in solo mode, race up to 8 players online through online matchmaking, create your own match, or join a ranked lobby.
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher.
+- Unlock the original Full Auto achievements through RexLiveless and RecompLauncher. 
+
+<h2 align="center">Controls, Accessibility, and Graphics</h2>
+
+- Play with a compatible controller or use the keyboard and mouse to participate in racers. Remap keyboard controls inspired by modern racers in RecompLauncher.
+- Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
+- Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
+- Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
+- Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
+
+<h2 align="center">Miscellaneous Additions</h2>
+
+- See the live or upcoming challenge and the message of the day on the main menu.
+- Check the **Active Matches** count above the message of the day. It includes waiting unranked & ranked lobbies and games in progress.
+- Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
+- Back up supported saves and settings with RecompLauncher Cloud Saves.
+- Install through RecompLauncher Easy Setup. Copy Verification checks that your UNO game file is compatible. 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
