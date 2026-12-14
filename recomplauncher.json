@@ -1,0 +1,152 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Full Auto (Xbox 360)",
+  "repo": "BlashtedPC/Full-Auto-Xbox-360-Recompilation",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your Xbox 360 copy of Full Auto",
+      "help": "Select an ISO dumped from your original Xbox 360 disc.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "534507D5"
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "label": "Title Update 1",
+      "help": "Select your own Xbox 360 Title Update 1 file for this game.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "534507D5"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "full_auto.exe"
+    ],
+    "args": [
+      "--game_data_root={data}/game",
+      "--update_data_root={data}/update"
+    ]
+  },
+  "prepare": {
+    "program": [
+      "full_auto_prepare.exe"
+    ],
+    "args": [
+      "--game={input:game}",
+      "--content={input:update}",
+      "--out={data}"
+    ],
+    "label": "Preparing Full Auto from your disc and title update",
+    "done": [
+      "{data}/install-ready.txt"
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{data}/full_auto.toml"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "group": "Display",
+      "in": "main",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "fullscreen": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "fullscreen": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "false"
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "group": "Display",
+      "in": "main",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "vsync": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "vsync": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "vsync": "true"
+      }
+    }
+  ],
+  "saves": [
+    "{data}/saves"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}/saves"
+      }
+    ],
+    "game": [
+      {
+        "path": "{data}/game"
+      }
+    ],
+    "update": [
+      {
+        "path": "{data}/update"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    }
+  ]
+}
