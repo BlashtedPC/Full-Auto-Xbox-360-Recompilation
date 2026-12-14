@@ -58,7 +58,7 @@
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file and update file are. You can then run the <code>full_auto_prepare.exe</code> directly on your own without the need for RecompLauncher, in order to recompile the game. You can then play the gaming using the <code>full_auto.exe</code> in the folder. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for Full Auto. 
+If you prefer to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click Start Full Auto.cmd, and select your own Xbox 360 Full Auto game file and Title Update #1. If any required build tools are missing, setup will ask whether to install them. Once Full Auto finishes building, click OK to play. For future sessions, use the Full Auto (2006) desktop shortcut that setup creates, or double-click Start Full Auto.cmd again. Both launch Full Auto and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. RecompLauncher is still recommended for the full Full Auto experience for an easier flow.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
