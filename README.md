@@ -7,7 +7,7 @@
 <h1 align="center">Twenty years later, Full Auto is back.</h1>
 
 <p align="center">
-  Originally developed by Pseudo Interactive, the Xbox 360 racing classic Full Auto (2006) returns as a native PC experience.
+  Originally developed by Pseudo Interactive, the Xbox 360 destructive racing classic Full Auto (2006) returns as a native PC experience.
 </p>
 
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, and Achievements</h2>
