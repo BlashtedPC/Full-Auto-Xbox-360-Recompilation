@@ -47,7 +47,7 @@
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (Xbox 360) in the Catalog, click Install then Easy Setup, then select the game file and the update file from your local folder. Done! 
+<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (Xbox 360) in the Catalog, click Install, then click Easy Setup, then select the game file and the update file from your local folder. Done! 
 </p>
 
 <p align="center"><a href="https://recomplauncher.com/game/full-auto-xbox-360-recompilation"><strong>View Full Auto on RecompLauncher</strong></a></p>
