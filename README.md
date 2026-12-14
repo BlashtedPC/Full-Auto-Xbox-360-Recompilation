@@ -1,4 +1,4 @@
-<h1 align="center">Full Auto (2006) Xbox 360 Recompilation (Beta)</h1>
+<h1 align="center">Full Auto (2006) Xbox 360 Recompilation</h1>
 
 <p align="center">
 <img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Title%20Image.jpg" alt="Full Auto Title Image" width="200">
