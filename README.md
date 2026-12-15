@@ -22,7 +22,7 @@
 - Play with a compatible controller or use the keyboard and mouse to participate in racers. Remap keyboard controls inspired by modern racers in the game settings.
 - Race with your own steering wheel and experience immersive force feedback for a more authentic driving experience.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
-- Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K and proper 60 FPS support.
+- Fine-tune the picture with full screen and windowed modes, DX12 & Vulkan rendering, FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K and proper 60 FPS support.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
