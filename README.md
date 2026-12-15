@@ -19,11 +19,11 @@
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
-- Play with a compatible controller or use the keyboard and mouse to participate in racers. Remap keyboard controls inspired by modern racers in RecompLauncher.
+- Play with a compatible controller or use the keyboard and mouse to participate in racers. Remap keyboard controls inspired by modern racers in the game settings.
 - Race with your own steering wheel and experience immersive force feedback for a more authentic driving experience.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K and proper 60 FPS support.
-- Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
+- Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
 <h2 align="center">Miscellaneous Additions</h2>
@@ -32,7 +32,7 @@
 - Check the **Active Matches** count above the message of the day. It includes waiting unranked & ranked lobbies and games in progress.
 - Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
-- Install through RecompLauncher Easy Setup. Copy Verification checks that your Full Auto game file is compatible. 
+- Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your UNO game file is compatible, or install via the standalone option.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -42,7 +42,7 @@
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of Full Auto along with the game's Title Update #1 file</p> 
 
-<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</p>
+<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Standalone)</p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -58,8 +58,10 @@
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+<p align="center"><strong>Standalone Installation:</strong></p>
+
 <p align="center">
-If you must play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start Full Auto.cmd</code>, and select your own Xbox 360 Full Auto game file and Title Update #1. If any required build tools are missing, setup will ask whether to install them. Once Full Auto finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>Full Auto (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start Full Auto.cmd</code> again. Both launch Full Auto and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. RecompLauncher is still recommended for the easiest Full Auto experience. RecompLauncher also gives you access to a full suite of customizable settings such as graphics and audio options, customizable keybinds, accessibility settings, etc. By downloading the standalone version, you understand that you will be feature limited in comparison.
+If you want to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start Full Auto.cmd</code>, and select your own Xbox 360 Full Auto game file and Title Update #1. If any required build tools are missing, setup will ask whether to install them. Once Full Auto finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>Full Auto (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start Full Auto.cmd</code> again. Both launch Full Auto and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. To edit the game settings for a standalone install, run <code>Full Auto Settings.cmd</code> from your install folder or click the desktop shortcut the install created for you. You should have two desktop shortcuts ready to go: one for the game, one for the settings. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -67,7 +69,7 @@ If you must play without RecompLauncher, download the latest Windows ZIP from Re
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, SEGA, or Pseudo Interactive, and it is not endorsed by the ReXGlue or RexLiveless teams. 
+This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, SEGA, or Pseudo Interactive, and it is not endorsed by the ReXGlue, RexLiveless, or RecompLauncher teams. 
 </p>
 
 <p align="center">
