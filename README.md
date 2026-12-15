@@ -53,8 +53,21 @@
 
 <p align="center"><a href="https://recomplauncher.com/game/full-auto-xbox-360-recompilation"><strong>View Full Auto on RecompLauncher</strong></a></p>
 
-<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, version, and log data. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
+-------------------
+
+<h3 align="center">Where to find error logs</h3>
+
+<p align="center">
+  <strong>RecompLauncher:</strong> Open Full Auto’s settings in RecompLauncher and click <strong>Open Logs Folder</strong>. Attach <code>full_auto.log</code>. If <strong>Easy Setup</strong> failed before the game launched, click <strong>Open Full Log</strong> on the error screen instead.
+</p>
+
+<p align="center">
+  <strong>Standalone:</strong> Paste <code>%LOCALAPPDATA%\Full-Auto-Recomp-v&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code>&lt;version&gt;</code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>full_auto*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
+</p>
+
+<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, Full Auto version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
 <p align="center"><a href="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
+
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
