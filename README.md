@@ -42,25 +42,30 @@
 
 <p align="center">
   <strong>Supported platforms</strong>
+</p>
 
-
-  <p align="center"><strong>Windows:</strong> Windows 10 (64-bit) or later recommended.
+<p align="center">
+  <strong>Windows:</strong> Windows 10 (64-bit) or later recommended.
 </p>
 
 <p align="center">
   <strong>Recommended free space for setup</strong>
-
-
-  <p align="center"><strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.
 </p>
 
 <p align="center">
-  <p align="center"><strong>What you need to install</strong>
+  <strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.
+</p>
 
+<p align="center">
+  <strong>What you need to install</strong>
+</p>
 
-  <p align="center">Your own legally acquired Xbox 360 copy of Full Auto and the Title Update #1 file.
+<p align="center">
+  Your own legally acquired Xbox 360 copy of Full Auto and the Title Update #1 file.
+</p>
 
-  <p align="center"><strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
+<p align="center">
+  <strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
 <p align="center"><em>Support for macOS, iOS, and Roku is not planned. I'm focusing on platforms that give players more freedom to build, install, and run Full Auto on their own terms, not platforms that restrict your technical freedoms.</em></p>
@@ -80,7 +85,7 @@ Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (
 <p align="center"><strong>Standalone Installation for Windows:</strong></p>
 
 <p align="center">
-If you want to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start Full Auto.cmd</code>, and select your own Xbox 360 Full Auto game file and Title Update #1. If any required build tools are missing, setup will ask whether to install them. Once Full Auto finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>Full Auto (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start Full Auto.cmd</code> again. Both launch Full Auto and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. To edit the game settings for a standalone install, run <code>Full Auto Settings.cmd</code> from your install folder or click the desktop shortcut the install created for you. You should have two desktop shortcuts ready to go: one for the game, one for the settings.
+If you want to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start Full Auto.cmd</code>, and select your own Xbox 360 Full Auto game file and Title Update #1. If any required build tools are missing, setup will ask whether to install them. Once Full Auto finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>Full Auto (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start Full Auto.cmd</code> again. Both launch Full Auto and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. To edit the game settings for a standalone install, run <code>Full Auto Settings.cmd</code> from your install folder or click the desktop shortcut the install created for you. You should have two desktop shortcuts ready to go: one for the game, one for the settings. <code>Windows.Licensing.zip</code> isn’t needed to install or play.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
