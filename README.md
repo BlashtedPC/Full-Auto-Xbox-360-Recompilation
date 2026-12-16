@@ -44,18 +44,18 @@
   <strong>Supported platforms</strong>
 
 
-  <strong>Windows:</strong> Windows 10 (64-bit) or later recommended.
+  <p align="center"><strong>Windows:</strong> Windows 10 (64-bit) or later recommended.
 </p>
 
 <p align="center">
   <strong>Recommended free space for setup</strong>
 
 
-  <strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.
+  <p align="center"><strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.
 </p>
 
 <p align="center">
-  <strong>What you need to install</strong>
+  <p align="center"><strong>What you need to install</strong>
 
 
   Your own legally acquired Xbox 360 copy of Full Auto and the Title Update #1 file.
