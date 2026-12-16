@@ -58,9 +58,9 @@
   <p align="center"><strong>What you need to install</strong>
 
 
-  Your own legally acquired Xbox 360 copy of Full Auto and the Title Update #1 file.
+  <p align="center">Your own legally acquired Xbox 360 copy of Full Auto and the Title Update #1 file.
 
-  <strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
+  <p align="center"><strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
 <p align="center"><em>Support for macOS, iOS, and Roku is not planned. I'm focusing on platforms that give players more freedom to build, install, and run Full Auto on their own terms, not platforms that restrict your technical freedoms.</em></p>
