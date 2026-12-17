@@ -26,7 +26,7 @@
 
 - Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
 - Use a compatible steering wheel with pedals that the wheel exposes as part of the same controller.
-- Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is off by default and requires a restart.
+- Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is on by default and requires a restart.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
 - Use the mouse to navigate menus, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or supported **Xbox, PlayStation, and Nintendo Switch** controllers, both in game menus and in the **RexLiveless Guide**.
 - Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, FXAA, anisotropic filtering, VSync, and render resolutions up to 8K. **Frame rate** sets a cap, not a guaranteed FPS. Variable refresh rate is available with a compatible DirectX 12 setup.
