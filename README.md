@@ -16,6 +16,7 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from Full Auto’s menus or via the Guide.
 - Play against AI on your local PC in solo mode, race up to 8 players online through online matchmaking, create your own match, or join a ranked lobby.
+- Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your level, ranked placement when available, match record, and achievement progress.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
 - Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
 
@@ -24,7 +25,7 @@
 - Play with a compatible controller or use the keyboard and mouse to participate in races. Remap keyboard controls inspired by modern racers in the game settings.
 - Race with your own compatible steering wheel and experience immersive force feedback for a more authentic driving experience.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
-- Fine-tune the picture with full screen and windowed modes, DX12 and Vulkan rendering, FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K, and proper 60 FPS support.
+- Fine-tune the picture with full screen and windowed modes, DX12 and Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K, and proper 60 FPS support.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
@@ -32,7 +33,7 @@
 
 - See the message of the day on the main menu to stay up to date with the latest.
 - Check the **Active Matches** count above the message of the day. It includes waiting unranked and ranked lobbies and games in progress.
-- Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
+- Check the local clock and FPS counter in the top-right corner. The FPS counter is on by default; turn it off under **RexLiveless Guide → Settings → Game Settings → Show FPS**.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your Full Auto game file is compatible, or install via the standalone option.
 
@@ -53,7 +54,7 @@
 </p>
 
 <p align="center">
-  <strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.
+  <strong>Windows: TBD</strong>
 </p>
 
 <p align="center">
