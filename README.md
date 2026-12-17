@@ -54,7 +54,7 @@
 </p>
 
 <p align="center">
-  <strong>Windows: TBD</strong>
+  <strong>Windows:</strong> Allow 12 GB of free space if the build tools are already installed, or 30 GB if setup needs to install Visual Studio Build Tools and the Windows SDK. Allow another 8 GB if you keep your Full Auto ISO and Title Update 1 on the same drive.
 </p>
 
 <p align="center">
