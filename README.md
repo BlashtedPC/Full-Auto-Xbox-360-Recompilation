@@ -35,9 +35,10 @@
 
 <h2 align="center">Miscellaneous Additions</h2>
 
-- See the message of the day on the main menu to stay up to date with the latest.
-- Check **Active Matches** above the message of the day for a quick look at online activity.
-- Check the local clock in the top-right corner. To show your FPS next to it, turn on **Graphics → Show FPS Counter** in **Game Settings**. It’s off by default.
+- Catch **Full Auto Daily** on the main menu for rotating facts about Full Auto and SEGA’s racing history.
+- Track seasonal challenges from the main menu. The first **Winter Challenge** is to win 100 races. Challenges track progress only and don’t award rewards in this beta.
+- See **Active Matches**, the message of the day, and project credits on the main menu.
+- Check the local clock in the top-right corner. To show FPS next to it, turn on **Graphics → Show FPS Counter** in **Game Settings**. It’s off by default.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your Full Auto game file is compatible, or install via the standalone option.
 
