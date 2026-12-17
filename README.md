@@ -7,7 +7,7 @@
 <h1 align="center">Twenty years later, Full Auto is back.</h1>
 
 <p align="center">
-  Originally developed by Pseudo Interactive, the Xbox 360 destructive racing classic Full Auto (2006) returns as a native PC experience.
+  Originally developed by Pseudo Interactive, the Xbox 360 combat racing classic Full Auto (2006) returns as a native Windows experience. Race through destructible streets and use Unwreck to rewind a mistake and take another shot.
 </p>
 
 ---
@@ -15,25 +15,27 @@
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, and Achievements</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
-- Play against AI on your local PC in solo mode, race up to 8 players online through online matchmaking, create your own match, or join a ranked lobby.
-- Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your level, ranked placement when available, match record, and achievement progress.
+- Race against AI in solo mode or take on up to eight players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
+- Revisit players from your online matches under **Social → Recent Players**.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
 - Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
-- Play with a compatible controller or use the keyboard and mouse to participate in races. Remap keyboard controls inspired by modern racers in the game settings.
-- Race with your own compatible steering wheel and experience immersive force feedback for a more authentic driving experience.
-- Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
-- Fine-tune the picture with full screen and windowed modes, DX12 and Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K, and proper 60 FPS support.
-- Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
+- Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
+- Use a compatible steering wheel with pedals that the wheel exposes as part of the same controller.
+- Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is off by default and requires a restart.
+- On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
+- The **RexLiveless Guide** shows button prompts for supported **Xbox, PlayStation, and Nintendo Switch** controllers. Some original in-game screens may still show Xbox prompts.
+- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, FXAA, anisotropic filtering, VSync, and render resolutions up to 8K. **Frame rate** sets a cap, not a guaranteed FPS. Variable refresh rate is available with a compatible DirectX 12 setup.
+- Enable **HDR output** in **Graphics** on a compatible DirectX 12 display, with adjustable HDR reference white and SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
 <h2 align="center">Miscellaneous Additions</h2>
 
 - See the message of the day on the main menu to stay up to date with the latest.
-- Check the **Active Matches** count above the message of the day. It includes waiting unranked and ranked lobbies and games in progress.
-- Check the local clock and FPS counter in the top-right corner. The FPS counter is on by default; turn it off under **RexLiveless Guide → Settings → Game Settings → Show FPS**.
+- Check **Active Matches** above the message of the day for a quick look at online activity.
+- Check the local clock in the top-right corner. To show your FPS next to it, turn on **Graphics → Show FPS Counter** in **Game Settings**. It’s off by default.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your Full Auto game file is compatible, or install via the standalone option.
 
@@ -62,21 +64,21 @@
 </p>
 
 <p align="center">
-  Your own legally acquired Xbox 360 copy of Full Auto and the Title Update #1 file.
+  Your own legally acquired Xbox 360 Full Auto disc image (<code>.iso</code>) and the Title Update #1 file.
 </p>
 
 <p align="center">
   <strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
-<p align="center"><em>Support for macOS, iOS, and Roku is not planned. I'm focusing on platforms that give players more freedom to build, install, and run Full Auto on their own terms, not platforms that restrict your technical freedoms.</em></p>
+<p align="center"><em>This beta is available on Windows only.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <h1 align="center">Recommended Installation via RecompLauncher</h1>
 
 <p align="center">
-Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (Xbox 360) in the Catalog, click Install, then click Easy Setup, then select the game file and the update file from your local folder. The build process will automatically download and install any missing tools on your local machine (CMake, Ninja, LLVM/Clang, C++ Tools, SDK, etc.) so you do not have to! Once that is done, any of my recompilation projects in the future will install even quicker on your machine! Done!
+Search for <strong>Full Auto (Xbox 360)</strong> in the RecompLauncher catalog. Select <strong>Install → Easy Setup</strong>, then choose your Full Auto Xbox 360 ISO and Title Update #1. Setup reuses compatible build tools already installed and can download missing tools as needed. The first build may take several minutes.
 </p>
 
 <p align="center"><a href="https://recomplauncher.com/game/full-auto-xbox-360-recompilation"><strong>View Full Auto on RecompLauncher</strong></a></p>
@@ -86,7 +88,7 @@ Install via RecompLauncher's Catalog via Easy Setup. Just search for Full Auto (
 <p align="center"><strong>Standalone Installation for Windows:</strong></p>
 
 <p align="center">
-If you want to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start Full Auto.cmd</code>, and select your own Xbox 360 Full Auto game file and Title Update #1. If any required build tools are missing, setup will ask whether to install them. Once Full Auto finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>Full Auto (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start Full Auto.cmd</code> again. Both launch Full Auto and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. To edit the game settings for a standalone install, run <code>Full Auto Settings.cmd</code> from your install folder or click the desktop shortcut the install created for you. You should have two desktop shortcuts ready to go: one for the game, one for the settings. <code>Windows.Licensing.zip</code> isn’t needed to install or play.
+Download and extract the Windows ZIP from Releases. Double-click <code>Start Full Auto.cmd</code>, then select your Full Auto Xbox 360 ISO and Title Update #1. Review any prompts to install missing build tools. After setup, launch the game from the <strong>Full Auto (2006)</strong> desktop shortcut or by running <code>Start Full Auto.cmd</code> again. Standalone checks for updates in the background and keeps your saves and settings. Keep the extracted folder in place for the shortcuts. To change settings without rebuilding, close the game and open the <strong>Full Auto Settings</strong> shortcut or <code>Full Auto Settings.cmd</code>. <code>Windows.Licensing.zip</code> isn’t needed to install or play.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -98,7 +100,7 @@ If you want to play without RecompLauncher, download the latest Windows ZIP from
 </p>
 
 <p align="center">
-  <strong>Standalone on Windows:</strong> Paste <code>%LOCALAPPDATA%\Full-Auto-Recomp-version\bin\logs</code> into File Explorer, replacing <code>version</code> with the version you originally installed, for example, <code>1.3.2</code>. Attach the newest <code>full_auto*.log</code>. If Full Auto installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
+  <strong>Standalone on Windows:</strong> Open <code>%LOCALAPPDATA%\FullAuto-Recomp\logs</code> and attach the newest <code>full_auto*.log</code>. For a setup failure, attach the newest log in <code>%LOCALAPPDATA%\FullAuto-Recomp\setup-logs</code>. For a standalone update failure, attach <code>%LOCALAPPDATA%\FullAuto-Recomp\updates\update.log</code>.
 </p>
 
 <p align="center">
