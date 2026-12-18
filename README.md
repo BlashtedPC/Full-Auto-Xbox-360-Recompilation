@@ -14,18 +14,22 @@
 
 ---
 
-<h2 align="center">RexLiveless, Multiplayer, Leaderboards, and Achievements</h2>
+<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, and Challenges</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
 - Race against AI in solo mode or take on up to eight players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
-- Revisit players from your online matches under **Social → Recent Players**, in the RexLiveless Guide.
+- Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your online level, ranked placement when available, race record, and achievement progress.
 - Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
+- Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the right side of the main menu to see what’s live or coming up next. Finish online races, place on the podium, or wreck rival cars to earn custom license plates, decals, and occasional nameplates.
+- Progress from level 1 to 100 and show off your level next to your name in lobbies.
+- Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique decal and license plate. Reach level 100 at Prestige 10 to earn **Master Prestige**, with a diamond nameplate and an exclusive paint job.
+- Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Rewards are cosmetic and never equip automatically.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
-- Race with a compatible steering wheel and pedals. Use a supported shifter or wheel paddles to change gears in manual mode. Supported force-feedback wheels react to the car’s steering forces, not just vibration.
+- Take it up a notch with a compatible steering wheel and pedals. Use a supported shifter or wheel paddles to change gears in manual mode. Supported force-feedback wheels react to the car’s steering forces, not just vibration.
 - Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is on by default and requires a restart.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
 - Use the mouse to navigate menus, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or supported **Xbox, PlayStation, and Nintendo Switch** controllers, both in game menus and in the **RexLiveless Guide**.
@@ -36,9 +40,9 @@
 <h2 align="center">Miscellaneous Additions</h2>
 
 - Catch **Full Auto Daily** on the main menu for rotating facts about Full Auto and SEGA’s racing history.
-- Track seasonal challenges from the main menu. The first **Winter Challenge** is to win 100 races. Challenges track progress only and don’t award rewards in this beta.
 - See **Active Matches**, the message of the day, and project credits on the main menu.
-- Check the local clock in the top-right corner. To show FPS next to it, turn on **Graphics → Show FPS Counter** in **Game Settings**. It’s off by default.
+- Track your progress in the current seasonal challenge right from the main menu. 
+- Check the local clock in the top-right corner along with your FPS.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your Full Auto game file is compatible, or install via the standalone option.
 
