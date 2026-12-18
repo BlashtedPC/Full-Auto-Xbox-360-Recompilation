@@ -35,6 +35,10 @@
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
+- **Wii Remote and Nunchuk:** Hold the Wii Remote sideways and tilt it to steer, just like a Wii Wheel. With a compatible IR sensor bar, point at menus using a tilting glove cursor and save your calibration between sessions. Use the D-pad or Nunchuk stick to navigate, press **A** to select, or press **Home** to open the **RexLiveless Guide**.
+- **GameCube and WaveBird:** Race with a wired GameCube controller or a wireless WaveBird through a compatible USB adapter. WaveBird requires its original receiver. Menus and the **RexLiveless Guide** show GameCube button prompts.
+- **Adaptive controllers:** Play with the **Xbox Adaptive Controller** or **PlayStation Access controller**, with controller-specific prompts and support for custom mappings.
+- Adjust controller options under **Controls** in either RecompLauncher or standalone **Game Settings**.
 - Take it up a notch with a compatible steering wheel and pedals. Use a supported shifter or wheel paddles to change gears in manual mode. Supported force-feedback wheels react to the car’s steering forces, not just vibration.
 - Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is on by default and requires a restart.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
