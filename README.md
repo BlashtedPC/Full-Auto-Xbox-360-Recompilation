@@ -39,7 +39,7 @@
 - Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is on by default and requires a restart.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
 - Use the mouse to navigate menus, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or supported **Xbox, PlayStation, and Nintendo Switch** controllers, both in game menus and in the **RexLiveless Guide**.
-- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, standard FXAA, anisotropic filtering, VSync, variable refresh rate,, and render resolutions up to 8K. 
+- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, standard FXAA, anisotropic filtering, VSync, variable refresh rate, and render resolutions up to 8K. 
 - Enable **HDR output** in **Graphics** on a compatible display, with adjustable HDR reference white and SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
