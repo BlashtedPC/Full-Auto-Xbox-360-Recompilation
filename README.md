@@ -36,8 +36,8 @@
 
 <h2 align="center">Controls, Accessibility, VR, and Graphics</h2>
 
-- Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
-- Adjust controller options under **Controls** in either RecompLauncher or standalone **Game Settings**.
+- Race with a compatible controller or use keyboard and mouse. Remap the any of your controls in **Game Settings** with ease.
+- Adjust additional controller options such as **Controller left-stick deadzone (%)** under **Controls** in either RecompLauncher or standalone **Game Settings**.
 - **Enhanced controller feedback** is on by default under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. Restart the game after changing the setting.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
 - Use the mouse to navigate every menu, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or active supported controller in both the original menus and the **RexLiveless Guide**.
