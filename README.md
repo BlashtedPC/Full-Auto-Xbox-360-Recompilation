@@ -14,7 +14,7 @@
 
 ---
 
-<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, and Challenges</h2>
+<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
 - Race against AI in solo mode or take on up to eight players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
@@ -26,6 +26,12 @@
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique decal and license plate. Reach level 100 at Prestige 10 to earn **Master Prestige**, with a diamond nameplate and an exclusive paint job.
 - Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Play before **January 1, 2027** to earn a special **Founder’s license plate and nameplate**. Rewards are cosmetic and never equip automatically. Rewards are cosmetic and never equip automatically.
 
+<h2 align="center">Cosmetics, Custom Music, and Mod Support</h2>
+
+- Drop compatible Full Auto mods into `DLC/Mods` and find them under **RexLiveless Guide → Games & Apps → Download Content**.
+- Preview and equip unlocked license plates, decals, nameplates, and paint jobs in the RexLiveless Guide’s **Cosmetics** menu. You can also choose an optional country flag for your lobby name. Turn off **Show Cosmetics** in **Game Settings** to restore the original look without losing your unlocks.
+- Bring your own soundtrack to the race. Drop WAV tracks into `Music`, or create one folder per playlist under `Music/Playlists`. Open **RexLiveless Guide → Settings → Custom Music** to pick a track, play a playlist, or shuffle. Choose **Off** to bring back the original soundtrack.
+
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
@@ -33,18 +39,19 @@
 - Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is on by default and requires a restart.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
 - Use the mouse to navigate menus, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or supported **Xbox, PlayStation, and Nintendo Switch** controllers, both in game menus and in the **RexLiveless Guide**.
-- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, FXAA, anisotropic filtering, VSync, and render resolutions up to 8K. **Frame rate** sets a cap, not a guaranteed FPS. Variable refresh rate is available with a compatible DirectX 12 setup.
-- Enable **HDR output** in **Graphics** on a compatible DirectX 12 display, with adjustable HDR reference white and SDR fallback.
+- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, standard FXAA, anisotropic filtering, VSync, variable refresh rate,, and render resolutions up to 8K. 
+- Enable **HDR output** in **Graphics** on a compatible display, with adjustable HDR reference white and SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
 <h2 align="center">Miscellaneous Additions</h2>
 
-- Catch **Full Auto Daily** on the main menu for rotating facts about Full Auto and SEGA’s racing history.
-- See **Active Matches**, the message of the day, and project credits on the main menu.
-- Track your progress in the current seasonal challenge right from the main menu. 
-- Check the local clock in the top-right corner along with your FPS.
-- Back up supported saves and settings with RecompLauncher Cloud Saves.
-- Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your Full Auto game file is compatible, or install via the standalone option.
+- See the live or upcoming weekend challenge, the message of the day, and project credits on the main menu.
+- Check the **Active Matches** count above the message of the day. It includes waiting lobbies and races in progress.
+- Catch **Full Auto Daily**, the scrolling ticker at the top of the main menu, for facts about Full Auto and SEGA’s racing history.
+- Track your progress in the current seasonal challenge and any active weekend challenge right from the main menu.
+- Check the local clock and FPS counter in the top-right corner. The FPS counter is on by default. Turn it off under **RexLiveless Guide → Settings → Game Settings → Show FPS Counter**.
+- Back up supported saves and settings with **RecompLauncher Cloud Saves**.
+- Install through **RecompLauncher Easy Setup** for the easiest setup. **Copy Verification** checks that your Full Auto game files are compatible. You can also use the standalone installer.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
