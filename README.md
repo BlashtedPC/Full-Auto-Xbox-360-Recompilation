@@ -46,7 +46,7 @@
 - **Adaptive controllers:** Play with the **Xbox Adaptive Controller** or **PlayStation Access controller**, with controller-specific prompts and support for custom mappings.
 - Take it up a notch with a compatible steering wheel and pedals. Use a supported shifter or wheel paddles to change gears in manual mode. Supported force-feedback wheels react to the car’s steering forces, not just vibration.
 - **VR virtual screen:** Play Full Auto on an optional virtual screen on Windows, with Linux/Steam Deck and compatible Android headsets covered as those ports become available. Supported Meta Quest, SteamVR, and other headset/runtime combinations use controller pointing and matching button prompts. Hand pinch and opt-in gaze selection are available for the menus where the headset and runtime support them.
-- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, and render resolutions up to 8K. 
+- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, 60FPS support, and render resolutions up to 8K. 
 - Enable **HDR output** in **Graphics** on a compatible display, with adjustable HDR reference white and SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
