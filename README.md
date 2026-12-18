@@ -14,7 +14,7 @@
 
 ---
 
-<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, Social, and Challenges</h2>
+<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
 - Race against AI in solo mode or take on up to eight players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
