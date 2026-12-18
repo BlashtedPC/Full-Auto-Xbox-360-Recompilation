@@ -36,7 +36,7 @@
 
 <h2 align="center">Controls, Accessibility, VR, and Graphics</h2>
 
-- Race with a compatible controller or use keyboard and mouse. Remap the any of your controls in **Game Settings** with ease.
+- Race with a compatible controller or use keyboard and mouse. Remap keyboard controls inspired by modern racers in **Game Settings** with ease. 
 - Adjust additional controller options such as **Controller left-stick deadzone (%)** under **Controls** in either RecompLauncher or standalone **Game Settings**.
 - **Enhanced controller feedback** is on by default under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. Restart the game after changing the setting.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
