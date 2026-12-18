@@ -10,7 +10,7 @@
   Originally developed by Pseudo Interactive, the Xbox 360 combat racing classic Full Auto (2006) returns as a native Windows experience. Race through destructible streets and use Unwreck to rewind a mistake and take another shot.
 </p>
 
-<p align="center"><strong>This is a beta release. You may encounter bugs, crashes, and performance issues, including frame rate drops during races.</strong></p>
+<p align="center"><strong>This is a beta release. You may encounter bugs, crashes, and performance issues, including frame rate drops during races. Some features may be absent or not fully functional depending on the beta build.</strong></p>
 
 ---
 
@@ -21,18 +21,20 @@
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your online level, ranked placement when available, race record, and achievement progress.
 - Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
+- **Cross-platform play and cross-saves:** Race with friends across compatible platforms and pick up your save on another supported device.
+- **Streaming and social:** **Streamer Mode** hides private messages, invites, and lobby details. The **OBS overlay** shows public race information only. **Discord Rich Presence** and **Join Game** are opt-in. In private, unranked lobbies, let Twitch or YouTube viewers vote on the next track or race rules, with the host making the final call.
 - Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the right side of the main menu to see what’s live or coming up next. Finish online races, place on the podium, or wreck rival cars to earn custom license plates, decals, and occasional nameplates.
 - Progress from level 1 to 100 and show off your level next to your name in lobbies.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique decal and license plate. Reach level 100 at Prestige 10 to earn **Master Prestige**, with a diamond nameplate and an exclusive paint job.
-- Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Play before **January 1, 2027** to earn a special **Founder’s license plate and nameplate**. Rewards are cosmetic and never equip automatically. Rewards are cosmetic and never equip automatically.
+- Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Play before **January 1, 2027** to earn a special **Founder’s license plate and nameplate**. Rewards are cosmetic and never equip automatically.
 
 <h2 align="center">Cosmetics, Custom Music, and Mod Support</h2>
 
 - Drop compatible Full Auto mods into `DLC/Mods` and find them under **RexLiveless Guide → Games & Apps → Download Content**.
 - Preview and equip unlocked license plates, decals, nameplates, and paint jobs in the RexLiveless Guide’s **Cosmetics** menu. You can also choose an optional country flag for your lobby name. Turn off **Show Cosmetics** in **Game Settings** to restore the original look without losing your unlocks.
-- Bring your own soundtrack to the race. Drop WAV tracks into `Music`, or create one folder per playlist under `Music/Playlists`. Open **RexLiveless Guide → Settings → Custom Music** to pick a track, play a playlist, or shuffle. Choose **Off** to bring back the original soundtrack.
+- Bring your own soundtrack to Full Auto, from the menus to the races. Drop WAV tracks into `Music`, or create one folder per playlist under `Music/Playlists`. Open **RexLiveless Guide → Settings → Custom Music** to pick a track, play a playlist, or shuffle. Custom music replaces the original soundtrack in menus and during races without turning off engine sounds or sound effects. Choose **Off** to bring back the original soundtrack.
 
-<h2 align="center">Controls, Accessibility, and Graphics</h2>
+<h2 align="center">Controls, Accessibility, VR, and Graphics</h2>
 
 - Race with a compatible controller or use keyboard and mouse. Remap the keyboard controls in **Game Settings**, or adjust **Controller left-stick deadzone (%)** under **Controls**.
 - **Wii Remote and Nunchuk:** Hold the Wii Remote sideways and tilt it to steer, just like a Wii Wheel. With a compatible IR sensor bar, point at menus using a tilting glove cursor and save your calibration between sessions. Use the D-pad or Nunchuk stick to navigate, press **A** to select, or press **Home** to open the **RexLiveless Guide**.
@@ -40,9 +42,10 @@
 - **Adaptive controllers:** Play with the **Xbox Adaptive Controller** or **PlayStation Access controller**, with controller-specific prompts and support for custom mappings.
 - Adjust controller options under **Controls** in either RecompLauncher or standalone **Game Settings**.
 - Take it up a notch with a compatible steering wheel and pedals. Use a supported shifter or wheel paddles to change gears in manual mode. Supported force-feedback wheels react to the car’s steering forces, not just vibration.
-- Enable **Enhanced controller feedback** under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. This option is on by default and requires a restart.
+- **Enhanced controller feedback** is on by default under **Controls** for supported DualSense adaptive triggers and Xbox trigger rumble. Restart the game after changing the setting.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
-- Use the mouse to navigate menus, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or supported **Xbox, PlayStation, and Nintendo Switch** controllers, both in game menus and in the **RexLiveless Guide**.
+- Use the mouse to navigate every menu, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or active supported controller in both the original menus and the **RexLiveless Guide**.
+- **VR virtual screen:** Play Full Auto on an optional virtual screen on Windows, with Linux/Steam Deck and compatible Android headsets covered as those ports become available. Supported Meta Quest, SteamVR, and other headset/runtime combinations use controller pointing and matching button prompts. Hand pinch and opt-in gaze selection are available where the headset and runtime support them.
 - Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan, standard FXAA, anisotropic filtering, VSync, variable refresh rate, and render resolutions up to 8K. 
 - Enable **HDR output** in **Graphics** on a compatible display, with adjustable HDR reference white and SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
@@ -54,7 +57,7 @@
 - Catch **Full Auto Daily**, the scrolling ticker at the top of the main menu, for facts about Full Auto and SEGA’s racing history.
 - Track your progress in the current seasonal challenge and any active weekend challenge right from the main menu.
 - Check the local clock and FPS counter in the top-right corner. The FPS counter is on by default. Turn it off under **RexLiveless Guide → Settings → Game Settings → Show FPS Counter**.
-- Back up supported saves and settings with **RecompLauncher Cloud Saves**.
+- Back up supported saves and settings with **RecompLauncher Cloud Saves**. This backs up supported data and is separate from cross-saves between platforms.
 - Install through **RecompLauncher Easy Setup** for the easiest setup. **Copy Verification** checks that your Full Auto game files are compatible. You can also use the standalone installer.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
