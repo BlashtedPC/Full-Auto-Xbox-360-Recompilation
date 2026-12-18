@@ -24,7 +24,7 @@
 - Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the right side of the main menu to see what’s live or coming up next. Finish online races, place on the podium, or wreck rival cars to earn custom license plates, decals, and occasional nameplates.
 - Progress from level 1 to 100 and show off your level next to your name in lobbies.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique decal and license plate. Reach level 100 at Prestige 10 to earn **Master Prestige**, with a diamond nameplate and an exclusive paint job.
-- Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Rewards are cosmetic and never equip automatically.
+- Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Play before **January 1, 2027** to earn a special **Founder’s license plate and nameplate**. Rewards are cosmetic and never equip automatically. Rewards are cosmetic and never equip automatically.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
