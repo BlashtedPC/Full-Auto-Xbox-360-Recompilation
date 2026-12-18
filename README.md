@@ -38,7 +38,7 @@
 
 - Race with a compatible controller or use keyboard and mouse. Remap keyboard controls inspired by modern racers in **Game Settings** with ease. 
 - Adjust additional controller options such as **Controller left-stick deadzone (%)** under **Controls** in either RecompLauncher or standalone **Game Settings**.
-- **Enhanced controller feedback** is on by default under **Controls** for supported **DualSense Adaptive Triggers** and **Xbox Trigger Rumble**. **Haptic feedback** has been implemented for modern controllers such as DualSense, Switch 2 Joy-Cons and Pro Controllers, as well the new Steam Controller. Restart the game after changing the setting.
+- **Enhanced controller feedback** is on by default under **Controls** for supported **DualSense Adaptive Triggers** and **Xbox Trigger Rumble**. Brand new **Haptic feedback** has been implemented for modern controllers such as DualSense, Switch 2 Joy-Cons and Pro Controllers, as well the new Steam Controller.
 - On a compatible **DualShock 4** or **DualSense**, the light bar flashes red when your car is wrecked and stops flashing when you respawn.
 - Use the mouse to navigate every menu, click options, and confirm prompts. Button prompts adapt to your keyboard bindings or active supported controller in both the original menus and the **RexLiveless Guide**.
 - **Wii Remote and Nunchuk:** Hold the Wii Remote sideways and tilt it to steer, just like a Wii Wheel. With a compatible IR sensor bar, point at menus using a tilting glove cursor and save your calibration between sessions. Use the D-pad or Nunchuk stick to navigate, press **A** to select, or press **Home** to open the **RexLiveless Guide**.
