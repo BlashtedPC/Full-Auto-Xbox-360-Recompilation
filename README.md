@@ -18,9 +18,9 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
 - Race against AI in solo mode or take on up to eight players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
-- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration (if used).
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your online level, ranked placement when available, race record, and achievement progress.
-- Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
+- Unlock the original Full Auto achievements through RexLiveless and RecompLauncher (if used).
 - **Cross-platform play and cross-saves:** Race with friends across compatible platforms and pick up your save on another supported device.
 - **Streaming and social:** **Streamer Mode** hides private messages, invites, and lobby details. The **OBS overlay** shows public race information only. **Discord Rich Presence** and **Join Game** are opt-in. In private, unranked lobbies, let Twitch or YouTube viewers vote on the next track or race rules, with the host making the final call.
 - Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the right side of the main menu to see what’s live or coming up next. Finish online races, place on the podium, or wreck rival cars to earn custom license plates, decals, and occasional nameplates.
