@@ -99,7 +99,7 @@
 <h1 align="center">Recommended Installation via RecompLauncher</h1>
 
 <p align="center">
-Search for <strong>Full Auto (Xbox 360)</strong> in the RecompLauncher catalog. Select <strong>Install → Easy Setup</strong>, then choose your Full Auto Xbox 360 ISO and Title Update #1. Setup reuses compatible build tools already installed and can download missing tools as needed. The first build may take several minutes.
+Search for <strong>Full Auto (Xbox 360)</strong> in the RecompLauncher catalog. Select <strong>Install → Easy Setup</strong>, then choose your Xbox 360 Full Auto (<code>.iso</code>) or (<code>.svod</code>) and Title Update #1. Setup reuses compatible build tools already installed and can download missing tools as needed. The first build may take several minutes.
 </p>
 
 <p align="center"><a href="https://recomplauncher.com/game/full-auto-xbox-360-recompilation"><strong>View Full Auto on RecompLauncher</strong></a></p>
