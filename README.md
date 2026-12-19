@@ -85,7 +85,7 @@
 </p>
 
 <p align="center">
-  Your own legally acquired Xbox 360 Full Auto disc image (<code>.iso</code>) and the Title Update #1 file.
+  Your own legally acquired Xbox 360 Full Auto disc image (<code>.iso</code>) or (<code>.svod</code>) and the Title Update #1 file.
 </p>
 
 <p align="center">
