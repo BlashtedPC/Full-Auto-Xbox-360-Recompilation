@@ -135,7 +135,7 @@ If you encounter any issues or bugs, please raise an issue on the Issues tab wit
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Xbox, SEGA, or Pseudo Interactive, and it is not endorsed by the ReXGlue, RexLiveless, or RecompLauncher teams. This independent fan project is not affiliated with or endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Microsoft’s Visual Studio Build Tools and Windows SDK, and any other third-party build tools used by the project. All trademarks are property of their respective owners. See <code>Windows.Licensing.zip</code> for details regarding licensing for Windows-related dependencies.
+This is an independent, noncommercial, fan-made research project created with the help of AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Xbox, SEGA, or Pseudo Interactive, and it is not endorsed by the ReXGlue, RexLiveless, or RecompLauncher teams. This independent fan project is not affiliated with or endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Microsoft’s Visual Studio Build Tools and Windows SDK, and any other third-party build tools used by the project. All trademarks are property of their respective owners. See <code>Windows.Licensing.zip</code> for details regarding licensing for Windows-related dependencies.
 </p>
 
 <p align="center">
