@@ -10,7 +10,8 @@
   Originally developed by Pseudo Interactive, the Xbox 360 combat racing classic Full Auto (2006) returns as a native PC experience. Race through destructible streets and use various weaponry to blast your opponents out of the way. 
 </p>
 
-<p align="center"><strong>DISCLAIMER: This is a beta release for Windows only. Linux and Android will arrive in the future. You may encounter bugs, crashes, and performance issues, including frame rate drops during races. Some listed features may be absent or not fully functional depending on the beta build. **The current beta is locked at 30fps as the game's rendering engine needs substantial work to run at 60fps smoothly.** </strong></p>
+<p align="center"><strong>DISCLAIMER: This is a beta release for Windows only. Linux and Android will arrive in the future. You may encounter bugs, crashes, and performance issues, including frame rate drops during races. Some listed features may be absent or not fully functional depending on the beta build. 
+<p align="center"><strong>The current beta is locked at 30fps as the game's rendering engine needs substantial work to run at 60fps smoothly.</strong></p>
 
 ---
 
