@@ -18,9 +18,9 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
 - Race against AI in solo mode or take on up to 8 players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
-- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration (if used).
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your online level, ranked placement when available, race record, and achievement progress.
-- Unlock the original Full Auto achievements through RexLiveless and RecompLauncher (if used).
+- Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
 - **Cross-platform play and cross-saves:** Race with friends across compatible platforms and pick up your save on another supported device.
 - **Streamer Mode** hides private messages, invites, and lobby details. The **OBS overlay** shows public race information only. 
 - **Discord Rich Presence** and **Join Game** are on by default. Show when you’re in the menus, in an online lobby, or racing Solo or Online, with lap progress where available. Friends can join eligible public lobbies from Discord. Either feature can be turned off in Game Settings.
