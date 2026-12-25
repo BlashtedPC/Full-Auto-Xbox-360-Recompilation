@@ -6,27 +6,24 @@
     {
       "id": "game",
       "role": "game",
-      "label": "Your Full Auto USA/Europe disc image (.iso)",
+      "label": "Your Full Auto USA/Europe ISO or Games on Demand header (keep its companion .data folder beside it)",
       "formats": [
         {
           "type": "file",
           "extensions": [
-            "iso"
+            "iso",
+            "svod"
           ]
+        },
+        {
+          "type": "file"
         }
       ],
       "check": {
         "ids": [
           "534507D5"
         ]
-      },
-      "dumps": [
-        {
-          "name": "USA/Europe reference disc",
-          "size": 7834892288,
-          "crc32": "645d50d1"
-        }
-      ]
+      }
     },
     {
       "id": "update",
@@ -76,8 +73,12 @@
         "required": true,
         "label": "Install missing Microsoft Visual Studio Build Tools",
         "note": "Setup reuses compatible tools when installed. A first-time install may take several minutes and ask for administrator approval.",
-        "os": ["windows"],
-        "args": ["--accept-vs-license"],
+        "os": [
+          "windows"
+        ],
+        "args": [
+          "--accept-vs-license"
+        ],
         "license": {
           "name": "Microsoft Visual Studio Build Tools license terms",
           "url": "https://visualstudio.microsoft.com/license-terms/"
@@ -118,6 +119,11 @@
       {
         "path": "{data}/logs"
       }
+    ],
+    "dlc": [
+      {
+        "path": "{data}/DLC/Mods"
+      }
     ]
   },
   "actions": [
@@ -130,6 +136,11 @@
       "id": "logs",
       "label": "Open Logs Folder",
       "open": "logs"
+    },
+    {
+      "id": "dlc",
+      "label": "Open DLC/Mods Folder",
+      "open": "dlc"
     }
   ],
   "config": [
@@ -270,7 +281,7 @@
         }
       ],
       "defaults": {
-        "gpu.xenos/swap_post_effect": "\"none\""
+        "gpu.xenos/swap_post_effect": "\"fxaa\""
       }
     },
     {
@@ -348,22 +359,16 @@
       "group": "Graphics",
       "choices": [
         {
-          "label": "Locked 30 FPS",
+          "label": "30 FPS (beta cap)",
           "set": {
             "gpu/frame_limit": "30.0"
-          }
-        },
-        {
-          "label": "Locked 60 FPS",
-          "set": {
-            "gpu/frame_limit": "60.0"
           }
         }
       ],
       "defaults": {
-        "gpu/frame_limit": "60.0"
+        "gpu/frame_limit": "30.0"
       },
-      "help": "Choose a fixed 30 or 60 FPS cap. Changes apply on the next launch. Actual frame rates depend on your hardware."
+      "help": "This beta is capped at 30 FPS. Actual frame rates depend on your hardware."
     },
     {
       "id": "show_fps",
@@ -371,10 +376,91 @@
       "group": "Graphics",
       "help": "Show a small frame-rate counter next to the clock in menus and races.",
       "choices": [
-        { "label": "Off", "set": { "full_auto/show_fps": "false" } },
-        { "label": "On", "set": { "full_auto/show_fps": "true" } }
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_fps": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_fps": "true"
+          }
+        }
       ],
-      "defaults": { "full_auto/show_fps": "false" }
+      "defaults": {
+        "full_auto/show_fps": "true"
+      }
+    },
+    {
+      "id": "show_cosmetics",
+      "label": "Show Cosmetics",
+      "group": "Display",
+      "help": "Show optional artwork previews in the RexLiveless Guide. Previewing does not equip or share cosmetics.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_cosmetics": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_cosmetics": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_cosmetics": "true"
+      }
+    },
+    {
+      "id": "streamer_mode",
+      "label": "Streamer Mode",
+      "group": "Display",
+      "help": "Hide RexLiveless Guide content and pop-ups while streaming. Does not hide other apps or desktop overlays.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/streamer_mode": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/streamer_mode": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/streamer_mode": "false"
+      }
+    },
+    {
+      "id": "obs_overlay",
+      "label": "OBS Browser Source",
+      "group": "Display",
+      "help": "Optional public activity label from a localhost Browser Source. Requires Streamer Mode; no accounts or match details are shared.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/obs_overlay": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/obs_overlay": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/obs_overlay": "false"
+      }
     },
     {
       "id": "keyboard",
@@ -440,7 +526,7 @@
         }
       ],
       "defaults": {
-        "hid.sdl/full_auto_enhanced_feedback": "false"
+        "hid.sdl/full_auto_enhanced_feedback": "true"
       }
     },
     {
@@ -593,14 +679,26 @@
       "group": "Graphics",
       "help": "Uses Direct3D 12 scRGB when Windows HDR is active on the display.",
       "choices": [
-        {"label": "Off", "set": {"gpu.d3d12/hdr": "false"}},
-        {"label": "On", "set": {"gpu.d3d12/hdr": "true"}}
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/hdr": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu.d3d12/hdr": "true"
+          }
+        }
       ],
-      "defaults": {"gpu.d3d12/hdr": "false"}
+      "defaults": {
+        "gpu.d3d12/hdr": "false"
+      }
     },
     {
       "id": "hdr_brightness",
-      "label": "HDR reference white (nits)",
+      "label": "HDR paper white (nits)",
       "group": "Graphics",
       "slider": {
         "key": "gpu.d3d12/hdr_brightness",
@@ -609,7 +707,26 @@
         "step": 10,
         "format": "%d"
       },
-      "defaults": {"gpu.d3d12/hdr_brightness": "200"}
+      "defaults": {
+        "gpu.d3d12/hdr_brightness": "200"
+      },
+      "help": "White brightness in HDR. This calibration can be adjusted without restarting an HDR session."
+    },
+    {
+      "id": "hdr_black_level",
+      "group": "Graphics",
+      "label": "HDR black level (0.001 nit steps)",
+      "help": "Raise the HDR black floor only if near-black detail is crushed. 0 keeps absolute black; 1000 equals 1 nit.",
+      "slider": {
+        "key": "gpu.d3d12/hdr_black_millinits",
+        "min": 0,
+        "max": 1000,
+        "step": 5,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "gpu.d3d12/hdr_black_millinits": "0"
+      }
     },
     {
       "id": "color_vision",
@@ -667,6 +784,135 @@
       ],
       "defaults": {
         "gpu.d3d12/high_contrast": "false"
+      }
+    },
+    {
+      "id": "native_prompt_family",
+      "label": "Native menu prompts (restart required)",
+      "group": "Controls",
+      "help": "Changes the native button artwork loaded on the next launch. It does not remap controller buttons. The RexLiveless Guide uses the active input device separately.",
+      "choices": [
+        {
+          "label": "Automatic (last input device)",
+          "set": {
+            "full_auto/native_prompt_family": "\"auto\""
+          }
+        },
+        {
+          "label": "Xbox",
+          "set": {
+            "full_auto/native_prompt_family": "\"xbox\""
+          }
+        },
+        {
+          "label": "PlayStation",
+          "set": {
+            "full_auto/native_prompt_family": "\"playstation\""
+          }
+        },
+        {
+          "label": "Nintendo Switch",
+          "set": {
+            "full_auto/native_prompt_family": "\"switch\""
+          }
+        },
+        {
+          "label": "Keyboard and mouse",
+          "set": {
+            "full_auto/native_prompt_family": "\"keyboard\""
+          }
+        },
+        {
+          "label": "GameCube / WaveBird",
+          "set": {
+            "full_auto/native_prompt_family": "\"gamecube\""
+          }
+        },
+        {
+          "label": "Wii Remote",
+          "set": {
+            "full_auto/native_prompt_family": "\"wii\""
+          }
+        },
+        {
+          "label": "Wii Remote + Nunchuk",
+          "set": {
+            "full_auto/native_prompt_family": "\"wiinunchuk\""
+          }
+        },
+        {
+          "label": "Steam Controller",
+          "set": {
+            "full_auto/native_prompt_family": "\"steamcontroller\""
+          }
+        },
+        {
+          "label": "Original Steam Controller",
+          "set": {
+            "full_auto/native_prompt_family": "\"steamlegacy\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/native_prompt_family": "\"auto\""
+      }
+    },
+    {
+      "id": "steam_trackpad",
+      "label": "Steam Controller trackpad",
+      "group": "Controls",
+      "help": "Use either native trackpad on supported second-generation hardware. If Steam Input supplies the mouse, select Steam Input and map a pad to As Mouse and its press to Left Mouse Click. Off disables only the built-in pointer.",
+      "choices": [
+        {
+          "label": "Right trackpad (automatic)",
+          "set": {
+            "full_auto/steam_trackpad": "\"right\""
+          }
+        },
+        {
+          "label": "Left trackpad",
+          "set": {
+            "full_auto/steam_trackpad": "\"left\""
+          }
+        },
+        {
+          "label": "Steam Input mouse and button prompts",
+          "set": {
+            "full_auto/steam_trackpad": "\"steam-input\""
+          }
+        },
+        {
+          "label": "Off (native pointer)",
+          "set": {
+            "full_auto/steam_trackpad": "\"off\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/steam_trackpad": "\"right\""
+      }
+    },
+    {
+      "id": "discord_presence",
+      "label": "Discord Rich Presence",
+      "group": "Display",
+      "help": "Show Playing Full Auto (2006) in Discord when available. Streamer Mode turns this off while active.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/discord_presence": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/discord_presence": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/discord_presence": "true"
       }
     }
   ]
