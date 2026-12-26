@@ -157,6 +157,6 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 <p align="center">- https://github.com/BlashtedPC/Tom-Clancys-Ghost-Recon-Advanced-Warfighter-Xbox-360-Recompilation</p>
 <p align="center">- https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation</p>
 
-## Building from source
+<p align="center">Building from source</p>
 
-This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. See [BUILDING.md](BUILDING.md) for the source preparation and Windows build steps. The source layout corresponds to the v0.5.0 Windows beta; use your own compatible Full Auto game and title update. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and artwork notices.
+<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. See [BUILDING.md](BUILDING.md) for the source preparation and Windows build steps. The source layout corresponds to the v0.5.0 Windows beta; use your own compatible Full Auto game and title update. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and artwork notices.</p>
