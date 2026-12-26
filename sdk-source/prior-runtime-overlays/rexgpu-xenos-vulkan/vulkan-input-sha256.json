@@ -1,0 +1,18 @@
+{
+  "deps": {
+    "glslang": "f4f1d8a352ca1908943aea2ad8c54b39b4879080",
+    "Vulkan-Headers": "9fbc2a782ee3f8a4db64e7d991e23da75e893f44",
+    "VulkanMemoryAllocator": "0f1a757da579831283413295cc7f3b47eb521c77",
+    "xxHash": "e626a72bc2321cd320e953a0ccf1584cad60f363"
+  },
+  "shaders": {
+    "texture_load_r32_unorm_cs.h": "28bf67ae23daf27a428990bc523688d5b3345fdd7283d8dc691bab6147ee5eac",
+    "texture_load_r32_unorm_scaled_cs.h": "fd4e0c5d280a85afbcdb3789f6a0bd9d578345ebda582f28a4b36ed770464f08",
+    "texture_load_r32_snorm_cs.h": "61e7fc6e5089d11c497aaaced56573f5002d582b924436ba265178aec77a1ba2",
+    "texture_load_r32_snorm_scaled_cs.h": "42d59cacb0e64d95326e1ad95f6fceb38bf2c0207aa35fc829e7e742b88c4164",
+    "texture_load_r32_uint_cs.h": "991ec3b2e5c01a5634cacfdf89fcdf32e0bce677988b51b982de7f34b9e96356",
+    "texture_load_r32_uint_scaled_cs.h": "03c65b0e607d5cd18a76203eb545755c77acd3901155b93a7bb4ae27ab3fadb6",
+    "texture_load_r32_sint_cs.h": "efecac8734c84ae3b9d0608fe96ba96996085a1c8e553d95fa70270e5e6a6748",
+    "texture_load_r32_sint_scaled_cs.h": "fb46ac37a026e16be952c84c667572a0846bac48c2b95b8ae6694bb43612cc4a"
+  }
+}

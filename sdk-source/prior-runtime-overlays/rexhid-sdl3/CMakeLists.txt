@@ -1,0 +1,13 @@
+
+cmake_minimum_required(VERSION 3.25)
+project(full_auto_hid_sdl3_015 LANGUAGES CXX)
+find_package(rexglue 0.15.0 EXACT REQUIRED CONFIG)
+find_package(SDL3 CONFIG REQUIRED)
+set(REXGLUE_SOURCE "" CACHE PATH "Pinned upstream 0.15.0")
+add_library(rexhid-sdl3 SHARED sdl3_input_driver.cpp)
+target_compile_features(rexhid-sdl3 PRIVATE cxx_std_23)
+target_compile_definitions(rexhid-sdl3 PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(rexhid-sdl3 PRIVATE -Werror=return-type)
+target_include_directories(rexhid-sdl3 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${REXGLUE_SOURCE}/src")
+target_link_libraries(rexhid-sdl3 PRIVATE rex::base SDL3::SDL3)
+rexglue_link_host_allocator(rexhid-sdl3)

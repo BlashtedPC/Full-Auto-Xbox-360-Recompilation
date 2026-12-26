@@ -1,0 +1,99 @@
+--- a/port/guide/full_auto_home_pretyped.h
++++ b/port/guide/full_auto_home_pretyped.h
+@@ -33,7 +33,26 @@
+ 
+ inline std::mutex mutex;
+ inline std::atomic_uint64_t native_revision{1},input_revision{1},gate_generation{},ctor_generation{},ctor_expire{};
+-inline U ctor_us{};
++inline U ctor_us{}, handoff_us{}; // protected by mutex; first typed Home tick
++inline constexpr U kHandoffDrainUs=150000;
++// Only previously authored and already exactly identified packet stamps may
++// drain after the first typed tick. Never authorize a newly authored draw.
++inline bool PretypedLifetimeAllows(U authored,U now) noexcept {
++ const auto expires=ctor_expire.load(std::memory_order_acquire);
++ return expires && now<=expires &&
++        (!handoff_us || (authored && authored<=handoff_us && now>=handoff_us && now-handoff_us<=kHandoffDrainUs));
++}
++inline bool ClaimedLifetimeAllows(U now) noexcept {
++ const auto expires=ctor_expire.load(std::memory_order_acquire);
++ return expires && now<=expires && (!handoff_us || (now>=handoff_us && now-handoff_us<=kHandoffDrainUs));
++}
++// If typed Home stops being current, immediately withdraw the short drain.
++inline void WithdrawTypedGate() noexcept {
++ if(gate_generation.exchange(0,std::memory_order_acq_rel)) {
++   ctor_generation.store(0,std::memory_order_release);
++   ctor_expire.store(0,std::memory_order_release);
++ }
++}
+ struct PendingPacket {Scope scope{};std::uint32_t physical{},viz{},initiator{};U emitted{};bool used{},ambiguous{};};
+ inline std::array<PendingPacket,128> pending_packets{};
+ inline std::array<std::atomic_uint32_t,128> packet_addresses{};
+@@ -180,7 +199,7 @@
+  if(!lock.owns_lock())return;
+  const auto id=Next();if(!id)return;
+  native={receiver,root,0,outer?pending.object:0,gen,id,0,native_revision.load(std::memory_order_acquire)};
+- ctor_us=Now();if(BindEnabled()&&outer){ctor_expire.store(ctor_us+2500000,std::memory_order_release);ctor_generation.store(id,std::memory_order_release);}
++ handoff_us=0;ctor_us=Now();if(BindEnabled()&&outer){ctor_expire.store(ctor_us+2500000,std::memory_order_release);ctor_generation.store(id,std::memory_order_release);}
+ }catch(...){}
+ inline void Resolve(std::uint32_t handle,std::uint32_t object,
+                     std::uint32_t receiver,U gen) noexcept try {
+@@ -197,16 +216,25 @@
+ }catch(...){}
+ inline void Tick(bool home,std::uint32_t receiver,U gen) noexcept try {
+  if(!Enabled())return;
+- if(!home){gate_generation.store(0,std::memory_order_release);return;}
++ if(!home){WithdrawTypedGate();return;}
+  std::unique_lock lock(mutex,std::try_to_lock);
+- if(!lock.owns_lock()){gate_generation.store(0,std::memory_order_release);return;}
++ if(!lock.owns_lock()){WithdrawTypedGate();return;}
+  if(native.receiver!=receiver||native.gen!=gen||
+     native.revision!=native_revision.load(std::memory_order_acquire)){
+-    gate_generation.store(0,std::memory_order_release);return;
+- }
+- native.gate_us=Now();
+- ctor_generation.store(0,std::memory_order_release); // typed route takes over
+- ctor_expire.store(0,std::memory_order_release);
++    WithdrawTypedGate();return;
++ }
++ const auto now=Now();
++ if(!native.gate_us && ctor_generation.load(std::memory_order_acquire)==native.root_serial){
++   handoff_us=now; // no new pretyped stamps after gate_us is set below
++   const auto until=ctor_expire.load(std::memory_order_acquire);
++   const auto drain=now+kHandoffDrainUs;
++   if(until>drain)ctor_expire.store(drain,std::memory_order_release);
++ }
++ native.gate_us=now;
++ if(!ClaimedLifetimeAllows(now)){
++   ctor_generation.store(0,std::memory_order_release);
++   ctor_expire.store(0,std::memory_order_release);
++ }
+  gate_generation.store(native.root_serial,std::memory_order_release);
+ }catch(...){}
+ inline void Intent(bool selected,bool genuine_edge,U title,U hwnd,U bind) noexcept try {
+@@ -272,7 +300,7 @@
+  std::unique_lock lock(mutex,std::try_to_lock);if(!lock.owns_lock())return 0;
+  const auto now=Now();unsigned sealed=0;
+  for(auto& e:pending_packets){
+-  if(!e.scope.serial||e.used||e.ambiguous||!Recent(now,e.emitted,150000)||e.scope.root_serial!=ctor_generation.load(std::memory_order_acquire)||
++  if(!e.scope.serial||e.used||e.ambiguous||!Recent(now,e.emitted,150000)||!PretypedLifetimeAllows(e.scope.leaf_us,now)||e.scope.root_serial!=ctor_generation.load(std::memory_order_acquire)||
+     e.physical<pub.ib_base||e.physical-pub.ib_base>pub.ib_size-12)continue;
+   auto& side=publication_sidecar[&e-pending_packets.data()];
+   if(side.token!=e.scope.serial)side={};
+@@ -286,7 +314,7 @@
+     g.intent!=input_revision.load(std::memory_order_acquire)||g.native_revision!=native_revision.load(std::memory_order_acquire))return false;
+  std::unique_lock lock(mutex,std::try_to_lock);if(!lock.owns_lock())return false;
+  return g.title==input.title&&g.window==input.window&&g.bindings==input.bind&&g.intent==input.revision&&
+-     g.root==native.root_serial&&!native.gate_us&&Recent(Now(),input.updated,120000)&&Recent(Now(),ctor_us,2500000)&&
++     g.root==native.root_serial&&ClaimedLifetimeAllows(Now())&&Recent(Now(),input.updated,120000)&&Recent(Now(),ctor_us,2500000)&&
+      label_revision==g.intent&&label_binding==g.bindings;
+ }
+ inline bool Claim(const full_auto_pretyped_bind::Publication& pub,const full_auto_pretyped_bind::Request& q,full_auto_pretyped_bind::Grant& g) noexcept try {
+@@ -303,7 +331,7 @@
+  const auto& s=candidate->scope;const unsigned i=q.role==1?0u:1u;
+  if(s.reserved!=1||s.window!=q.window||s.root_serial!=ctor_generation.load(std::memory_order_acquire)||s.root_serial!=native.root_serial||
+      s.native_revision!=native_revision.load(std::memory_order_acquire)||s.input_revision!=input_revision.load(std::memory_order_acquire)||
+-     s.title!=input.title||s.binding!=input.bind||s.input_revision!=input.revision||native.gate_us||
++     s.title!=input.title||s.binding!=input.bind||s.input_revision!=input.revision||!PretypedLifetimeAllows(s.leaf_us,now)||
+      !Recent(now,input.updated,120000)||!Recent(now,ctor_us,2500000)||label_revision!=s.input_revision||label_binding!=s.binding||!label_lengths[i])return false;
+  publication.checked=true;candidate->used=true;
+  const auto i_slot=candidate-pending_packets.data();packet_addresses[i_slot].store(0,std::memory_order_release);packet_expirations[i_slot].store(0,std::memory_order_release);

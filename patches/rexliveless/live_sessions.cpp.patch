@@ -1,0 +1,22 @@
+--- a/src/live_sessions.cpp
++++ b/src/live_sessions.cpp
+@@ -0,0 +1 @@
++#include "validated_invite_info.h"
+@@ -431,0 +433,4 @@
++  if (!ValidInviteSessionId(session_id)) {
++    if (error) *error = "The invite was damaged.";
++    return false;
++  }
+@@ -438 +443,6 @@
+-    const auto info = Unhex(json::parse(r.body).at("session").value("info", ""));
++    const auto session = json::parse(r.body).at("session");
++    const auto info = DecodeInviteSessionInfo(session_id, session.value("info", ""));
++    if (!info) {
++      if (error) *error = "The invite was damaged.";
++      return false;
++    }
+@@ -443 +453 @@
+-    std::memcpy(g_invite.info, info.data(), std::min<size_t>(info.size(), 60));
++    std::memcpy(g_invite.info, info->data(), info->size());
+@@ -638,0 +649 @@
++

@@ -1,0 +1,49 @@
+// Included in the RexLiveless network translation unit so these use its socket table.
+extern "C" REX_FUNC(__imp__NetDll_listen) {
+  auto socket = SockArg(ctx, 1);
+  if (!socket) {
+    return Return(ctx, kSocketError);
+  }
+  if (listen(socket->fd, ctx.r5.s32) != 0) {
+    t_last_error = NativeError();
+    return Return(ctx, kSocketError);
+  }
+  Return(ctx, 0);
+}
+
+extern "C" REX_FUNC(__imp__NetDll_accept) {
+  auto socket = SockArg(ctx, 1);
+  if (!socket) {
+    return Return(ctx, kSocketError);
+  }
+  const auto address = ctx.r5.u32;
+  auto* addr_length = full_auto::GuestOutput(ctx.r6.u32, sizeof(uint32_t));
+  if (address && (!addr_length || Load32(addr_length) < 16 || !full_auto::GuestOutput(address, 16))) {
+    t_last_error = kWsaEInval;
+    return Return(ctx, kSocketError);
+  }
+  sockaddr_in peer{};
+#ifdef _WIN32
+  int length = sizeof(peer);
+#else
+  socklen_t length = sizeof(peer);
+#endif
+  const auto fd = accept(socket->fd, reinterpret_cast<sockaddr*>(&peer), &length);
+  if (fd == kBadNative) {
+    t_last_error = NativeError();
+    return Return(ctx, kSocketError);
+  }
+  if (address) {
+    WriteAddr(address, ntohl(peer.sin_addr.s_addr), ntohs(peer.sin_port));
+    Store32(addr_length, 16);
+  }
+  auto accepted = std::make_shared<Sock>();
+  accepted->fd = fd;
+  accepted->type = 1;
+  accepted->nonblocking = socket->nonblocking;
+  std::lock_guard lock(g_socks_mutex);
+  const auto handle = g_next_handle;
+  g_next_handle += 4;
+  g_socks.emplace(handle, std::move(accepted));
+  Return(ctx, handle);
+}

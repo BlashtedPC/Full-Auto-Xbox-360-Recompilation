@@ -1,0 +1,79 @@
+[project]
+name = "full_auto"
+sdk_version = "0.15.0"
+game_root = "../Game"
+
+[entrypoint]
+file_path = "../Game/default.xex"
+out_directory_path = "generated/default"
+
+# Full Auto TU1 main-menu XUI tick: return of the native input/transition check.
+[[midasm_hook]]
+address = 0x820F9208
+name = "FullAutoObserveMenuGate"
+registers = ["ctx"]
+
+# Track original main-menu cards and their render transforms.
+[[midasm_hook]]
+address = 0x820F8E2C
+name = "FullAutoBindCard2"
+registers = ["r30","r5"]
+
+[[midasm_hook]]
+address = 0x820F8E54
+name = "FullAutoBindCard3"
+registers = ["r30","r5"]
+
+[[midasm_hook]]
+address = 0x820F8E7C
+name = "FullAutoBindCard0"
+registers = ["r30","r5"]
+
+[[midasm_hook]]
+address = 0x820F8EA4
+name = "FullAutoBindCard1"
+registers = ["r30","r5"]
+
+[[midasm_hook]]
+address = 0x820F8ECC
+name = "FullAutoBindCard4"
+registers = ["r30","r5"]
+
+[[midasm_hook]]
+address = 0x82399890
+name = "FullAutoNoteMenuElement"
+registers = ["r31","r3"]
+
+[[midasm_hook]]
+address = 0x823A9DE0
+name = "FullAutoCheckMenuWorld"
+registers = ["r3","r4"]
+
+[[midasm_hook]]
+address = 0x823A855C
+name = "FullAutoSampleMenuCamera"
+registers = ["ctx"]
+
+# Stock TU1 local vehicle death scheduling and post-restore lifecycle.
+[[midasm_hook]]
+address = 0x822005A8
+name = "FullAutoCrashDying"
+registers = ["ctx"]
+
+[[midasm_hook]]
+address = 0x822005C8
+name = "FullAutoCrashDyingAlt"
+registers = ["ctx"]
+
+[[midasm_hook]]
+address = 0x822006C0
+name = "FullAutoCrashRespawned"
+registers = ["ctx"]
+
+# Only the late-scanline presentation decision in the verified TU1 render path.
+[[midasm_hook]]
+address = 0x82163854
+name = "FullAutoUseImmediateRacePresent"
+registers = []
+jump_address_on_true = 0x82163858
+

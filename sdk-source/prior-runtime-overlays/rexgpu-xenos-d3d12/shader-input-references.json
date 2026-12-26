@@ -1,0 +1,6 @@
+{
+  "src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/full_auto_accessible_present_ps.h": "fd6399105904ad7fcf9257858e5ace2b9fd4a4b99f20c268cdaecb279053d3a9",
+  "src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/full_auto_hdr_present.h": "b1cb98c7870c41de4b5a60d551101550c7217ece4891335c257647029b289efe",
+  "src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_unorm_cs.h": "5f87216610ee2edfcfa4a477b7dddc276ef397163129fd5476cfb563e3859d62",
+  "src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_unorm_scaled_cs.h": "aaac233ef57a4961b3cf250cebf62d554f54532a6a9bbc8f498a31d74172bdd0"
+}

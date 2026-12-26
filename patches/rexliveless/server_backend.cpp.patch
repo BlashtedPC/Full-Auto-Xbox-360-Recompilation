@@ -1,0 +1,29 @@
+--- a/src/server_backend.cpp
++++ b/src/server_backend.cpp
+@@ -115 +115 @@
+-    if (signed_in_ && !sync_in_flight_ && now - last_sync_ >= kSyncInterval) Sync();
++    if (signed_in_ && !remembered_restore_in_flight_ && !sync_in_flight_ && now - last_sync_ >= kSyncInterval) Sync();
+@@ -136 +136,7 @@
+-    Post("POST", "/api/sync", SyncBody(), [this, done](const http::Response& r) {
++    if (remembered_restore_in_flight_) return done({false, "Sign-in in progress."});
++    remembered_restore_in_flight_=true;
++    const auto auth_session=auth_session_generation_;
++    Post("POST", "/api/sync", SyncBody(), [this, done, auth_session](const http::Response& r) {
++      if (auth_session!=auth_session_generation_) return done({false, "The saved session changed."});
++      remembered_restore_in_flight_=false;
++      if (token_.empty()) return done({false, "Please sign in again."});
+@@ -700,2 +706,6 @@
+-      token_ = j.at("token").get<std::string>();
+-      me_ = ParseProfile(j.at("profile"));
++      auto fresh_token = j.at("token").get<std::string>();
++      auto fresh_profile = ParseProfile(j.at("profile"));
++      ++auth_session_generation_;
++      remembered_restore_in_flight_=false;
++      token_ = std::move(fresh_token);
++      me_ = std::move(fresh_profile);
+@@ -1045,0 +1056,2 @@
++    ++auth_session_generation_;
++    remembered_restore_in_flight_=false;
+@@ -1103,0 +1116,2 @@
++  uint64_t auth_session_generation_ = 0;
++  bool remembered_restore_in_flight_ = false;

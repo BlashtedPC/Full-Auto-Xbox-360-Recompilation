@@ -1,0 +1,3376 @@
+{
+  "scope": "Exact source files from user-local R142 licensing lineage; current renderer changes are provided separately. These are historical baseline overlay sources, not an assertion every current binary is identical. No private receipts or compiled files.",
+  "entries": [
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/CMakeLists.txt",
+      "sha256": "36aea6e3c9499a381da09fdca1f036c5293995072ca9e6afd6bdcba6106174c0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/reviewed-dx12-shader-artifact-pins.json",
+      "sha256": "68250d6bf62b50a2684d30cd31a2d0126aa9285580799291c901c2f04d7fc8fe"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/rexgpu.def",
+      "sha256": "d966ddab627f32f0840bdcb4723f914191d598f790166ff9706c36c730627828"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/shader-input-references.json",
+      "sha256": "a452c9a11565de10df498e900cba0f32b023a21db5ce653260d060cdc5340412"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/CMakeLists.txt",
+      "sha256": "65f4bad123ee121a73f5b909281011fc0aacb9fb25d3fb7eba772da8280c6982"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/command_processor.cpp",
+      "sha256": "322d7dc550a6d62ceb3f45c499b3aed54083d6b229b8dd13879d54f00b4b36e3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/command_processor.h",
+      "sha256": "7c5694caa4beda205a339fde6dbe64ac7a53300229225b63e44ea0984bb820ae"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/command_processor.cpp",
+      "sha256": "9af4ab6eae4ae8ffac2e0884ebd680a61071bd617b8e4318c4caee865f98a8b5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/command_processor.h",
+      "sha256": "c929d8cf58aef913ec25a18dd5f3bc3dc125695609e74600ef3cf8000fee8a30"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/d3d12_xenos_graphics_driver.cpp",
+      "sha256": "c0adc92a34beaf629430f5421cc8c956807f387da1b77448349f3a7a50a7bee2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/d3d12_xenos_graphics_driver.h",
+      "sha256": "79986da2950af5583da987950c2cab623629036e1d21c8af0ca69784ca2fce60"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/d3d12_xenos_provider.cpp",
+      "sha256": "1607febfc7ed801f81415a45fd13b844550ef6252a1337722323e14ebcb14749"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/deferred_command_list.cpp",
+      "sha256": "9631b0733c54f02c1e215b2684cf87800c126b1ac1ccd07c0cbed9a4f35fdea5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/deferred_command_list.h",
+      "sha256": "d37725de1f1336cb15b6a45aeed347ce77dae6ca7906e59ddab6c8f3faf15038"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/full_auto_prompt_renderer_bridge.h",
+      "sha256": "933fc8d17585e5f001d4b205763e669ae10030872e42602cd84a91c83defc476"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/native_car_badge_roles.h",
+      "sha256": "8799875d5c8b26451d2e610019a833a3b30f1e125ad0830f3e70bc048d13323a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/native_car_badge_wire.h",
+      "sha256": "61acfc2f54f8c374c1d3afe39c551a81ecd0e7cde7aef701411ea023f9a9a2d5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/native_car_prompt_bindings.h",
+      "sha256": "cfd17fad78ed99258865766fff92163aee756fd8a68e79a37115fb073b3f0a38"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/native_footer_scene_policy.h",
+      "sha256": "dc2d0c1dd4ce6e71adf6065e2021e15380ae662c97e9a30eff588edb8c0b1292"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/native_footer_wire_policy.h",
+      "sha256": "996336a59c540ad288f33b90eb0c385c611fa2211bfb4e59d4f16201a57a3045"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/native_prompt_input_intent.h",
+      "sha256": "246ab21433aa24bf172142d1268e460bd96fa824c2fe3ecf9f19098782c46b95"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/pipeline_cache.cpp",
+      "sha256": "86c27c1971b4f014c0bfe7010f89bd7875c9613c41c5082fad8232e7cb1e0997"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/pipeline_cache.h",
+      "sha256": "c26bf6b580441e84d1cec07ac6f2950955a417acf0881d96c9166679262fd71d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/primitive_processor.cpp",
+      "sha256": "aad92b545fd8f91c35e3c092c2dde4b290d8e6251173e93a9d90bdc2675b00dd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/primitive_processor.h",
+      "sha256": "3258c18e9a4ea4d5b31b8d5e93c4ab8359a3ff2c20fb9768300348baf1f6b755"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/racer_keyboard.h",
+      "sha256": "03cfca6fcc90bbf3b984f6743095af51a14178b458631b3168292400b162adff"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/render_target_cache.cpp",
+      "sha256": "d1994870c75d68fcfc37a2c395e62ef3b7102993d09868a25dc39fc1efd460e7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/render_target_cache.h",
+      "sha256": "0d9f3a610b910185b58cb7254c9ec0383270563b2f23371837d05b1c6eead076"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/shader.cpp",
+      "sha256": "282d5ed5109fec63877190e162b1ee339a23030fd106a8ef319d4ade96120409"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/shader.h",
+      "sha256": "a362dea4aa2f59affdd300111d111b6ccf66f5808c983f542e3c62b2d3ccc80d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/shared_memory.cpp",
+      "sha256": "21fcccf84e9c9c35e32946ac7b729c03d0a774f80f45d18929e6519bb2ce1fbf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/shared_memory.h",
+      "sha256": "e62082941aca39a9c0aaaa2480886e799fa2b0a5435ddc0ae83359b2e8496a0e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/texture_cache.cpp",
+      "sha256": "3d93c3f3e482a7fa0a06cb9e2bcfac6562d82ee2aadfd6c3f005ee4a41c5f6dd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/d3d12/texture_cache.h",
+      "sha256": "a8ea921657bd88cb2a1f732cb172d2b6fa418069728e5a41436ef82153e4e7a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/draw_extent_estimator.cpp",
+      "sha256": "1a84a4cdf2cdda8de1957dd7f2485029c251c96568a0bf370c2721ebf45d1e31"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/draw_extent_estimator.h",
+      "sha256": "ed651a4424a192c391ef1bd6f4e536cae51914c933529a74b8b660f4ac954d11"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/draw_range_gather.h",
+      "sha256": "833faab74ccf07097f2f57760eb0d1f547fc853b96d51cf46fb63d4a2698240a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/draw_state.cpp",
+      "sha256": "a407cadd00e2877b2b8bf2bf4302b6f4be8a358ac177d4139a9b01e1a73c4952"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/draw_state.h",
+      "sha256": "c7f1282ce278ef301bbf14342e34945116c306c8adcf05f52a23ba2b06e0ac65"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/format/dxbc.h",
+      "sha256": "3a7c2bc8495546bdb32481c2e994af1c46152b000dc1988a3fedef307182f668"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/gpu_timestamp_ring.h",
+      "sha256": "0ab812975db3b847ce329d4ea84b20fa0716c046450507638fbd438fb807f940"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_api.h",
+      "sha256": "fb71c88b00caf0bf4b09d311bd044775c9e538c82c5df22f95fb2941200b4c34"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_cpu_descriptor_pool.cpp",
+      "sha256": "740094152d517f366e9bc52e9c1e7039d2219e597b3d8e73bf90545235750ac0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_cpu_descriptor_pool.h",
+      "sha256": "05f405c3f35181343ab9279cdae5c22e25f8fb99262eccc2f2765dc537338647"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_descriptor_heap_pool.cpp",
+      "sha256": "240315f7308035348d8acec2d747e3b6183c6a854827f2abdc4fe7b03812305d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_descriptor_heap_pool.h",
+      "sha256": "2fc8d8c8f41e0307459cf450c9446505c89f4af429046aef3667166e03533e2a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_immediate_drawer.cpp",
+      "sha256": "e45ec492637ddaf88eb0fffc565742099de6042e08deb4d512a3ca25de4ef94d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_immediate_drawer.h",
+      "sha256": "5db5cdb4bff82f2884e7aebb78b8c704dc0c0b02b5e468d371efd80654d7ec2a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_objects.cpp",
+      "sha256": "5cc3abaf4a4b36dee3acc2d030b1bdfcb329281eb39707f92c041494e99db7af"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_objects.h",
+      "sha256": "e25842bcbb0540590980e5bd41603a4732cb0a334d3b0405bccdb934c1f5ddd6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_presenter.cpp",
+      "sha256": "fd12e5afb40f6d5fccab06486b3c006a1cce2c148e2ce63432694f5c8f97e281"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_presenter.h",
+      "sha256": "acf8e9cff611befef4e75db19498bc9250fdf512576e876d0a0a81a95a432806"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_provider.cpp",
+      "sha256": "1e8f2529365bf03c5d512f3149cc6cadc86d89ae2c5c0e266ed3896801596d7d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_provider.h",
+      "sha256": "41dfd69f18cbea9c1418a52059c8b58d8a90557a4f905562a2c82cc8e058f2a6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_settings.h",
+      "sha256": "006789ed57e933d599c9b4abf2c8997654a9c79e15a64c75edb0fce18e658be9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_submission_tracker.cpp",
+      "sha256": "c1cbe3888882fbcf28447bed77f82d34708084a696f2504110e6b5905a649428"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_submission_tracker.h",
+      "sha256": "fd1cd8f240236af0a11d8c16f5ba8c289ef851f7abe7efbc5dd13194e676637b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_upload_buffer_pool.cpp",
+      "sha256": "bbbf21dbd2416004f5add6675da9777a7b2a2038bf2c5d7267afb4a1a2971bd6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/d3d12_upload_buffer_pool.h",
+      "sha256": "6b2499ecc28bfdf38e6c239ef3e3640379f2cb4076855525ca3c7d969173f4b5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/d3d12/full_auto_presented_menu_rect.h",
+      "sha256": "16cb701a84bcf0df10727b0c68cbb61b43398577c1173d5328622c01b38d0c89"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/deferred_stream.h",
+      "sha256": "c6381c5e0f80b7118d6a0479bd4016082a9e525aaf3eeae7634362271afb6ef6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/fixed_point.cpp",
+      "sha256": "e1e6e0f1ca3c5eaae25a918cc200b4aa26008c916db6b1c505ef0a7531884ed2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/fixed_point.h",
+      "sha256": "77c1a06a82e2ea9b481627e39de9263afb9ae91c51f6529f8fe231b3240bf58c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/graphics_provider.h",
+      "sha256": "e46fd54565e8c28d5c051f8566b1a098005c12943d8b593268e3daee27695427"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/graphics_upload_buffer_pool.cpp",
+      "sha256": "5019e3f7eef5ef57edeb558934c86521697a2fa10dae733534143a7c134615e7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/graphics_upload_buffer_pool.h",
+      "sha256": "8bcf87f34b996209ec6b4a36e2bdbca60654ab8a1e527d0da976ee1c563ed6f0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/imgui_overlay.cpp",
+      "sha256": "117863af58df6083a96ae39f2d61b8f0ff4355db54b20adb56136c54b7d7c20a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/imgui_overlay.h",
+      "sha256": "56e6dc52301bb2873d84526e570a763ee474a1380e447890a9f652d2f362af1d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/immediate_drawer.cpp",
+      "sha256": "9db568120ff6e0598f060e80198a72a8d62232ea4fe30b9402f70c2d62fdcbaf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/immediate_drawer.h",
+      "sha256": "0d81d4b8b1b910932faaa4688f5f15c98b0ba65e7ef0e455c26a2c420500791e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/library_name.h",
+      "sha256": "734eb07998e61f919da5f6883f6947566eea04c141fd0d287a0614aa301c63fe"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/overlay.h",
+      "sha256": "0fe74cbc070fc72da00861d9b1f354dd7b4aba0e06efd04ab7dc804518291ea2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/page_list.h",
+      "sha256": "6cd34575abedb6c39b826d4329946dac8331c8dfc8ad886bcae3d36bad846166"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/present_policy.h",
+      "sha256": "43d8faeb8dfa199939bedbfb63cedf25a1b433eb446861cf0af646b586097123"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/presentation.h",
+      "sha256": "2c6a6ce2e762cea0766a12c32675dfde397a2f2f45d4f2f09255a4def4c7ad4f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/presenter.cpp",
+      "sha256": "9a3e333f89d8ea395d943600a5c7f8a1970b829ff53e200794d23e41978b9c9c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/presenter.h",
+      "sha256": "078eb846b1067ca88731a70394f13ad9d2abd6fda311409261113f243e74f77d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/renderdoc_api.cpp",
+      "sha256": "7f86704861e8f1f61d8becefb57266c5939e50c38e95bb78f9d11b177a6d3d55"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/renderdoc_api.h",
+      "sha256": "d8b4e1ee2b87e0b9966b853d506d19cb58b8328fc7fdc4b71b57ab4bba5f5ce2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shader_storage.h",
+      "sha256": "c7c3f4a38d66867886c4c5a626eae8eb6f0b14efee878ab8bef7b240fc1a5f47"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/full_auto_accessible_present_ps.h",
+      "sha256": "fd6399105904ad7fcf9257858e5ace2b9fd4a4b99f20c268cdaecb279053d3a9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/full_auto_hdr_present.h",
+      "sha256": "b1cb98c7870c41de4b5a60d551101550c7217ece4891335c257647029b289efe"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/guest_output_bilinear_dither_ps.h",
+      "sha256": "bccc9f3d9064f62dff7fd07e9ece8f46b62ff5184b78c65c9b29bb2dcdcc462d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/guest_output_bilinear_ps.h",
+      "sha256": "d24fef0e1dfab7ca8a095c0efae5707a91ea7fb1b6716a0eef62b55ffaaad8d8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/guest_output_triangle_strip_rect_vs.h",
+      "sha256": "41e71d97e3e13fc43c5e29f7c3fc90bf37a6266339dc6bb20ee4b467edf2097a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/immediate_ps.h",
+      "sha256": "4e4b86ba7f0246b088565db2b8a0565d701df4dc826d82644b16360e205bb062"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/immediate_vs.h",
+      "sha256": "93fdd96f39b09875780ec62df24cdb5ade570cefda5013955dfbecae76216937"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/vulkan_spirv/guest_output_bilinear_dither_ps.h",
+      "sha256": "e02dd028202aa0444d4bb73e8a81a3682fd88cebcadec4820ae7d23ce8e6148c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/vulkan_spirv/guest_output_bilinear_ps.h",
+      "sha256": "5181c39dd58036cc215619abb3392c241c739a3555d98716ba46d657c005bffd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/vulkan_spirv/guest_output_triangle_strip_rect_vs.h",
+      "sha256": "eba5b18f92d0810fd89a53eda61a1aca0a7b8539ee4d65d251de01008e576065"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/vulkan_spirv/immediate_ps.h",
+      "sha256": "9022c838118ad85e551cc93af412a245ebaa9c6cd6535e05893a189e8d742680"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/shaders/vulkan_spirv/immediate_vs.h",
+      "sha256": "6ceba2ca87ac471fe7ccc1fc26d53c8e7be8d7b8cb69a16a86e0dd82c51bc625"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/surface.cpp",
+      "sha256": "8fa4fd9498d6fcef27385c6555ca818fddd468680a4fd1bcf60f3cc20c100363"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/surface.h",
+      "sha256": "927bbc84166a126eb8d486d41af3f234e05500f10f676552b609bbef61a2de7e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/api.h",
+      "sha256": "cbef1f0b491491839405626bc3c37a3e0fcabe8e6bfdbba9ce0b12eda7a8a7a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/device_1_0.inc",
+      "sha256": "8c02a0f020b49ce79d2a68814ca6876233c63bde95184ede9cb430e6e2a42058"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/device_1_1_khr_bind_memory2.inc",
+      "sha256": "1914fd35f2d78fca08b6462b74ca53a2a237eb82177dfd795a62bad33a24dfe3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/device_1_1_khr_get_memory_requirements2.inc",
+      "sha256": "5c7f559a14a7d8f686894dcf89af1b3d0f249da36f8b070c7a421494284c83e4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/device_1_3_khr_dynamic_rendering.inc",
+      "sha256": "d9d96c0d050e0e2d56dbaa926263dab26f947622cdb6d025a4774c1f89271f5f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/device_1_3_khr_maintenance4.inc",
+      "sha256": "2089e6c1a4fc3020a71e762eedff93966cc1b102a8732a542ad9767bb80ab110"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/device_khr_swapchain.inc",
+      "sha256": "f7c496897cdaa6cbe617ed6747a02b65a6b8575b04925abf76b991e092ecc278"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_1_0.inc",
+      "sha256": "54247887d43fce7bc58775ec50725b454523c39560a4501c4287ffbe34e76b3a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_1_1_khr_get_physical_device_properties2.inc",
+      "sha256": "825d050679fe7f6b19d82b173892f4501c282436e7ca87f92efefa0543b81345"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_ext_debug_utils.inc",
+      "sha256": "ecd7924b9d294d5be62942065e5302636955fd21840d386d85d054f9d522f615"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_ext_metal_surface.inc",
+      "sha256": "e594a6b3f6978d7233e0008e2db774eb99c11bcd4f7ffc77dff8591bca14ec3e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_khr_android_surface.inc",
+      "sha256": "009bd466b224d21ee6dbfa7a31a8ccc52f016e337442bd6fbcbda3dcba16d0d0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_khr_surface.inc",
+      "sha256": "ac97c9019dfadbdaccb430b40acd2d9420fb6e208b80ef7114e23fd49df00f24"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_khr_wayland_surface.inc",
+      "sha256": "1107ccc3acc7f26576f93cc3118454927b18fb145068c87d9fba61e08ed0246b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_khr_win32_surface.inc",
+      "sha256": "f3579d17cdc0611cf5c9518b8cf1456581e2d3b7a337c280ac193ff5691f7595"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/functions/instance_khr_xcb_surface.inc",
+      "sha256": "492835afbecce0c8dd78a6aa34a4ba30d23018e30e037f93762a91dc9f907b30"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/linked_type_descriptor_set_allocator.cpp",
+      "sha256": "0d85ce7fba1df207f3784a0de25e98869033a493c4f59eb7c558a0c54212bdd7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/linked_type_descriptor_set_allocator.h",
+      "sha256": "557c18c7a9c0fe8f9a1c8b2e303fe75c2bec87a6dae2bb252d6fb7aa12dad685"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/single_layout_descriptor_set_pool.cpp",
+      "sha256": "f91e11a0ad3cfc3af34af7dd39386f8e78236d9f4444bfdeb9b7475df9dc9d71"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/single_layout_descriptor_set_pool.h",
+      "sha256": "09468d3edbe237ca95527a51a2e30d897bfda300e60e903cbfc85ee9dfa40951"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/ui_sampler.cpp",
+      "sha256": "c8d108f903af441958ae1c7f74072109099dfede9cf64dc301e6d711379c5952"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/ui_sampler.h",
+      "sha256": "1cdae0297086bf9322ed0f2f780861987825347b176a3152d204925a64111318"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_device.cpp",
+      "sha256": "492892fe9bf664192dba206cd926f24948d77df8272cd8fa4f98c1430308d0f5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_device.h",
+      "sha256": "0deb3c9030a04c3cfa60b6dbd1018f529c9cf87385f93e5597b56a71810dae7c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_immediate_drawer.cpp",
+      "sha256": "25b80b13201558cbdf6bbb198dbc7986741f5dd7f0f78580abef939cf8640100"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_immediate_drawer.h",
+      "sha256": "17614d436bce08151acdb435bf7360b761b2397ced2561385cae5d6646dcba74"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_instance.cpp",
+      "sha256": "3fe3e82abfed8a075f3060bb57210341ecdaac5713abcacf20802263fb3da1a8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_instance.h",
+      "sha256": "388f7ec1a39e668ed89ac657aa739456e26be461dd087a89a7f464e0455e8eaf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_mem_alloc.cpp",
+      "sha256": "c428efffe6eb6d137ec47759a74546cf145682065648b53dd9334fcf27cd3493"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_mem_alloc.h",
+      "sha256": "435af76d31c11655dfc00e934dbbb18b705ef1d18bc836b05dc8c0aa3ca9a9f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_moltenvk.cpp",
+      "sha256": "15e56e9c6847aaa6ae62336ffc46c0066b3ef1f3743750a5b3c08cc919933f6f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_moltenvk.h",
+      "sha256": "724c6aef678cb1180fb5e7240cac96d5a8cf649fa189e9af8cd15324fcade0d9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_objects.cpp",
+      "sha256": "e2e4c6de0c877fa16bbcdaf4688e7e7aad0e4d38c645f7d747670ac5aebafaa2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_objects.h",
+      "sha256": "8a44dec56f2783e037601541f960517e6f247921a72f5c36beb7ffa032e75c90"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_presenter.cpp",
+      "sha256": "914690cc9d973ef9047ec1834d333c2105bb5e5bdfe6b77c1b46645ff8f30ab6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_presenter.h",
+      "sha256": "ce0ec16e1122328338f22a69daafb2179d75b26b70abddbb5bef538241580f5f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_provider.cpp",
+      "sha256": "d3d9ec44175808e57998259c86aad68261a3fd9b76f0f038f943939974523606"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_provider.h",
+      "sha256": "b0d4a088168c53d58cc432376df2310199fc22221b1f324bbff36bccb313fa1c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_settings.h",
+      "sha256": "5d5cd7cc7daabf6e4668ff775b5f3a03aebbf875a5ea179475ff23f6e321eb4b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_submission_tracker.cpp",
+      "sha256": "6931d6a8555ff98595e66004253f9eb9fda83507fa1084e9c25ad0e37fca44f4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_submission_tracker.h",
+      "sha256": "97462224948e6c80aea3f99c0c8e800f1d9b8c247366dbda53c0a1a3c08407cf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_to_string.h",
+      "sha256": "b24aa9fbe072d8d80ca40db69f0118d273e2240c274358d2f29ad8da0057c274"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_upload_buffer_pool.cpp",
+      "sha256": "25e4d8354223b5f648b639b23156a00ab38e822e55ff6e85e9d8d70edb3221ef"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/vulkan/vulkan_upload_buffer_pool.h",
+      "sha256": "13e9a8a8a598859d91506c337922fa294ab4f8722d70ad8482beba3ca0441ab0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/xenos_presentation.cpp",
+      "sha256": "86799442c0224e4b8cbcac867d64c3bb284045ee5fcf6e420c7268023579dce8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/host/xenos_presentation.h",
+      "sha256": "3b9d149e33c5d0e8839bc604bc24178d45c5c595d0c43c2751ad03bb9da0021e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/index_conversion.cpp",
+      "sha256": "685c7f44de2ab99c1be3d705a1830cded2a9542c6e47d56c069ea2db6ba71e69"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/index_conversion.h",
+      "sha256": "a3248e480a8f0aea01b79b0d5cfd5f34b116fdddd04897547097931898a1341b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/null/null_command_processor.cpp",
+      "sha256": "ca102e1a0912e17b281b74b23007eddada65b604f2cab688da8d77d03a460fe4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/null/null_command_processor.h",
+      "sha256": "2aacd5bcb1d84e3168e84b5317e6e9b0b803c36e49f27a458d660ed11aea6e7a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/null/null_xenos_graphics_driver.cpp",
+      "sha256": "a38bddbf0a3d102bc7f3b4fe349dbecb761973fb85098b819b4edb96c590e33e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/null/null_xenos_graphics_driver.h",
+      "sha256": "312ae0283952ced5cac2163e3474593cbed93121a8f46cb7d7a4cb753889a797"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/null/null_xenos_provider.cpp",
+      "sha256": "358f93249807c5a7bd6be0a35167607990cfbcabbc0324d54840066155ddc15c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/physical_memory.h",
+      "sha256": "d9859651c4e71cccde91c485472981ea6bff79bfa95a5f38e5aaca4b6619e486"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/render_target/cache.cpp",
+      "sha256": "eb3dbe9b3cc252bf8448d8d89b57a4b4526d903b2b5725b0ba984fb28b7f1a54"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/render_target/cache.h",
+      "sha256": "581bccc29bf54a991c4a8588525c3a40ca4df5313773d9e0015b996dd1d3d84c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc.cpp",
+      "sha256": "aedee81634302937224152742f7053466ad1aeaf2e103ecdc068c981c27e7214"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc.h",
+      "sha256": "87bb613791f7e0fd04dd8fa198c198d4dce62251b170b9b267fe63f1b2fe99a7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc_translator.cpp",
+      "sha256": "41c794eb1bb6b8ece1dcd32649ac43db0d8bdf755cab832b24c89693bb730398"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc_translator.h",
+      "sha256": "5df8999ecc5faa217c59ea4a9c43932019e81ff6ebef2c68520eb4e23d520275"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc_translator_alu.cpp",
+      "sha256": "1829a7c4c9369b728d6bcc9378acf6bbd0e69f1f294c6935aca17b7cec09f0a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc_translator_fetch.cpp",
+      "sha256": "d6d783131a072626314a7f60f427dc6c4652997ca6ab2223b23b61f20c76e675"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc_translator_memexport.cpp",
+      "sha256": "5e17269abaca3e61b6a2affb48708868ae020b91a73c3130b4be2c146effe04e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/dxbc_translator_om.cpp",
+      "sha256": "f5ac36d14564e9ec2ae3a85b3de65cc82b838663f95fdab080981ba299f59458"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/interpreter.cpp",
+      "sha256": "a182445d4918f081035b2b5228d98c19c9136bee2f981f32fccd691b0810d3fd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/interpreter.h",
+      "sha256": "f32ac5d3bc4324350fedaeb937d3e257e308cba1249462460a4efc507b6a91da"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/shader.cpp",
+      "sha256": "95cd0726929f1a848c4c4f124916e514aae264c4af918c9fe192b3124f2c9015"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/shader.h",
+      "sha256": "e529c01d404e9340fbc4505c239c6ba7cbab37042c71c2c8fd094a9d3350ac36"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv.cpp",
+      "sha256": "3b82e40511e0ff6e21db8a7fb6fcdb1bc5289a55b62f09d438b413b65bd6144d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv.h",
+      "sha256": "44c37f1dbd9cfde1c5987b97b4360b07d4896097e83c0a084332e6eb5a5caf6e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_builder.cpp",
+      "sha256": "4e1ff1e88eecaa2aab09e35462dba124e467da9331486bfe80f2584416dfaaf6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_builder.h",
+      "sha256": "8dc827a0cb3e73c2b3d91c12b3a8e50ed65980547f047a679a790042ecdf1a7e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_translator.cpp",
+      "sha256": "d38163a2d6f49a04cd04578ea30a3c8cf2eca0e1f74d91c48a70fd8d274254d0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_translator.h",
+      "sha256": "390183534af92bc9cd5d3de5af0902e80029a36e1403e5e53f15ffa1a643c2d2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_translator_alu.cpp",
+      "sha256": "43fd8744afe9809444098b2d5e4daeb854ea0bb9fc3f617f1d43a1fd0513aba6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_translator_fetch.cpp",
+      "sha256": "eaa93002cf95177bb64cec90ba923493b22d3cd83085aab1fe52bdf39d016b28"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_translator_memexport.cpp",
+      "sha256": "07cf3b601cbeab5b4de979d374a884f7eda830a780ef839e913351532b78985e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/spirv_translator_rb.cpp",
+      "sha256": "e1aa69237ea2382a44aa892786fb89fdae45d437c365153e8a458faeea28b3eb"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/translation_threads.h",
+      "sha256": "24fb30e4e66c81e95be100d27cdc959a901680dfb2c1a8bc797d2fab2c3d115e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/translator.cpp",
+      "sha256": "d732bc9bc39b5bae028f86012748706a612c9971c5df88bf31d277f657c2af9f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/translator.h",
+      "sha256": "80b653e5548b352f4d4d8c87ba0d3b5271b31e45bd58bfa8ce742f9e748a301d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/shader/translator_disasm.cpp",
+      "sha256": "98823f0e219887d84fed067b511a95aedfe42be6813f0de8498aaa40e1aa9728"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/texture/cache.cpp",
+      "sha256": "beb4c1eda57d4fa7570dd0883863f87c1d99ff9ef746a90b0fad503e804233ff"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline/texture/cache.h",
+      "sha256": "f7e92fc45de12802a6f12b4472b2c5b041a377424c783f096ed3f969a0de00b9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline_priority.h",
+      "sha256": "875d3055112f7f0988634775e535f121e445fcd67084919b8cacd02805a9cd3c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/pipeline_storage.h",
+      "sha256": "cb8d6bac7a3f6e37308e8383dba5158182b259926d71fdce9363e0121ee278a7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/primitive_processor.cpp",
+      "sha256": "ac4376797df3ebdf4911ce3ddc98ae4625a704a677b8c5db38243a5debef1e58"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/primitive_processor.h",
+      "sha256": "73e700cf13234c8a8e430d9f27e136952ee101a5320332936b6aab8d5f4b820e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/sampler_info.cpp",
+      "sha256": "c8db2632bb11609f1a8444e5cce46cee2184947bfc191707bc0a0b1daaf58e6c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/sampler_info.h",
+      "sha256": "07feed0fbeb2d8f72bf3397165ca9992dafc05eb7725b5099a8419d0b3604378"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/adaptive_quad_hs.h",
+      "sha256": "c764bc7fddf0b516aa08d49d58868bd82954abb077842240973f3a284c3cba18"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/adaptive_triangle_hs.h",
+      "sha256": "0e28305421c80c0faf491068bef12e53ef643ba9edab7490cb9422beb6c3598b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_pwl_cs.h",
+      "sha256": "16bbfa06b7a4366bde031992a5ad4e2a6b7713f4ce113877a264b17e84aa463b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_pwl_fxaa_luma_cs.h",
+      "sha256": "cd1789ca8ed6a0510bc863cc1067e372ea9bc3f78c1320baf73a73b479f1e2e5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_table_cs.h",
+      "sha256": "8743a61ce67dbe27b8713a01d14cb862613c55427f3f75cd8c841c0a71028b47"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_table_fxaa_luma_cs.h",
+      "sha256": "a5fe3231c693e09375848614451dc004e5e9173e8761522fd8fafa53b8bce3a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/clear_uint2_ps.h",
+      "sha256": "dd06e680bd56a62c17ea311c65754edaed9c207580a2cff709424b89bec51745"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_quad_1cp_hs.h",
+      "sha256": "38600d41856623153af7c446633dcc7ebc46b55ea75de0a448f4b22a2b3cb01d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_quad_4cp_hs.h",
+      "sha256": "3815e157c4c759987dce4df9e1f9501e445a04fecb7414ba3731054b40e89e96"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_triangle_1cp_hs.h",
+      "sha256": "2da61c147dd470bbb807d7c1261a63fc83b0bf6c2a0d943bad83beadc6a4751b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_triangle_3cp_hs.h",
+      "sha256": "a6e3cc8fbe3d66e031b682fc65d984902d76516f78bd180f1f34c667d342ddf2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_quad_1cp_hs.h",
+      "sha256": "eae2bd0be418c8f9b64bd408e7ba20ac85fdec67527258d4fa08fed4aa421be6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_quad_4cp_hs.h",
+      "sha256": "8c986563860d52fd52f4450de58913ff2157e6e6d19ccd43a4d4344ae971ced2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_triangle_1cp_hs.h",
+      "sha256": "6f04b2705a2a5878938b0b3596648fbc4cce2f1f0177f30f1c6bc44c62c5dfa5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_triangle_3cp_hs.h",
+      "sha256": "3232cbc2547ef9f1972cf4a12e1de58d3d357ff62491e978c6f01f818c001e1d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/float24_round_ps.h",
+      "sha256": "4a83956d95c8df324bc28979597521b6a07104a7c25aef037c8d72b5730c8e4e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/float24_truncate_ps.h",
+      "sha256": "01369af94abc14a54d16d67bd57b47112a7cbd4ab40ce9cd9b4c40f20a54cfa2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/fullscreen_cw_vs.h",
+      "sha256": "1811dc7f2b3e859b2854e28a16ef38e221729543e89f49b0f4ccc8c9252c70ad"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/fxaa_cs.h",
+      "sha256": "022cefd8812ac3797569e1e958ae47783e1922a4b0faef5e92243c4fcf98afc8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/fxaa_extreme_cs.h",
+      "sha256": "05f3e0f6d48b49a1c0ad6ec1f2140271a9ca0f9627af2b1ab58fc76639e035f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/host_depth_store_1xmsaa_cs.h",
+      "sha256": "3ef153d9f300dea573508b41a0d559afaa5df34d786c9e578bcced026c97e88e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/host_depth_store_2xmsaa_cs.h",
+      "sha256": "636ec1d796b33edf96c2187afb56a06eb5d09b2d4494d51084e382d9ec86bb25"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/host_depth_store_4xmsaa_cs.h",
+      "sha256": "f54d0a8653051ab3036ec0a0e9adb785a339dd8d5834020e2e2d64fde4736b60"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/passthrough_position_xy_vs.h",
+      "sha256": "1f0ca812ab5aa3c68edef0fec22f731d0de4aed3b97b3933460dc5889bccdd3c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_32bpp_cs.h",
+      "sha256": "24e915b6f794baca787e620f0c9c7e19dccd6eb0b085fa5925db0e03e1a8c6f2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_32bpp_scaled_cs.h",
+      "sha256": "76f2067ff8772afe7c7751135ee50d943f86ae7f5bf9e88f15c9da3197e69c29"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_64bpp_cs.h",
+      "sha256": "b0514239ba513421c8f72b7d57eb72cbc95a5990ea07c3c53a78750028da3904"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_64bpp_scaled_cs.h",
+      "sha256": "082c09792c39eda94114846bcb35eaa92cb221a4c59796bc90bb5bbb43deeedc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_downscale_cs.h",
+      "sha256": "cacc5aef0ae90bba251508f61af9d10f9a28d07f0a38c530292e457bfa2eab84"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_1x2xmsaa_cs.h",
+      "sha256": "d6d02d036c393c9a7b04109f443ef44a6df1578877558728e1343ae49b8f1578"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "7772c629c7da3e8fdd00f100559bdf165f33b173dffe407f44c643f31c9e3cda"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_4xmsaa_cs.h",
+      "sha256": "a98edf218d0e6b1850b12309dd92ac7271384cb7f03a8a4bea572767c103f907"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_4xmsaa_scaled_cs.h",
+      "sha256": "384a23a6a8d637b70773fbd0ff7515c5c5e121bc914caf4c4c25add4318a49d4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_1x2xmsaa_cs.h",
+      "sha256": "c6b95ab13a59ef0980e219121c4319d5794388bae895f19ce8543fa923cd0249"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "faed93505fc925db521fca8811962c8aac555d61c4f33ec05d7248ea38745d04"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_4xmsaa_cs.h",
+      "sha256": "e62486d5d1a5c126fadb0ff85ccae7dcf75e84b44df7d9d5198ce08ebbe695c9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_4xmsaa_scaled_cs.h",
+      "sha256": "72a33352be8d0580285b3acbb5283aca6b57541e34b3ac805c8438d3b8976e29"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_128bpp_cs.h",
+      "sha256": "deaddfd190303c5df98f11be0b8713dc9cb426155e7f72bd697240903550c051"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_128bpp_scaled_cs.h",
+      "sha256": "f36db37394f63a7655a1f5710f9fd4a0e463353e0cb88cc72635571da668b1a9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_16bpp_cs.h",
+      "sha256": "641d49cb673773e0549de30062e37e9cac3c81428ba0b0f3047d056aa5187c61"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_16bpp_scaled_cs.h",
+      "sha256": "3a5355d59d59439fc7c8946fdb06b4a19ecbdb01ff27e27d0f07a428141f3455"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_32bpp_cs.h",
+      "sha256": "e1df3da815ed996e1599de51d036051888dd05d545567622fb18321106b0af98"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_32bpp_scaled_cs.h",
+      "sha256": "60d6c93b4bd8056f210df9c554e67d6047cdf678e1d8d553ced218405fb40b7d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_64bpp_cs.h",
+      "sha256": "27594bf02e3aa82f0abcc90e4aaa92c20dd636e5b88302152f13889dc780c820"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_64bpp_scaled_cs.h",
+      "sha256": "81f44c33257d6388af31d48fa3edc891edcd7be7d728b79dceb686f932a80079"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_8bpp_cs.h",
+      "sha256": "28b3aef9328c2f7ed7bd416a7fcb1229b0c650b227c0090859b214b1df84be47"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_8bpp_scaled_cs.h",
+      "sha256": "c2f7c976c41ec2432dbbe94f34e9f62f57e52f80666d84d5332ca02394ef17c5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/tessellation_adaptive_vs.h",
+      "sha256": "c7e648165f17afbd5f93028a4c4de8a49db4df036e177dcaf59f0d2f6d0f8769"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/tessellation_indexed_vs.h",
+      "sha256": "dbedfa13ad09529209ec5ee6ef982ab9f10b81c094c0ac49bacf7d2e4c5a908f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_128bpb_cs.h",
+      "sha256": "2680ffaf0d101f927b067aba98bfce52cc65dce38c624a7d520da9688c0124c8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_128bpb_scaled_cs.h",
+      "sha256": "2b3d36e09893a5fe517fdd6bf8c8ae8bea5d9e052f923a71d1a58db461956525"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_16bpb_cs.h",
+      "sha256": "e4ce1a2c182a19bdcf7e41d6838d5200e3467661b8618e91c32b2acd1b768284"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_16bpb_scaled_cs.h",
+      "sha256": "c3eaad6836f3a4cd21b5434062d3dbd299c1f28323b3ab90d8c36109227a03d5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_32bpb_cs.h",
+      "sha256": "34990548b664c3bed6194a58ceda0e64881f62d3c782f6fe3af4ce661027df00"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_32bpb_scaled_cs.h",
+      "sha256": "68e0ba435abe8d8e2e5dc1356e685692783a4b28f410937f82d3218b093e0175"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_64bpb_cs.h",
+      "sha256": "ed3ef289b21cf1dfd66ffe8bcc4cfb2036b732ba66829bb93a2018026c65a066"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_64bpb_scaled_cs.h",
+      "sha256": "84e15d23b325bcff5a037157220f5596aeea9178921212c4f7fab0cf5e456d3e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_8bpb_cs.h",
+      "sha256": "b71a9c3a41e7986c25d0b1583cf4edf2b641b455901911685cd43d68a8cadd00"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_8bpb_scaled_cs.h",
+      "sha256": "4240181a5efe9ceee6873382a47acac0702927a02208951e864bc548fdba182e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_bgrg8_rgb8_cs.h",
+      "sha256": "733cd8f81a2445300cf191b640ed453bced3a943cb6655ff3bd2518ae972580d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_bgrg8_rgbg8_cs.h",
+      "sha256": "73b3611a7535d861d94946de3af782f8e930ea192351dc3931f6a2ab709fa53e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_ctx1_cs.h",
+      "sha256": "3fdcd821e5408cf47651212acbcc9eb98e87ec208e8c1e03fed15531ba98027f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_float_cs.h",
+      "sha256": "26869c50a89649164d8d09172b14490d50ecba428913fb2cdba0b997ee33f35f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_float_scaled_cs.h",
+      "sha256": "8c701755c6e01d19dc1e158d46b8a1737b77d8a1a17a81493368adb70e8164ab"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_unorm_cs.h",
+      "sha256": "4c91b67f549e4202c66ee29a5c68a603835e7c4a25d5876470d8afd5c9f32142"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_unorm_scaled_cs.h",
+      "sha256": "0783b18d152244bd26fc3f648ce6f505a03174d0dd4a3cd05b6ff3a7b64a2a29"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxn_rg8_cs.h",
+      "sha256": "f708d1f80374a1c52fe6c2ab04eeaabf7e1602feaf26d0ac33ccd728a36db0a5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt1_rgba8_cs.h",
+      "sha256": "54e3267ef61f1579bc74f407425685c2988b0d0a320dda2ffb3c584a87f6de15"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt3_rgba8_cs.h",
+      "sha256": "74e581fb54d0fa3d4a0a5efeb54e05ae870721d26d78b0085bb4d11a860be729"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt3a_cs.h",
+      "sha256": "d39c9377e0ebcb20390115022cb1ce663bb4ed09a8a94fee2de08d147fdd3b74"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt3aas1111_bgra4_cs.h",
+      "sha256": "9a166fd6e1235c7ac64f24e7276744d47a790bda566270628f51a74074408acf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt5_rgba8_cs.h",
+      "sha256": "c211803421396ff770170c13f2eb15959a288daa90aea50db74bf22ee06436a7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt5a_r8_cs.h",
+      "sha256": "d0e8986eab020887ab0932406d04d54a1dd751f4b5fd82a712a7b3ebdacca548"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_gbgr8_grgb8_cs.h",
+      "sha256": "d71586626e94c901530fff03575867a364fc6a5969c8c208860d9ff24c1d20a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_gbgr8_rgb8_cs.h",
+      "sha256": "b19ae9d12c25599b1226019ad319e8bf5f6910446946777ba38e55e1b2fc338e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_cs.h",
+      "sha256": "30a5274c1e1c3c471f015629578d4ae9882969100887234fbce0ae7b5c4eb938"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_scaled_cs.h",
+      "sha256": "6e6d7380ae60443d4c3444a48e438ae16a8213895300e12ed155dae023eca98b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_snorm_cs.h",
+      "sha256": "b2867b212b339ec4728ae140130b15031a3dfe74bcb5620673d1caa723d64f1e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_snorm_scaled_cs.h",
+      "sha256": "235b553fcf30227f5709b88eaf3a544ce94571f377d3f0ba8f144339e8ee3306"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_cs.h",
+      "sha256": "5611f140bfae687fadc0642eab1380138a867528db4f5fc5b08f1affd03de37c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_scaled_cs.h",
+      "sha256": "237f10ae0606265837c010ded9f31787a2b1fa97e8a6e6612d755beb15f383ec"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_snorm_cs.h",
+      "sha256": "0fad95f5a6281882afc1c350cb5531584c35bd4af387a4c12f618ace2e9c9fe6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_snorm_scaled_cs.h",
+      "sha256": "d854a17d14f7c916bf6cdcdce796f142dcbf965aedf4dcb56aea0f2151d56adc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_sint_cs.h",
+      "sha256": "d663b1b2e4af045ee0e728c718d00b564f5082c13e340f44c2d66565f0a204d4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_sint_scaled_cs.h",
+      "sha256": "ea9eebaef8111d26b99bb8d1cdc9dd9f186f2d2a4942a7569ecd113c6e574772"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_snorm_cs.h",
+      "sha256": "0b1a13e77f8cfd7efbc523ee4c13b69e9ae4d6a68838886be989c3190b73b15c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_snorm_scaled_cs.h",
+      "sha256": "bce30ce13afe1b9332b89aecdad6ada0bbae3e17b9ff5718216e40aa89136598"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_uint_cs.h",
+      "sha256": "6849c70ce1f201d0f4944c878bd87d0db00fb0313c977684acd82415dd28b062"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_uint_scaled_cs.h",
+      "sha256": "900ed8ab1674cac600446b1337aa7fea19ef8d9f741b49e04d208c29a039695b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_unorm_cs.h",
+      "sha256": "5f87216610ee2edfcfa4a477b7dddc276ef397163129fd5476cfb563e3859d62"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r32_unorm_scaled_cs.h",
+      "sha256": "aaac233ef57a4961b3cf250cebf62d554f54532a6a9bbc8f498a31d74172bdd0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r4g4b4a4_b4g4r4a4_cs.h",
+      "sha256": "485d59d4f01119cdb8ad40cded43b2890d804ecc33426010b0a3f906a9f6d687"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r4g4b4a4_b4g4r4a4_scaled_cs.h",
+      "sha256": "88ca2435640772ce154ac22448e287021f60d80c39eefacdf8c6dad32d89d77d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b5a1_b5g5r5a1_cs.h",
+      "sha256": "9d3f81086516dc7e8e7b16b94b6f42a0ae525a1c982f28669405a390ce74d9d9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b5a1_b5g5r5a1_scaled_cs.h",
+      "sha256": "a4590e679bb9541ddd7db83257110669ea997ef61243d7db34d6ab09c4aa22db"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b6_b5g6r5_swizzle_rbga_cs.h",
+      "sha256": "eab125f8e5361e38e0e4ac75d9bc0e94cb41876f997dafc3c89126516354ab0a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b6_b5g6r5_swizzle_rbga_scaled_cs.h",
+      "sha256": "d448fc5d290350a6a734018f9dccd89d9f820a749c6f6ca18ae8a5b864be2591"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g6b5_b5g6r5_cs.h",
+      "sha256": "2fe2abb1121a09bfb5b7d2d78f99e29102b79239b2161a5d8e6598ad9caaaf0c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g6b5_b5g6r5_scaled_cs.h",
+      "sha256": "ff292eb01a142c2f8bf465031489d935769c9a6a93c9e32a2c645555ff61fe58"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/resolve_downscale.cs.hlsl",
+      "sha256": "7c0bd60d9183968ffd8ab2013801436eaa40b8a40ac898b476712570a6d1538f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_cs.h",
+      "sha256": "cfc45ff0aa7485e2008efbe64ad0ad3268f8c5d82dbcae198fc2dad29cae3048"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_fxaa_luma_cs.h",
+      "sha256": "74a618433447dd1fec2f2aa7a04a6f8f60df0d74b41eced33e219e89da0827a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_fxaa_luma_ps.h",
+      "sha256": "d912a6c25b1c672b39a1a110692ff59c1e0fff04510acec1963475e54c79909d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_ps.h",
+      "sha256": "1bd608c20babccdce18e18e5ab448385fa2ddcc9edc5d8ee4a79b1215dcb824b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_cs.h",
+      "sha256": "0d7e0cc6048bc93554925fedfdc0435a60270e7cfb17332348cbf5bb100d523e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_fxaa_luma_cs.h",
+      "sha256": "e4dae2fe993a1bf93279bffdbe91a914b26c4f9decac62fe53a4a5167a194b9f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_fxaa_luma_ps.h",
+      "sha256": "3931b338bd47e9c18ceb29a76a92f3f5e24fd6868a35975cf1fb4b3958d04581"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_ps.h",
+      "sha256": "01878d98f217e3b28d4bccd7cc0c04d103c8928f068b4f9265637309f7a65687"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/fullscreen_cw_vs.h",
+      "sha256": "e89ae1898aeee1f958c9a21046ea8b54ae1f1b3625145300b300fe92b46721ab"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/host_depth_store_1xmsaa_cs.h",
+      "sha256": "deb1457012018b1cee7019a09673a9ab16ddd2f5910a34896cacc96ece70768f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/host_depth_store_2xmsaa_cs.h",
+      "sha256": "0e55e6dd48c2cf14f28fb546bfae43a7fcc43a2cb000e7b72cdba86e1c5f33c1"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/host_depth_store_4xmsaa_cs.h",
+      "sha256": "f7dcd19a686ab48f973fc436bd357aa62a1f9bfc386c5796db3982ab7fd53e9c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/passthrough_position_xy_vs.h",
+      "sha256": "ae064926eb8511272dd4e5771572c30ce8965c467fb433cb1bb28deff601691c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_32bpp_cs.h",
+      "sha256": "da86fa91cd6b9f0c48d52047d2935f5ebe1cfb99495c689529d139db30feb690"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_32bpp_scaled_cs.h",
+      "sha256": "88e996e6a491ff66953427ba24a0b3cfcaad08917e354e91c04000dc4d3b5db9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_64bpp_cs.h",
+      "sha256": "ea2b82beb9e368683829c3fd652b872e28de511611534059d7924902e0855ae0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_64bpp_scaled_cs.h",
+      "sha256": "efa6691da32b1211e3a1dccfc0b5a518b9498aec5dbe82a005588299ee5fa292"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_downscale_cs.h",
+      "sha256": "ec4ffa8e869be7b7e5b621123a490e786226f39c38b172ef82667c970cdf866a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_1x2xmsaa_cs.h",
+      "sha256": "f772ffb36bc90d6bb1db51f8c9cc473bb1e152050d49cd19ce09cddb4a8e9dac"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "38fd3dc302bf6b9c6efb2fdb3d89484ac35e3600ac2d1f5aad9de9374abb4c2f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_4xmsaa_cs.h",
+      "sha256": "b82c8f3df3fbeda2d249b8424c8e5c2b61bad7a71103183bdf6e2384284c7d60"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_4xmsaa_scaled_cs.h",
+      "sha256": "6b6a370771b0cbbe49dc28476e0e3a8cd3d7d026aadb95b21f5f2053dfa79e8f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_1x2xmsaa_cs.h",
+      "sha256": "d19768db34dccad85ee6b5c316c02e30e0f17f15214b331cef88e4c6806f9c37"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "fedaae7df3394563ec2218c1592eee46a584c33f8f8f3515cd8f25a637df9b48"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_4xmsaa_cs.h",
+      "sha256": "46bf6e97ae95faee8a10cfba62dea1d93c4345e646219ae029442848ab9af630"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_4xmsaa_scaled_cs.h",
+      "sha256": "5f7eee97c7524ec40da2cc7a2304bf7a9359ada90314e781c4dbf5510001ba26"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_128bpp_cs.h",
+      "sha256": "b66703ddee096a06b0669b3dbd71c0d61f58666fab4a2640f0bca2f1eb9c10a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_128bpp_scaled_cs.h",
+      "sha256": "9323c550b5f3f64f2a19193a1521912878a5ce0afeb021328bd64d0835aa0202"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_16bpp_cs.h",
+      "sha256": "2b80534c3f646744a21471bb7f43dece5dac993bbe9423a999f2191478ebd5c3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_16bpp_scaled_cs.h",
+      "sha256": "ed443854a32ef1c50328e266f7d3585351a30407fb5c9a4d417ac8d90a9707f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_32bpp_cs.h",
+      "sha256": "84ba66ff6f74df91e6408246619a01046ec37ccdd6fa66cc348aef80d3540d27"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_32bpp_scaled_cs.h",
+      "sha256": "890b8a649bfd04253d9adaa7b98ce358d4257bba770074d2246c49542342e2ce"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_64bpp_cs.h",
+      "sha256": "1c8f6ede2db81ffc5cc9282bde538544ba943480800550b762a84a59c6822ead"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_64bpp_scaled_cs.h",
+      "sha256": "20f4d1edbbd90603a24f4acefeb3cfdf42ba0fa9a86c12e2248acb106ca56ffc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_8bpp_cs.h",
+      "sha256": "7c59867d94ff3983c177e9c358c7ecc73215bbabd978365647685db8d3c0c122"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_8bpp_scaled_cs.h",
+      "sha256": "0fb380d54d27835603a719fec1a891ea5147bacdbaf4a63af51ca4cbfdc84a0a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_128bpb_cs.h",
+      "sha256": "796cd0fabe3dc3da355e6a079d84ff71db59dd93698b80092ad342407928f859"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_128bpb_scaled_cs.h",
+      "sha256": "19cfb5681b170ceea85e60edb47fe918dfd91828471cf63e537bb8b6baed2b80"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_16bpb_cs.h",
+      "sha256": "423aa469e2a32651601f5a06fa87e048f07e50e2009b9e9a0b51dc97ca44e9a6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_16bpb_scaled_cs.h",
+      "sha256": "1bf0989e34cb8d7607708cb6090ae9d6e49c2fd5b83ef7e96dfbc8aabc8a5bad"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_32bpb_cs.h",
+      "sha256": "995e38c1b5a4d3684b2b15626f1c10eb06a893f30499f4ded066a21f31c5babd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_32bpb_scaled_cs.h",
+      "sha256": "e2803f23508dff0d7b49955d8e9d099be5477be50ab766015d1e7dfcb82e8a79"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_64bpb_cs.h",
+      "sha256": "a5c12895f36f2eff820c6f58c0ac9384b4334e3513063c20467a3a44a5f02027"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_64bpb_scaled_cs.h",
+      "sha256": "d63101a4859f9a5827bf8be538161291e150a0535c453a2b935d7ef740664027"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_8bpb_cs.h",
+      "sha256": "8f4124f61fb4823224c915d935dad8f9355915403c5618668b9d985e2c24977b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_8bpb_scaled_cs.h",
+      "sha256": "fd496fa25d2d70c898c54dfc39786d9320f7d560e5391305b834f0436229e20e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_bgrg8_rgb8_cs.h",
+      "sha256": "d3b86ed57b7859c3cd18e785a0a3d5bcea45989c702c1aba56828a79d5c6652e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_ctx1_cs.h",
+      "sha256": "3459a7a271f478607b565b2b5aa70f1c288d00a10fb736752884fb80f22dd228"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_float_cs.h",
+      "sha256": "c09017c304c07f7c6e919ef6fbba44c5273cd7dda62b7c443bcd20a31e146a12"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_float_scaled_cs.h",
+      "sha256": "30b9d953a5c297a7f8f75a1d11c23164a5587135dafbbd9a6dcff768a2c40af2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_unorm_cs.h",
+      "sha256": "33eb994d0d4799c285e3bf36f54ef27daa2351d233e225ec9fad336f7ce8a380"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_unorm_scaled_cs.h",
+      "sha256": "53bda7f957d5d82212ae2b46563db74539bc78e1087c550be20655ee932c442b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxn_rg8_cs.h",
+      "sha256": "9aef852513fffb3d69be88a7ea6009f5b7929d09c28686306b54ae03039ec091"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt1_rgba8_cs.h",
+      "sha256": "6af16b791800d2dbbbe7e8a50fa734540b58dc54b85ebad5c544d49c0052a945"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt3_rgba8_cs.h",
+      "sha256": "dc7f963fdc4532e4d245b4a841c96f4ea1bdbfaf6785da50a0c4a1a988330f62"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt3a_cs.h",
+      "sha256": "fe2ffebc26879d56c8e4ac47efa9e9e72682ffe4a851b818fb84130f79832775"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt3aas1111_argb4_cs.h",
+      "sha256": "f64d4a33c983847916655b4a16149a4a84195e2f45355d4ae9faa48255e3a036"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt5_rgba8_cs.h",
+      "sha256": "6a9defeaa4ad859aed351f83a468426c253d2c6b2cf7bed9e120ac002a0d5424"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt5a_r8_cs.h",
+      "sha256": "b035799a2047fa5752add986fddf6f5a46e85659549a552acba54eaf9682bca4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_gbgr8_rgb8_cs.h",
+      "sha256": "7b5582b3b15228900cdc21e0e51139ecdb8b6986b1d2dc2462fde91783463e87"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_cs.h",
+      "sha256": "5b396300bc7083f97532ef9e24e89cf10bd5457b344f270a345b0b640e12a002"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_scaled_cs.h",
+      "sha256": "d0be56ee36a9752296bbc3cfdf958c308a8a7b69d22126985dcc96b7d8600f1b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_snorm_cs.h",
+      "sha256": "abc229adf2698de61ba0526c3e728527b5eb43ef50ecf63b03ce742af3decf6a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_snorm_scaled_cs.h",
+      "sha256": "44aa629603628a10c91de5fc19865020091be1fd08a5a8f9efa10a50b02ddc63"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_cs.h",
+      "sha256": "be62b1f6a597f9acdcb30f37e098f3f1372d2d8d2ebb8bfcfd0cdd67a2e88838"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_scaled_cs.h",
+      "sha256": "10df5951637e3b713c2b2ca482db26c33187731c6bf10896762012d427e0fc32"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_snorm_cs.h",
+      "sha256": "2a43ce775630c6ac59fcdadcbe258590faf1b0c1c779a5fbd0cc350e41a61143"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_snorm_scaled_cs.h",
+      "sha256": "d08a6899c21fd7821dde5bd98115c3521893fd6483bc7ff050386757a8f70918"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_snorm_float_cs.h",
+      "sha256": "7d6c140d8d53613cedb5ff0d5913acc749255dfd331d9a452b099fdb57038aff"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_snorm_float_scaled_cs.h",
+      "sha256": "ac978e83f881816a25a65e0a56e3d96c40dceec6f4426bd0ba8b987e6d4df45f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_unorm_float_cs.h",
+      "sha256": "54fde13ab6697ed53888f6329a37e410ffddcdc75d606094b103b0d45ed16923"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_unorm_float_scaled_cs.h",
+      "sha256": "da3024710b4a9940b1a22bb1ac34a2dd22e82f4d84a38e49451bbf77ddc4bb78"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_a4r4g4b4_cs.h",
+      "sha256": "13a390835e16c00631886100949cf012d91600659e88020d919170bd8799ccf2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_a4r4g4b4_scaled_cs.h",
+      "sha256": "05a3094c450963ca13ee2175261231216c3f68d9186c2ba56300fdc645c4bfe8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_rgba8_cs.h",
+      "sha256": "6b758868c61a3da3d5367a2a36f6c414dba79b07a15e645c99dbb445e775dea3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_rgba8_scaled_cs.h",
+      "sha256": "d9dc89c48356f282787d87133b82e32b7d022d90818b26f5179c457074d7edbe"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b5a1_b5g5r5a1_cs.h",
+      "sha256": "affe82d4e2536a02445e11c286a270fd2a3839a893d36517fab6be8197b9d667"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b5a1_b5g5r5a1_scaled_cs.h",
+      "sha256": "3779b9651c015bd52ef93a690cb7b0c53e06e0bcb9c148e880b56795642b39e2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b6_b5g6r5_swizzle_rbga_cs.h",
+      "sha256": "05521858768ee9eaaa70b12f305ac262604529efb340bd06892f82382451eac5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b6_b5g6r5_swizzle_rbga_scaled_cs.h",
+      "sha256": "ef95a7d03475049d97c9d9dfce027ab778d153864cdb77ddd211f9d252ebe8de"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_b5g6r5_cs.h",
+      "sha256": "8891d105e019d23aae1538c754efd93ecbaaf0a573fed585d532f57146e7b5a3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_b5g6r5_scaled_cs.h",
+      "sha256": "b0ccaec3452ac741cc424a84e8ea92990b3d571cf9fba4ac65c8607589240769"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_rgba8_cs.h",
+      "sha256": "4c7e4b6f19b7aa476f3ff00246b9cc9fd7779a724fbea8347f53e6c728e91ecb"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_rgba8_scaled_cs.h",
+      "sha256": "f51cc1a89c0f787d664040c25df913658f0d4624b49caf718122849276f226e4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_snorm_float_cs.h",
+      "sha256": "7afe85ffec63cff4a501fec060fdb7f683d7caac44da51dc357d017c7dea4754"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_snorm_float_scaled_cs.h",
+      "sha256": "9445b31931a15b25427930addaf69e5a97dd97b6c1265b8d322ea5e54caf49e0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_unorm_float_cs.h",
+      "sha256": "efdce5f8d7895ffe36c042f7d0cb0913bb8ef58b67653efcbcff788919ee1c3f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_unorm_float_scaled_cs.h",
+      "sha256": "17e698ffeed65063ae5c65331e570734af91577bbed56a4d6d293e74a6483f79"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_snorm_float_cs.h",
+      "sha256": "1d2da0fdbf173180af3f0f1fe448303506936d0aa2e183e8db2e65ddcd052394"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_snorm_float_scaled_cs.h",
+      "sha256": "116dc5fc3a7800c8d5a01d8e2ccaac1b0ff5ec0c90fbe74c64317e3d19ec4ba7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_unorm_float_cs.h",
+      "sha256": "cc70880c1be5d9f0faf60b402947210a31a2017021a3654dfe02f9f79ed05be7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_unorm_float_scaled_cs.h",
+      "sha256": "6d258988c05f3f3a080403c85e44ea9a06552e10295b197d24e7fe762edbc358"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shared_memory.cpp",
+      "sha256": "b460af5df7f738d86634d888cba31a6ae47b90baaed01f3f0bfcc8aedca90124"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/shared_memory.h",
+      "sha256": "5fd193a3be1c0ab80a9b06486af4801d85dc8ce31600a6659b3aacc6e154ef69"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vblank_pacing.h",
+      "sha256": "19acbf03a98281c1adfd8d6bdda2d28bdc1b3e6acf396e8b9adb5785ef48eef7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/blend_factor_map.h",
+      "sha256": "e3ec43b0ce55612f1d0ba38a0589eedb86cf6fa0ddd28cc203b352fa4bf15971"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/command_processor.cpp",
+      "sha256": "96cfb806a7e9ac86f13c6efdc896a75465a6fc3c9e3521e66ab48f2f871a7de5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/command_processor.h",
+      "sha256": "138689017107c98e911fa161de51444eb67052c1334e3cb63802b0e248e0c068"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/constant_buffer_binding.h",
+      "sha256": "6b1e261710eb9e9156558cac470c18b8d1f28cce61fbbc0f634215d2decd4bf8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/deferred_command_buffer.cpp",
+      "sha256": "d11097ce0161c57db4f5d9882c99ebaf7b36b89896efe40a76066f7702dc1101"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/deferred_command_buffer.h",
+      "sha256": "5828eef265134cf1b930097ba18199e573c2f4397ff1574a0838f247fa605d10"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/pipeline_cache.cpp",
+      "sha256": "d5f1d8723ceac5823621018a1b806f3152801c66959ccd7657c58fbe770a5e68"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/pipeline_cache.h",
+      "sha256": "6b4abf6e568e407eedeecbf5c7dd42b0dd1f5dde01c051467646418ffa1d00df"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/primitive_processor.cpp",
+      "sha256": "5964cd7e95409b1e1c8bed64986138a8bbb9052b3eed4ff029e3330d34e0116b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/primitive_processor.h",
+      "sha256": "f29d22103cc1e67b8bf09995900da9e2414094b214955f2e05c702215dc589a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/render_target_cache.cpp",
+      "sha256": "1b00884357a6e1cc381d902699940b0400b61fd2b6c2c27de2fec0a18cdc85b0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/render_target_cache.h",
+      "sha256": "696b8be8f7e82000ec09d3431ac6403c18c7fa05c2bb8209f3102a9a0f7591c2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/sampler_memo.h",
+      "sha256": "b725835e9c73628f2e20cf7d02072f9039f3145700e2cf4d8b61962582331c74"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/shader.cpp",
+      "sha256": "a2f53f0355a257a9c635992a58dc03d1f6444685e076185016755a3381456a53"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/shader.h",
+      "sha256": "87fdd44b889edb2a9982c691b9b2dc7de89fd27aafc2d70888d3ecbd71a1a872"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/shared_memory.cpp",
+      "sha256": "22d2897570c0feb6dc9662048184e498ebf697675b42adfb5a2d3ee9a5d06876"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/shared_memory.h",
+      "sha256": "2541d4a370ce7a4fb49e65233fb4f69f43fd9c8a4469d109a3b0d380c23b46f6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/shared_memory_descriptor.h",
+      "sha256": "9646454810b894b71bba4b379eec9df124c9118ad431384db160397ba1a017f8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/tessellation_glsl.cpp",
+      "sha256": "16e1107513763df11ed27600894a22b10937eea78c5257fca025f8e2e868db8b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/tessellation_glsl.h",
+      "sha256": "6041c63cd03b47a1678802cad3fd98d5eb9aacc27abe89ba19b72abedcb3a273"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/texture_cache.cpp",
+      "sha256": "9ccc12741428e54d71c8568969ad9025fe77eef1cbb00febae170b333d2bd121"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/texture_cache.h",
+      "sha256": "4f85da93001c42cf24ebe35f5610a01b162a1aea82ccc402a601398b033728bc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/texture_descriptor_reuse.h",
+      "sha256": "a4e48a212f0d72f4fcec12ac27c219557032b76efd460c538ca4be5be0047b8a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/vulkan_xenos_graphics_driver.cpp",
+      "sha256": "8b12a05eb28fd256e6e3bcfcc9e908f1a9ed6bfac03ec490fccb181ef5ebc8db"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/vulkan_xenos_graphics_driver.h",
+      "sha256": "630ddfced4d4cdad4ec07f0ead990d694f173f21d5b7d466d421f78ee935df27"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/vulkan/vulkan_xenos_provider.cpp",
+      "sha256": "72d92b85cbde3c8759ddc2ab39fdfde03bf6fb8c1094893aca3a3ae4b6209a23"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/xenos_counters.h",
+      "sha256": "0bec3726fd01074a3331c438c5e0d929933f50b0c7eace03d856d5f4f10b170e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/xenos_export.h",
+      "sha256": "572633de19da0ce235ebe4acfec965f682628ff21ff9ad3d83f35d4e4c910dd2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/xenos_graphics_driver_base.cpp",
+      "sha256": "33722996113a73f37212d367e551a037f7e41e6dadd03e93c06a41d3c16c8503"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/xenos_graphics_driver_base.h",
+      "sha256": "069e4bbb8211889bf6c20e08292e785ccc224ba368dd8ee2c5452f4c99c216a9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-d3d12/src/gpu/xenos/xenos_settings.h",
+      "sha256": "b178b0df476c7e087632da62156ae8aedb0227616d0395df79ed73455f3797e3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/CMakeLists.txt",
+      "sha256": "d9a0125fe646d1b4c560c2a1bc9785f7f51841ee7d1d72911268fe25b0da94c6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/CMakeLists.txt",
+      "sha256": "65f4bad123ee121a73f5b909281011fc0aacb9fb25d3fb7eba772da8280c6982"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/command_processor.cpp",
+      "sha256": "322d7dc550a6d62ceb3f45c499b3aed54083d6b229b8dd13879d54f00b4b36e3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/command_processor.h",
+      "sha256": "7c5694caa4beda205a339fde6dbe64ac7a53300229225b63e44ea0984bb820ae"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/command_processor.cpp",
+      "sha256": "0d148e50005c825e4d9587f19404989dbc491b6e15c5f750633dcdc3984c385a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/command_processor.h",
+      "sha256": "0e20cb2bb723ac0e839d5e2813e30ea5a7205bba00c63f175704363546f390c4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/d3d12_xenos_graphics_driver.cpp",
+      "sha256": "c0adc92a34beaf629430f5421cc8c956807f387da1b77448349f3a7a50a7bee2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/d3d12_xenos_graphics_driver.h",
+      "sha256": "79986da2950af5583da987950c2cab623629036e1d21c8af0ca69784ca2fce60"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/d3d12_xenos_provider.cpp",
+      "sha256": "1607febfc7ed801f81415a45fd13b844550ef6252a1337722323e14ebcb14749"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/deferred_command_list.cpp",
+      "sha256": "9631b0733c54f02c1e215b2684cf87800c126b1ac1ccd07c0cbed9a4f35fdea5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/deferred_command_list.h",
+      "sha256": "d37725de1f1336cb15b6a45aeed347ce77dae6ca7906e59ddab6c8f3faf15038"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/pipeline_cache.cpp",
+      "sha256": "86c27c1971b4f014c0bfe7010f89bd7875c9613c41c5082fad8232e7cb1e0997"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/pipeline_cache.h",
+      "sha256": "c26bf6b580441e84d1cec07ac6f2950955a417acf0881d96c9166679262fd71d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/primitive_processor.cpp",
+      "sha256": "aad92b545fd8f91c35e3c092c2dde4b290d8e6251173e93a9d90bdc2675b00dd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/primitive_processor.h",
+      "sha256": "3258c18e9a4ea4d5b31b8d5e93c4ab8359a3ff2c20fb9768300348baf1f6b755"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/render_target_cache.cpp",
+      "sha256": "d1994870c75d68fcfc37a2c395e62ef3b7102993d09868a25dc39fc1efd460e7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/render_target_cache.h",
+      "sha256": "0d9f3a610b910185b58cb7254c9ec0383270563b2f23371837d05b1c6eead076"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/shader.cpp",
+      "sha256": "282d5ed5109fec63877190e162b1ee339a23030fd106a8ef319d4ade96120409"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/shader.h",
+      "sha256": "a362dea4aa2f59affdd300111d111b6ccf66f5808c983f542e3c62b2d3ccc80d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/shared_memory.cpp",
+      "sha256": "21fcccf84e9c9c35e32946ac7b729c03d0a774f80f45d18929e6519bb2ce1fbf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/shared_memory.h",
+      "sha256": "e62082941aca39a9c0aaaa2480886e799fa2b0a5435ddc0ae83359b2e8496a0e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/texture_cache.cpp",
+      "sha256": "21320bc61fdd24b053e04dee03d176f443b0a6bd72ba3e51452608caf3d2acac"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/d3d12/texture_cache.h",
+      "sha256": "8e836b2b9519bf1f81a48f81ae9024aba7cebc50c6564bcfabefb37c8d77d9c9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/draw_extent_estimator.cpp",
+      "sha256": "1a84a4cdf2cdda8de1957dd7f2485029c251c96568a0bf370c2721ebf45d1e31"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/draw_extent_estimator.h",
+      "sha256": "ed651a4424a192c391ef1bd6f4e536cae51914c933529a74b8b660f4ac954d11"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/draw_range_gather.h",
+      "sha256": "833faab74ccf07097f2f57760eb0d1f547fc853b96d51cf46fb63d4a2698240a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/draw_state.cpp",
+      "sha256": "a407cadd00e2877b2b8bf2bf4302b6f4be8a358ac177d4139a9b01e1a73c4952"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/draw_state.h",
+      "sha256": "c7f1282ce278ef301bbf14342e34945116c306c8adcf05f52a23ba2b06e0ac65"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/format/dxbc.h",
+      "sha256": "3a7c2bc8495546bdb32481c2e994af1c46152b000dc1988a3fedef307182f668"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/gpu_timestamp_ring.h",
+      "sha256": "0ab812975db3b847ce329d4ea84b20fa0716c046450507638fbd438fb807f940"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_api.h",
+      "sha256": "fb71c88b00caf0bf4b09d311bd044775c9e538c82c5df22f95fb2941200b4c34"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_cpu_descriptor_pool.cpp",
+      "sha256": "740094152d517f366e9bc52e9c1e7039d2219e597b3d8e73bf90545235750ac0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_cpu_descriptor_pool.h",
+      "sha256": "05f405c3f35181343ab9279cdae5c22e25f8fb99262eccc2f2765dc537338647"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_descriptor_heap_pool.cpp",
+      "sha256": "240315f7308035348d8acec2d747e3b6183c6a854827f2abdc4fe7b03812305d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_descriptor_heap_pool.h",
+      "sha256": "2fc8d8c8f41e0307459cf450c9446505c89f4af429046aef3667166e03533e2a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_immediate_drawer.cpp",
+      "sha256": "e45ec492637ddaf88eb0fffc565742099de6042e08deb4d512a3ca25de4ef94d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_immediate_drawer.h",
+      "sha256": "5db5cdb4bff82f2884e7aebb78b8c704dc0c0b02b5e468d371efd80654d7ec2a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_objects.cpp",
+      "sha256": "5cc3abaf4a4b36dee3acc2d030b1bdfcb329281eb39707f92c041494e99db7af"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_objects.h",
+      "sha256": "e25842bcbb0540590980e5bd41603a4732cb0a334d3b0405bccdb934c1f5ddd6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_presenter.cpp",
+      "sha256": "588820fd5e5925f7b0d3fe2a72c3368b65858b5e44914ff7c14fc151ac96f7f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_presenter.h",
+      "sha256": "f3401e3894bb6fa160f0057c81daac585513f0f2b4772f5f9f55e732183446fd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_provider.cpp",
+      "sha256": "1e8f2529365bf03c5d512f3149cc6cadc86d89ae2c5c0e266ed3896801596d7d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_provider.h",
+      "sha256": "41dfd69f18cbea9c1418a52059c8b58d8a90557a4f905562a2c82cc8e058f2a6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_settings.h",
+      "sha256": "25b3fa4177f03b5dba623cd168dc33584360b810de3ea1b079d0baac291fc20b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_submission_tracker.cpp",
+      "sha256": "c1cbe3888882fbcf28447bed77f82d34708084a696f2504110e6b5905a649428"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_submission_tracker.h",
+      "sha256": "fd1cd8f240236af0a11d8c16f5ba8c289ef851f7abe7efbc5dd13194e676637b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_upload_buffer_pool.cpp",
+      "sha256": "bbbf21dbd2416004f5add6675da9777a7b2a2038bf2c5d7267afb4a1a2971bd6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/d3d12/d3d12_upload_buffer_pool.h",
+      "sha256": "6b2499ecc28bfdf38e6c239ef3e3640379f2cb4076855525ca3c7d969173f4b5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/deferred_stream.h",
+      "sha256": "c6381c5e0f80b7118d6a0479bd4016082a9e525aaf3eeae7634362271afb6ef6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/fixed_point.cpp",
+      "sha256": "e1e6e0f1ca3c5eaae25a918cc200b4aa26008c916db6b1c505ef0a7531884ed2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/fixed_point.h",
+      "sha256": "77c1a06a82e2ea9b481627e39de9263afb9ae91c51f6529f8fe231b3240bf58c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/graphics_provider.h",
+      "sha256": "e46fd54565e8c28d5c051f8566b1a098005c12943d8b593268e3daee27695427"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/graphics_upload_buffer_pool.cpp",
+      "sha256": "5019e3f7eef5ef57edeb558934c86521697a2fa10dae733534143a7c134615e7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/graphics_upload_buffer_pool.h",
+      "sha256": "8bcf87f34b996209ec6b4a36e2bdbca60654ab8a1e527d0da976ee1c563ed6f0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/imgui_overlay.cpp",
+      "sha256": "117863af58df6083a96ae39f2d61b8f0ff4355db54b20adb56136c54b7d7c20a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/imgui_overlay.h",
+      "sha256": "56e6dc52301bb2873d84526e570a763ee474a1380e447890a9f652d2f362af1d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/immediate_drawer.cpp",
+      "sha256": "9db568120ff6e0598f060e80198a72a8d62232ea4fe30b9402f70c2d62fdcbaf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/immediate_drawer.h",
+      "sha256": "0d81d4b8b1b910932faaa4688f5f15c98b0ba65e7ef0e455c26a2c420500791e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/library_name.h",
+      "sha256": "734eb07998e61f919da5f6883f6947566eea04c141fd0d287a0614aa301c63fe"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/overlay.h",
+      "sha256": "0fe74cbc070fc72da00861d9b1f354dd7b4aba0e06efd04ab7dc804518291ea2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/page_list.h",
+      "sha256": "6cd34575abedb6c39b826d4329946dac8331c8dfc8ad886bcae3d36bad846166"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/present_policy.h",
+      "sha256": "43d8faeb8dfa199939bedbfb63cedf25a1b433eb446861cf0af646b586097123"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/presentation.h",
+      "sha256": "2c6a6ce2e762cea0766a12c32675dfde397a2f2f45d4f2f09255a4def4c7ad4f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/presenter.cpp",
+      "sha256": "9a3e333f89d8ea395d943600a5c7f8a1970b829ff53e200794d23e41978b9c9c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/presenter.h",
+      "sha256": "078eb846b1067ca88731a70394f13ad9d2abd6fda311409261113f243e74f77d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/renderdoc_api.cpp",
+      "sha256": "7f86704861e8f1f61d8becefb57266c5939e50c38e95bb78f9d11b177a6d3d55"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/renderdoc_api.h",
+      "sha256": "d8b4e1ee2b87e0b9966b853d506d19cb58b8328fc7fdc4b71b57ab4bba5f5ce2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shader_storage.h",
+      "sha256": "c7c3f4a38d66867886c4c5a626eae8eb6f0b14efee878ab8bef7b240fc1a5f47"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/guest_output_bilinear_dither_ps.h",
+      "sha256": "bccc9f3d9064f62dff7fd07e9ece8f46b62ff5184b78c65c9b29bb2dcdcc462d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/guest_output_bilinear_ps.h",
+      "sha256": "d24fef0e1dfab7ca8a095c0efae5707a91ea7fb1b6716a0eef62b55ffaaad8d8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/guest_output_triangle_strip_rect_vs.h",
+      "sha256": "41e71d97e3e13fc43c5e29f7c3fc90bf37a6266339dc6bb20ee4b467edf2097a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/immediate_ps.h",
+      "sha256": "4e4b86ba7f0246b088565db2b8a0565d701df4dc826d82644b16360e205bb062"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/bytecode/d3d12_5_1/immediate_vs.h",
+      "sha256": "93fdd96f39b09875780ec62df24cdb5ade570cefda5013955dfbecae76216937"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/vulkan_spirv/guest_output_bilinear_dither_ps.h",
+      "sha256": "e02dd028202aa0444d4bb73e8a81a3682fd88cebcadec4820ae7d23ce8e6148c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/vulkan_spirv/guest_output_bilinear_ps.h",
+      "sha256": "5181c39dd58036cc215619abb3392c241c739a3555d98716ba46d657c005bffd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/vulkan_spirv/guest_output_triangle_strip_rect_vs.h",
+      "sha256": "eba5b18f92d0810fd89a53eda61a1aca0a7b8539ee4d65d251de01008e576065"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/vulkan_spirv/immediate_ps.h",
+      "sha256": "9022c838118ad85e551cc93af412a245ebaa9c6cd6535e05893a189e8d742680"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/shaders/vulkan_spirv/immediate_vs.h",
+      "sha256": "6ceba2ca87ac471fe7ccc1fc26d53c8e7be8d7b8cb69a16a86e0dd82c51bc625"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/surface.cpp",
+      "sha256": "8fa4fd9498d6fcef27385c6555ca818fddd468680a4fd1bcf60f3cc20c100363"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/surface.h",
+      "sha256": "927bbc84166a126eb8d486d41af3f234e05500f10f676552b609bbef61a2de7e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/api.h",
+      "sha256": "cbef1f0b491491839405626bc3c37a3e0fcabe8e6bfdbba9ce0b12eda7a8a7a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/device_1_0.inc",
+      "sha256": "8c02a0f020b49ce79d2a68814ca6876233c63bde95184ede9cb430e6e2a42058"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/device_1_1_khr_bind_memory2.inc",
+      "sha256": "1914fd35f2d78fca08b6462b74ca53a2a237eb82177dfd795a62bad33a24dfe3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/device_1_1_khr_get_memory_requirements2.inc",
+      "sha256": "5c7f559a14a7d8f686894dcf89af1b3d0f249da36f8b070c7a421494284c83e4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/device_1_3_khr_dynamic_rendering.inc",
+      "sha256": "d9d96c0d050e0e2d56dbaa926263dab26f947622cdb6d025a4774c1f89271f5f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/device_1_3_khr_maintenance4.inc",
+      "sha256": "2089e6c1a4fc3020a71e762eedff93966cc1b102a8732a542ad9767bb80ab110"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/device_khr_swapchain.inc",
+      "sha256": "f7c496897cdaa6cbe617ed6747a02b65a6b8575b04925abf76b991e092ecc278"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_1_0.inc",
+      "sha256": "54247887d43fce7bc58775ec50725b454523c39560a4501c4287ffbe34e76b3a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_1_1_khr_get_physical_device_properties2.inc",
+      "sha256": "825d050679fe7f6b19d82b173892f4501c282436e7ca87f92efefa0543b81345"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_ext_debug_utils.inc",
+      "sha256": "ecd7924b9d294d5be62942065e5302636955fd21840d386d85d054f9d522f615"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_ext_metal_surface.inc",
+      "sha256": "e594a6b3f6978d7233e0008e2db774eb99c11bcd4f7ffc77dff8591bca14ec3e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_khr_android_surface.inc",
+      "sha256": "009bd466b224d21ee6dbfa7a31a8ccc52f016e337442bd6fbcbda3dcba16d0d0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_khr_surface.inc",
+      "sha256": "ac97c9019dfadbdaccb430b40acd2d9420fb6e208b80ef7114e23fd49df00f24"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_khr_wayland_surface.inc",
+      "sha256": "1107ccc3acc7f26576f93cc3118454927b18fb145068c87d9fba61e08ed0246b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_khr_win32_surface.inc",
+      "sha256": "f3579d17cdc0611cf5c9518b8cf1456581e2d3b7a337c280ac193ff5691f7595"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/functions/instance_khr_xcb_surface.inc",
+      "sha256": "492835afbecce0c8dd78a6aa34a4ba30d23018e30e037f93762a91dc9f907b30"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/linked_type_descriptor_set_allocator.cpp",
+      "sha256": "0d85ce7fba1df207f3784a0de25e98869033a493c4f59eb7c558a0c54212bdd7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/linked_type_descriptor_set_allocator.h",
+      "sha256": "557c18c7a9c0fe8f9a1c8b2e303fe75c2bec87a6dae2bb252d6fb7aa12dad685"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/single_layout_descriptor_set_pool.cpp",
+      "sha256": "f91e11a0ad3cfc3af34af7dd39386f8e78236d9f4444bfdeb9b7475df9dc9d71"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/single_layout_descriptor_set_pool.h",
+      "sha256": "09468d3edbe237ca95527a51a2e30d897bfda300e60e903cbfc85ee9dfa40951"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/ui_sampler.cpp",
+      "sha256": "c8d108f903af441958ae1c7f74072109099dfede9cf64dc301e6d711379c5952"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/ui_sampler.h",
+      "sha256": "1cdae0297086bf9322ed0f2f780861987825347b176a3152d204925a64111318"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_device.cpp",
+      "sha256": "492892fe9bf664192dba206cd926f24948d77df8272cd8fa4f98c1430308d0f5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_device.h",
+      "sha256": "0deb3c9030a04c3cfa60b6dbd1018f529c9cf87385f93e5597b56a71810dae7c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_immediate_drawer.cpp",
+      "sha256": "25b80b13201558cbdf6bbb198dbc7986741f5dd7f0f78580abef939cf8640100"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_immediate_drawer.h",
+      "sha256": "17614d436bce08151acdb435bf7360b761b2397ced2561385cae5d6646dcba74"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_instance.cpp",
+      "sha256": "3fe3e82abfed8a075f3060bb57210341ecdaac5713abcacf20802263fb3da1a8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_instance.h",
+      "sha256": "388f7ec1a39e668ed89ac657aa739456e26be461dd087a89a7f464e0455e8eaf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_mem_alloc.cpp",
+      "sha256": "c428efffe6eb6d137ec47759a74546cf145682065648b53dd9334fcf27cd3493"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_mem_alloc.h",
+      "sha256": "435af76d31c11655dfc00e934dbbb18b705ef1d18bc836b05dc8c0aa3ca9a9f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_moltenvk.cpp",
+      "sha256": "15e56e9c6847aaa6ae62336ffc46c0066b3ef1f3743750a5b3c08cc919933f6f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_moltenvk.h",
+      "sha256": "724c6aef678cb1180fb5e7240cac96d5a8cf649fa189e9af8cd15324fcade0d9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_objects.cpp",
+      "sha256": "e2e4c6de0c877fa16bbcdaf4688e7e7aad0e4d38c645f7d747670ac5aebafaa2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_objects.h",
+      "sha256": "8a44dec56f2783e037601541f960517e6f247921a72f5c36beb7ffa032e75c90"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_presenter.cpp",
+      "sha256": "914690cc9d973ef9047ec1834d333c2105bb5e5bdfe6b77c1b46645ff8f30ab6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_presenter.h",
+      "sha256": "ce0ec16e1122328338f22a69daafb2179d75b26b70abddbb5bef538241580f5f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_provider.cpp",
+      "sha256": "d3d9ec44175808e57998259c86aad68261a3fd9b76f0f038f943939974523606"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_provider.h",
+      "sha256": "b0d4a088168c53d58cc432376df2310199fc22221b1f324bbff36bccb313fa1c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_settings.h",
+      "sha256": "5d5cd7cc7daabf6e4668ff775b5f3a03aebbf875a5ea179475ff23f6e321eb4b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_submission_tracker.cpp",
+      "sha256": "6931d6a8555ff98595e66004253f9eb9fda83507fa1084e9c25ad0e37fca44f4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_submission_tracker.h",
+      "sha256": "97462224948e6c80aea3f99c0c8e800f1d9b8c247366dbda53c0a1a3c08407cf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_to_string.h",
+      "sha256": "b24aa9fbe072d8d80ca40db69f0118d273e2240c274358d2f29ad8da0057c274"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_upload_buffer_pool.cpp",
+      "sha256": "25e4d8354223b5f648b639b23156a00ab38e822e55ff6e85e9d8d70edb3221ef"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/vulkan/vulkan_upload_buffer_pool.h",
+      "sha256": "13e9a8a8a598859d91506c337922fa294ab4f8722d70ad8482beba3ca0441ab0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/xenos_presentation.cpp",
+      "sha256": "86799442c0224e4b8cbcac867d64c3bb284045ee5fcf6e420c7268023579dce8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/host/xenos_presentation.h",
+      "sha256": "3b9d149e33c5d0e8839bc604bc24178d45c5c595d0c43c2751ad03bb9da0021e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/index_conversion.cpp",
+      "sha256": "685c7f44de2ab99c1be3d705a1830cded2a9542c6e47d56c069ea2db6ba71e69"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/index_conversion.h",
+      "sha256": "a3248e480a8f0aea01b79b0d5cfd5f34b116fdddd04897547097931898a1341b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/null/null_command_processor.cpp",
+      "sha256": "ca102e1a0912e17b281b74b23007eddada65b604f2cab688da8d77d03a460fe4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/null/null_command_processor.h",
+      "sha256": "2aacd5bcb1d84e3168e84b5317e6e9b0b803c36e49f27a458d660ed11aea6e7a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/null/null_xenos_graphics_driver.cpp",
+      "sha256": "a38bddbf0a3d102bc7f3b4fe349dbecb761973fb85098b819b4edb96c590e33e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/null/null_xenos_graphics_driver.h",
+      "sha256": "312ae0283952ced5cac2163e3474593cbed93121a8f46cb7d7a4cb753889a797"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/null/null_xenos_provider.cpp",
+      "sha256": "358f93249807c5a7bd6be0a35167607990cfbcabbc0324d54840066155ddc15c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/physical_memory.h",
+      "sha256": "d9859651c4e71cccde91c485472981ea6bff79bfa95a5f38e5aaca4b6619e486"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/render_target/cache.cpp",
+      "sha256": "eb3dbe9b3cc252bf8448d8d89b57a4b4526d903b2b5725b0ba984fb28b7f1a54"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/render_target/cache.h",
+      "sha256": "581bccc29bf54a991c4a8588525c3a40ca4df5313773d9e0015b996dd1d3d84c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc.cpp",
+      "sha256": "aedee81634302937224152742f7053466ad1aeaf2e103ecdc068c981c27e7214"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc.h",
+      "sha256": "87bb613791f7e0fd04dd8fa198c198d4dce62251b170b9b267fe63f1b2fe99a7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc_translator.cpp",
+      "sha256": "41c794eb1bb6b8ece1dcd32649ac43db0d8bdf755cab832b24c89693bb730398"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc_translator.h",
+      "sha256": "5df8999ecc5faa217c59ea4a9c43932019e81ff6ebef2c68520eb4e23d520275"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc_translator_alu.cpp",
+      "sha256": "1829a7c4c9369b728d6bcc9378acf6bbd0e69f1f294c6935aca17b7cec09f0a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc_translator_fetch.cpp",
+      "sha256": "d6d783131a072626314a7f60f427dc6c4652997ca6ab2223b23b61f20c76e675"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc_translator_memexport.cpp",
+      "sha256": "5e17269abaca3e61b6a2affb48708868ae020b91a73c3130b4be2c146effe04e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/dxbc_translator_om.cpp",
+      "sha256": "f5ac36d14564e9ec2ae3a85b3de65cc82b838663f95fdab080981ba299f59458"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/interpreter.cpp",
+      "sha256": "a182445d4918f081035b2b5228d98c19c9136bee2f981f32fccd691b0810d3fd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/interpreter.h",
+      "sha256": "f32ac5d3bc4324350fedaeb937d3e257e308cba1249462460a4efc507b6a91da"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/shader.cpp",
+      "sha256": "95cd0726929f1a848c4c4f124916e514aae264c4af918c9fe192b3124f2c9015"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/shader.h",
+      "sha256": "e529c01d404e9340fbc4505c239c6ba7cbab37042c71c2c8fd094a9d3350ac36"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv.cpp",
+      "sha256": "3b82e40511e0ff6e21db8a7fb6fcdb1bc5289a55b62f09d438b413b65bd6144d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv.h",
+      "sha256": "44c37f1dbd9cfde1c5987b97b4360b07d4896097e83c0a084332e6eb5a5caf6e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_builder.cpp",
+      "sha256": "4e1ff1e88eecaa2aab09e35462dba124e467da9331486bfe80f2584416dfaaf6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_builder.h",
+      "sha256": "8dc827a0cb3e73c2b3d91c12b3a8e50ed65980547f047a679a790042ecdf1a7e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_translator.cpp",
+      "sha256": "d38163a2d6f49a04cd04578ea30a3c8cf2eca0e1f74d91c48a70fd8d274254d0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_translator.h",
+      "sha256": "390183534af92bc9cd5d3de5af0902e80029a36e1403e5e53f15ffa1a643c2d2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_translator_alu.cpp",
+      "sha256": "43fd8744afe9809444098b2d5e4daeb854ea0bb9fc3f617f1d43a1fd0513aba6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_translator_fetch.cpp",
+      "sha256": "eaa93002cf95177bb64cec90ba923493b22d3cd83085aab1fe52bdf39d016b28"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_translator_memexport.cpp",
+      "sha256": "07cf3b601cbeab5b4de979d374a884f7eda830a780ef839e913351532b78985e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/spirv_translator_rb.cpp",
+      "sha256": "e1aa69237ea2382a44aa892786fb89fdae45d437c365153e8a458faeea28b3eb"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/translation_threads.h",
+      "sha256": "24fb30e4e66c81e95be100d27cdc959a901680dfb2c1a8bc797d2fab2c3d115e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/translator.cpp",
+      "sha256": "d732bc9bc39b5bae028f86012748706a612c9971c5df88bf31d277f657c2af9f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/translator.h",
+      "sha256": "80b653e5548b352f4d4d8c87ba0d3b5271b31e45bd58bfa8ce742f9e748a301d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/shader/translator_disasm.cpp",
+      "sha256": "98823f0e219887d84fed067b511a95aedfe42be6813f0de8498aaa40e1aa9728"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/texture/cache.cpp",
+      "sha256": "beb4c1eda57d4fa7570dd0883863f87c1d99ff9ef746a90b0fad503e804233ff"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline/texture/cache.h",
+      "sha256": "f7e92fc45de12802a6f12b4472b2c5b041a377424c783f096ed3f969a0de00b9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline_priority.h",
+      "sha256": "875d3055112f7f0988634775e535f121e445fcd67084919b8cacd02805a9cd3c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/pipeline_storage.h",
+      "sha256": "cb8d6bac7a3f6e37308e8383dba5158182b259926d71fdce9363e0121ee278a7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/primitive_processor.cpp",
+      "sha256": "ac4376797df3ebdf4911ce3ddc98ae4625a704a677b8c5db38243a5debef1e58"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/primitive_processor.h",
+      "sha256": "73e700cf13234c8a8e430d9f27e136952ee101a5320332936b6aab8d5f4b820e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/sampler_info.cpp",
+      "sha256": "c8db2632bb11609f1a8444e5cce46cee2184947bfc191707bc0a0b1daaf58e6c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/sampler_info.h",
+      "sha256": "07feed0fbeb2d8f72bf3397165ca9992dafc05eb7725b5099a8419d0b3604378"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/adaptive_quad_hs.h",
+      "sha256": "c764bc7fddf0b516aa08d49d58868bd82954abb077842240973f3a284c3cba18"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/adaptive_triangle_hs.h",
+      "sha256": "0e28305421c80c0faf491068bef12e53ef643ba9edab7490cb9422beb6c3598b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_pwl_cs.h",
+      "sha256": "16bbfa06b7a4366bde031992a5ad4e2a6b7713f4ce113877a264b17e84aa463b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_pwl_fxaa_luma_cs.h",
+      "sha256": "cd1789ca8ed6a0510bc863cc1067e372ea9bc3f78c1320baf73a73b479f1e2e5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_table_cs.h",
+      "sha256": "8743a61ce67dbe27b8713a01d14cb862613c55427f3f75cd8c841c0a71028b47"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/apply_gamma_table_fxaa_luma_cs.h",
+      "sha256": "a5fe3231c693e09375848614451dc004e5e9173e8761522fd8fafa53b8bce3a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/clear_uint2_ps.h",
+      "sha256": "dd06e680bd56a62c17ea311c65754edaed9c207580a2cff709424b89bec51745"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_quad_1cp_hs.h",
+      "sha256": "38600d41856623153af7c446633dcc7ebc46b55ea75de0a448f4b22a2b3cb01d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_quad_4cp_hs.h",
+      "sha256": "3815e157c4c759987dce4df9e1f9501e445a04fecb7414ba3731054b40e89e96"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_triangle_1cp_hs.h",
+      "sha256": "2da61c147dd470bbb807d7c1261a63fc83b0bf6c2a0d943bad83beadc6a4751b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/continuous_triangle_3cp_hs.h",
+      "sha256": "a6e3cc8fbe3d66e031b682fc65d984902d76516f78bd180f1f34c667d342ddf2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_quad_1cp_hs.h",
+      "sha256": "eae2bd0be418c8f9b64bd408e7ba20ac85fdec67527258d4fa08fed4aa421be6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_quad_4cp_hs.h",
+      "sha256": "8c986563860d52fd52f4450de58913ff2157e6e6d19ccd43a4d4344ae971ced2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_triangle_1cp_hs.h",
+      "sha256": "6f04b2705a2a5878938b0b3596648fbc4cce2f1f0177f30f1c6bc44c62c5dfa5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/discrete_triangle_3cp_hs.h",
+      "sha256": "3232cbc2547ef9f1972cf4a12e1de58d3d357ff62491e978c6f01f818c001e1d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/float24_round_ps.h",
+      "sha256": "4a83956d95c8df324bc28979597521b6a07104a7c25aef037c8d72b5730c8e4e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/float24_truncate_ps.h",
+      "sha256": "01369af94abc14a54d16d67bd57b47112a7cbd4ab40ce9cd9b4c40f20a54cfa2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/fullscreen_cw_vs.h",
+      "sha256": "1811dc7f2b3e859b2854e28a16ef38e221729543e89f49b0f4ccc8c9252c70ad"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/fxaa_cs.h",
+      "sha256": "022cefd8812ac3797569e1e958ae47783e1922a4b0faef5e92243c4fcf98afc8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/fxaa_extreme_cs.h",
+      "sha256": "05f3e0f6d48b49a1c0ad6ec1f2140271a9ca0f9627af2b1ab58fc76639e035f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/host_depth_store_1xmsaa_cs.h",
+      "sha256": "3ef153d9f300dea573508b41a0d559afaa5df34d786c9e578bcced026c97e88e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/host_depth_store_2xmsaa_cs.h",
+      "sha256": "636ec1d796b33edf96c2187afb56a06eb5d09b2d4494d51084e382d9ec86bb25"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/host_depth_store_4xmsaa_cs.h",
+      "sha256": "f54d0a8653051ab3036ec0a0e9adb785a339dd8d5834020e2e2d64fde4736b60"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/passthrough_position_xy_vs.h",
+      "sha256": "1f0ca812ab5aa3c68edef0fec22f731d0de4aed3b97b3933460dc5889bccdd3c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_32bpp_cs.h",
+      "sha256": "24e915b6f794baca787e620f0c9c7e19dccd6eb0b085fa5925db0e03e1a8c6f2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_32bpp_scaled_cs.h",
+      "sha256": "76f2067ff8772afe7c7751135ee50d943f86ae7f5bf9e88f15c9da3197e69c29"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_64bpp_cs.h",
+      "sha256": "b0514239ba513421c8f72b7d57eb72cbc95a5990ea07c3c53a78750028da3904"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_clear_64bpp_scaled_cs.h",
+      "sha256": "082c09792c39eda94114846bcb35eaa92cb221a4c59796bc90bb5bbb43deeedc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_downscale_cs.h",
+      "sha256": "cacc5aef0ae90bba251508f61af9d10f9a28d07f0a38c530292e457bfa2eab84"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_1x2xmsaa_cs.h",
+      "sha256": "d6d02d036c393c9a7b04109f443ef44a6df1578877558728e1343ae49b8f1578"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "7772c629c7da3e8fdd00f100559bdf165f33b173dffe407f44c643f31c9e3cda"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_4xmsaa_cs.h",
+      "sha256": "a98edf218d0e6b1850b12309dd92ac7271384cb7f03a8a4bea572767c103f907"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_32bpp_4xmsaa_scaled_cs.h",
+      "sha256": "384a23a6a8d637b70773fbd0ff7515c5c5e121bc914caf4c4c25add4318a49d4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_1x2xmsaa_cs.h",
+      "sha256": "c6b95ab13a59ef0980e219121c4319d5794388bae895f19ce8543fa923cd0249"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "faed93505fc925db521fca8811962c8aac555d61c4f33ec05d7248ea38745d04"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_4xmsaa_cs.h",
+      "sha256": "e62486d5d1a5c126fadb0ff85ccae7dcf75e84b44df7d9d5198ce08ebbe695c9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_fast_64bpp_4xmsaa_scaled_cs.h",
+      "sha256": "72a33352be8d0580285b3acbb5283aca6b57541e34b3ac805c8438d3b8976e29"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_128bpp_cs.h",
+      "sha256": "deaddfd190303c5df98f11be0b8713dc9cb426155e7f72bd697240903550c051"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_128bpp_scaled_cs.h",
+      "sha256": "f36db37394f63a7655a1f5710f9fd4a0e463353e0cb88cc72635571da668b1a9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_16bpp_cs.h",
+      "sha256": "641d49cb673773e0549de30062e37e9cac3c81428ba0b0f3047d056aa5187c61"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_16bpp_scaled_cs.h",
+      "sha256": "3a5355d59d59439fc7c8946fdb06b4a19ecbdb01ff27e27d0f07a428141f3455"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_32bpp_cs.h",
+      "sha256": "e1df3da815ed996e1599de51d036051888dd05d545567622fb18321106b0af98"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_32bpp_scaled_cs.h",
+      "sha256": "60d6c93b4bd8056f210df9c554e67d6047cdf678e1d8d553ced218405fb40b7d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_64bpp_cs.h",
+      "sha256": "27594bf02e3aa82f0abcc90e4aaa92c20dd636e5b88302152f13889dc780c820"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_64bpp_scaled_cs.h",
+      "sha256": "81f44c33257d6388af31d48fa3edc891edcd7be7d728b79dceb686f932a80079"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_8bpp_cs.h",
+      "sha256": "28b3aef9328c2f7ed7bd416a7fcb1229b0c650b227c0090859b214b1df84be47"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/resolve_full_8bpp_scaled_cs.h",
+      "sha256": "c2f7c976c41ec2432dbbe94f34e9f62f57e52f80666d84d5332ca02394ef17c5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/tessellation_adaptive_vs.h",
+      "sha256": "c7e648165f17afbd5f93028a4c4de8a49db4df036e177dcaf59f0d2f6d0f8769"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/tessellation_indexed_vs.h",
+      "sha256": "dbedfa13ad09529209ec5ee6ef982ab9f10b81c094c0ac49bacf7d2e4c5a908f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_128bpb_cs.h",
+      "sha256": "2680ffaf0d101f927b067aba98bfce52cc65dce38c624a7d520da9688c0124c8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_128bpb_scaled_cs.h",
+      "sha256": "2b3d36e09893a5fe517fdd6bf8c8ae8bea5d9e052f923a71d1a58db461956525"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_16bpb_cs.h",
+      "sha256": "e4ce1a2c182a19bdcf7e41d6838d5200e3467661b8618e91c32b2acd1b768284"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_16bpb_scaled_cs.h",
+      "sha256": "c3eaad6836f3a4cd21b5434062d3dbd299c1f28323b3ab90d8c36109227a03d5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_32bpb_cs.h",
+      "sha256": "34990548b664c3bed6194a58ceda0e64881f62d3c782f6fe3af4ce661027df00"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_32bpb_scaled_cs.h",
+      "sha256": "68e0ba435abe8d8e2e5dc1356e685692783a4b28f410937f82d3218b093e0175"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_64bpb_cs.h",
+      "sha256": "ed3ef289b21cf1dfd66ffe8bcc4cfb2036b732ba66829bb93a2018026c65a066"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_64bpb_scaled_cs.h",
+      "sha256": "84e15d23b325bcff5a037157220f5596aeea9178921212c4f7fab0cf5e456d3e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_8bpb_cs.h",
+      "sha256": "b71a9c3a41e7986c25d0b1583cf4edf2b641b455901911685cd43d68a8cadd00"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_8bpb_scaled_cs.h",
+      "sha256": "4240181a5efe9ceee6873382a47acac0702927a02208951e864bc548fdba182e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_bgrg8_rgb8_cs.h",
+      "sha256": "733cd8f81a2445300cf191b640ed453bced3a943cb6655ff3bd2518ae972580d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_bgrg8_rgbg8_cs.h",
+      "sha256": "73b3611a7535d861d94946de3af782f8e930ea192351dc3931f6a2ab709fa53e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_ctx1_cs.h",
+      "sha256": "3fdcd821e5408cf47651212acbcc9eb98e87ec208e8c1e03fed15531ba98027f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_float_cs.h",
+      "sha256": "26869c50a89649164d8d09172b14490d50ecba428913fb2cdba0b997ee33f35f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_float_scaled_cs.h",
+      "sha256": "8c701755c6e01d19dc1e158d46b8a1737b77d8a1a17a81493368adb70e8164ab"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_unorm_cs.h",
+      "sha256": "4c91b67f549e4202c66ee29a5c68a603835e7c4a25d5876470d8afd5c9f32142"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_depth_unorm_scaled_cs.h",
+      "sha256": "0783b18d152244bd26fc3f648ce6f505a03174d0dd4a3cd05b6ff3a7b64a2a29"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxn_rg8_cs.h",
+      "sha256": "f708d1f80374a1c52fe6c2ab04eeaabf7e1602feaf26d0ac33ccd728a36db0a5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt1_rgba8_cs.h",
+      "sha256": "54e3267ef61f1579bc74f407425685c2988b0d0a320dda2ffb3c584a87f6de15"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt3_rgba8_cs.h",
+      "sha256": "74e581fb54d0fa3d4a0a5efeb54e05ae870721d26d78b0085bb4d11a860be729"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt3a_cs.h",
+      "sha256": "d39c9377e0ebcb20390115022cb1ce663bb4ed09a8a94fee2de08d147fdd3b74"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt3aas1111_bgra4_cs.h",
+      "sha256": "9a166fd6e1235c7ac64f24e7276744d47a790bda566270628f51a74074408acf"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt5_rgba8_cs.h",
+      "sha256": "c211803421396ff770170c13f2eb15959a288daa90aea50db74bf22ee06436a7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_dxt5a_r8_cs.h",
+      "sha256": "d0e8986eab020887ab0932406d04d54a1dd751f4b5fd82a712a7b3ebdacca548"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_gbgr8_grgb8_cs.h",
+      "sha256": "d71586626e94c901530fff03575867a364fc6a5969c8c208860d9ff24c1d20a0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_gbgr8_rgb8_cs.h",
+      "sha256": "b19ae9d12c25599b1226019ad319e8bf5f6910446946777ba38e55e1b2fc338e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_cs.h",
+      "sha256": "30a5274c1e1c3c471f015629578d4ae9882969100887234fbce0ae7b5c4eb938"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_scaled_cs.h",
+      "sha256": "6e6d7380ae60443d4c3444a48e438ae16a8213895300e12ed155dae023eca98b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_snorm_cs.h",
+      "sha256": "b2867b212b339ec4728ae140130b15031a3dfe74bcb5620673d1caa723d64f1e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r10g11b11_rgba16_snorm_scaled_cs.h",
+      "sha256": "235b553fcf30227f5709b88eaf3a544ce94571f377d3f0ba8f144339e8ee3306"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_cs.h",
+      "sha256": "5611f140bfae687fadc0642eab1380138a867528db4f5fc5b08f1affd03de37c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_scaled_cs.h",
+      "sha256": "237f10ae0606265837c010ded9f31787a2b1fa97e8a6e6612d755beb15f383ec"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_snorm_cs.h",
+      "sha256": "0fad95f5a6281882afc1c350cb5531584c35bd4af387a4c12f618ace2e9c9fe6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r11g11b10_rgba16_snorm_scaled_cs.h",
+      "sha256": "d854a17d14f7c916bf6cdcdce796f142dcbf965aedf4dcb56aea0f2151d56adc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r4g4b4a4_b4g4r4a4_cs.h",
+      "sha256": "485d59d4f01119cdb8ad40cded43b2890d804ecc33426010b0a3f906a9f6d687"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r4g4b4a4_b4g4r4a4_scaled_cs.h",
+      "sha256": "88ca2435640772ce154ac22448e287021f60d80c39eefacdf8c6dad32d89d77d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b5a1_b5g5r5a1_cs.h",
+      "sha256": "9d3f81086516dc7e8e7b16b94b6f42a0ae525a1c982f28669405a390ce74d9d9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b5a1_b5g5r5a1_scaled_cs.h",
+      "sha256": "a4590e679bb9541ddd7db83257110669ea997ef61243d7db34d6ab09c4aa22db"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b6_b5g6r5_swizzle_rbga_cs.h",
+      "sha256": "eab125f8e5361e38e0e4ac75d9bc0e94cb41876f997dafc3c89126516354ab0a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g5b6_b5g6r5_swizzle_rbga_scaled_cs.h",
+      "sha256": "d448fc5d290350a6a734018f9dccd89d9f820a749c6f6ca18ae8a5b864be2591"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g6b5_b5g6r5_cs.h",
+      "sha256": "2fe2abb1121a09bfb5b7d2d78f99e29102b79239b2161a5d8e6598ad9caaaf0c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/bytecode/d3d12_5_1/texture_load_r5g6b5_b5g6r5_scaled_cs.h",
+      "sha256": "ff292eb01a142c2f8bf465031489d935769c9a6a93c9e32a2c645555ff61fe58"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/resolve_downscale.cs.hlsl",
+      "sha256": "7c0bd60d9183968ffd8ab2013801436eaa40b8a40ac898b476712570a6d1538f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_cs.h",
+      "sha256": "cfc45ff0aa7485e2008efbe64ad0ad3268f8c5d82dbcae198fc2dad29cae3048"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_fxaa_luma_cs.h",
+      "sha256": "74a618433447dd1fec2f2aa7a04a6f8f60df0d74b41eced33e219e89da0827a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_fxaa_luma_ps.h",
+      "sha256": "d912a6c25b1c672b39a1a110692ff59c1e0fff04510acec1963475e54c79909d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_pwl_ps.h",
+      "sha256": "1bd608c20babccdce18e18e5ab448385fa2ddcc9edc5d8ee4a79b1215dcb824b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_cs.h",
+      "sha256": "0d7e0cc6048bc93554925fedfdc0435a60270e7cfb17332348cbf5bb100d523e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_fxaa_luma_cs.h",
+      "sha256": "e4dae2fe993a1bf93279bffdbe91a914b26c4f9decac62fe53a4a5167a194b9f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_fxaa_luma_ps.h",
+      "sha256": "3931b338bd47e9c18ceb29a76a92f3f5e24fd6868a35975cf1fb4b3958d04581"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/apply_gamma_table_ps.h",
+      "sha256": "01878d98f217e3b28d4bccd7cc0c04d103c8928f068b4f9265637309f7a65687"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/fullscreen_cw_vs.h",
+      "sha256": "e89ae1898aeee1f958c9a21046ea8b54ae1f1b3625145300b300fe92b46721ab"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/host_depth_store_1xmsaa_cs.h",
+      "sha256": "deb1457012018b1cee7019a09673a9ab16ddd2f5910a34896cacc96ece70768f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/host_depth_store_2xmsaa_cs.h",
+      "sha256": "0e55e6dd48c2cf14f28fb546bfae43a7fcc43a2cb000e7b72cdba86e1c5f33c1"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/host_depth_store_4xmsaa_cs.h",
+      "sha256": "f7dcd19a686ab48f973fc436bd357aa62a1f9bfc386c5796db3982ab7fd53e9c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/passthrough_position_xy_vs.h",
+      "sha256": "ae064926eb8511272dd4e5771572c30ce8965c467fb433cb1bb28deff601691c"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_32bpp_cs.h",
+      "sha256": "da86fa91cd6b9f0c48d52047d2935f5ebe1cfb99495c689529d139db30feb690"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_32bpp_scaled_cs.h",
+      "sha256": "88e996e6a491ff66953427ba24a0b3cfcaad08917e354e91c04000dc4d3b5db9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_64bpp_cs.h",
+      "sha256": "ea2b82beb9e368683829c3fd652b872e28de511611534059d7924902e0855ae0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_clear_64bpp_scaled_cs.h",
+      "sha256": "efa6691da32b1211e3a1dccfc0b5a518b9498aec5dbe82a005588299ee5fa292"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_downscale_cs.h",
+      "sha256": "ec4ffa8e869be7b7e5b621123a490e786226f39c38b172ef82667c970cdf866a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_1x2xmsaa_cs.h",
+      "sha256": "f772ffb36bc90d6bb1db51f8c9cc473bb1e152050d49cd19ce09cddb4a8e9dac"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "38fd3dc302bf6b9c6efb2fdb3d89484ac35e3600ac2d1f5aad9de9374abb4c2f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_4xmsaa_cs.h",
+      "sha256": "b82c8f3df3fbeda2d249b8424c8e5c2b61bad7a71103183bdf6e2384284c7d60"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_32bpp_4xmsaa_scaled_cs.h",
+      "sha256": "6b6a370771b0cbbe49dc28476e0e3a8cd3d7d026aadb95b21f5f2053dfa79e8f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_1x2xmsaa_cs.h",
+      "sha256": "d19768db34dccad85ee6b5c316c02e30e0f17f15214b331cef88e4c6806f9c37"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_1x2xmsaa_scaled_cs.h",
+      "sha256": "fedaae7df3394563ec2218c1592eee46a584c33f8f8f3515cd8f25a637df9b48"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_4xmsaa_cs.h",
+      "sha256": "46bf6e97ae95faee8a10cfba62dea1d93c4345e646219ae029442848ab9af630"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_fast_64bpp_4xmsaa_scaled_cs.h",
+      "sha256": "5f7eee97c7524ec40da2cc7a2304bf7a9359ada90314e781c4dbf5510001ba26"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_128bpp_cs.h",
+      "sha256": "b66703ddee096a06b0669b3dbd71c0d61f58666fab4a2640f0bca2f1eb9c10a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_128bpp_scaled_cs.h",
+      "sha256": "9323c550b5f3f64f2a19193a1521912878a5ce0afeb021328bd64d0835aa0202"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_16bpp_cs.h",
+      "sha256": "2b80534c3f646744a21471bb7f43dece5dac993bbe9423a999f2191478ebd5c3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_16bpp_scaled_cs.h",
+      "sha256": "ed443854a32ef1c50328e266f7d3585351a30407fb5c9a4d417ac8d90a9707f3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_32bpp_cs.h",
+      "sha256": "84ba66ff6f74df91e6408246619a01046ec37ccdd6fa66cc348aef80d3540d27"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_32bpp_scaled_cs.h",
+      "sha256": "890b8a649bfd04253d9adaa7b98ce358d4257bba770074d2246c49542342e2ce"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_64bpp_cs.h",
+      "sha256": "1c8f6ede2db81ffc5cc9282bde538544ba943480800550b762a84a59c6822ead"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_64bpp_scaled_cs.h",
+      "sha256": "20f4d1edbbd90603a24f4acefeb3cfdf42ba0fa9a86c12e2248acb106ca56ffc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_8bpp_cs.h",
+      "sha256": "7c59867d94ff3983c177e9c358c7ecc73215bbabd978365647685db8d3c0c122"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/resolve_full_8bpp_scaled_cs.h",
+      "sha256": "0fb380d54d27835603a719fec1a891ea5147bacdbaf4a63af51ca4cbfdc84a0a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_128bpb_cs.h",
+      "sha256": "796cd0fabe3dc3da355e6a079d84ff71db59dd93698b80092ad342407928f859"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_128bpb_scaled_cs.h",
+      "sha256": "19cfb5681b170ceea85e60edb47fe918dfd91828471cf63e537bb8b6baed2b80"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_16bpb_cs.h",
+      "sha256": "423aa469e2a32651601f5a06fa87e048f07e50e2009b9e9a0b51dc97ca44e9a6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_16bpb_scaled_cs.h",
+      "sha256": "1bf0989e34cb8d7607708cb6090ae9d6e49c2fd5b83ef7e96dfbc8aabc8a5bad"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_32bpb_cs.h",
+      "sha256": "995e38c1b5a4d3684b2b15626f1c10eb06a893f30499f4ded066a21f31c5babd"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_32bpb_scaled_cs.h",
+      "sha256": "e2803f23508dff0d7b49955d8e9d099be5477be50ab766015d1e7dfcb82e8a79"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_64bpb_cs.h",
+      "sha256": "a5c12895f36f2eff820c6f58c0ac9384b4334e3513063c20467a3a44a5f02027"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_64bpb_scaled_cs.h",
+      "sha256": "d63101a4859f9a5827bf8be538161291e150a0535c453a2b935d7ef740664027"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_8bpb_cs.h",
+      "sha256": "8f4124f61fb4823224c915d935dad8f9355915403c5618668b9d985e2c24977b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_8bpb_scaled_cs.h",
+      "sha256": "fd496fa25d2d70c898c54dfc39786d9320f7d560e5391305b834f0436229e20e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_bgrg8_rgb8_cs.h",
+      "sha256": "d3b86ed57b7859c3cd18e785a0a3d5bcea45989c702c1aba56828a79d5c6652e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_ctx1_cs.h",
+      "sha256": "3459a7a271f478607b565b2b5aa70f1c288d00a10fb736752884fb80f22dd228"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_float_cs.h",
+      "sha256": "c09017c304c07f7c6e919ef6fbba44c5273cd7dda62b7c443bcd20a31e146a12"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_float_scaled_cs.h",
+      "sha256": "30b9d953a5c297a7f8f75a1d11c23164a5587135dafbbd9a6dcff768a2c40af2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_unorm_cs.h",
+      "sha256": "33eb994d0d4799c285e3bf36f54ef27daa2351d233e225ec9fad336f7ce8a380"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_depth_unorm_scaled_cs.h",
+      "sha256": "53bda7f957d5d82212ae2b46563db74539bc78e1087c550be20655ee932c442b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxn_rg8_cs.h",
+      "sha256": "9aef852513fffb3d69be88a7ea6009f5b7929d09c28686306b54ae03039ec091"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt1_rgba8_cs.h",
+      "sha256": "6af16b791800d2dbbbe7e8a50fa734540b58dc54b85ebad5c544d49c0052a945"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt3_rgba8_cs.h",
+      "sha256": "dc7f963fdc4532e4d245b4a841c96f4ea1bdbfaf6785da50a0c4a1a988330f62"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt3a_cs.h",
+      "sha256": "fe2ffebc26879d56c8e4ac47efa9e9e72682ffe4a851b818fb84130f79832775"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt3aas1111_argb4_cs.h",
+      "sha256": "f64d4a33c983847916655b4a16149a4a84195e2f45355d4ae9faa48255e3a036"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt5_rgba8_cs.h",
+      "sha256": "6a9defeaa4ad859aed351f83a468426c253d2c6b2cf7bed9e120ac002a0d5424"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_dxt5a_r8_cs.h",
+      "sha256": "b035799a2047fa5752add986fddf6f5a46e85659549a552acba54eaf9682bca4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_gbgr8_rgb8_cs.h",
+      "sha256": "7b5582b3b15228900cdc21e0e51139ecdb8b6986b1d2dc2462fde91783463e87"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_cs.h",
+      "sha256": "5b396300bc7083f97532ef9e24e89cf10bd5457b344f270a345b0b640e12a002"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_scaled_cs.h",
+      "sha256": "d0be56ee36a9752296bbc3cfdf958c308a8a7b69d22126985dcc96b7d8600f1b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_snorm_cs.h",
+      "sha256": "abc229adf2698de61ba0526c3e728527b5eb43ef50ecf63b03ce742af3decf6a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r10g11b11_rgba16_snorm_scaled_cs.h",
+      "sha256": "44aa629603628a10c91de5fc19865020091be1fd08a5a8f9efa10a50b02ddc63"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_cs.h",
+      "sha256": "be62b1f6a597f9acdcb30f37e098f3f1372d2d8d2ebb8bfcfd0cdd67a2e88838"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_scaled_cs.h",
+      "sha256": "10df5951637e3b713c2b2ca482db26c33187731c6bf10896762012d427e0fc32"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_snorm_cs.h",
+      "sha256": "2a43ce775630c6ac59fcdadcbe258590faf1b0c1c779a5fbd0cc350e41a61143"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r11g11b10_rgba16_snorm_scaled_cs.h",
+      "sha256": "d08a6899c21fd7821dde5bd98115c3521893fd6483bc7ff050386757a8f70918"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_snorm_float_cs.h",
+      "sha256": "7d6c140d8d53613cedb5ff0d5913acc749255dfd331d9a452b099fdb57038aff"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_snorm_float_scaled_cs.h",
+      "sha256": "ac978e83f881816a25a65e0a56e3d96c40dceec6f4426bd0ba8b987e6d4df45f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_unorm_float_cs.h",
+      "sha256": "54fde13ab6697ed53888f6329a37e410ffddcdc75d606094b103b0d45ed16923"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r16_unorm_float_scaled_cs.h",
+      "sha256": "da3024710b4a9940b1a22bb1ac34a2dd22e82f4d84a38e49451bbf77ddc4bb78"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_sint_cs.h",
+      "sha256": "efecac8734c84ae3b9d0608fe96ba96996085a1c8e553d95fa70270e5e6a6748"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_sint_scaled_cs.h",
+      "sha256": "fb46ac37a026e16be952c84c667572a0846bac48c2b95b8ae6694bb43612cc4a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_snorm_cs.h",
+      "sha256": "61e7fc6e5089d11c497aaaced56573f5002d582b924436ba265178aec77a1ba2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_snorm_scaled_cs.h",
+      "sha256": "42d59cacb0e64d95326e1ad95f6fceb38bf2c0207aa35fc829e7e742b88c4164"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_uint_cs.h",
+      "sha256": "991ec3b2e5c01a5634cacfdf89fcdf32e0bce677988b51b982de7f34b9e96356"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_uint_scaled_cs.h",
+      "sha256": "03c65b0e607d5cd18a76203eb545755c77acd3901155b93a7bb4ae27ab3fadb6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_unorm_cs.h",
+      "sha256": "28bf67ae23daf27a428990bc523688d5b3345fdd7283d8dc691bab6147ee5eac"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r32_unorm_scaled_cs.h",
+      "sha256": "fd4e0c5d280a85afbcdb3789f6a0bd9d578345ebda582f28a4b36ed770464f08"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_a4r4g4b4_cs.h",
+      "sha256": "13a390835e16c00631886100949cf012d91600659e88020d919170bd8799ccf2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_a4r4g4b4_scaled_cs.h",
+      "sha256": "05a3094c450963ca13ee2175261231216c3f68d9186c2ba56300fdc645c4bfe8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_rgba8_cs.h",
+      "sha256": "6b758868c61a3da3d5367a2a36f6c414dba79b07a15e645c99dbb445e775dea3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r4g4b4a4_rgba8_scaled_cs.h",
+      "sha256": "d9dc89c48356f282787d87133b82e32b7d022d90818b26f5179c457074d7edbe"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b5a1_b5g5r5a1_cs.h",
+      "sha256": "affe82d4e2536a02445e11c286a270fd2a3839a893d36517fab6be8197b9d667"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b5a1_b5g5r5a1_scaled_cs.h",
+      "sha256": "3779b9651c015bd52ef93a690cb7b0c53e06e0bcb9c148e880b56795642b39e2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b6_b5g6r5_swizzle_rbga_cs.h",
+      "sha256": "05521858768ee9eaaa70b12f305ac262604529efb340bd06892f82382451eac5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g5b6_b5g6r5_swizzle_rbga_scaled_cs.h",
+      "sha256": "ef95a7d03475049d97c9d9dfce027ab778d153864cdb77ddd211f9d252ebe8de"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_b5g6r5_cs.h",
+      "sha256": "8891d105e019d23aae1538c754efd93ecbaaf0a573fed585d532f57146e7b5a3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_b5g6r5_scaled_cs.h",
+      "sha256": "b0ccaec3452ac741cc424a84e8ea92990b3d571cf9fba4ac65c8607589240769"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_rgba8_cs.h",
+      "sha256": "4c7e4b6f19b7aa476f3ff00246b9cc9fd7779a724fbea8347f53e6c728e91ecb"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_r5g6b5_rgba8_scaled_cs.h",
+      "sha256": "f51cc1a89c0f787d664040c25df913658f0d4624b49caf718122849276f226e4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_snorm_float_cs.h",
+      "sha256": "7afe85ffec63cff4a501fec060fdb7f683d7caac44da51dc357d017c7dea4754"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_snorm_float_scaled_cs.h",
+      "sha256": "9445b31931a15b25427930addaf69e5a97dd97b6c1265b8d322ea5e54caf49e0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_unorm_float_cs.h",
+      "sha256": "efdce5f8d7895ffe36c042f7d0cb0913bb8ef58b67653efcbcff788919ee1c3f"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rg16_unorm_float_scaled_cs.h",
+      "sha256": "17e698ffeed65063ae5c65331e570734af91577bbed56a4d6d293e74a6483f79"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_snorm_float_cs.h",
+      "sha256": "1d2da0fdbf173180af3f0f1fe448303506936d0aa2e183e8db2e65ddcd052394"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_snorm_float_scaled_cs.h",
+      "sha256": "116dc5fc3a7800c8d5a01d8e2ccaac1b0ff5ec0c90fbe74c64317e3d19ec4ba7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_unorm_float_cs.h",
+      "sha256": "cc70880c1be5d9f0faf60b402947210a31a2017021a3654dfe02f9f79ed05be7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shaders/vulkan_spirv/texture_load_rgba16_unorm_float_scaled_cs.h",
+      "sha256": "6d258988c05f3f3a080403c85e44ea9a06552e10295b197d24e7fe762edbc358"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shared_memory.cpp",
+      "sha256": "b460af5df7f738d86634d888cba31a6ae47b90baaed01f3f0bfcc8aedca90124"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/shared_memory.h",
+      "sha256": "5fd193a3be1c0ab80a9b06486af4801d85dc8ce31600a6659b3aacc6e154ef69"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vblank_pacing.h",
+      "sha256": "19acbf03a98281c1adfd8d6bdda2d28bdc1b3e6acf396e8b9adb5785ef48eef7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/blend_factor_map.h",
+      "sha256": "e3ec43b0ce55612f1d0ba38a0589eedb86cf6fa0ddd28cc203b352fa4bf15971"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/command_processor.cpp",
+      "sha256": "96cfb806a7e9ac86f13c6efdc896a75465a6fc3c9e3521e66ab48f2f871a7de5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/command_processor.h",
+      "sha256": "138689017107c98e911fa161de51444eb67052c1334e3cb63802b0e248e0c068"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/constant_buffer_binding.h",
+      "sha256": "6b1e261710eb9e9156558cac470c18b8d1f28cce61fbbc0f634215d2decd4bf8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/deferred_command_buffer.cpp",
+      "sha256": "d11097ce0161c57db4f5d9882c99ebaf7b36b89896efe40a76066f7702dc1101"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/deferred_command_buffer.h",
+      "sha256": "5828eef265134cf1b930097ba18199e573c2f4397ff1574a0838f247fa605d10"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/pipeline_cache.cpp",
+      "sha256": "d5f1d8723ceac5823621018a1b806f3152801c66959ccd7657c58fbe770a5e68"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/pipeline_cache.h",
+      "sha256": "6b4abf6e568e407eedeecbf5c7dd42b0dd1f5dde01c051467646418ffa1d00df"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/primitive_processor.cpp",
+      "sha256": "5964cd7e95409b1e1c8bed64986138a8bbb9052b3eed4ff029e3330d34e0116b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/primitive_processor.h",
+      "sha256": "f29d22103cc1e67b8bf09995900da9e2414094b214955f2e05c702215dc589a4"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/render_target_cache.cpp",
+      "sha256": "1b00884357a6e1cc381d902699940b0400b61fd2b6c2c27de2fec0a18cdc85b0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/render_target_cache.h",
+      "sha256": "696b8be8f7e82000ec09d3431ac6403c18c7fa05c2bb8209f3102a9a0f7591c2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/sampler_memo.h",
+      "sha256": "b725835e9c73628f2e20cf7d02072f9039f3145700e2cf4d8b61962582331c74"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/shader.cpp",
+      "sha256": "a2f53f0355a257a9c635992a58dc03d1f6444685e076185016755a3381456a53"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/shader.h",
+      "sha256": "87fdd44b889edb2a9982c691b9b2dc7de89fd27aafc2d70888d3ecbd71a1a872"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/shared_memory.cpp",
+      "sha256": "22d2897570c0feb6dc9662048184e498ebf697675b42adfb5a2d3ee9a5d06876"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/shared_memory.h",
+      "sha256": "2541d4a370ce7a4fb49e65233fb4f69f43fd9c8a4469d109a3b0d380c23b46f6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/shared_memory_descriptor.h",
+      "sha256": "9646454810b894b71bba4b379eec9df124c9118ad431384db160397ba1a017f8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/tessellation_glsl.cpp",
+      "sha256": "16e1107513763df11ed27600894a22b10937eea78c5257fca025f8e2e868db8b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/tessellation_glsl.h",
+      "sha256": "6041c63cd03b47a1678802cad3fd98d5eb9aacc27abe89ba19b72abedcb3a273"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/texture_cache.cpp",
+      "sha256": "ef1bf0f32dc97a2100eec6279ccfb6bbeb9bc687544abb8cb5027250d42f4b67"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/texture_cache.h",
+      "sha256": "4f85da93001c42cf24ebe35f5610a01b162a1aea82ccc402a601398b033728bc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/texture_descriptor_reuse.h",
+      "sha256": "a4e48a212f0d72f4fcec12ac27c219557032b76efd460c538ca4be5be0047b8a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/vulkan_xenos_graphics_driver.cpp",
+      "sha256": "8b12a05eb28fd256e6e3bcfcc9e908f1a9ed6bfac03ec490fccb181ef5ebc8db"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/vulkan_xenos_graphics_driver.h",
+      "sha256": "630ddfced4d4cdad4ec07f0ead990d694f173f21d5b7d466d421f78ee935df27"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/vulkan/vulkan_xenos_provider.cpp",
+      "sha256": "72d92b85cbde3c8759ddc2ab39fdfde03bf6fb8c1094893aca3a3ae4b6209a23"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/xenos_counters.h",
+      "sha256": "0bec3726fd01074a3331c438c5e0d929933f50b0c7eace03d856d5f4f10b170e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/xenos_export.h",
+      "sha256": "572633de19da0ce235ebe4acfec965f682628ff21ff9ad3d83f35d4e4c910dd2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/xenos_graphics_driver_base.cpp",
+      "sha256": "e47e457d3d8f247e0f462007cfa38122eeefebb6752dc62fda0c88e07c88654a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/xenos_graphics_driver_base.h",
+      "sha256": "338e298d3675197867eb0bc734329426663b53fcd6171460855fd56ee5430080"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/src/gpu/xenos/xenos_settings.h",
+      "sha256": "b178b0df476c7e087632da62156ae8aedb0227616d0395df79ed73455f3797e3"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexgpu-xenos-vulkan/vulkan-input-sha256.json",
+      "sha256": "cc3001a6a7624f9fa2586487db24cd9415d07fb2ea5d3d35760bb835d6d78440"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/CMakeLists.txt",
+      "sha256": "961e90c7287c569716895fce4f52b335b9f72e4482e6929e17d6a8dfb4afd215"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/attested_motion_lane.h",
+      "sha256": "ee2dccccf4e63f2d7a6890cac7ace2c957bb95093f21ff1d9763f0695d85566b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/full_auto_left_stick_deadzone.h",
+      "sha256": "ad01054fd4bf02c13ccc73919c80165219203c97edf3f006c73149859f1bb9cc"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/full_auto_sdl_origin.h",
+      "sha256": "50237ce908521bddd5ea6665f797d4f75c991dbc5cc7b768ee7235b1b0a632d7"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/full_auto_trigger_packet.h",
+      "sha256": "c701b58561315fd0fa55e6bd9dbf29897f30695ad6d3cb56aa8206bdff87d385"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/hid/sdl3/sdl3_input_driver.h",
+      "sha256": "d32952a0b35cf468b83eab737e5d3fa44c0ebde4f5465d663038dcf2a15b15cb"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/migration-input-sha256.json",
+      "sha256": "5c8837e402f83ecc0d5a1f28eb36a36eea8c9af360bbda2f4c10cd3d79f283f8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/motion_registry.h",
+      "sha256": "a67fe8e237ee79edfef0bfbe179d534f3ae6283ece68e01dc1a64dd3d8754e57"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/raw_accessory_exports.inc",
+      "sha256": "07e744fdd3b265018a788f22bca2d4ccf88d866342a39288e90dfe5f5a9661ce"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/raw_accessory_lane_owner.h",
+      "sha256": "3b56ce6d16c62e2c72436c8e2561bfc804352fb0a631aa40f785b692e42b2de6"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/raw_accessory_sdl.h",
+      "sha256": "f0f80b07198ef85037ff26bb4f066c7a89f924167b260b2479ad07402885ab99"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/raw_accessory_wire.h",
+      "sha256": "c9e3f160a2b965891dae3bad558009c35ee31b48d8665f1ebbbcea0ce1327d36"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/sdl3_input_driver.cpp",
+      "sha256": "ad21fff34ffa188a7b801f170e2c5d8127df47ca179796c161cc5db79c3fa9d9"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/wii_calibration_identity_wire.h",
+      "sha256": "774d95eb80ad84ad68655621ee0e0e07aa2a00bc691e151c913f5374daa8076d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid-sdl3/wii_sensor_service.h",
+      "sha256": "10797c9fd69b801a0a7e79c536e2e5bb269e3ba695faf096e4c0502eb96a7f86"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/CMakeLists.txt",
+      "sha256": "7d6f3def1f7e030ee497c51b1b75fc3c52bf8d4be348005fff4504fbdbe07791"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/assignment.cpp",
+      "sha256": "e760b65f4f21b9f43168e39b274a8ca427003fe898ed98e5a43a3fbf346435f5"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/binding.cpp",
+      "sha256": "6f5af54132a980537e2e702aba8483e71bab17de05e7b3cbafccc12db925036e"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/binding_set.h",
+      "sha256": "8bef9b8735eccaf23e128aa9b0e846e7f055c8c27c012d0cbe3465347f5f2ee2"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/full_auto_owned_input_port.h",
+      "sha256": "134bfd2b123e3a381e4d858bf32dfa23cac824c4dfdc903f22c899bca5d996af"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/idle_pad.cpp",
+      "sha256": "0b9dcf5a1632c02ea44df789a291e1eebb42c4c7327b77e1c3f248f3670e229b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/input_internal.h",
+      "sha256": "5b148b5ef4280b4a929704332c254aecb51eda79ab25e9ce7d5f77c60cc55ece"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/input_module.cpp",
+      "sha256": "d96d4a3594d0b6970bde1f929c8ac394cba55d3ccd80d9006411b5dc1bdcd151"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/input_module.h",
+      "sha256": "05c3f3164fdd08c1c1da1739b450bf44b73e348e69839d860b5da3dd9b8c6d7a"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/input_system.cpp",
+      "sha256": "44dc90eb135379975af5bda2db7ba4ef938188121aa05c801de7753f4911f42b"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/input_system.h",
+      "sha256": "832c1ae8ebf63a3069bf62d3fbeaaf4d283ad2c99efbe76352e650f1e8997033"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/key_capture.cpp",
+      "sha256": "f5814949c462b33cd58a59e2bcfa3a69512285c8eac2c81f5b11c743ba24e779"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/keyboard_mouse_pad.cpp",
+      "sha256": "c0741837fccd9a49a1c52bed91fb3b61ed53521a2e41b480adbe4e2741ac1e76"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/keystroke.cpp",
+      "sha256": "fd1713913a0b139105ef2efc00b25520d7e026aaa1d7841e49223744e3cf8811"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/merge.cpp",
+      "sha256": "e5a3f442b2b0a72a9092fbef6fbd5439217aa8bacc3845e73f9b42475152e8b0"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/migration-input-sha256.json",
+      "sha256": "95228fb674c407c695ac1129d32b3251e897f4f9d2d4679260dac092fb43609d"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/module_entry.cpp",
+      "sha256": "b1c8b65e5dcc0055c7c0bf84ce23e93980ee71c18a0276d1e6b95b04d6be1a95"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/owned_input_api.h",
+      "sha256": "4ff8ba12f8b2176fe7be0f112349ca4852e212520eea710dcd17466ccb37b5d8"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/owned_input_wire_core.h",
+      "sha256": "dd1d328ff0ac01099bdd6969fa10fdc9a60526dbba04dd04210f671a76e14219"
+    },
+    {
+      "path": "sdk-source/prior-runtime-overlays/rexhid/private-module-export.cpp",
+      "sha256": "cabe37419a4cd547963e9058eb05cdbe5d3cc9e57b23b7a0364a19a98a8de338"
+    }
+  ],
+  "omitted_private_metadata": [
+    "history/r142/overlays/rexgpu-xenos-d3d12.dll/signed-shader-input-receipts.json"
+  ]
+}

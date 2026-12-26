@@ -1,0 +1,79 @@
+--- a/src/gpu/xenos/d3d12/pipeline_cache.cpp
++++ b/src/gpu/xenos/d3d12/pipeline_cache.cpp
+@@ -1,3 +1,4 @@
++#include <chrono>
+ #include "full_auto_shader_storage_path.h"
+ /**
+  ******************************************************************************
+@@ -2782,16 +2783,43 @@
+   bool flush_shaders = false;
+   bool flush_pipelines = false;
+ 
++  // Bound the writer's own user-space buffering independently of EndSubmission.
++  // Do not change cache format, enqueue policy, producer waits, or shutdown behavior.
++  using WriteClock = std::chrono::steady_clock;
++  constexpr auto kCheckpointDelay = std::chrono::milliseconds(250);
++  constexpr size_t kCheckpointRecords = 64;
++  WriteClock::time_point checkpoint_due{};
++  size_t pending_records = 0;
++  bool dirty_shaders = false;
++  bool dirty_pipelines = false;
++  auto wrote_record = [&](bool shader_record) {
++    if (pending_records++ == 0) {
++      checkpoint_due = WriteClock::now() + kCheckpointDelay;
++    }
++    (shader_record ? dirty_shaders : dirty_pipelines) = true;
++  };
++
+   while (true) {
++    if (pending_records &&
++        (pending_records >= kCheckpointRecords || WriteClock::now() >= checkpoint_due)) {
++      flush_shaders |= dirty_shaders;
++      flush_pipelines |= dirty_pipelines;
++    }
+     if (flush_shaders) {
+       flush_shaders = false;
+       REX_ASSERT(storage_.shader_file.is_open());
+       storage_.shader_file.flush();
++      dirty_shaders = false;
+     }
+     if (flush_pipelines) {
+       flush_pipelines = false;
+       REX_ASSERT(storage_.pipeline_file.is_open());
+       storage_.pipeline_file.flush();
++      dirty_pipelines = false;
++    }
++
++    if (!dirty_shaders && !dirty_pipelines) {
++      pending_records = 0;
+     }
+ 
+     const Shader* shader = nullptr;
+@@ -2819,7 +2847,11 @@
+         flush_pipelines = true;
+       }
+       if (!shader && !write_pipeline && !flush_shaders && !flush_pipelines) {
+-        storage_.write_request_cond.wait(lock);
++        if (pending_records) {
++          storage_.write_request_cond.wait_until(lock, checkpoint_due);
++        } else {
++          storage_.write_request_cond.wait(lock);
++        }
+         continue;
+       }
+     }
+@@ -2838,12 +2870,14 @@
+         platform::AppendStorageFile(storage_.shader_file, ucode_guest_endian.data(),
+                                     shader_header.ucode_dword_count * sizeof(u32));
+       }
++      wrote_record(true);
+     }
+ 
+     if (write_pipeline) {
+       REX_ASSERT(storage_.pipeline_file.is_open());
+       platform::AppendStorageFile(storage_.pipeline_file, &pipeline_description,
+                                   sizeof(pipeline_description));
++      wrote_record(false);
+     }
+   }
+ }

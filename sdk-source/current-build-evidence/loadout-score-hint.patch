@@ -1,0 +1,125 @@
+--- a/port/guide/native_footer_scene_policy.h
++++ b/port/guide/native_footer_scene_policy.h
+@@ -52,7 +52,7 @@
+          IsPauseSettingsFooterScene(key)||IsArcadeBackFooterScene(key)||IsPauseMainSelectFooterScene(key)||IsArcadeAcceptBackFooterScene(key)||IsHomeFooterScene(key);
+ }
+ constexpr unsigned ScopedNativeFooterMask(std::uint64_t key) {
+-  return IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?11u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
++  return IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?27u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
+ }
+ enum class NativeFooterPage : std::uint8_t { none=0, car_select=1, track_setup=2, loadout=3, pause_settings=4, arcade_back=5, pause_main_select=6, home=7 };
+ enum class NativeFooterAction : std::uint8_t { accept, back, inspect, reset, settings, previous_tab };
+--- a/port/guide/native_footer_wire_policy.h
++++ b/port/guide/native_footer_wire_policy.h
+@@ -31,9 +31,9 @@
+      verified.typed_car_draw_generation!=verified.base.scene)return {};
+   NativeFooterSelectionV3 wire{};
+   wire.page=static_cast<unsigned>(NativeFooterPage::loadout);
+-  wire.authorized_roles=11;wire.scene_epoch=verified.base.focus;
++  wire.authorized_roles=ScopedNativeFooterMask(verified.base.scene);wire.scene_epoch=verified.base.focus;
+   wire.artwork=verified;
+-  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(11u&(1u<<i))){
++  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(wire.authorized_roles&(1u<<i))){
+      wire.artwork.roles[i]={};wire.artwork.roles[i].role=i;
+   }
+   return wire;
+--- a/port/guide/r130_host/guide/q0/native_footer_scene_policy.h
++++ b/port/guide/r130_host/guide/q0/native_footer_scene_policy.h
+@@ -83,7 +83,7 @@
+          IsPauseSettingsFooterScene(key)||IsArcadeBackFooterScene(key)||IsPauseMainSelectFooterScene(key)||IsArcadeAcceptBackFooterScene(key)||IsHomeFooterScene(key);
+ }
+ constexpr unsigned ScopedNativeFooterMask(std::uint64_t key) {
+-  return IsTrackParentHintNamespace(key)?TrackParentHintMask(key):IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?11u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
++  return IsTrackParentHintNamespace(key)?TrackParentHintMask(key):IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?27u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
+ }
+ enum class NativeFooterPage : std::uint8_t { none=0, car_select=1, track_setup=2, loadout=3, pause_settings=4, arcade_back=5, pause_main_select=6, home=7, track_parent_hint=8 };
+ enum class NativeFooterAction : std::uint8_t { accept, back, inspect, reset, settings, previous_tab, open_track_setup };
+--- a/port/guide/r130_host/guide/q0/native_footer_wire_policy.h
++++ b/port/guide/r130_host/guide/q0/native_footer_wire_policy.h
+@@ -44,9 +44,9 @@
+      verified.typed_car_draw_generation!=verified.base.scene)return {};
+   NativeFooterSelectionV3 wire{};
+   wire.page=static_cast<unsigned>(NativeFooterPage::loadout);
+-  wire.authorized_roles=11;wire.scene_epoch=verified.base.focus;
++  wire.authorized_roles=ScopedNativeFooterMask(verified.base.scene);wire.scene_epoch=verified.base.focus;
+   wire.artwork=verified;
+-  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(11u&(1u<<i))){
++  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(wire.authorized_roles&(1u<<i))){
+      wire.artwork.roles[i]={};wire.artwork.roles[i].role=i;
+   }
+   return wire;
+--- a/port/guide/r130_host/guide/q1/native_footer_scene_policy.h
++++ b/port/guide/r130_host/guide/q1/native_footer_scene_policy.h
+@@ -62,7 +62,7 @@
+          IsPauseSettingsFooterScene(key)||IsArcadeBackFooterScene(key)||IsPauseMainSelectFooterScene(key)||IsArcadeAcceptBackFooterScene(key)||IsHomeFooterScene(key);
+ }
+ constexpr unsigned ScopedNativeFooterMask(std::uint64_t key) {
+-  return IsTrackParentHintScene(key)?4u:IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?11u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
++  return IsTrackParentHintScene(key)?4u:IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?27u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
+ }
+ enum class NativeFooterPage : std::uint8_t { none=0, car_select=1, track_setup=2, loadout=3, pause_settings=4, arcade_back=5, pause_main_select=6, home=7, track_parent_hint=8 };
+ enum class NativeFooterAction : std::uint8_t { accept, back, inspect, reset, settings, previous_tab, open_track_setup };
+--- a/port/guide/r130_host/guide/q1/native_footer_wire_policy.h
++++ b/port/guide/r130_host/guide/q1/native_footer_wire_policy.h
+@@ -44,9 +44,9 @@
+      verified.typed_car_draw_generation!=verified.base.scene)return {};
+   NativeFooterSelectionV3 wire{};
+   wire.page=static_cast<unsigned>(NativeFooterPage::loadout);
+-  wire.authorized_roles=11;wire.scene_epoch=verified.base.focus;
++  wire.authorized_roles=ScopedNativeFooterMask(verified.base.scene);wire.scene_epoch=verified.base.focus;
+   wire.artwork=verified;
+-  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(11u&(1u<<i))){
++  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(wire.authorized_roles&(1u<<i))){
+      wire.artwork.roles[i]={};wire.artwork.roles[i].role=i;
+   }
+   return wire;
+--- a/port/guide/r130_host/native_mouse/q5/native_footer_scene_policy.h
++++ b/port/guide/r130_host/native_mouse/q5/native_footer_scene_policy.h
+@@ -83,7 +83,7 @@
+          IsPauseSettingsFooterScene(key)||IsArcadeBackFooterScene(key)||IsPauseMainSelectFooterScene(key)||IsArcadeAcceptBackFooterScene(key)||IsHomeFooterScene(key);
+ }
+ constexpr unsigned ScopedNativeFooterMask(std::uint64_t key) {
+-  return IsTrackParentHintNamespace(key)?TrackParentHintMask(key):IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?11u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
++  return IsTrackParentHintNamespace(key)?TrackParentHintMask(key):IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?27u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
+ }
+ enum class NativeFooterPage : std::uint8_t { none=0, car_select=1, track_setup=2, loadout=3, pause_settings=4, arcade_back=5, pause_main_select=6, home=7, track_parent_hint=8 };
+ enum class NativeFooterAction : std::uint8_t { accept, back, inspect, reset, settings, previous_tab, open_track_setup };
+--- a/port/guide/r130_host/native_mouse/q5/native_footer_wire_policy.h
++++ b/port/guide/r130_host/native_mouse/q5/native_footer_wire_policy.h
+@@ -44,9 +44,9 @@
+      verified.typed_car_draw_generation!=verified.base.scene)return {};
+   NativeFooterSelectionV3 wire{};
+   wire.page=static_cast<unsigned>(NativeFooterPage::loadout);
+-  wire.authorized_roles=11;wire.scene_epoch=verified.base.focus;
++  wire.authorized_roles=ScopedNativeFooterMask(verified.base.scene);wire.scene_epoch=verified.base.focus;
+   wire.artwork=verified;
+-  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(11u&(1u<<i))){
++  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(wire.authorized_roles&(1u<<i))){
+      wire.artwork.roles[i]={};wire.artwork.roles[i].role=i;
+   }
+   return wire;
+--- a/port/guide/r130_host/native_mouse/q6/native_footer_scene_policy.h
++++ b/port/guide/r130_host/native_mouse/q6/native_footer_scene_policy.h
+@@ -62,7 +62,7 @@
+          IsPauseSettingsFooterScene(key)||IsArcadeBackFooterScene(key)||IsPauseMainSelectFooterScene(key)||IsArcadeAcceptBackFooterScene(key)||IsHomeFooterScene(key);
+ }
+ constexpr unsigned ScopedNativeFooterMask(std::uint64_t key) {
+-  return IsTrackParentHintScene(key)?4u:IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?11u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
++  return IsTrackParentHintScene(key)?4u:IsHomeFooterScene(key)?9u:IsTrackFooterScene(key)?7u:IsLoadoutFooterScene(key)?27u:IsPauseSettingsFooterScene(key)?3u:IsArcadeBackFooterScene(key)?(HasArcadeMutedRbArt(key)?10u:2u):IsPauseMainSelectFooterScene(key)?1u:IsArcadeAcceptBackFooterScene(key)?(HasArcadeMutedRbArt(key)?11u:3u):31u;
+ }
+ enum class NativeFooterPage : std::uint8_t { none=0, car_select=1, track_setup=2, loadout=3, pause_settings=4, arcade_back=5, pause_main_select=6, home=7, track_parent_hint=8 };
+ enum class NativeFooterAction : std::uint8_t { accept, back, inspect, reset, settings, previous_tab, open_track_setup };
+--- a/port/guide/r130_host/native_mouse/q6/native_footer_wire_policy.h
++++ b/port/guide/r130_host/native_mouse/q6/native_footer_wire_policy.h
+@@ -44,9 +44,9 @@
+      verified.typed_car_draw_generation!=verified.base.scene)return {};
+   NativeFooterSelectionV3 wire{};
+   wire.page=static_cast<unsigned>(NativeFooterPage::loadout);
+-  wire.authorized_roles=11;wire.scene_epoch=verified.base.focus;
++  wire.authorized_roles=ScopedNativeFooterMask(verified.base.scene);wire.scene_epoch=verified.base.focus;
+   wire.artwork=verified;
+-  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(11u&(1u<<i))){
++  for(unsigned i=0;i<wire.artwork.roles.size();++i)if(!(wire.authorized_roles&(1u<<i))){
+      wire.artwork.roles[i]={};wire.artwork.roles[i].role=i;
+   }
+   return wire;

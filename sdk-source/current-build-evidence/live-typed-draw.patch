@@ -1,0 +1,85 @@
+--- a/src/gpu/xenos/d3d12/texture_cache.cpp
++++ b/src/gpu/xenos/d3d12/texture_cache.cpp
+@@ -1207,19 +1207,18 @@
+  u64 pretyped_occurrence{},pretyped_token{};
+ };
+ thread_local std::array<FaEarlyHomeBinding,2> full_auto_pretyped_phase_bindings;
+-bool ReadFaEarlyHomeScope(const FaEarlyHomeBinding& e, TrackWire& live) {
++bool ReadFaLiveHomeScope(u64 window,u64 presenter,u64 title,unsigned role, TrackWire& live) {
+  using namespace ::full_auto::menu;
+  static const auto query=CarAppExport<QueryTrackV3>("FullAutoNativeHomeFooterQueryV3");
+  live={};
+- if(!query||!e.window||!e.presenter||query(e.window,e.presenter,&live,sizeof(live))!=sizeof(live))return false;
++ if(!query||!window||!presenter||!title||query(window,presenter,&live,sizeof(live))!=sizeof(live))return false;
+  const auto& a=live.artwork;const auto& b=a.base;
+  return live.size==sizeof(live)&&live.abi==3&&live.page==static_cast<unsigned>(NativeFooterPage::home)&&
+   live.authorized_roles==9u&&IsHomeFooterScene(b.scene)&&live.scene_epoch&&live.scene_epoch==b.focus&&
+   a.typed_car_draw_generation==b.scene&&a.authorized_catalog_revision==kCarArtCatalog&&
+   static_cast<PromptDeviceFamily>(b.family)==PromptDeviceFamily::keyboard&&
+-  b.window==e.window&&b.presenter==e.presenter&&b.title==e.title&&b.scene==e.scene&&b.bindings==e.bindings&&
+-  b.viewport==e.viewport&&b.focus==e.focus&&b.sequence==e.sequence&&
+-  e.role<a.roles.size()&&a.roles[e.role].kind!=BadgeWireKind::original;
++  b.window==window&&b.presenter==presenter&&b.title==title&&b.bindings&&b.viewport&&b.focus&&b.sequence&&
++  role<a.roles.size()&&a.roles[role].kind==BadgeWireKind::binding_text;
+ }
+ }
+ u32 D3D12TextureCache::FullAutoPilotDescriptor(const TextureBinding* b,bool signed_read) const {
+@@ -1338,25 +1337,36 @@
+           }
+         }
+         FullAutoUpdateRbPilot(pixel_fetch_mask);
+-        if(full_auto_pilot_family_!=2||!full_auto_car_v2_)continue;
+-        const auto& wire=*full_auto_car_v2_;const auto& q=wire.base;if(q.title!=p.title)continue;
++        // The UI may publish the exact typed Home between draws in a
++        // single frame. A once-per-frame general menu selection is not
++        // authority to reject the newly observed exact Home draw.
++        // Query current typed Home only after exact independent stock
++        // resource proof; never reuse pretyped authorizations or a stale menu.
++        const auto [window,presenter]=command_processor_.GetGraphicsDriver().FullAutoRbPilotWindow();
+         const unsigned role=j?3u:0u;
++        if(!sampled){
++          sampled=true;
++          if(!ReadFaLiveHomeScope(window,presenter,p.title,role,scope))return;
++        }
++        const auto& sampled_art=scope.artwork;
++        const auto& q=sampled_art.base;
++        if(q.window!=window||q.presenter!=presenter||q.title!=p.title||
++           role>=sampled_art.roles.size()||
++           sampled_art.roles[role].kind!=::full_auto::menu::BadgeWireKind::binding_text)continue;
++        // Restrict this current typed selection to the exact draw and
++        // restore the general renderer cache on every exit. All existing
++        // SelectCarBadge and caption-provider identity checks remain.
++        struct RestoreWire {
++          decltype(full_auto_car_v2_)& target;
++          decltype(full_auto_car_v2_) prior;
++          ~RestoreWire(){target=std::move(prior);}
++        } restore_wire{full_auto_car_v2_,full_auto_car_v2_};
++        full_auto_car_v2_=sampled_art;
+         const auto picked=FullAutoExactCarBadge(role);if(!picked)continue;
+         const auto frame=command_processor_.GetCurrentFrame();
+         FaEarlyHomeBinding e{this,b,resource,p.resource_epoch,full_auto_home_staging::fetch_epoch[i],frame,submit,
+                              q.window,q.presenter,q.title,q.scene,q.bindings,q.viewport,q.focus,q.sequence,
+                              i,role,UINT32_MAX};
+-        if(!sampled){
+-          sampled=true;
+-          if(!ReadFaEarlyHomeScope(e,scope))return;
+-        }
+-        const auto& sampled_art=scope.artwork;
+-        const auto& v=sampled_art.base;
+-        if(v.window!=e.window||v.presenter!=e.presenter||v.title!=e.title||
+-           v.scene!=e.scene||v.bindings!=e.bindings||v.viewport!=e.viewport||
+-           v.focus!=e.focus||v.sequence!=e.sequence||
+-           role>=sampled_art.roles.size()||
+-           sampled_art.roles[role].kind==::full_auto::menu::BadgeWireKind::original)continue;
+         auto& original=full_auto_pilot_car_roles_[role];
+         // Temporarily provide the independently authenticated resource to the
+         // existing artwork creator. Never publish it as normal readback or
+@@ -1369,7 +1379,7 @@
+           ~Restore(){r.original=std::move(resource);r.page=page;r.swizzle=swizzle;r.typed_scope=scope;}
+         } restore{original,original.original,original.page,original.swizzle,original.typed_scope};
+         original.original=resource;original.page=b->key.base_page;
+-        original.swizzle=b->host_swizzle;original.typed_scope=full_auto_car_draw_scope_;
++        original.swizzle=b->host_swizzle;original.typed_scope={q.title,q.scene,q.presenter};
+         if(!FullAutoCreatePilotAsset(role,2,*picked))continue;
+         e.descriptor=original.assets[2].descriptor;
+         if(e.descriptor!=UINT32_MAX)full_auto_pretyped_phase_bindings[j]=e;

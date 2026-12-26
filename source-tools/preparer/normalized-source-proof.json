@@ -1,0 +1,37 @@
+{
+  "scope": "Exact source recompile: only COFF timestamp, compiler-generated private implementation GUID name and module-version GUID differ. Every other PE byte is identical. No executable run.",
+  "original": "315c25df83245900b64f8401eafba1779e249c44f4ed1a887af99f567af2dcb0",
+  "rebuilt": "1e336395bffa108c5ecab1d8871a80053c41e74f450a9d236fc6a849301d0f89",
+  "normalized_sha256": "dfa6d5426ff0650e541cbaba841b128f3e3208540308a14b32cc126d46b6dc74",
+  "differing_bytes": 48,
+  "compiler": "Windows .NET Framework64 v4.0.30319 csc /nologo /optimize+ /target:exe /platform:anycpu",
+  "ordered_sources": [
+    "FullAutoPrepare.Svod.cs",
+    "FullAutoBuildRevision.cs",
+    "FullAutoLocalFolders.cs",
+    "FullAutoSvod.cs"
+  ],
+  "streams_verified": {
+    "#~": [
+      16104,
+      20400
+    ],
+    "#Strings": [
+      20400,
+      25672
+    ],
+    "#US": [
+      25672,
+      39908
+    ],
+    "#GUID": [
+      39908,
+      39924
+    ],
+    "#Blob": [
+      39924,
+      42036
+    ]
+  },
+  "normalized_equal": true
+}

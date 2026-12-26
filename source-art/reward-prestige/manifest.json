@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "artwork": [
+    {
+      "id": "prestige-01",
+      "name": "Apex Chevron",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-01.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-02",
+      "name": "Twin Piston",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-02.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-03",
+      "name": "Rev Needle",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-03.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-04",
+      "name": "Slipstream",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-04.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-05",
+      "name": "Grid Marshal",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-05.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-06",
+      "name": "Boost Rotor",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-06.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-07",
+      "name": "Gear Crown",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-07.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-08",
+      "name": "Night Circuit",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-08.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-09",
+      "name": "Redline Wings",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-09.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-10",
+      "name": "Podium Laurel",
+      "kind": "prestige-nameplate",
+      "asset": "prestige-10.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "master-prestige",
+      "name": "Prism Sovereign",
+      "kind": "master-nameplate",
+      "asset": "master-prestige.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "weekend-pit-pass",
+      "name": "Pit Pass",
+      "kind": "weekend-nameplate",
+      "asset": "weekend-pit-pass.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "weekend-photo-finish",
+      "name": "Photo Finish",
+      "kind": "weekend-nameplate",
+      "asset": "weekend-photo-finish.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "weekend-overnight-crew",
+      "name": "Overnight Crew",
+      "kind": "weekend-nameplate",
+      "asset": "weekend-overnight-crew.svg",
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ],
+      "conceptOnly": true
+    },
+    {
+      "id": "master-prestige-paint",
+      "name": "Prism Sovereign Livery",
+      "kind": "master-paintjob",
+      "asset": "master-prestige-paint.svg",
+      "conceptOnly": true
+    },
+    {
+      "id": "prestige-01-decal",
+      "name": "Apex Chevron Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-01-decal.svg",
+      "conceptOnly": true,
+      "prestige": 1,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-01-plate",
+      "name": "Apex Chevron License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-01-plate.svg",
+      "conceptOnly": true,
+      "prestige": 1,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "APEX-01"
+    },
+    {
+      "id": "prestige-02-decal",
+      "name": "Twin Piston Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-02-decal.svg",
+      "conceptOnly": true,
+      "prestige": 2,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-02-plate",
+      "name": "Twin Piston License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-02-plate.svg",
+      "conceptOnly": true,
+      "prestige": 2,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "TWIN-02"
+    },
+    {
+      "id": "prestige-03-decal",
+      "name": "Rev Needle Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-03-decal.svg",
+      "conceptOnly": true,
+      "prestige": 3,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-03-plate",
+      "name": "Rev Needle License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-03-plate.svg",
+      "conceptOnly": true,
+      "prestige": 3,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "REV-03"
+    },
+    {
+      "id": "prestige-04-decal",
+      "name": "Slipstream Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-04-decal.svg",
+      "conceptOnly": true,
+      "prestige": 4,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-04-plate",
+      "name": "Slipstream License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-04-plate.svg",
+      "conceptOnly": true,
+      "prestige": 4,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "SLIP-04"
+    },
+    {
+      "id": "prestige-05-decal",
+      "name": "Grid Marshal Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-05-decal.svg",
+      "conceptOnly": true,
+      "prestige": 5,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-05-plate",
+      "name": "Grid Marshal License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-05-plate.svg",
+      "conceptOnly": true,
+      "prestige": 5,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "GRID-05"
+    },
+    {
+      "id": "prestige-06-decal",
+      "name": "Boost Rotor Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-06-decal.svg",
+      "conceptOnly": true,
+      "prestige": 6,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-06-plate",
+      "name": "Boost Rotor License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-06-plate.svg",
+      "conceptOnly": true,
+      "prestige": 6,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "BOOST-06"
+    },
+    {
+      "id": "prestige-07-decal",
+      "name": "Gear Crown Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-07-decal.svg",
+      "conceptOnly": true,
+      "prestige": 7,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-07-plate",
+      "name": "Gear Crown License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-07-plate.svg",
+      "conceptOnly": true,
+      "prestige": 7,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "GEAR-07"
+    },
+    {
+      "id": "prestige-08-decal",
+      "name": "Night Circuit Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-08-decal.svg",
+      "conceptOnly": true,
+      "prestige": 8,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-08-plate",
+      "name": "Night Circuit License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-08-plate.svg",
+      "conceptOnly": true,
+      "prestige": 8,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "NITE-08"
+    },
+    {
+      "id": "prestige-09-decal",
+      "name": "Redline Wings Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-09-decal.svg",
+      "conceptOnly": true,
+      "prestige": 9,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-09-plate",
+      "name": "Redline Wings License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-09-plate.svg",
+      "conceptOnly": true,
+      "prestige": 9,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "RED-09"
+    },
+    {
+      "id": "prestige-10-decal",
+      "name": "Podium Laurel Decal",
+      "kind": "prestige-decal",
+      "asset": "prestige-10-decal.svg",
+      "conceptOnly": true,
+      "prestige": 10,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prestige-10-plate",
+      "name": "Podium Laurel License Plate",
+      "kind": "prestige-license-plate",
+      "asset": "prestige-10-plate.svg",
+      "conceptOnly": true,
+      "prestige": 10,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "CROWN-10"
+    },
+    {
+      "id": "holiday-christmas-paint",
+      "name": "Fir & Rally",
+      "kind": "holiday-paintjob",
+      "asset": "holiday-christmas-paint.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "holiday-halloween-decal",
+      "name": "Jackknife Rally",
+      "kind": "holiday-decal",
+      "asset": "holiday-halloween-decal.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "spring-flower-plate",
+      "name": "Bloom Circuit",
+      "kind": "seasonal-license-plate",
+      "asset": "spring-flower-plate.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "BLM-04"
+    },
+    {
+      "id": "summer-bee-nameplate",
+      "name": "Buzzline",
+      "kind": "seasonal-nameplate",
+      "asset": "summer-bee-nameplate.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        360,
+        64
+      ],
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ]
+    },
+    {
+      "id": "holiday-new-year-nameplate",
+      "name": "Midnight Lap",
+      "kind": "holiday-nameplate",
+      "asset": "holiday-new-year-nameplate.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        360,
+        64
+      ],
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ]
+    },
+    {
+      "id": "holiday-valentine-decal",
+      "name": "Heartline Motorsport",
+      "kind": "holiday-decal",
+      "asset": "holiday-valentine-decal.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "holiday-st-patrick-plate",
+      "name": "Clover Scrutineer",
+      "kind": "holiday-license-plate",
+      "asset": "holiday-st-patrick-plate.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "CLV-17"
+    },
+    {
+      "id": "holiday-easter-decal",
+      "name": "Pastel Sprint",
+      "kind": "holiday-decal",
+      "asset": "holiday-easter-decal.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "holiday-independence-nameplate",
+      "name": "Stars & Stripes Trophy",
+      "kind": "holiday-nameplate",
+      "asset": "holiday-independence-nameplate.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        360,
+        64
+      ],
+      "textSafeArea": [
+        102,
+        15,
+        205,
+        28
+      ]
+    },
+    {
+      "id": "holiday-thanksgiving-plate",
+      "name": "Harvest Touring",
+      "kind": "holiday-license-plate",
+      "asset": "holiday-thanksgiving-plate.svg",
+      "conceptOnly": true,
+      "dimensions": [
+        256,
+        96
+      ],
+      "plateCode": "HVT-11"
+    }
+  ]
+}

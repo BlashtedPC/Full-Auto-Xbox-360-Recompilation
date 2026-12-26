@@ -1,0 +1,45 @@
+--- a/command_processor-d3d12.cpp
++++ b/command_processor-d3d12.cpp
+@@ -12,6 +12,8 @@
+  */
+ 
+ #include <bit>
++#include <immintrin.h>
++#include "short_pipeline_wait.h"
+ #include <algorithm>
+ #include <cstdarg>
+ #include <cstring>
+@@ -42,6 +44,7 @@
+ #include "gpu/xenos/host/renderdoc_api.h"
+ 
+ namespace rex::gpu::d3d12 {
++namespace { thread_local full_auto::pipeline_qa::ShortWaitBudget short_pipeline_wait; }
+ 
+ namespace shaders {
+ #include "../shaders/bytecode/d3d12_5_1/apply_gamma_pwl_cs.h"
+@@ -1807,6 +1810,7 @@
+ void D3D12CommandProcessor::IssueSwap([[maybe_unused]] u32 frontbuffer_ptr, u32 frontbuffer_width,
+                                       u32 frontbuffer_height) {
+   REX_PROFILE_SCOPE("gpu");
++  short_pipeline_wait.Reset(this);
+   vertex_buffers_in_sync_[0] = 0;
+   vertex_buffers_in_sync_[1] = 0;
+ 
+@@ -2294,7 +2298,16 @@
+           bound_depth_and_color_render_target_formats, &pipeline_handle, &root_signature)) {
+     return false;
+   }
+-  if (pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle) == nullptr) {
++  auto* ready_pipeline = pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle);
++  if (!ready_pipeline && !frame_missing_async_draw_ &&
++      GetXenosSettings().async_shader_compilation.Get()) {
++    // Private experiment only: allow a nearly-ready pipeline to finish within
++    // one 250-us budget per emulated frame. Never publish a skipped draw.
++    ready_pipeline=short_pipeline_wait.Poll(this,
++      [&]{return pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle);},
++      []{return std::chrono::steady_clock::now();},[]{_mm_pause();});
++  }
++  if (!ready_pipeline) {
+     if (GetXenosSettings().async_shader_compilation.Get()) {
+       frame_missing_async_draw_ = true;
+     }

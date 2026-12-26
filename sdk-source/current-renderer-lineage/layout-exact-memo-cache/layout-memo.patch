@@ -1,0 +1,83 @@
+--- a/src/gpu/xenos/texture_layout.cpp
++++ b/src/gpu/xenos/texture_layout.cpp
+@@ -11,6 +11,9 @@
+ 
+ #include <algorithm>
+ #include <cstring>
++#include <array>
++#include <bit>
++#include <type_traits>
+ 
+ #include <rex/assert.h>
+ #include <rex/xenos/texture.h>
+@@ -160,7 +163,7 @@
+   return true;
+ }
+ 
+-GuestTextureLayout GetGuestTextureLayout(xenos::DataDimension dimension,
++static GuestTextureLayout ComputeGuestTextureLayout(xenos::DataDimension dimension,
+                                          u32 base_pitch_texels_div_32, u32 width_texels,
+                                          u32 height_texels, u32 depth_or_array_size, bool is_tiled,
+                                          xenos::TextureFormat format, bool has_packed_levels,
+@@ -354,6 +357,61 @@
+   return layout;
+ }
+ 
++namespace {
++struct FaLayoutKey {
++ std::array<u32,8> words;
++ bool operator==(const FaLayoutKey&)const=default;
++};
++u32 FaLayoutHash(const FaLayoutKey& key) {
++ u32 h=0x9e3779b9u;
++ for(u32 n:key.words)h=std::rotl(h,5)^n;
++ h^=h>>16;h*=0x7feb352du;h^=h>>15;h*=0x846ca68bu;return h^(h>>16);
++}
++#ifndef FA_LAYOUT_CACHE_SIZE
++#define FA_LAYOUT_CACHE_SIZE 64
++#endif
++static_assert(FA_LAYOUT_CACHE_SIZE==64 || FA_LAYOUT_CACHE_SIZE==256);
++struct FaLayoutEntry {FaLayoutKey key{};GuestTextureLayout layout{};bool valid{};};
++static_assert(std::is_trivially_copyable_v<GuestTextureLayout>);
++}
++GuestTextureLayout GetGuestTextureLayout(xenos::DataDimension dimension,
++                                         u32 base_pitch_texels_div_32, u32 width_texels,
++                                         u32 height_texels, u32 depth_or_array_size, bool is_tiled,
++                                         xenos::TextureFormat format, bool has_packed_levels,
++                                         bool has_base, u32 max_level) {
++#if defined(NDEBUG)
++  // Layout is a pure function of these exact arguments and static format tables.
++  // Retain native validation/fallback for unusual or inexpensive inputs. No
++  // resource, GPU state, physical address, or raw texture contents are cached.
++  const bool volume=dimension==xenos::DataDimension::k3D;
++  if ((max_level>=3||volume) && static_cast<u32>(dimension)<=3 &&
++      static_cast<u32>(format)<64 && width_texels && height_texels &&
++      depth_or_array_size && width_texels<=8192 && height_texels<=8192 &&
++      depth_or_array_size<=2048 && max_level<xenos::kTextureMaxMips &&
++      (dimension!=xenos::DataDimension::k1D || (!is_tiled && !has_packed_levels)) &&
++      max_level<=rex::log2_floor(std::max(std::max(width_texels,height_texels),volume?depth_or_array_size:1u))) {
++    const FaLayoutKey key{{static_cast<u32>(dimension),base_pitch_texels_div_32,width_texels,
++       height_texels,depth_or_array_size,static_cast<u32>(format),
++       u32(is_tiled)|(u32(has_packed_levels)<<1)|(u32(has_base)<<2),max_level}};
++    static thread_local std::array<FaLayoutEntry,FA_LAYOUT_CACHE_SIZE> cache{};
++    auto& e=cache[FaLayoutHash(key)&(cache.size()-1)];
++    if(e.valid&&e.key==key){
++      GuestTextureLayout result;
++      std::memcpy(&result,&e.layout,sizeof(result));
++      return result;
++    }
++    auto result=ComputeGuestTextureLayout(dimension,base_pitch_texels_div_32,width_texels,
++       height_texels,depth_or_array_size,is_tiled,format,has_packed_levels,has_base,max_level);
++    e.key=key;
++    std::memcpy(&e.layout,&result,sizeof(result));
++    e.valid=true;
++    return result;
++  }
++#endif
++  return ComputeGuestTextureLayout(dimension,base_pitch_texels_div_32,width_texels,
++     height_texels,depth_or_array_size,is_tiled,format,has_packed_levels,has_base,max_level);
++}
++
+ i32 GetTiledOffset2D(i32 x, i32 y, u32 pitch, u32 bytes_per_block_log2) {
+   pitch = rex::RoundUpPow2(pitch, xenos::kTextureTileWidthHeight);
+   i32 macro = ((x >> 5) + (y >> 5) * static_cast<i32>(pitch >> 5)) << (bytes_per_block_log2 + 7);

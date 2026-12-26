@@ -1,0 +1,25 @@
+{
+  "FFmpeg": {
+    "commit": "0604b464c7cb4ebc94940cf1f324a3b26b87717c",
+    "file": "FFmpeg-0604b464c7cb4ebc94940cf1f324a3b26b87717c.zip",
+    "sha256": "ad2072bdb0e36191cbd025cec17c145e04740389c535a0099d4e099b754f06c2",
+    "bytes": 18689369,
+    "origin": "https://codeload.github.com/wmarti/FFmpeg/zip/0604b464c7cb4ebc94940cf1f324a3b26b87717c",
+    "sdk_submodule_path": "thirdparty/FFmpeg"
+  },
+  "libmspack": {
+    "commit": "305907723a4e7ab2018e58040059ffb5e77db837",
+    "file": "libmspack-305907723a4e7ab2018e58040059ffb5e77db837.zip",
+    "sha256": "11e289b01c61cdb984fae04210ee126036f1bf776eddc74095b71c5c3a5c77ac",
+    "bytes": 532714,
+    "origin": "https://codeload.github.com/kyz/libmspack/zip/305907723a4e7ab2018e58040059ffb5e77db837",
+    "sdk_submodule_path": "thirdparty/libmspack"
+  },
+  "ReXGlue": {
+    "commit": "0a5135fadf3befbf7782a7417cef68c730c5b443",
+    "file": "ReXGlue-0a5135fadf3befbf7782a7417cef68c730c5b443-tracked-source.zip",
+    "sha256": "df6f61472724ced848f1a46db02a6d7fbc7c8c912a9ea166bb374b3c9cdcfee2",
+    "bytes": 52760807,
+    "origin": "https://github.com/rexglue/rexglue-sdk/tree/0a5135fadf3befbf7782a7417cef68c730c5b443"
+  }
+}

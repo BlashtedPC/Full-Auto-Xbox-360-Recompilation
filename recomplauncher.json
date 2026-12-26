@@ -55,7 +55,8 @@
     "args": [
       "--play",
       "--out={data}/full-auto-local"
-    ]
+    ],
+    "opens": "game"
   },
   "prepare": {
     "program": [
@@ -352,23 +353,6 @@
         "gpu/driver": "\"d3d12\""
       },
       "help": "DirectX 12 is the default. Vulkan is an alternative. Restart Full Auto after changing the renderer."
-    },
-    {
-      "id": "frame_limit",
-      "label": "Frame rate",
-      "group": "Graphics",
-      "choices": [
-        {
-          "label": "30 FPS (beta cap)",
-          "set": {
-            "gpu/frame_limit": "30.0"
-          }
-        }
-      ],
-      "defaults": {
-        "gpu/frame_limit": "30.0"
-      },
-      "help": "This beta is capped at 30 FPS. Actual frame rates depend on your hardware."
     },
     {
       "id": "show_fps",

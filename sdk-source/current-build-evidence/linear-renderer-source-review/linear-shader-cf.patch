@@ -1,0 +1,121 @@
+--- a/src/gpu/xenos/pipeline/shader/dxbc_translator.cpp
++++ b/src/gpu/xenos/pipeline/shader/dxbc_translator.cpp
+@@ -1,3 +1,4 @@
++#include "fa_linear_cf_policy.h"
+ /**
+  ******************************************************************************
+  * Xenia : Xbox 360 Emulator Research Project                                 *
+@@ -29,6 +30,45 @@
+ 
+ namespace rex::gpu {
+ using namespace xenos::ucode;
++
++namespace {
++bool FullAutoIsProvenLinearPixelShader(const Shader& shader) {
++  // Full Auto's reproduced material shader only. The strict original
++  // flow proof still applies. Leave all other title and UI shaders on
++  // the upstream dispatcher to avoid changes outside measured coverage.
++  if (shader.GetUcodeDataHash() != UINT64_C(0x88E6F394C69052FE) ||
++      shader.GetType() != xenos::ShaderType::kPixel ||
++      !shader.IsUcodeAnalyzed() || !shader.GetLabelAddresses().empty() ||
++      shader.GetMemExportEMWritten()) {
++    return false;
++  }
++  const auto& words = shader.GetUcodeData();
++  const auto pairs = shader.GetCFPairIndexBound();
++  if (!pairs || pairs > words.size() / 3) return false;
++  fa_linear_cf::State policy;
++  for (u32 i = 0; i < pairs; ++i) {
++    ControlFlowInstruction cf[2];
++    UnpackControlFlowInstructions(words.data() + size_t(i) * 3, cf);
++    for (const auto& instruction : cf) {
++      using O = fa_linear_cf::Op;
++      switch (instruction.GetOpcode()) {
++        case ControlFlowOpcode::kNop: policy.Step(O::Nop); break;
++        case ControlFlowOpcode::kExec:
++        case ControlFlowOpcode::kCondExec:
++        case ControlFlowOpcode::kCondExecPredClean:
++        case ControlFlowOpcode::kCondExecPred: policy.Step(O::Exec); break;
++        case ControlFlowOpcode::kAlloc: policy.Step(O::Alloc); break;
++        case ControlFlowOpcode::kExecEnd: policy.Step(O::End); break;
++        // All conditional ends, jumps, calls, loops, returns and unknown
++        // opcodes retain the upstream control flow with no changes.
++        default: policy.Step(O::Unsupported); break;
++      }
++    }
++    if (!policy.valid) return false;
++  }
++  return policy.Eligible();
++}
++}  // namespace
+ 
+ // x# is accessed only by mov, CBs are indexed CBx[y][z] with x binding, y register, z vector.
+ 
+@@ -694,6 +734,10 @@
+     return;
+   }
+ 
++  const bool proven_linear = FullAutoIsProvenLinearPixelShader(GetCurrentShader());
++  if (proven_linear) {
++    return;
++  }
+   a_.OpLoop();
+   if (IsSwitchControlFlowUsed()) {
+     a_.OpSwitch(dxbc::Src::R(system_temp_ps_pc_p0_a0_, dxbc::Src::kYYYY));
+@@ -796,14 +840,16 @@
+ void DXBCShaderTranslator::CompleteShaderCode() {
+   if (!is_depth_only_pixel_shader_) {
+     CloseExecConditionals();
+-    if (IsSwitchControlFlowUsed()) {
++    if (!FullAutoIsProvenLinearPixelShader(GetCurrentShader())) {
++      if (IsSwitchControlFlowUsed()) {
++        a_.OpBreak();
++        a_.OpEndSwitch();
++      } else {
++        a_.OpEndIf();
++      }
+       a_.OpBreak();
+-      a_.OpEndSwitch();
+-    } else {
+-      a_.OpEndIf();
+-    }
+-    a_.OpBreak();
+-    a_.OpEndLoop();
++      a_.OpEndLoop();
++    }
+ 
+     PopSystemTemp(6);
+   }
+@@ -1375,6 +1421,9 @@
+ void DXBCShaderTranslator::ProcessExecInstructionEnd(const ParsedExecInstruction& instr) {
+   if (instr.is_end) {
+     CloseInstructionPredication();
++    if (FullAutoIsProvenLinearPixelShader(GetCurrentShader())) {
++      return;
++    }
+     if (IsSwitchControlFlowUsed()) {
+       a_.OpMov(dxbc::Dest::R(system_temp_ps_pc_p0_a0_, 0b0010), dxbc::Src::LU(UINT32_MAX));
+       a_.OpContinue();
+--- /dev/null
++++ b/src/gpu/xenos/pipeline/shader/fa_linear_cf_policy.h
+@@ -0,0 +1,20 @@
++#pragma once
++// Private QA policy: only straight-line shader control flow, exactly one
++// unconditional end and nothing executable following it.
++namespace fa_linear_cf {
++enum class Op { Nop, Exec, Alloc, End, Unsupported };
++struct State {
++  bool valid = true;
++  bool ended = false;
++  constexpr void Step(Op op) noexcept {
++    if (!valid) return;
++    if (ended) { valid = op == Op::Nop; return; }
++    switch (op) {
++      case Op::Nop: case Op::Exec: case Op::Alloc: break;
++      case Op::End: ended = true; break;
++      default: valid = false; break;
++    }
++  }
++  constexpr bool Eligible() const noexcept { return valid && ended; }
++};
++}

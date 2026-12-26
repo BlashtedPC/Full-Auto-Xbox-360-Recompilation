@@ -1,0 +1,18 @@
+{
+  "preserved_driver_sha256": "1f27bef4fd2f523e58f1ac7c599a751d3bb87b3b28144b6d37cd95ac2403de69",
+  "new_driver_sha256": "ad21fff34ffa188a7b801f170e2c5d8127df47ca179796c161cc5db79c3fa9d9",
+  "new_module_header_sha256": "a6a994bf52afe53b3f83f87af1badbf94fed83b900166de54b1e29855b2bd986",
+  "extensions": {
+    "raw_accessory_exports.inc": "07e744fdd3b265018a788f22bca2d4ccf88d866342a39288e90dfe5f5a9661ce",
+    "raw_accessory_lane_owner.h": "3b56ce6d16c62e2c72436c8e2561bfc804352fb0a631aa40f785b692e42b2de6",
+    "raw_accessory_wire.h": "c9e3f160a2b965891dae3bad558009c35ee31b48d8665f1ebbbcea0ce1327d36",
+    "raw_accessory_sdl.h": "f0f80b07198ef85037ff26bb4f066c7a89f924167b260b2479ad07402885ab99",
+    "wii_sensor_service.h": "10797c9fd69b801a0a7e79c536e2e5bb269e3ba695faf096e4c0502eb96a7f86",
+    "wii_calibration_identity_wire.h": "774d95eb80ad84ad68655621ee0e0e07aa2a00bc691e151c913f5374daa8076d",
+    "attested_motion_lane.h": "ee2dccccf4e63f2d7a6890cac7ace2c957bb95093f21ff1d9763f0695d85566b",
+    "full_auto_sdl_origin.h": "50237ce908521bddd5ea6665f797d4f75c991dbc5cc7b768ee7235b1b0a632d7",
+    "motion_registry.h": "a67fe8e237ee79edfef0bfbe179d534f3ae6283ece68e01dc1a64dd3d8754e57",
+    "full_auto_trigger_packet.h": "c701b58561315fd0fa55e6bd9dbf29897f30695ad6d3cb56aa8206bdff87d385",
+    "full_auto_left_stick_deadzone.h": "ad01054fd4bf02c13ccc73919c80165219203c97edf3f006c73149859f1bb9cc"
+  }
+}

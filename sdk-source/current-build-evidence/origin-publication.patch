@@ -1,0 +1,106 @@
+--- a/port/guide/full_auto_home_glyph_origin.h
++++ b/port/guide/full_auto_home_glyph_origin.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include "full_auto_home_glyph_wire.h"
+ #include <atomic>
++#include <bit>
+ #include <limits>
+ #include <string_view>
+ 
+@@ -64,6 +65,38 @@
+ inline std::atomic_flag writing=ATOMIC_FLAG_INIT;
+ inline std::atomic_uint64_t failed_closed_epoch{};
+ inline std::uint64_t serial{};
++// A render-thread query must not own the guest writer's try-lock: a
++// concurrent EndUpload/Destroy would otherwise lose a lifetime transition.
++// Publish only complete immutable snapshots using atomic words.  The unique
++// generation is zero during a write, never reused within this process.
++using SnapshotWords=std::array<std::uint64_t,sizeof(Snapshot)/sizeof(std::uint64_t)>;
++static_assert(sizeof(SnapshotWords)==sizeof(Snapshot));
++inline std::array<std::atomic_uint64_t,SnapshotWords{}.size()> published_words{};
++inline std::atomic_uint64_t published_version{};
++inline void InvalidatePublicationLocked() noexcept {
++  published_version.store(0,std::memory_order_seq_cst);
++}
++inline void PublishLocked() noexcept {
++  if(!state.publication)return;
++  const Snapshot value{sizeof(Snapshot),kSnapshotAbi,
++      live_guide_epoch.load(std::memory_order_acquire),state.title,state.publication,state.roles};
++  const auto words=std::bit_cast<SnapshotWords>(value);
++  for(unsigned i=0;i<words.size();++i)published_words[i].store(words[i],std::memory_order_seq_cst);
++  published_version.store(state.publication,std::memory_order_seq_cst);
++}
++inline bool ReadPublished(Snapshot& out) noexcept {
++  for(unsigned tries=0;tries<3;++tries){
++    const auto version=published_version.load(std::memory_order_seq_cst);
++    if(!version)continue;
++    SnapshotWords words{};
++    for(unsigned i=0;i<words.size();++i)words[i]=published_words[i].load(std::memory_order_seq_cst);
++    if(published_version.load(std::memory_order_seq_cst)!=version)continue;
++    const auto value=std::bit_cast<Snapshot>(words);
++    if(value.publication!=version||value.size!=sizeof(Snapshot)||value.abi!=kSnapshotAbi)continue;
++    out=value;return true;
++  }
++  return false;
++}
+ struct Lock {
+   bool held=!writing.test_and_set(std::memory_order_acquire);
+   ~Lock(){if(held)writing.clear(std::memory_order_release);}
+@@ -130,9 +163,10 @@
+   for(auto& row:state.readers)if(row.receiver==receiver&&row.base&&row.base==be32(reader+4)){
+     const auto generation=Next();
+     if(!generation)return;
++    InvalidatePublicationLocked();
+     state.archive={archive,row,generation};
+     state.range={};state.mapped={};state.handles={};state.roles={};state.committed_stream={};
+-    state.publication=generation;row={};return;
++    state.publication=generation;PublishLocked();row={};return;
+   }
+ }catch(...){}
+ 
+@@ -212,6 +246,7 @@
+      t.map.range.generation!=state.range[i].generation||
+      state.committed_stream[i]==t.map.range.generation)return;
+   const auto generation=Next();if(!generation)return;
++  InvalidatePublicationLocked();
+   state.committed_stream[i]=t.map.range.generation;
+   for(unsigned i=0;i<2;++i)if(state.handles[i]==handle){
+     state.handles[i]=0;state.roles[i]={};
+@@ -221,7 +256,7 @@
+        (mip>>12)&0x1FFFFu,t.map.range.role,0,{}};
+   for(unsigned w=0;w<6;++w)row.stock_fetch[w]=be32(tex+16+4*w);
+   state.handles[i]=handle;
+-  state.publication=generation;
++  state.publication=generation;PublishLocked();
+ }catch(...){}
+ inline void Destroy(std::uint32_t handle) noexcept {
+   const auto epoch=Epoch();
+@@ -237,7 +272,7 @@
+   }
+   if(!Check(lock,epoch))return;
+   for(unsigned i=0;i<2;++i)if(state.handles[i]==handle){
+-    state.handles[i]=0;state.roles[i]={};state.publication=Next();
++    InvalidatePublicationLocked();state.handles[i]=0;state.roles[i]={};state.publication=Next();PublishLocked();
+   }
+ }
+ inline std::uint32_t ReadSnapshot(std::uint32_t abi,std::uint64_t expected_epoch,
+@@ -254,13 +289,12 @@
+            epoch==live_guide_epoch.load(std::memory_order_acquire)&&
+            session!=failed_closed_epoch.load(std::memory_order_acquire);
+   };
+-  Lock lock;
+-  // Reader never initializes or changes provider state.
+-  if(!lock.held||!still_live()||state.title!=session||!state.publication)return 0;
+-  const Snapshot value{sizeof(Snapshot),kSnapshotAbi,epoch,session,state.publication,state.roles};
+-  if(!still_live())return 0;
++  // Reader does not acquire the guest writer lock or initialize state.
++  Snapshot value{};
++  if(!still_live()||!ReadPublished(value)||value.title_session!=session||value.title_epoch!=epoch)return 0;
++  if(!still_live()||published_version.load(std::memory_order_seq_cst)!=value.publication)return 0;
+   *out=value;
+-  if(!still_live()){*out={};return 0;}
++  if(!still_live()||published_version.load(std::memory_order_seq_cst)!=value.publication){*out={};return 0;}
+   return sizeof(Snapshot);
+ }catch(...){return 0;}
+ }

@@ -1,0 +1,86 @@
+{
+  "source_notice_sha256": "ca2f58f80f903512119da5828868199478119818cd7ecffb303d625cb74cbb5a",
+  "entries": [
+    {
+      "art": "playstation_button_color_cross",
+      "source_sha256": "24de33a24451add412c6d921ece672ef45870233be6c5b544c515a28f92262ba",
+      "rgba_sha256": "c466e29d0c742ae0a6bde06fc7eb54fbf5bacae282ed2ed51443da5713e5c3fc"
+    },
+    {
+      "art": "playstation_button_color_circle",
+      "source_sha256": "51e2ea8c548233f972b2ce29e09343e9cd402c851bd47880f81e0b88d6f34ada",
+      "rgba_sha256": "222a409fa253ef98f2ad1a9f17f5d8e58c387186049f313af6336434f711c4e5"
+    },
+    {
+      "art": "playstation_button_color_square",
+      "source_sha256": "75b8855fff2daa5a80dc18c4b6e3d3875a3a25adc4d068cdbe5cbbcc4feb1893",
+      "rgba_sha256": "afa242c4c43b1c988a4245f8dfa57559a968e0e797de29ca3d180bdd9877039f"
+    },
+    {
+      "art": "playstation_trigger_r1",
+      "source_sha256": "646a8861ea66c1f8d75290c5cfa9917282b49049f23817ee67cdd7212336010e",
+      "rgba_sha256": "5abb1626a3e28f07c8f99f5f05375ddde44210071f1f14c8d290907a2cbf7038"
+    },
+    {
+      "art": "playstation_trigger_l1",
+      "source_sha256": "adccfe75bc456d009988d74066b46bf42ccc5e4ec6ff1b37e43fc610ea6fc8e7",
+      "rgba_sha256": "dbb51a4f2c0f8ed29d07953aea394db4ec23eec81d4b1897b787843f37c23b17"
+    },
+    {
+      "art": "switch_button_a",
+      "source_sha256": "8cb54cb79449712f2ef7d3c8344197378eb8ec2c31070d69266c5961223a077a",
+      "rgba_sha256": "3b5e5be2de4de26a516efbe51589398ad726e805c26304f0a7a0e33dd72cc8e1"
+    },
+    {
+      "art": "switch_button_b",
+      "source_sha256": "8fb40910582d1ebcdef9471aecef72ae5afad807a6232914f1df80c0bd338efd",
+      "rgba_sha256": "47f37282a8d52aff6f8bcec0dcc09920841a16b250d298df5260dc9730fef18b"
+    },
+    {
+      "art": "switch_button_x",
+      "source_sha256": "f7e01f4d530e4294fb3c79c51eaeb97229f03172678ca434465562245ff75c92",
+      "rgba_sha256": "9eed00dd850e98eec7c655d3af8fa83bfd78dd4bc8d32ea21b47ae03e204279e"
+    },
+    {
+      "art": "switch_button_y",
+      "source_sha256": "00d4b498e1aaa2c6712eaa0f350d7f1cf37a0423b1680e1e0e4f358dd777bd05",
+      "rgba_sha256": "e0105db4ec6d3220d4ba6e4d2a0b9f8bc4cd8933d210832eb8c3e5437cf78b3e"
+    },
+    {
+      "art": "switch_button_l",
+      "source_sha256": "599fc8174ed368e8114cf401d40da3f3211a52df8ef62610329d2da1502c7c0f",
+      "rgba_sha256": "ee3315a31aee4c19bf4ce860c5249fe0d8c8bfe37b183f7ff8bf07c950cb44c8"
+    },
+    {
+      "art": "switch_button_r",
+      "source_sha256": "7e4c973fe173c051188ec0a714d4e3f4dd4af4f60643fd7f2f18fcf26a888f33",
+      "rgba_sha256": "9e49754174e95c7e56ffdb31a50ba3b64a8389f64660ea70b221aca011511e0a"
+    },
+    {
+      "art": "steam_controller_button_a",
+      "source_sha256": "66deee253483415e93451ba8973557624df1b7d5dedbb7ee3960d43605fece51",
+      "rgba_sha256": "1447288a6dc986e898e93cad912b428ea1669c00b310eb7f9ed584ee27d47627"
+    },
+    {
+      "art": "steam_controller_button_b",
+      "source_sha256": "8eae1ade10703635f183d7218571f44818bf4951070f3e45c01e88a8194a9d2a",
+      "rgba_sha256": "409e5e40b88abacf221543d4eec885f5e96293be1ae1f01225a2e725f6b891a8"
+    },
+    {
+      "art": "steam_controller_button_x",
+      "source_sha256": "dc20c9556c069105a229b8b2054b0a4bc464b4a47e8b5767a10b9c3b57d779fc",
+      "rgba_sha256": "a937c873db6d257ad39ea03bdb756e7f0abfcb0cc43db1e0fd5b69aa3f8ac915"
+    },
+    {
+      "art": "steam_controller_right_bumper",
+      "source_sha256": "0007aec00ddd9d9641cf91f354fb6e847195b929db44e199b2af84aea00f42d0",
+      "rgba_sha256": "afb635aca82289d8f779296dacd01f420090e16a01340284c9be197cf8401a61"
+    },
+    {
+      "art": "steam_controller_left_bumper",
+      "source_sha256": "10b5638154fe2716d6be617d05ad639742ce160153cc8069676df9b2796709c5",
+      "rgba_sha256": "47f7a64d0989fcde2f567fc5e9a68d9abe23e9f76bbcbbf1a79e646ed2c54e0c"
+    }
+  ],
+  "storage": "RGBA8 50 by 50 per entry; no title content"
+}

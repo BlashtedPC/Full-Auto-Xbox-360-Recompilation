@@ -1,0 +1,8 @@
+LIBRARY rexgpu.dll
+EXPORTS
+  ??0GraphicsSettings@gpu@rex@@QEAA@XZ
+  ??1GraphicsSettings@gpu@rex@@UEAA@XZ
+  ??_7GraphicsSettings@gpu@rex@@6B@
+  ReXBuildIdentity
+  ReXCreateInterface
+  ReXEnumerateInterfaces

@@ -1,0 +1,11 @@
+# Third-party sources and notices
+
+- ReXGlue SDK (BSD-3-Clause): https://github.com/rexglue/rexglue-sdk/tree/0a5135fadf3befbf7782a7417cef68c730c5b443 . Retain upstream license and notices. Exact source correspondence and modifications: `sdk-source/`.
+- FFmpeg and libmspack: see `sdk-source/source-snapshots.json`, `tools/sdk/licenses`, and the v0.5.0 `Windows.Licensing.zip` for corresponding source and licensing/relink information.
+- RexLiveless: https://github.com/SolarCookies/RexLiveless/tree/885cab97685306890e28e174b33371b2453895a4 . Its README documents submodule integration. Unchanged upstream code/font/icon dependencies are referenced by exact blob identities, rather than republished here. The included two source patches and new local header describe our changes; the bootstrap restores exact dependencies and regenerates the four Guide icon include entries from the pinned upstream. The upstream repository has no detected explicit license, so no new redistribution permission for its own contents is asserted.
+- RecompAchievements, cJSON, rcheevos and other bundled components: preserve their existing files and upstream licenses under `port/thirdparty` and SDK notices.
+- Kenney Input Prompts (CC0): `port/guide/LICENSE.kenney-input-prompts.txt`, `port/guide/art/LICENSE.prompt-art.txt`, `tools/prompt-art/LICENSE.txt`. The prompt image data and generated Steam glyphs match the released CC0 prompt collection.
+- Country flags: public-domain Flagpedia icons, https://flagpedia.net/download/icons ; exact atlas attribution in `third-party-notices/UNO-Country-Flags.txt`.
+- Title-specific cosmetic reward previews: project-created artwork/source and the exact local rendered preview; `source-art/` includes the source design files and generator evidence.
+
+No license is assigned to the original game or its assets. This document does not grant a new license for portions of the project authored by BlashtedPC; all original third-party terms apply. No original game data, disc images, XEX files, keys, or player saves belong in this repository. The owner can place a separate project license at the root if desired.

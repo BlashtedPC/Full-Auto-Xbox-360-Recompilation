@@ -1,0 +1,919 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Full Auto (Xbox 360)",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your Full Auto USA/Europe ISO or Games on Demand header (keep its companion .data folder beside it)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso",
+            "svod"
+          ]
+        },
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "534507D5"
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "label": "Your Full Auto Title Update 1",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "534507D5"
+        ]
+      },
+      "dumps": [
+        {
+          "name": "Title Update 1 for Media ID 1D5F3880",
+          "size": 774144,
+          "crc32": "b040e9a2"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "full_auto_prepare.exe"
+    ],
+    "args": [
+      "--play",
+      "--out={data}/full-auto-local"
+    ]
+  },
+  "prepare": {
+    "program": [
+      "full_auto_prepare.exe"
+    ],
+    "args": [
+      "--game={input:game}",
+      "--update={input:update}",
+      "--out={data}/full-auto-local"
+    ],
+    "label": "Verifying Full Auto and Title Update 1, then compiling locally",
+    "options": [
+      {
+        "id": "vs_build_tools",
+        "required": true,
+        "label": "Install missing Microsoft Visual Studio Build Tools",
+        "note": "Setup reuses compatible tools when installed. A first-time install may take several minutes and ask for administrator approval.",
+        "os": [
+          "windows"
+        ],
+        "args": [
+          "--accept-vs-license"
+        ],
+        "license": {
+          "name": "Microsoft Visual Studio Build Tools license terms",
+          "url": "https://visualstudio.microsoft.com/license-terms/"
+        }
+      }
+    ],
+    "done": [
+      "{data}/full-auto-local/install-ready.txt",
+      "{data}/full-auto-local/bin/full_auto.exe",
+      "{data}/full-auto-local/Game/default.xex",
+      "{data}/full-auto-local/Game/default.xexp",
+      "{data}/full-auto-local/TitleUpdate/default.xexp",
+      "{data}/full-auto-local/Metadata/achievements.toml"
+    ],
+    "keeps_copy": true
+  },
+  "saves": [
+    "{data}/user",
+    "{data}/full_auto.toml"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/full-auto-local/Game"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/user"
+      }
+    ],
+    "cache": [
+      {
+        "path": "{data}/cache"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "dlc": [
+      {
+        "path": "{data}/DLC/Mods"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    },
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "open": "logs"
+    },
+    {
+      "id": "dlc",
+      "label": "Open DLC/Mods Folder",
+      "open": "dlc"
+    }
+  ],
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{data}/full_auto.toml"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "window_mode",
+      "label": "Window mode",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Windowed",
+          "set": {
+            "ui/fullscreen": "false"
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "ui/fullscreen": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "ui/fullscreen": "true"
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu/vsync": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu/vsync": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/vsync": "true"
+      }
+    },
+    {
+      "id": "vrr",
+      "label": "Allow variable refresh rate",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/allow_tearing": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu.d3d12/allow_tearing": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/allow_tearing": "true"
+      },
+      "help": "Allows tearing and variable refresh on compatible Direct3D 12 displays."
+    },
+    {
+      "id": "resolution",
+      "label": "Render resolution",
+      "group": "Graphics",
+      "help": "Scales the game’s internal rendering. Higher scales need more GPU memory.",
+      "choices": [
+        {
+          "label": "Native (720p)",
+          "set": {
+            "gpu/resolution_scale_x": "1",
+            "gpu/resolution_scale_y": "1"
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "gpu/resolution_scale_x": "2",
+            "gpu/resolution_scale_y": "2"
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "gpu/resolution_scale_x": "3",
+            "gpu/resolution_scale_y": "3"
+          }
+        },
+        {
+          "label": "8K",
+          "set": {
+            "gpu/resolution_scale_x": "6",
+            "gpu/resolution_scale_y": "6"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/resolution_scale_x": "1",
+        "gpu/resolution_scale_y": "1"
+      }
+    },
+    {
+      "id": "fxaa",
+      "label": "FXAA",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.xenos/swap_post_effect": "\"none\""
+          }
+        },
+        {
+          "label": "Standard",
+          "set": {
+            "gpu.xenos/swap_post_effect": "\"fxaa\""
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.xenos/swap_post_effect": "\"fxaa\""
+      }
+    },
+    {
+      "id": "anisotropy",
+      "label": "Anisotropic filtering",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Original game",
+          "set": {
+            "gpu/anisotropic_override": "-1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "gpu/anisotropic_override": "0"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "gpu/anisotropic_override": "2"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "gpu/anisotropic_override": "3"
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "gpu/anisotropic_override": "4"
+          }
+        },
+        {
+          "label": "16x",
+          "set": {
+            "gpu/anisotropic_override": "5"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/anisotropic_override": "0"
+      }
+    },
+    {
+      "id": "renderer",
+      "label": "Renderer",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "DirectX 12",
+          "set": {
+            "gpu/driver": "\"d3d12\""
+          }
+        },
+        {
+          "label": "Vulkan",
+          "set": {
+            "gpu/driver": "\"vulkan\""
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/driver": "\"d3d12\""
+      },
+      "help": "DirectX 12 is the default. Vulkan is an alternative. Restart Full Auto after changing the renderer."
+    },
+    {
+      "id": "frame_limit",
+      "label": "Frame rate",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "30 FPS (beta cap)",
+          "set": {
+            "gpu/frame_limit": "30.0"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/frame_limit": "30.0"
+      },
+      "help": "This beta is capped at 30 FPS. Actual frame rates depend on your hardware."
+    },
+    {
+      "id": "show_fps",
+      "label": "Show FPS Counter",
+      "group": "Graphics",
+      "help": "Show a small frame-rate counter next to the clock in menus and races.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_fps": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_fps": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_fps": "true"
+      }
+    },
+    {
+      "id": "show_cosmetics",
+      "label": "Show Cosmetics",
+      "group": "Display",
+      "help": "Show optional artwork previews in the RexLiveless Guide. Previewing does not equip or share cosmetics.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_cosmetics": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_cosmetics": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_cosmetics": "true"
+      }
+    },
+    {
+      "id": "streamer_mode",
+      "label": "Streamer Mode",
+      "group": "Display",
+      "help": "Hide RexLiveless Guide content and pop-ups while streaming. Does not hide other apps or desktop overlays.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/streamer_mode": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/streamer_mode": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/streamer_mode": "false"
+      }
+    },
+    {
+      "id": "obs_overlay",
+      "label": "OBS Browser Source",
+      "group": "Display",
+      "help": "Optional public activity label from a localhost Browser Source. Requires Streamer Mode; no accounts or match details are shared.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/obs_overlay": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/obs_overlay": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/obs_overlay": "false"
+      }
+    },
+    {
+      "id": "keyboard",
+      "label": "Keyboard and mouse gamepad",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid/mnk_mode": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid/mnk_mode": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid/mnk_mode": "true"
+      }
+    },
+    {
+      "id": "mouse_look",
+      "label": "Mouse as right stick",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid/mnk_mouse": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid/mnk_mouse": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid/mnk_mouse": "false"
+      }
+    },
+    {
+      "id": "enhanced_controller_feedback",
+      "label": "Enhanced controller feedback (restart required)",
+      "group": "Controls",
+      "help": "Adds trigger feedback on compatible SDL controllers. The game's normal vibration still works when this is off.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid.sdl/full_auto_enhanced_feedback": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid.sdl/full_auto_enhanced_feedback": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid.sdl/full_auto_enhanced_feedback": "true"
+      }
+    },
+    {
+      "id": "left_stick_deadzone",
+      "label": "Controller left-stick deadzone (%) (restart required)",
+      "group": "Controls",
+      "help": "Ignore small movements of the left stick on SDL gamepads. Does not change the right stick or racing wheel steering. Restart Full Auto to apply.",
+      "slider": {
+        "key": "hid.sdl/full_auto_left_stick_deadzone",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "format": "%d"
+      },
+      "defaults": {
+        "hid.sdl/full_auto_left_stick_deadzone": "0"
+      }
+    },
+    {
+      "id": "guide_key",
+      "label": "RexLiveless Guide",
+      "group": "Keyboard & Mouse",
+      "help": "Default: the Backtick / Tilde key below Esc (no Shift required).",
+      "bindings": {
+        "separator": ",",
+        "max": 1,
+        "actions": [
+          {
+            "label": "Open RexLiveless Guide",
+            "key": "full_auto/guide_key"
+          }
+        ],
+        "names": {
+          "Backquote": "Backtick"
+        }
+      },
+      "defaults": {
+        "full_auto/guide_key": "\"Backtick\""
+      }
+    },
+    {
+      "id": "keyboard_bindings",
+      "label": "Keyboard bindings",
+      "group": "Controls",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          {
+            "label": "Accelerate / Right trigger",
+            "key": "hid/keybind_right_trigger"
+          },
+          {
+            "label": "Brake / Left trigger",
+            "key": "hid/keybind_left_trigger"
+          },
+          {
+            "label": "Steer left",
+            "key": "hid/keybind_lstick_left"
+          },
+          {
+            "label": "Steer right",
+            "key": "hid/keybind_lstick_right"
+          },
+          {
+            "label": "Left stick up",
+            "key": "hid/keybind_lstick_up"
+          },
+          {
+            "label": "Left stick down",
+            "key": "hid/keybind_lstick_down"
+          },
+          {
+            "label": "A button",
+            "key": "hid/keybind_a"
+          },
+          {
+            "label": "B button",
+            "key": "hid/keybind_b"
+          },
+          {
+            "label": "X button",
+            "key": "hid/keybind_x"
+          },
+          {
+            "label": "Y button",
+            "key": "hid/keybind_y"
+          },
+          {
+            "label": "Left bumper",
+            "key": "hid/keybind_left_shoulder"
+          },
+          {
+            "label": "Right bumper",
+            "key": "hid/keybind_right_shoulder"
+          },
+          {
+            "label": "Start",
+            "key": "hid/keybind_start"
+          },
+          {
+            "label": "Back",
+            "key": "hid/keybind_back"
+          }
+        ]
+      },
+      "defaults": {
+        "hid/keybind_right_trigger": "\"W\"",
+        "hid/keybind_left_trigger": "\"S\"",
+        "hid/keybind_lstick_left": "\"A,Left\"",
+        "hid/keybind_lstick_right": "\"D,Right\"",
+        "hid/keybind_lstick_up": "\"Up\"",
+        "hid/keybind_lstick_down": "\"Down\"",
+        "hid/keybind_a": "\"Return,LMB\"",
+        "hid/keybind_b": "\"Escape,RMB\"",
+        "hid/keybind_x": "\"Space\"",
+        "hid/keybind_y": "\"V\"",
+        "hid/keybind_left_shoulder": "\"Q\"",
+        "hid/keybind_right_shoulder": "\"E\"",
+        "hid/keybind_start": "\"P\"",
+        "hid/keybind_back": "\"Tab\""
+      }
+    },
+    {
+      "id": "mono_audio",
+      "label": "Mono audio",
+      "group": "Audio",
+      "help": "Mix game audio to identical left and right front channels.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "apu/mono": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "apu/mono": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "apu/mono": "false"
+      }
+    },
+    {
+      "id": "hdr",
+      "label": "HDR output",
+      "group": "Graphics",
+      "help": "Uses Direct3D 12 scRGB when Windows HDR is active on the display.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/hdr": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu.d3d12/hdr": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/hdr": "false"
+      }
+    },
+    {
+      "id": "hdr_brightness",
+      "label": "HDR paper white (nits)",
+      "group": "Graphics",
+      "slider": {
+        "key": "gpu.d3d12/hdr_brightness",
+        "min": 80,
+        "max": 500,
+        "step": 10,
+        "format": "%d"
+      },
+      "defaults": {
+        "gpu.d3d12/hdr_brightness": "200"
+      },
+      "help": "White brightness in HDR. This calibration can be adjusted without restarting an HDR session."
+    },
+    {
+      "id": "hdr_black_level",
+      "group": "Graphics",
+      "label": "HDR black level (0.001 nit steps)",
+      "help": "Raise the HDR black floor only if near-black detail is crushed. 0 keeps absolute black; 1000 equals 1 nit.",
+      "slider": {
+        "key": "gpu.d3d12/hdr_black_millinits",
+        "min": 0,
+        "max": 1000,
+        "step": 5,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "gpu.d3d12/hdr_black_millinits": "0"
+      }
+    },
+    {
+      "id": "color_vision",
+      "label": "Color vision",
+      "group": "Accessibility",
+      "help": "Adjusts game colors in the Direct3D 12 renderer.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/color_vision": "0"
+          }
+        },
+        {
+          "label": "Deuteranopia",
+          "set": {
+            "gpu.d3d12/color_vision": "1"
+          }
+        },
+        {
+          "label": "Protanopia",
+          "set": {
+            "gpu.d3d12/color_vision": "2"
+          }
+        },
+        {
+          "label": "Tritanopia",
+          "set": {
+            "gpu.d3d12/color_vision": "3"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/color_vision": "0"
+      }
+    },
+    {
+      "id": "high_contrast",
+      "label": "High contrast",
+      "group": "Accessibility",
+      "help": "Boosts game-image contrast in the Direct3D 12 renderer.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/high_contrast": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu.d3d12/high_contrast": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/high_contrast": "false"
+      }
+    },
+    {
+      "id": "native_prompt_family",
+      "label": "Native menu prompts (restart required)",
+      "group": "Controls",
+      "help": "Changes the native button artwork loaded on the next launch. It does not remap controller buttons. The RexLiveless Guide uses the active input device separately.",
+      "choices": [
+        {
+          "label": "Automatic (last input device)",
+          "set": {
+            "full_auto/native_prompt_family": "\"auto\""
+          }
+        },
+        {
+          "label": "Xbox",
+          "set": {
+            "full_auto/native_prompt_family": "\"xbox\""
+          }
+        },
+        {
+          "label": "PlayStation",
+          "set": {
+            "full_auto/native_prompt_family": "\"playstation\""
+          }
+        },
+        {
+          "label": "Nintendo Switch",
+          "set": {
+            "full_auto/native_prompt_family": "\"switch\""
+          }
+        },
+        {
+          "label": "Keyboard and mouse",
+          "set": {
+            "full_auto/native_prompt_family": "\"keyboard\""
+          }
+        },
+        {
+          "label": "GameCube / WaveBird",
+          "set": {
+            "full_auto/native_prompt_family": "\"gamecube\""
+          }
+        },
+        {
+          "label": "Wii Remote",
+          "set": {
+            "full_auto/native_prompt_family": "\"wii\""
+          }
+        },
+        {
+          "label": "Wii Remote + Nunchuk",
+          "set": {
+            "full_auto/native_prompt_family": "\"wiinunchuk\""
+          }
+        },
+        {
+          "label": "Steam Controller",
+          "set": {
+            "full_auto/native_prompt_family": "\"steamcontroller\""
+          }
+        },
+        {
+          "label": "Original Steam Controller",
+          "set": {
+            "full_auto/native_prompt_family": "\"steamlegacy\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/native_prompt_family": "\"auto\""
+      }
+    },
+    {
+      "id": "steam_trackpad",
+      "label": "Steam Controller trackpad",
+      "group": "Controls",
+      "help": "Use either native trackpad on supported second-generation hardware. If Steam Input supplies the mouse, select Steam Input and map a pad to As Mouse and its press to Left Mouse Click. Off disables only the built-in pointer.",
+      "choices": [
+        {
+          "label": "Right trackpad (automatic)",
+          "set": {
+            "full_auto/steam_trackpad": "\"right\""
+          }
+        },
+        {
+          "label": "Left trackpad",
+          "set": {
+            "full_auto/steam_trackpad": "\"left\""
+          }
+        },
+        {
+          "label": "Steam Input mouse and button prompts",
+          "set": {
+            "full_auto/steam_trackpad": "\"steam-input\""
+          }
+        },
+        {
+          "label": "Off (native pointer)",
+          "set": {
+            "full_auto/steam_trackpad": "\"off\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/steam_trackpad": "\"right\""
+      }
+    },
+    {
+      "id": "discord_presence",
+      "label": "Discord Rich Presence",
+      "group": "Display",
+      "help": "Show Playing Full Auto (2006) in Discord when available. Streamer Mode turns this off while active.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/discord_presence": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/discord_presence": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/discord_presence": "true"
+      }
+    }
+  ]
+}

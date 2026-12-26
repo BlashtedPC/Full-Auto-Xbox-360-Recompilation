@@ -1,0 +1,110 @@
+--- a/port/guide/full_auto_home_pretyped.h
++++ b/port/guide/full_auto_home_pretyped.h
+@@ -33,10 +33,10 @@
+ 
+ inline std::mutex mutex;
+ inline std::atomic_uint64_t native_revision{1},input_revision{1},gate_generation{},ctor_generation{},ctor_expire{};
+-inline U ctor_us{}, handoff_us{}; // protected by mutex; first typed Home tick
+-inline constexpr U kHandoffDrainUs=150000;
++inline U ctor_us{}, typed_pending_us{}, handoff_us{}; // protected by mutex; exact native-to-UI handoff
++inline constexpr U kHandoffDrainUs=150000,kAwaitTypedUiUs=150000;
+ // Only previously authored and already exactly identified packet stamps may
+-// drain after the first typed tick. Never authorize a newly authored draw.
++// drain after the first exact typed UI publication. Never authorize a new draw after it.
+ inline bool PretypedLifetimeAllows(U authored,U now) noexcept {
+  const auto expires=ctor_expire.load(std::memory_order_acquire);
+  return expires && now<=expires &&
+@@ -199,7 +199,7 @@
+  if(!lock.owns_lock())return;
+  const auto id=Next();if(!id)return;
+  native={receiver,root,0,outer?pending.object:0,gen,id,0,native_revision.load(std::memory_order_acquire)};
+- handoff_us=0;ctor_us=Now();if(BindEnabled()&&outer){ctor_expire.store(ctor_us+2500000,std::memory_order_release);ctor_generation.store(id,std::memory_order_release);}
++ typed_pending_us=handoff_us=0;ctor_us=Now();if(BindEnabled()&&outer){ctor_expire.store(ctor_us+2500000,std::memory_order_release);ctor_generation.store(id,std::memory_order_release);}
+ }catch(...){}
+ inline void Resolve(std::uint32_t handle,std::uint32_t object,
+                     std::uint32_t receiver,U gen) noexcept try {
+@@ -225,10 +225,13 @@
+  }
+  const auto now=Now();
+  if(!native.gate_us && ctor_generation.load(std::memory_order_acquire)==native.root_serial){
+-   handoff_us=now; // no new pretyped stamps after gate_us is set below
++   // Native Home is now exact, but the UI's typed selection can arrive
++   // a draw later. Bound this to the original constructor, at most
++   // 150ms awaiting actual published UI scope plus the existing drain.
++   typed_pending_us=now;
+    const auto until=ctor_expire.load(std::memory_order_acquire);
+-   const auto drain=now+kHandoffDrainUs;
+-   if(until>drain)ctor_expire.store(drain,std::memory_order_release);
++   const auto stop=now+kAwaitTypedUiUs+kHandoffDrainUs;
++   if(until>stop)ctor_expire.store(stop,std::memory_order_release);
+  }
+  native.gate_us=now;
+  if(!ClaimedLifetimeAllows(now)){
+@@ -237,6 +240,29 @@
+  }
+  gate_generation.store(native.root_serial,std::memory_order_release);
+ }catch(...){}
++inline void TypedUiPublished(U title,U hwnd,U bind,U native_gen) noexcept try {
++ if(!BindEnabled()||!title||!hwnd||!bind||!native_gen)return;
++ std::unique_lock lock(mutex,std::try_to_lock);if(!lock.owns_lock())return;
++ const auto now=Now();
++ if(handoff_us||!typed_pending_us||!ClaimedLifetimeAllows(now)||
++    native.gen!=native_gen||native.revision!=native_revision.load(std::memory_order_acquire)||
++    native.root_serial!=ctor_generation.load(std::memory_order_acquire)||
++    native.root_serial!=gate_generation.load(std::memory_order_acquire)||!Recent(now,native.gate_us,100000)||
++    input.title!=title||input.window!=hwnd||input.bind!=bind||
++    input.revision!=input_revision.load(std::memory_order_acquire)||!Recent(now,input.updated,120000))return;
++ handoff_us=now; // no new exact stamps after actual typed UI publication
++ const auto until=ctor_expire.load(std::memory_order_acquire);
++ const auto drain=now+kHandoffDrainUs;
++ if(until>drain)ctor_expire.store(drain,std::memory_order_release);
++}catch(...){}
++// Only while holding mutex, after exact owner/ancestry/intent predicates.
++// Mask 127 adds only an already observed matching native tick.
++inline bool AllowPretypedLeaf(unsigned mask,U now) noexcept {
++ if(handoff_us||!ClaimedLifetimeAllows(now))return false;
++ if(mask==123)return !native.gate_us&&!typed_pending_us;
++ return mask==127&&typed_pending_us&&Recent(now,typed_pending_us,kAwaitTypedUiUs)&&
++   gate_generation.load(std::memory_order_acquire)==native.root_serial;
++}
+ inline void Intent(bool selected,bool genuine_edge,U title,U hwnd,U bind) noexcept try {
+  if(!Enabled())return;
+  if(!selected||!title||!hwnd||!bind){
+@@ -281,8 +307,8 @@
+  const unsigned mask=unsigned(owner)|(unsigned(root_exact)<<1)|(unsigned(tick)<<2)|
+       (unsigned(intent)<<3)|(unsigned(visible)<<4)|(unsigned(stock_shape)<<5)|
+       (unsigned(same_title&&epoch)<<6);
+- const bool pretyped=BindEnabled()&&mask==123&&exact_image&&outer_depth&&native.object&&native.outer&&
+-      !native.gate_us&&ctor_generation.load(std::memory_order_acquire)==native.root_serial&&Recent(now,ctor_us,2500000)&&
++ const bool pretyped=BindEnabled()&&AllowPretypedLeaf(mask,now)&&exact_image&&outer_depth&&native.object&&native.outer&&
++      ctor_generation.load(std::memory_order_acquire)==native.root_serial&&Recent(now,ctor_us,2500000)&&
+       active_b798&&current_draw_scope==&active_b798->draw&&current_draw_scope->leaf==leaf&&projection_scope&&projection_scope->resolved==leaf&&projection_scope->caller==0x8239B7F4u;
+  if(!pretyped)return;
+  const auto token=Next();if(!token)return;
+--- a/port/guide/native_car_prompt_ui_publisher.h
++++ b/port/guide/native_car_prompt_ui_publisher.h
+@@ -48,6 +48,13 @@
+       active_=Published{*e,p.selected_pad,p.family,frame.faces,frame.keyboard,
+         frame.typed_car_draw,frame.artwork_catalog,sequence_};
+     }
++  }
++  // Observe actual current UI selection without manufacturing a renderer
++  // presenter token. Only closes the bounded exact Home handoff.
++  bool KeyboardPublishedFor(const NativePromptScope& scope,std::uint64_t now) const {
++    std::lock_guard lock(mu_);
++    return !masked_&&active_&&active_->edge.scope==scope&&
++      active_->edge.family==PromptDeviceFamily::keyboard&&now>=last_&&now-last_<=lease_ms;
+   }
+   // A single missing typed draw can suppress rendering without making a
+   // physically connected controller look unplugged. No query may succeed
+--- a/port/guide/r130_host/guide/guide.cpp
++++ b/port/guide/r130_host/guide/guide.cpp
+@@ -213,6 +213,8 @@
+   for(unsigned i=0;i<labels.size();++i)labels[i]=CarBadgeFace(style.face_labels[i]);
+   car_badge_publisher.Publish({{*scope,pad,buttons,family,key,mouse,true,false},
+       labels,car_badge_bindings,scope->scene,kCarBadgeCatalog,keyboard_selected},now);
++  if(home&&keyboard_selected&&car_badge_publisher.KeyboardPublishedFor(*home,now))
++    home_pretyped::TypedUiPublished(title_epoch,actual_hwnd,bind_epoch,home->focus);
+ }
+ #endif
+ 
