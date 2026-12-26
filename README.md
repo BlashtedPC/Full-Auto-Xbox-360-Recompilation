@@ -161,4 +161,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 
 <p align="center">Building from source</p>
 
-<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. See [BUILDING.md](BUILDING.md) for the source preparation and Windows build steps. The source layout corresponds to the v0.5.0 Windows beta; use your own compatible Full Auto game and title update. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and artwork notices.</p>
+<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. See <code>BUILDING.md</code>code> for the source preparation and Windows build steps. The source layout corresponds to the v0.5.0 Windows beta; use your own compatible Full Auto game and title update. See <code>THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>
