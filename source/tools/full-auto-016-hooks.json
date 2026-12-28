@@ -1,0 +1,1578 @@
+{
+  "schema": 1,
+  "sdk_version": "0.16.0",
+  "units": {
+    "full_auto_recomp.100.cpp": {
+      "stock_sha256": "4b9804c9462395306d9c572d127754d2c444690a9465f059c64bc0b916eb0b9c",
+      "patched_sha256": "b7e5eb3387ff4c7ece74ae39981b53dcc72851d5fb3df7732873125c6e039a3e",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 17098,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tstd::uint32_t home_reader{};"
+          ]
+        },
+        {
+          "offset": 17201,
+          "remove_count": 0,
+          "insert_lines": [
+            "\thome_reader=ctx.ctr.u32;"
+          ]
+        },
+        {
+          "offset": 17223,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Header(ctx.r1.u32,home_reader,ctx.r29.u32,ctx.r28.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.13.cpp": {
+      "stock_sha256": "ab996cd863092f51a3e518dfc6d0742b8673887b47439465448feb240e8633fd",
+      "patched_sha256": "c93769e2043f5c0411a74c1ce3ea79c59e29549744b57255e8c38df3f5e3d8a5",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoCarFooterLookup(PPCContext&,unsigned);"
+          ]
+        },
+        {
+          "offset": 16916,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::ExistingMemory(ctx.r11.u32,ctx.r1.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.15.cpp": {
+      "stock_sha256": "255fd8bd44691507e4db755803c8331240539f5e0fde5ecacb145cb186a696bf",
+      "patched_sha256": "92a1783ee5b2029eefedaf2d7966f591304fe47d05dfd93a117fa3f1e643eb24",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "void FullAutoBindSetupSliderCore(unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 14826,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto slider_widget=ctx.r3.u32;"
+          ]
+        },
+        {
+          "offset": 14857,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoBindSetupSliderCore(slider_widget,ctx.r3.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.23.cpp": {
+      "stock_sha256": "f72a8de3104fb5870e07837ec5f715efc03da433f5be6b446d6d42f827725114",
+      "patched_sha256": "78342d5f31e15909909cd7e2f1481a83cbb85f147995edaddd7618493783b165",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 2311,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Destroy(ctx.r3.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.25.cpp": {
+      "stock_sha256": "3be2e515842c613cd3a19cab6bf79762d5765fcf497b2f9e2e60b6f958ca6a31",
+      "patched_sha256": "c7ce14cd6babe429bbd8c7a0000cd657036c2c93627b545f8bfd1f43c468adf9",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoPauseAudioTypedReceipt(unsigned,unsigned,unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 15710,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto saved_handle=ctx.r3.u32; const auto saved_lr=ctx.lr;"
+          ]
+        },
+        {
+          "offset": 15759,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(saved_lr<=0xffffffffu) FullAutoPauseAudioTypedReceipt(static_cast<unsigned>(saved_lr),saved_handle,ctx.r3.u32,1);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.26.cpp": {
+      "stock_sha256": "a8d241c066cd0ce94e3e8b41eaa71018d90591c439447c0893cc467031613896",
+      "patched_sha256": "cf0fa4f3f7f58a8092cd12b970a39db1240c8c5749f699def99276fbe2444f3c",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "void FullAutoBindStockPauseRow(unsigned, unsigned, unsigned, unsigned, unsigned);"
+          ]
+        },
+        {
+          "offset": 1193,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto scene = ctx.r31.u32, root = ctx.r3.u32, slot = ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1195,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoBindStockPauseRow(0x8211DF58, scene, root, slot, ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1247,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto scene = ctx.r31.u32, root = ctx.r3.u32, slot = ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1249,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoBindStockPauseRow(0x8211DFB4, scene, root, slot, ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1322,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto scene = ctx.r31.u32, root = ctx.r3.u32, slot = ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1324,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoBindStockPauseRow(0x8211E034, scene, root, slot, ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1345,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto scene = ctx.r31.u32, root = ctx.r3.u32, slot = ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1347,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoBindStockPauseRow(0x8211E05C, scene, root, slot, ctx.r3.u32);",
+            "\t}"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.30.cpp": {
+      "stock_sha256": "770bab675d1df872695120e489505398caf05e5c8dde4cc54364d6fea785b6e9",
+      "patched_sha256": "765c3b5e03cbffa7f984426a11bd313c4f30f61adf92b25dc526b618876fd258",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoHomePretypedCtor(PPCRegister&,PPCRegister&);",
+            "extern void FullAutoHomePretypedOuterBegin(PPCRegister&,PPCRegister&);"
+          ]
+        },
+        {
+          "offset": 407,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoHomePretypedOuterBegin(ctx.r30,ctx.r3);"
+          ]
+        },
+        {
+          "offset": 598,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoHomePretypedCtor(ctx.r30,ctx.r3);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.31.cpp": {
+      "stock_sha256": "761265bc6865f39009cbb5877555b683b9b2b11caeba2b81d4e9fa1be757bd3a",
+      "patched_sha256": "724f93bbd05062b21108aead418b45fc5f23eb6ff9348c9c867d03f4f3e400aa",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"manual_wheel_title.h\""
+          ]
+        },
+        {
+          "offset": 7043,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoWheelHudObserve(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.38.cpp": {
+      "stock_sha256": "d782cef7aed75e1ef44e02d55f1dec5368711154b2ba001cf64bceec695193fc",
+      "patched_sha256": "5b2bf83928c88fe35aa6642d1f347e1b8cf52ceda93b85c7252e3ea4803334f3",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoArcadeBackLookupPre(PPCContext& ctx);",
+            "extern void FullAutoArcadeBackLookupPost(PPCContext& ctx);",
+            "extern void FullAutoArcadeCircuitLookupPre(PPCContext& ctx);",
+            "extern void FullAutoArcadeCircuitLookupPost(PPCContext& ctx);",
+            "extern void FullAutoArcadePointLookupPre(PPCContext& ctx);",
+            "extern void FullAutoArcadePointLookupPost(PPCContext& ctx);",
+            "extern void FullAutoArcadeDownAndBackLookupPre(PPCContext& ctx);",
+            "extern void FullAutoArcadeDownAndBackLookupPost(PPCContext& ctx);",
+            "extern void FullAutoArcadeLapKnockoutLookupPre(PPCContext& ctx);",
+            "extern void FullAutoArcadeLapKnockoutLookupPost(PPCContext& ctx);",
+            "extern void FullAutoArcadeRampageLookupPre(PPCContext& ctx);",
+            "extern void FullAutoArcadeRampageLookupPost(PPCContext& ctx);"
+          ]
+        },
+        {
+          "offset": 632,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeBackLookupPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 634,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeBackLookupPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 717,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeCircuitLookupPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 719,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeCircuitLookupPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 780,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadePointLookupPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 782,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadePointLookupPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 843,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeDownAndBackLookupPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 845,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeDownAndBackLookupPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 910,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeLapKnockoutLookupPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 912,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeLapKnockoutLookupPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 1010,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeRampageLookupPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 1012,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeRampageLookupPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.4.cpp": {
+      "stock_sha256": "c248a343daceda959e7bfb182346b28535acdda2f31f94156104bdf76dddbd03",
+      "patched_sha256": "f3dc5c29a14fde3f48dd45c00ac5b33a76a9a0f8ed03f9a2a36838e7ad2fcb76",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "void FullAutoObsPhaseTwoPaint(const PPCContext&) noexcept;"
+          ]
+        },
+        {
+          "offset": 5905,
+          "remove_count": 1,
+          "insert_lines": [
+            "\tif (ctx.cr0.eq) {",
+            "\t\tFullAutoObsPhaseTwoPaint(ctx);",
+            "\t\tgoto loc_821F8734;",
+            "\t}"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.40.cpp": {
+      "stock_sha256": "6461ca34900eebffeee0792b7df5da99b92434fdc32890985e1c591f67ef0a6f",
+      "patched_sha256": "c277119ca82040a04ddec9dc1a66c34f3522a6a52871296eb97ee881f95d3f3d",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoTrackSetupPoll(PPCContext&,uint32_t,uint32_t);",
+            "extern bool FullAutoCompletePausePoll(unsigned,unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 14777,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto trackFlags=ctx.r4.u32, trackOut=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 14779,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupPoll(ctx,trackFlags,trackOut);",
+            "\t// Give the Pause owner the result even when it contains a real key.",
+            "\t// Its host cancel path clears a queued mouse action instead of allowing",
+            "\t// that action to leak into the following empty poll.",
+            "\tif (FullAutoCompletePausePoll(trackFlags,trackOut,ctx.r3.u32)) ctx.r3.u64=0;"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.50.cpp": {
+      "stock_sha256": "cdea9ffbcc37a72bc99e40f3b1f7fe338fa6f6d6af0623cce8c4a445de618d06",
+      "patched_sha256": "b973c6365247f77c54cefc8238d7c663b53b57746d573d1ac39a74014f46dba6",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_soundtrack.h\""
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoPauseSettingsSlotBound(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 1138,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1140,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EB9C,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1149,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1151,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EBB0,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1162,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1164,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EBC8,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1175,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1177,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EBE0,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1188,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1190,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EBF8,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1201,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1203,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EC10,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1214,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1216,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EC28,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1227,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1229,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EC40,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1240,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1242,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EC58,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1253,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1255,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EC70,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 1266,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto saved_root=ctx.r3.u32,saved_path=ctx.r4.u32,saved_slot=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1268,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoPauseSettingsSlotBound(0x8211EC88,ctx.r31.u32,saved_root,saved_path,saved_slot,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 3577,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::soundtrack::EngineClosing();"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.52.cpp": {
+      "stock_sha256": "437aad49fee714d5df2b633e148398588857d6253803b33f51c2fd9cbb250d37",
+      "patched_sha256": "ec55be0a51cc5cc48043081d0f5dd7930b1bf7be799e7f266735eacb1724a45c",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_pretyped.h\""
+          ]
+        },
+        {
+          "offset": 16280,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_pretyped::ProjectionScope fa_projection_scope(ctx.r4.u32,ctx.lr);"
+          ]
+        },
+        {
+          "offset": 16319,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_pretyped::ResolveProjectionLeaf(&ctx,ctx.r3.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.56.cpp": {
+      "stock_sha256": "915b55fa7335bdbd5b2d843ba46af9f183e7e385af6cc452ca1808853c04d14f",
+      "patched_sha256": "9765efa9fdcd42a4420f47a3188387eb8e34344693d5bfbe3114c776f0ad99bb",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"manual_wheel_title.h\""
+          ]
+        },
+        {
+          "offset": 10833,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoWheelBeginNativeDrive(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 10835,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(FullAutoWheelUseNativeManual(ctx,false))ctx.r4.u64=1;"
+          ]
+        },
+        {
+          "offset": 10853,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(FullAutoWheelUseNativeEdge(ctx,true))ctx.r3.u64=1;"
+          ]
+        },
+        {
+          "offset": 10898,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(FullAutoWheelUseNativeEdge(ctx,false))ctx.r3.u64=1;"
+          ]
+        },
+        {
+          "offset": 15096,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(FullAutoWheelUseNativeManual(ctx,true))ctx.r11.u64=1;"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.57.cpp": {
+      "stock_sha256": "276efb335504f59974885642d993b00635ac527dbad435fa596e8ec52c3f97a2",
+      "patched_sha256": "9bcf6884cfccd395275feedb9c35c8698d67e958d9d80db4c2ef284d7af60f12",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"stock_record_native.h\""
+          ]
+        },
+        {
+          "offset": 2530,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoStockDisplayFinishPre(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 2532,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoStockDisplayFinishPost(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.6.cpp": {
+      "stock_sha256": "ef7cb93e32110f71be26717cf100df8f1eec2c46150da6d577520fe952bbf227",
+      "patched_sha256": "6f4716e2981c9d99b00f967e055351fa46e986211d7bb47df4635b62e3902a6d",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_soundtrack.h\""
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_pretyped.h\""
+          ]
+        },
+        {
+          "offset": 3799,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::soundtrack::EnginePublishing();"
+          ]
+        },
+        {
+          "offset": 3829,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::soundtrack::SettingsBegin(ctx.r3.u32,ctx.r4.u32);"
+          ]
+        },
+        {
+          "offset": 3831,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::soundtrack::SettingsEnd(ctx.r3.s32);"
+          ]
+        },
+        {
+          "offset": 13475,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst u32 fa_entry_lr=ctx.lr;"
+          ]
+        },
+        {
+          "offset": 13740,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_pretyped::ExactDirectPacket(&ctx,fa_entry_lr,ea-8,ctx.r29.u32,ctx.r10.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.62.cpp": {
+      "stock_sha256": "df33b54e3b6a2b0c2f0fe96563fc08815ba66c1a77bf0710ab98ba06c4f92a1f",
+      "patched_sha256": "cf169d6c4cb6f2cbc7e4ef1285a1fa397ec012ea85e6acaccaa853551b37ccb0",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoPauseAudioTypedReceipt(unsigned,unsigned,unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoTrackSetupLookup(PPCContext&,bool);"
+          ]
+        },
+        {
+          "offset": 666,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupLookup(ctx,false);"
+          ]
+        },
+        {
+          "offset": 15988,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto saved_handle=ctx.r3.u32; const auto saved_lr=ctx.lr;"
+          ]
+        },
+        {
+          "offset": 16032,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(saved_lr<=0xffffffffu) FullAutoPauseAudioTypedReceipt(static_cast<unsigned>(saved_lr),saved_handle,ctx.r3.u32,0);"
+          ]
+        },
+        {
+          "offset": 23029,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tauto home_upload=full_auto::home_glyph::BeginUpload(static_cast<unsigned>(ctx.lr),ctx.r4.u32,ctx.r5.u32);"
+          ]
+        },
+        {
+          "offset": 23783,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Copied(home_upload,0,ctx.r3.s32);"
+          ]
+        },
+        {
+          "offset": 23881,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Copied(home_upload,1,ctx.r3.s32);"
+          ]
+        },
+        {
+          "offset": 23985,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Copied(home_upload,2,ctx.r3.s32);"
+          ]
+        },
+        {
+          "offset": 24079,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::EndUpload(home_upload,ctx.r11.u32,ctx.r1.u32);"
+          ]
+        },
+        {
+          "offset": 24161,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Copied(home_upload,3,ctx.r3.s32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.66.cpp": {
+      "stock_sha256": "bfbc3f48b275b37e8c16b4b1dd677c98794a5e75dd8fedc69f75464022c76a5c",
+      "patched_sha256": "610251b182579f42d54404c4c806cb3c118b64aeb6213d03b34abd322ff247df",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 17227,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto home_caller=static_cast<unsigned>(ctx.lr);",
+            "\tfull_auto::home_glyph::MapToken home_map{};"
+          ]
+        },
+        {
+          "offset": 17276,
+          "remove_count": 0,
+          "insert_lines": [
+            "\thome_map=full_auto::home_glyph::BeginMap(ctx.r30.u32,ctx.r31.u32,ctx.ctr.u32,home_caller);"
+          ]
+        },
+        {
+          "offset": 17291,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::EndMap(home_map,ctx.r29.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.67.cpp": {
+      "stock_sha256": "20fcdfa143e276c85ff83010fa3b62bf4ca80bf8295a835c9bf4e37699aa6b9d",
+      "patched_sha256": "64c1037b7e5a0d98c029ac901d93315bd6c9e2c5d143550b29961c4994c31e70",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"stock_record_native.h\"",
+            "#include \"full_auto_soundtrack.h\""
+          ]
+        },
+        {
+          "offset": 12489,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto music_caller=ctx.lr;",
+            "\tconst auto music_epoch=full_auto::soundtrack::StockEnter(music_caller,ctx.r3.u32,ctx.r4.u32);"
+          ]
+        },
+        {
+          "offset": 12516,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst bool music_locked=full_auto::soundtrack::StockLocked(music_epoch,ctx.r30.u32,ctx.r27.u32);"
+          ]
+        },
+        {
+          "offset": 12579,
+          "remove_count": 1,
+          "insert_lines": [
+            "\t{",
+            "\tconst auto music_relative=full_auto::soundtrack::Relative(music_epoch,music_caller,music_locked,ctx.r29.u32,ctx.r5.u32,ctx.f31.f64);",
+            "\tctx.f13.f64 = f64(f32(ctx.f0.f64 * music_relative));"
+          ]
+        },
+        {
+          "offset": 12583,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::soundtrack::Readback(music_epoch,music_caller,music_locked,ctx.r29.u32,ctx.r5.u32,temp.u32,music_relative,ctx.f0.f64);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 12624,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::soundtrack::StockReturn(music_epoch,music_caller,ctx.r29.u32,music_locked,ctx.r26.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.71.cpp": {
+      "stock_sha256": "69fa3f7df1037f5a0c8c5644cec5ec995dffc5a80d548eb952e1e7eeb511212a",
+      "patched_sha256": "f829c8dc392d80552f2acd7167ca5fa633a7f0cf50397202492a1595d7d48b6d",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"stock_record_native.h\"",
+            "#include \"full_auto_soundtrack.h\""
+          ]
+        },
+        {
+          "offset": 1961,
+          "remove_count": 0,
+          "insert_lines": [
+            "  FullAutoBeginLocalStockParser(0x8212BD00,ctx.r3.u32,ctx.r4.u32);"
+          ]
+        },
+        {
+          "offset": 1991,
+          "remove_count": 0,
+          "insert_lines": [
+            "  FullAutoEndLocalStockParser(ctx.r6.u32);"
+          ]
+        },
+        {
+          "offset": 2251,
+          "remove_count": 0,
+          "insert_lines": [
+            "  {",
+            "  const auto scoped=FullAutoBeginLocalStockRead(0x8212BF00,ctx.r3.u32,ctx.r4.u32,ctx.r5.u32,ctx.r7.u32);"
+          ]
+        },
+        {
+          "offset": 2253,
+          "remove_count": 0,
+          "insert_lines": [
+            "  if(scoped)FullAutoEndLocalStockRead();",
+            "  }"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.72.cpp": {
+      "stock_sha256": "b18403f813acc128aa54148dd38deeb3c2c748e321633133606296efd59ed990",
+      "patched_sha256": "19d4ee5a106d6395dd73e29c91e486b4f507359a40869de21f156e8bc74f0e4f",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoAudioRailOriginalBind(unsigned,unsigned,unsigned,unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 537,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\t\tconst auto audio_bind_820FB378_root=ctx.r3.u32,audio_bind_820FB378_out=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 539,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t\tFullAutoAudioRailOriginalBind(0x820FB378u,ctx.r31.u32,audio_bind_820FB378_root,audio_bind_820FB378_out,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 568,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\t\tconst auto audio_bind_820FB3B0_root=ctx.r3.u32,audio_bind_820FB3B0_out=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 570,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t\tFullAutoAudioRailOriginalBind(0x820FB3B0u,ctx.r31.u32,audio_bind_820FB3B0_root,audio_bind_820FB3B0_out,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 597,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\t\tconst auto audio_bind_820FB3E4_root=ctx.r3.u32,audio_bind_820FB3E4_out=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 599,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t\tFullAutoAudioRailOriginalBind(0x820FB3E4u,ctx.r31.u32,audio_bind_820FB3E4_root,audio_bind_820FB3E4_out,ctx.r3.u32);",
+            "\t}"
+          ]
+        },
+        {
+          "offset": 626,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\t\tconst auto audio_bind_820FB418_root=ctx.r3.u32,audio_bind_820FB418_out=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 628,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t\tFullAutoAudioRailOriginalBind(0x820FB418u,ctx.r31.u32,audio_bind_820FB418_root,audio_bind_820FB418_out,ctx.r3.u32);",
+            "\t}"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.74.cpp": {
+      "stock_sha256": "bc590d4114ffb9849df81f0c4346ebf1e5db62569ae67d938a90b7b775b7d006",
+      "patched_sha256": "1d7666b65b2a90ec419b29503b784c431065ad997dc82d7877b72e7f89bc7999",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoHomePretypedResolve(unsigned,unsigned,unsigned);"
+          ]
+        },
+        {
+          "offset": 15966,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tconst auto home_caller=static_cast<unsigned>(ctx.lr);",
+            "\tconst auto home_handle=ctx.r3.u32;"
+          ]
+        },
+        {
+          "offset": 16012,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tif(home_caller==0x820F8E30u||home_caller==0x820F8CE0u)",
+            "    FullAutoHomePretypedResolve(home_caller,home_handle,ctx.r3.u32);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.75.cpp": {
+      "stock_sha256": "91ce895f646ad307fca6b77f950acaac61936a36b19508ef4eaa50ab56b47ab8",
+      "patched_sha256": "8a15c9b1372378263058bf427a138b7838535087e5331772f3e7a36993597be1",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_pretyped.h\""
+          ]
+        },
+        {
+          "offset": 16533,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_pretyped::B798Scope fa_b798_scope(&ctx);"
+          ]
+        },
+        {
+          "offset": 16618,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{full_auto::home_pretyped::B798MaterialScope fa_material_scope(&ctx);"
+          ]
+        },
+        {
+          "offset": 16619,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t}"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.77.cpp": {
+      "stock_sha256": "607603c21bcbacad913192763939c37d294952d939eebefbad0c5acf96942bb1",
+      "patched_sha256": "d6e2ca90c5676454095f8991a28b8c0e83214dd74781ecead824a2d5d325063f",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoArcadeOwnedUpdate(PPCContext& ctx);"
+          ]
+        },
+        {
+          "offset": 168,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tctx.r1.u64 -= rex::ppc::kRedZone;",
+            "\tFullAutoArcadeOwnedUpdate(ctx);",
+            "\tctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.79.cpp": {
+      "stock_sha256": "02f830003aace67ec3fdec241a71eb392ff238bb5949a85b755e8552df33acd8",
+      "patched_sha256": "b99da796acabdd24b638f0ed82e074ea46e17341e120782b93e6f10354a911a0",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "namespace full_auto { unsigned RouteHomeXboxLive(unsigned native_result); }"
+          ]
+        },
+        {
+          "offset": 546,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{",
+            "\t\tconst auto full_auto_xbox_route = full_auto::RouteHomeXboxLive(ctx.r28.u32);",
+            "\t\tif (full_auto_xbox_route == 1u) goto loc_820F9154;",
+            "\t\tif (full_auto_xbox_route == 2u) goto loc_820F90D0;",
+            "\t}"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.8.cpp": {
+      "stock_sha256": "1cad50a5190232ac318d398ea67302677cc9f3b2046fc87136f03a7a28f88310",
+      "patched_sha256": "26e07f23cb2bc6c4a0f260ba485b8c30ab20b19dfa1cf082a7a512c84c87b61b",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"stock_record_native.h\""
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "void FullAutoObsStockActiveTick(const PPCContext&) noexcept;"
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoTrackSetupBindSelector(PPCContext&,unsigned,bool,uint32_t,uint32_t);",
+            "extern void FullAutoTrackSetupOpponentDisabled(PPCContext&,uint32_t,uint32_t);",
+            "extern void FullAutoTrackSetupChildFooterLookup(PPCContext&,unsigned,uint32_t,uint32_t);",
+            "extern void FullAutoTrackSetupLookup(PPCContext&,bool);"
+          ]
+        },
+        {
+          "offset": 572,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{ const auto lookupRoot0=ctx.r3.u32, lookupOut0=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 574,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupChildFooterLookup(ctx,0,lookupRoot0,lookupOut0); }"
+          ]
+        },
+        {
+          "offset": 594,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{ const auto lookupRoot1=ctx.r3.u32, lookupOut1=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 596,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupChildFooterLookup(ctx,1,lookupRoot1,lookupOut1); }"
+          ]
+        },
+        {
+          "offset": 605,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{ const auto lookupRoot2=ctx.r3.u32, lookupOut2=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 607,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupChildFooterLookup(ctx,2,lookupRoot2,lookupOut2); }"
+          ]
+        },
+        {
+          "offset": 917,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{const auto originalRoot=ctx.r3.u32,originalOut=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 919,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupBindSelector(ctx,0,false,originalRoot,originalOut); }"
+          ]
+        },
+        {
+          "offset": 928,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{const auto originalRoot=ctx.r3.u32,originalOut=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 930,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupBindSelector(ctx,0,true,originalRoot,originalOut); }"
+          ]
+        },
+        {
+          "offset": 953,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{const auto originalRoot=ctx.r3.u32,originalOut=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 955,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupBindSelector(ctx,1,false,originalRoot,originalOut); }"
+          ]
+        },
+        {
+          "offset": 964,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{const auto originalRoot=ctx.r3.u32,originalOut=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 966,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupBindSelector(ctx,1,true,originalRoot,originalOut); }"
+          ]
+        },
+        {
+          "offset": 991,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupLookup(ctx,true);"
+          ]
+        },
+        {
+          "offset": 1000,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{ const auto originalRoot=ctx.r3.u32,originalOut=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 1002,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackSetupOpponentDisabled(ctx,originalRoot,originalOut); }"
+          ]
+        },
+        {
+          "offset": 6685,
+          "remove_count": 0,
+          "insert_lines": [
+            "  ctx.r1.u64 -= rex::ppc::kRedZone;",
+            "  FullAutoLocalStockStartPre(ctx);",
+            "  ctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 6687,
+          "remove_count": 0,
+          "insert_lines": [
+            "  ctx.r1.u64 -= rex::ppc::kRedZone;",
+            "  FullAutoLocalStockStartPost(ctx);",
+            "  ctx.r1.u64 += rex::ppc::kRedZone;"
+          ]
+        },
+        {
+          "offset": 6692,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoObsStockActiveTick(ctx);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.87.cpp": {
+      "stock_sha256": "981e4dc59ae348aaad601dfdc2d40dd61edfde42bd9b469d0f4e831a46f12202",
+      "patched_sha256": "20cfd4f2094f683bedadf0aef407ae7575f246a0c100c95023783da64817c3ce",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoTrackEffectiveAlpha(uint32_t,double);",
+            "extern void FullAutoNoteStockOpacity(unsigned,double);"
+          ]
+        },
+        {
+          "offset": 16734,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoTrackEffectiveAlpha(ctx.r31.u32,ctx.f0.f64);",
+            "\tFullAutoNoteStockOpacity(ctx.r31.u32,ctx.f0.f64);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.88.cpp": {
+      "stock_sha256": "748185c50f01f7707a1be356e28aa7f6f9880332167beb8dd371ede1947ab119",
+      "patched_sha256": "234ea0825a13e6f6584c852ea58a6b88dd334cf11597803d255dc1783532ed50",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 16606,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tstd::uint32_t home_entry{};"
+          ]
+        },
+        {
+          "offset": 16732,
+          "remove_count": 0,
+          "insert_lines": [
+            "\thome_entry=ctx.r28.u32;"
+          ]
+        },
+        {
+          "offset": 16774,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tfull_auto::home_glyph::Range(full_auto::home_glyph::RoleAt(ctx.r1.u32),ctx.r29.u32,ctx.r31.u32,home_entry);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.91.cpp": {
+      "stock_sha256": "fd4ec35384a848471b056093f95a4da86f9a816f45550acdf3590e0c78f19cf2",
+      "patched_sha256": "baf730b17bfcccfb15e091c370f427a141b5b84b1c2a81385f2633e899b4fed8",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 0,
+          "remove_count": 0,
+          "insert_lines": [
+            "#include \"full_auto_home_glyph_origin.h\""
+          ]
+        },
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoCarFooterLookup(PPCContext&,unsigned);"
+          ]
+        },
+        {
+          "offset": 643,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoCarFooterLookup(ctx,3);"
+          ]
+        },
+        {
+          "offset": 1156,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoCarFooterLookup(ctx,0);"
+          ]
+        },
+        {
+          "offset": 1167,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoCarFooterLookup(ctx,1);"
+          ]
+        },
+        {
+          "offset": 1189,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoCarFooterLookup(ctx,2);"
+          ]
+        }
+      ]
+    },
+    "full_auto_recomp.95.cpp": {
+      "stock_sha256": "365eed514cf43b3a60f222d6975087fadc757a05dcc77c8148cc3f45f50cdab5",
+      "patched_sha256": "7b47e6de376e64ba800d5c159aea579b3da315250a57304dd1bbda7539e3bd46",
+      "line_ending": "lf",
+      "edits": [
+        {
+          "offset": 1,
+          "remove_count": 0,
+          "insert_lines": [
+            "extern void FullAutoLoadoutFooterLookup(PPCContext&,unsigned,uint32_t);"
+          ]
+        },
+        {
+          "offset": 796,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{ const auto LoadoutOut1=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 798,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoLoadoutFooterLookup(ctx,1,LoadoutOut1); }"
+          ]
+        },
+        {
+          "offset": 858,
+          "remove_count": 0,
+          "insert_lines": [
+            "\t{ const auto LoadoutOut0=ctx.r5.u32;"
+          ]
+        },
+        {
+          "offset": 860,
+          "remove_count": 0,
+          "insert_lines": [
+            "\tFullAutoLoadoutFooterLookup(ctx,0,LoadoutOut0); }"
+          ]
+        }
+      ]
+    }
+  }
+}

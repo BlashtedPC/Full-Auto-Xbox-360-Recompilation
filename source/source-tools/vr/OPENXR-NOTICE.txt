@@ -1,0 +1,8 @@
+This optional helper links the unmodified Khronos OpenXR SDK loader, version
+1.1.53, Git commit 75c53b6e853dc12c7b3c771edc9c9c841b15faaa.
+Upstream: https://github.com/KhronosGroup/OpenXR-SDK/tree/75c53b6e853dc12c7b3c771edc9c9c841b15faaa
+Copyright (c) The Khronos Group Inc., Valve Corporation, LunarG, Inc.,
+and other authors documented in the pinned source. Apache License 2.0 is
+selected for OpenXR loader files dual-licensed under Apache-2.0 OR MIT.
+The binary also contains OpenXR's vendored JsonCpp 1.9.6; see LICENSE-JsonCpp.txt.
+Retain all upstream per-file notices if redistributing the SDK source.

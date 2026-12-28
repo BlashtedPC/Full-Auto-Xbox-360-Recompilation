@@ -1,0 +1,18 @@
+LIBRARY rexhid-sdl3.dll
+EXPORTS
+  ReXBuildIdentity @1
+  ReXCreateInterface @2
+  ReXEnumerateInterfaces @3
+  FullAuto_DescribeSdlOriginV1 @4
+  FullAuto_DescribeWiiIrSelectionV1 @5
+  FullAuto_DescribeWiiSetupSelectionV1 @6
+  FullAuto_ObserveWiiMotionTicketV1 @7
+  FullAuto_ObserveWiiMotionV1 @8
+  FullAuto_ReadWiiStableIdentityV1 @9
+  FullAuto_ReleaseRawAccessoriesV1 @10
+  FullAuto_ReleaseRawAccessoryLaneV1 @11
+  FullAuto_ReleaseRawAccessoryTicketV1 @12
+  FullAuto_SampleRawAccessoryTicketV1 @13
+  FullAuto_SampleRawAccessoryV1 @14
+  FullAuto_SelectRawAccessoryTicketV1 @15
+  FullAuto_SelectRawAccessoryV1 @16

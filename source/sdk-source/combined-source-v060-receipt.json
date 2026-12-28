@@ -1,0 +1,65 @@
+{
+  "scope": "Private Full Auto v0.6.0 .16 full branch, all known source overlays staged; no actual build or release",
+  "prior_combined_receipt_sha256": "05C4EF3CD3D3059CD08170A163EA4548753882B8A1EB0DDF3C02535C577EF9F6",
+  "renderer_receipt_sha256": "CD9897B64612E3558A35D529824C98400A36DC32B4CD1B4D78B4A97A5DB65A8A",
+  "xma_receipt_sha256": "A3BFC50C4FC48A20E81D72620BEC4192ABD842FCDDCB2BC859719389E62E1063",
+  "rows": {
+    "src/gpu/xenos/pipeline/shader/dxbc_translator.cpp": {
+      "base": "110f92f0ae31dd8e569fea24355d19a834e1b4b9775f679df113eacd94244a2c",
+      "new": "545636098d5c1d416a2c8ead88195a9ba58753e8b794c2c4025b1d71b8d6ae6b",
+      "donor": "renderer-destruction-rebase-r1"
+    },
+    "src/gpu/xenos/pipeline/shader/fa_linear_cf_policy.h": {
+      "base": null,
+      "new": "d5ed17adfe6504ceefa4e7c51cf25347bebab1cc85651af9327c3c0ba5b117c8",
+      "donor": "renderer-destruction-rebase-r1"
+    },
+    "src/kernel/xma/context.cpp": {
+      "base": "747711afac4f871ae0acbe5eaac39ab5ff02db89b7b16ab470fa1dc546feca6e",
+      "new": "24754e95914f46fc16a430b5e7b4cd2044d2af45947ccd61771328f646b9617e",
+      "donor": "xma-guard-rebase-r1"
+    },
+    "src/kernel/xma/cross_buffer_index.h": {
+      "base": null,
+      "new": "a44361d5dde0e3884f8e58ebae4dcd96f6ea372c7655d921a74c8cbe71aa2a2c",
+      "donor": "xma-guard-rebase-r1"
+    },
+    "src/kernel/xma/xma1_continuation_bounds.h": {
+      "base": null,
+      "new": "fb32ffb89a5e5b53f6d862bd3ba4b720ea348a4ac9c04c35d0d08c0b790ee601",
+      "donor": "xma-guard-rebase-r1"
+    }
+  },
+  "exact_reverse_check": true,
+  "reverse_proof_method": "Independent minimal patch replay/reverse exact old files, added files removed, exact donors retained in combined source; new-header CRLF-only normalized equivalence explicitly recorded",
+  "added_header_line_ending_differences": {
+    "src/gpu/xenos/pipeline/shader/fa_linear_cf_policy.h": {
+      "exact_donor_sha256": "D5ED17ADFE6504CEEFA4E7C51CF25347BEBAB1CC85651AF9327C3C0BA5B117C8",
+      "patch_replay_sha256": "74F8F34A93069ECA53E19AAE445E125342337257FFAC3A6D96E6C5ED47511FB9",
+      "donor_crlf_lines": 1,
+      "patched_lf_lines": 20,
+      "normalized_equal": true
+    },
+    "src/kernel/xma/cross_buffer_index.h": {
+      "exact_donor_sha256": "A44361D5DDE0E3884F8E58EBAE4DCD96F6EA372C7655D921A74C8CBE71AA2A2C",
+      "patch_replay_sha256": "3D6634F14EBE05B87FD7D0C5C4D041AE4A46DB36296EC12533A4A16FAF6B7077",
+      "donor_crlf_lines": 22,
+      "patched_lf_lines": 22,
+      "normalized_equal": true
+    },
+    "src/kernel/xma/xma1_continuation_bounds.h": {
+      "exact_donor_sha256": "FB32FFB89A5E5B53F6D862BD3BA4B720EA348A4AC9C04C35D0D08C0B790EE601",
+      "patch_replay_sha256": "A0B8E5B2532F5AA958795B4177FC19498A4605201F6F66B7B1C74B7FD2A86A1F",
+      "donor_crlf_lines": 16,
+      "patched_lf_lines": 16,
+      "normalized_equal": true
+    }
+  },
+  "no_overlap": true,
+  "other_combined_overlay_leaves_preserved": true,
+  "pending": [
+    "Actual combined SDK configure/build/ABI qualification",
+    "Actual renderer shader behavior and XMA audio/game smoke; no content/recording",
+    "Final licensing and source correspondence, no public approval"
+  ]
+}

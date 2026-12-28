@@ -1,0 +1,374 @@
+{
+  "cols": 5,
+  "rows": 13,
+  "width": 960,
+  "height": 1560,
+  "names": [
+    [
+      "prestige-01",
+      "Apex Chevron",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-02",
+      "Twin Piston",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-03",
+      "Rev Needle",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-04",
+      "Slipstream",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-05",
+      "Grid Marshal",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-06",
+      "Boost Rotor",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-07",
+      "Gear Crown",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-08",
+      "Night Circuit",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-09",
+      "Redline Wings",
+      "nameplates",
+      5.625
+    ],
+    [
+      "prestige-10",
+      "Podium Laurel",
+      "nameplates",
+      5.625
+    ],
+    [
+      "master-prestige",
+      "Prism Sovereign",
+      "nameplates",
+      5.625
+    ],
+    [
+      "weekend-pit-pass",
+      "Pit Pass",
+      "nameplates",
+      5.625
+    ],
+    [
+      "weekend-photo-finish",
+      "Photo Finish",
+      "nameplates",
+      5.625
+    ],
+    [
+      "weekend-overnight-crew",
+      "Overnight Crew",
+      "nameplates",
+      5.625
+    ],
+    [
+      "master-prestige-paint",
+      "Prism Sovereign Livery",
+      "paint",
+      2.0
+    ],
+    [
+      "prestige-01-decal",
+      "Apex Chevron Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-01-plate",
+      "Apex Chevron License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-02-decal",
+      "Twin Piston Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-02-plate",
+      "Twin Piston License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-03-decal",
+      "Rev Needle Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-03-plate",
+      "Rev Needle License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-04-decal",
+      "Slipstream Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-04-plate",
+      "Slipstream License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-05-decal",
+      "Grid Marshal Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-05-plate",
+      "Grid Marshal License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-06-decal",
+      "Boost Rotor Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-06-plate",
+      "Boost Rotor License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-07-decal",
+      "Gear Crown Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-07-plate",
+      "Gear Crown License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-08-decal",
+      "Night Circuit Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-08-plate",
+      "Night Circuit License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-09-decal",
+      "Redline Wings Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-09-plate",
+      "Redline Wings License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "prestige-10-decal",
+      "Podium Laurel Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "prestige-10-plate",
+      "Podium Laurel License Plate",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "holiday-christmas-paint",
+      "Fir & Rally",
+      "paint",
+      2.0
+    ],
+    [
+      "holiday-halloween-decal",
+      "Jackknife Rally",
+      "decals",
+      1.0
+    ],
+    [
+      "spring-flower-plate",
+      "Bloom Circuit",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "summer-bee-nameplate",
+      "Buzzline",
+      "nameplates",
+      5.625
+    ],
+    [
+      "holiday-new-year-nameplate",
+      "Midnight Lap",
+      "nameplates",
+      5.625
+    ],
+    [
+      "holiday-valentine-decal",
+      "Heartline Motorsport",
+      "decals",
+      1.0
+    ],
+    [
+      "holiday-st-patrick-plate",
+      "Clover Scrutineer",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "holiday-easter-decal",
+      "Pastel Sprint",
+      "decals",
+      1.0
+    ],
+    [
+      "holiday-independence-nameplate",
+      "Stars & Stripes Trophy",
+      "nameplates",
+      5.625
+    ],
+    [
+      "holiday-thanksgiving-plate",
+      "Harvest Touring",
+      "plates",
+      2.6666666666666665
+    ],
+    [
+      "apex-hunter-decal",
+      "Apex Hunter Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "autumn-ember-livery",
+      "Autumn Ember Livery",
+      "paint",
+      2.0
+    ],
+    [
+      "chain-reaction-decal",
+      "Chain Reaction Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "founders-license-plate",
+      "Founders License Plate",
+      "plates",
+      2.0
+    ],
+    [
+      "founders-nameplate",
+      "Founders Nameplate",
+      "nameplates",
+      5.121951219512195
+    ],
+    [
+      "grid-regular-decal",
+      "Grid Regular Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "last-lap-plate",
+      "Last Lap Plate",
+      "plates",
+      2.098360655737705
+    ],
+    [
+      "night-shift-plate",
+      "Night Shift Plate",
+      "plates",
+      2.098360655737705
+    ],
+    [
+      "podium-run-plate",
+      "Podium Run Plate",
+      "plates",
+      2.098360655737705
+    ],
+    [
+      "spring-after-rain-livery",
+      "Spring After Rain Livery",
+      "paint",
+      2.0
+    ],
+    [
+      "summer-heatwave-livery",
+      "Summer Heatwave Livery",
+      "paint",
+      2.0
+    ],
+    [
+      "weekend-warrior-plate",
+      "Weekend Warrior Plate",
+      "plates",
+      2.0
+    ],
+    [
+      "winter-champion-livery",
+      "Winter Champion Livery",
+      "paint",
+      2.0
+    ],
+    [
+      "wrecking-crew-decal",
+      "Wrecking Crew Decal",
+      "decals",
+      1.0
+    ],
+    [
+      "streak-week-decal",
+      "Seven Straight",
+      "decals",
+      1.0
+    ],
+    [
+      "streak-month-livery",
+      "Long Haul",
+      "paint",
+      2.0
+    ]
+  ]
+}

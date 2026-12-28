@@ -2,11 +2,12 @@
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
   "name": "Full Auto (Xbox 360)",
+  "repo": "BlashtedPC/Full-Auto-Xbox-360-Recompilation",
   "inputs": [
     {
       "id": "game",
       "role": "game",
-      "label": "Your Full Auto USA/Europe ISO or Games on Demand header (keep its companion .data folder beside it)",
+      "label": "Full Auto Xbox 360 game (ISO or Games on Demand header)",
       "formats": [
         {
           "type": "file",
@@ -23,12 +24,13 @@
         "ids": [
           "534507D5"
         ]
-      }
+      },
+      "help": "Choose your original supported USA/Europe ISO, or Games on Demand header beside its matching .data folder. Also choose Title Update 1 below; both files are required before Next."
     },
     {
       "id": "update",
       "role": "update",
-      "label": "Your Full Auto Title Update 1",
+      "label": "Full Auto Title Update 1 (required)",
       "formats": [
         {
           "type": "file"
@@ -45,7 +47,9 @@
           "size": 774144,
           "crc32": "b040e9a2"
         }
-      ]
+      ],
+      "help": "Choose your own Title Update 1 package for Media ID 1D5F3880 (774,144 bytes), not the disc image or an extracted XEXP. Keep the original package unchanged.",
+      "sha256": "ffe075c86ddc5c9cc782a7eee7e6e55534b533a15ccf5def72d354fb7a2cc8f3"
     }
   ],
   "start": {
@@ -93,8 +97,7 @@
       "{data}/full-auto-local/Game/default.xexp",
       "{data}/full-auto-local/TitleUpdate/default.xexp",
       "{data}/full-auto-local/Metadata/achievements.toml"
-    ],
-    "keeps_copy": true
+    ]
   },
   "saves": [
     "{data}/user",
@@ -179,6 +182,59 @@
       }
     },
     {
+      "id": "display_resolution",
+      "label": "Display resolution",
+      "group": "Display",
+      "help": "Select the video output/window resolution independently of internal render scale. In borderless fullscreen the display stays at the desktop resolution. Restart Full Auto to apply.",
+      "choices": [
+        {
+          "label": "Automatic (game video mode)",
+          "set": {
+            "ui/resolution": "\"\"",
+            "ui/window_width": "0",
+            "ui/window_height": "0"
+          }
+        },
+        {
+          "label": "1280 x 720 (720p)",
+          "set": {
+            "ui/resolution": "\"1280x720\"",
+            "ui/window_width": "0",
+            "ui/window_height": "0"
+          }
+        },
+        {
+          "label": "1920 x 1080 (1080p)",
+          "set": {
+            "ui/resolution": "\"1920x1080\"",
+            "ui/window_width": "0",
+            "ui/window_height": "0"
+          }
+        },
+        {
+          "label": "2560 x 1440 (1440p)",
+          "set": {
+            "ui/resolution": "\"2560x1440\"",
+            "ui/window_width": "0",
+            "ui/window_height": "0"
+          }
+        },
+        {
+          "label": "3840 x 2160 (4K)",
+          "set": {
+            "ui/resolution": "\"3840x2160\"",
+            "ui/window_width": "0",
+            "ui/window_height": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "ui/resolution": "\"\"",
+        "ui/window_width": "0",
+        "ui/window_height": "0"
+      }
+    },
+    {
       "id": "vsync",
       "label": "VSync",
       "group": "Display",
@@ -227,40 +283,53 @@
       "id": "resolution",
       "label": "Render resolution",
       "group": "Graphics",
-      "help": "Scales the game’s internal rendering. Higher scales need more GPU memory.",
+      "help": "How sharp the game is drawn. Automatic follows your desktop resolution. Lower it if your graphics card cannot hold 60 FPS. Full Auto was made for 720p and scales in whole steps, so 1080p is drawn at 1440p and scaled down. Restart Full Auto to apply.",
       "choices": [
         {
-          "label": "Native (720p)",
+          "label": "Automatic (desktop resolution)",
           "set": {
-            "gpu/resolution_scale_x": "1",
-            "gpu/resolution_scale_y": "1"
+            "full_auto/render_resolution": "\"auto\""
+          }
+        },
+        {
+          "label": "720p (original)",
+          "set": {
+            "full_auto/render_resolution": "\"720p\""
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "full_auto/render_resolution": "\"1080p\""
           }
         },
         {
           "label": "1440p",
           "set": {
-            "gpu/resolution_scale_x": "2",
-            "gpu/resolution_scale_y": "2"
+            "full_auto/render_resolution": "\"1440p\""
           }
         },
         {
           "label": "4K",
           "set": {
-            "gpu/resolution_scale_x": "3",
-            "gpu/resolution_scale_y": "3"
+            "full_auto/render_resolution": "\"4k\""
+          }
+        },
+        {
+          "label": "5K",
+          "set": {
+            "full_auto/render_resolution": "\"5k\""
           }
         },
         {
           "label": "8K",
           "set": {
-            "gpu/resolution_scale_x": "6",
-            "gpu/resolution_scale_y": "6"
+            "full_auto/render_resolution": "\"8k\""
           }
         }
       ],
       "defaults": {
-        "gpu/resolution_scale_x": "1",
-        "gpu/resolution_scale_y": "1"
+        "full_auto/render_resolution": "\"auto\""
       }
     },
     {
@@ -282,7 +351,7 @@
         }
       ],
       "defaults": {
-        "gpu.xenos/swap_post_effect": "\"fxaa\""
+        "gpu.xenos/swap_post_effect": "\"none\""
       }
     },
     {
@@ -352,7 +421,7 @@
       "defaults": {
         "gpu/driver": "\"d3d12\""
       },
-      "help": "DirectX 12 is the default. Vulkan is an alternative. Restart Full Auto after changing the renderer."
+      "help": "DirectX 12 is the default and holds 60 FPS. Vulkan is slower: races can drop well below 60, most of all at 4K and while it compiles shaders the first time. Restart Full Auto after changing the renderer."
     },
     {
       "id": "show_fps",
@@ -877,10 +946,78 @@
       }
     },
     {
+      "id": "vr_screen",
+      "label": "VR virtual screen (restart required)",
+      "group": "Controls",
+      "help": "Shows the game on a virtual screen in a Windows OpenXR headset. Start Meta Horizon Link, Air Link or SteamVR first, and keep the game window visible and selected on the PC.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/vr_enabled": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/vr_enabled": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/vr_enabled": "false"
+      }
+    },
+    {
+      "id": "vr_input",
+      "label": "VR pointer (restart required)",
+      "group": "Controls",
+      "help": "How you point at menus in VR. Hands and eye gaze need a headset and PC software that support them; otherwise the controllers are used.",
+      "choices": [
+        {
+          "label": "Controllers",
+          "set": {
+            "full_auto/vr_input_mode": "\"controller\""
+          }
+        },
+        {
+          "label": "Hands (point and pinch)",
+          "set": {
+            "full_auto/vr_input_mode": "\"hands\""
+          }
+        },
+        {
+          "label": "Eye gaze (hold to select)",
+          "set": {
+            "full_auto/vr_input_mode": "\"gaze\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/vr_input_mode": "\"controller\""
+      }
+    },
+    {
+      "id": "vr_dwell",
+      "label": "VR gaze hold time (ms) (restart required)",
+      "group": "Controls",
+      "help": "How long you hold a gaze on something to select it. Only used with the eye gaze pointer.",
+      "slider": {
+        "key": "full_auto/vr_gaze_dwell_ms",
+        "min": 750,
+        "max": 5000,
+        "step": 250,
+        "format": "%d"
+      },
+      "defaults": {
+        "full_auto/vr_gaze_dwell_ms": "1250"
+      }
+    },
+    {
       "id": "discord_presence",
       "label": "Discord Rich Presence",
       "group": "Display",
-      "help": "Show Playing Full Auto (2006) in Discord when available. Streamer Mode turns this off while active.",
+      "help": "Show public menu, lobby or race activity in Discord when available. Streamer Mode turns this off while active.",
       "choices": [
         {
           "label": "Off",

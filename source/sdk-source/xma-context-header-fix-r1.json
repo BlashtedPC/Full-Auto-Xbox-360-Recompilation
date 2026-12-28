@@ -1,0 +1,9 @@
+{
+  "scope": "private build correction only; restore split-header metadata field used by prior guarded context.cpp; member fits prior alignment padding",
+  "path": "src/kernel/xma/context.h",
+  "before": "a07dbe59a6332abb3bb6be2e0aa7711900e538d1900dcb4955ff19e0123de991",
+  "after": "24ef5afd7baf480c844005e6144b61f61c57b635a88ec4412f4b75143d2621c7",
+  "exact_reverse": true,
+  "actual_compile_pending": true,
+  "previous_build_receipt": "8E5A7BD87EE7FB4C5AC64D3D34E6E74FC952C97EF83B3457035A8DAFFE268E6C"
+}

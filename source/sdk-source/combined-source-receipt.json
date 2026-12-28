@@ -1,0 +1,166 @@
+{
+  "scope": "Full Auto private combined source candidate; 0.16 only, not generic default for all games, no native compile/install/game/release",
+  "pristine_receipt": "5A492416186CF095B05BEE5E2A626203D13DDB1523D5D29ED3A4A9B413B390AD",
+  "pristine_leaves": 21762,
+  "pristine_bytes": 587669607,
+  "copy_transition_note_sha256": "68BF6FF7D6166F6C7218634D7375DDB21313E2ACA30E41014FB44EC74F684BAF",
+  "copy_resume_log_sha256": "D4335A4C03C776C85BC482D2226316E93745AFBB6DF9BFBC10EE073762FF169F",
+  "source_copy_elapsed_seconds": 58.385,
+  "total_leaf_count": 21781,
+  "overlay_rows": {
+    "src/hid/input_system.cpp": {
+      "base": "E5C1A3AC8ADAF9E8AA29CFAC0337D2FE7DF3DE06705E3A360DE1ED26032F05F7",
+      "overlay": "A6EE7D863E124C2360E1860C1EA52036150A6A173993831C01326FCD9B7856F3",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/sdl3_input_driver.cpp": {
+      "base": "D00E61053818F6C0D8DE1BC7C6D95C2903C1DAD45D67FB5E63163810DA33A49C",
+      "overlay": "CF9FB0C9E0BC5F98025BB85185C95974AD9F84AE74D9404BE6C756A45BFCB395",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/sdl3_input_driver.h": {
+      "base": "A6A994BF52AFE53B3F83F87AF1BADBF94FED83B900166DE54B1E29855B2BD986",
+      "overlay": "D32952A0B35CF468B83EAB737E5D3FA44C0EBDE4F5465D663038DCF2A15B15CB",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/full_auto_owned_input_port.h": {
+      "base": null,
+      "overlay": "134BFD2B123E3A381E4D858BF32DFA23CAC824C4DFDC903F22C899BCA5D996AF",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/owned_input_api.h": {
+      "base": null,
+      "overlay": "4FF8BA12F8B2176FE7BE0F112349CA4852E212520EEA710DCD17466CCB37B5D8",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/owned_input_wire_core.h": {
+      "base": null,
+      "overlay": "DD1D328FF0AC01099BDD6969FA10FDC9A60526DBBA04DD04210F671A76E14219",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/private-module-export.cpp": {
+      "base": null,
+      "overlay": "CABE37419A4CD547963E9058EB05CDBE5D3CC9E57B23B7A0364A19A98A8DE338",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/attested_motion_lane.h": {
+      "base": null,
+      "overlay": "EE2DCCCCF4E63F2D7A6890CAC7ACE2C957BB95093F21FF1D9763F0695D85566B",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/full_auto_left_stick_deadzone.h": {
+      "base": null,
+      "overlay": "AD01054FD4BF02C13CCC73919C80165219203C97EDF3F006C73149859F1BB9CC",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/full_auto_sdl_origin.h": {
+      "base": null,
+      "overlay": "50237CE908521BDDD5EA6665F797D4F75C991DBC5CC7B768EE7235B1B0A632D7",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/full_auto_trigger_packet.h": {
+      "base": null,
+      "overlay": "C701B58561315FD0FA55E6BD9DBF29897F30695AD6D3CB56AA8206BDFF87D385",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/motion_registry.h": {
+      "base": null,
+      "overlay": "A67FE8E237EE79EDFEF0BFBE179D534F3AE6283ECE68E01DC1A64DD3D8754E57",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/raw_accessory_exports.inc": {
+      "base": null,
+      "overlay": "07E744FDD3B265018A788F22BCA2D4CCF88D866342A39288E90DFE5F5A9661CE",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/raw_accessory_lane_owner.h": {
+      "base": null,
+      "overlay": "3B56CE6D16C62E2C72436C8E2561BFC804352FB0A631AA40F785B692E42B2DE6",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/raw_accessory_sdl.h": {
+      "base": null,
+      "overlay": "F0F80B07198EF85037FF26BB4F066C7A89F924167B260B2479AD07402885AB99",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/raw_accessory_wire.h": {
+      "base": null,
+      "overlay": "C9E3F160A2B965891DAE3BAD558009C35EE31B48D8665F1EBBBCEA0CE1327D36",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/wii_calibration_identity_wire.h": {
+      "base": null,
+      "overlay": "774D95EB80AD84AD68655621EE0E0E07AA2A00BC691E151C913F5374DAA8076D",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/sdl3/wii_sensor_service.h": {
+      "base": null,
+      "overlay": "10797C9FD69B801A0A7E79C536E2E5BB269E3BA695FAF096E4C0502EB96A7F86",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/hid/CMakeLists.txt": {
+      "base": "8DE9B9C7CEA9441DB890B795593A524C4474BB166DE16F3201197373F46BEB28",
+      "overlay": "920827EDC626DE616F7FC911BC936A65EA1FD3B35DAEE70B98C5E5239FCE91CC",
+      "donor": "sdk-016-private-hid-source-rebase-r1"
+    },
+    "src/kernel/apu.cpp": {
+      "base": "DE29AA4926B911DC5951110EA791614543E01404093E37E66D4611158DF42590",
+      "overlay": "1C9C6A4222DA0496412FC613E2C1A7C6A2C933C45D099C6D363A5378C44F5798",
+      "donor": "audio-present-rebase-r2"
+    },
+    "src/kernel/apu.h": {
+      "base": "1B74BEDB062B72426AC11C2D35AC5B1051F847932E453F755BE6F4531DC1C2DD",
+      "overlay": "56B73D38444E53AE797B4B03E99BC1E15C62AF815527D054245CD80962768E92",
+      "donor": "audio-present-rebase-r2"
+    },
+    "src/kernel/full_auto_audio_callback_lease.h": {
+      "base": null,
+      "overlay": "71C6B5B50D814324126F0A7D105466E1F8B0AA176074867C6EC9383A0D4303B4",
+      "donor": "audio-present-rebase-r2"
+    },
+    "src/gpu/present_thread.cpp": {
+      "base": "8096BF4ECC0178BA71B8C6DE45B1EC62F89711DC220578868B3B7410E5273DA1",
+      "overlay": "62F0BD61DDA6B6CEE81852407A84CE5F7D3F9E9F43B7C06644290FC245A42276",
+      "donor": "audio-present-rebase-r2"
+    },
+    "src/gpu/present_timer.h": {
+      "base": null,
+      "overlay": "B3E7901A6DF7F026EBEACDDCD7D99E96F3A4F08D4F83A3D779D7469DBE2069BB",
+      "donor": "audio-present-rebase-r2"
+    }
+  },
+  "overlay_reverse_check_before_def_wiring": {
+    "hid": true,
+    "apu_present": true
+  },
+  "full_sdk_hid_def_integration": {
+    "src/hid/rexhid-private-exports.def": {
+      "base": null,
+      "new": "AE57F96CA674650494AF7D803AB8653B654E9AA0BA797BA2F75D1BDDF1B41020",
+      "purpose": "Exact previously compiled private HID DEF ordinal map"
+    },
+    "src/hid/sdl3/rexhid-sdl3-private-exports.def": {
+      "base": null,
+      "new": "64216549FF8AA2DB293A8B907C8C3D06BBDF08F7E1D0C08B9DD5A2332296960A",
+      "purpose": "Exact previously compiled private HID DEF ordinal map"
+    },
+    "src/hid/CMakeLists.txt": {
+      "base": "920827EDC626DE616F7FC911BC936A65EA1FD3B35DAEE70B98C5E5239FCE91CC",
+      "new": "E8C7DD243775A2367667141A754466079CC4EE65B3451FD85D9E19AB00900213",
+      "purpose": "New uncompiled full-SDK CMake DEF wiring only"
+    },
+    "src/hid/sdl3/CMakeLists.txt": {
+      "base": "4D90F844461F4DD3599290197054792199C2A54C7EBEEB3DC67F5B72C77B0F8F",
+      "new": "7BF962D2FC5AA881FAE749B3AC4B3AF21F570C47931983129EAF270A4AC79330",
+      "purpose": "New uncompiled full-SDK CMake DEF wiring only"
+    }
+  },
+  "all_other_leaves_unchanged": true,
+  "thirdparty_19_pins_preserved": true,
+  "pending": [
+    "Full SDK exact source compile/link + ABI all modules",
+    "Full Auto-specific XMA guard and renderer/shader fix rebases missing",
+    "No native tests of combined source",
+    "No game selection or public rights/SDK license approval"
+  ]
+}

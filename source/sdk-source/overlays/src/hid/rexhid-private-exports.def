@@ -1,0 +1,11 @@
+LIBRARY rexhid.dll
+EXPORTS
+  ??0InputSettings@hid@rex@@QEAA@XZ @1
+  ??1InputSettings@hid@rex@@UEAA@XZ @2
+  ??_7InputSettings@hid@rex@@6B@ @3 DATA
+  ?GetBindableKeys@hid@rex@@YA?AV?$span@$$CBW4VirtualKey@rex@@$0?0@std@@XZ @4
+  ReXBuildIdentity @5
+  ReXCreateInterface @6
+  ReXEnumerateInterfaces @7
+  FullAuto_QueryOwnedNativeInputV1 @8
+  FullAuto_QueryOwnedNativeInputV2 @9

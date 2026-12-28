@@ -1,0 +1,158 @@
+{
+  "rexglue_commit": "f46d2b821c3339c5c00bf5f486ef08365a8a5042",
+  "rexglue_tree": "c780353ebcafe49e7936919d914393a18c09d83b",
+  "dependencies": {
+    "thirdparty/libmspack": {
+      "commit": "305907723a4e7ab2018e58040059ffb5e77db837",
+      "url": "https://github.com/kyz/libmspack.git",
+      "actual_head": "305907723a4e7ab2018e58040059ffb5e77db837",
+      "tree": "27c425c514e0e39996ef6302436d021976d5cb05",
+      "symlink_paths_as_text_windows": [
+        "cabextract/mspack/ChangeLog",
+        "cabextract/mspack/cab.h",
+        "cabextract/mspack/cabd.c",
+        "cabextract/mspack/lzx.h",
+        "cabextract/mspack/lzxd.c",
+        "cabextract/mspack/macros.h",
+        "cabextract/mspack/mspack.h",
+        "cabextract/mspack/mszip.h",
+        "cabextract/mspack/mszipd.c",
+        "cabextract/mspack/qtm.h",
+        "cabextract/mspack/qtmd.c",
+        "cabextract/mspack/readbits.h",
+        "cabextract/mspack/readhuff.h",
+        "cabextract/mspack/system.c",
+        "cabextract/mspack/system.h"
+      ]
+    },
+    "thirdparty/glslang": {
+      "commit": "e1b562a8bed273a02f30b59b66a5d499793cede5",
+      "url": "https://github.com/KhronosGroup/glslang.git",
+      "actual_head": "e1b562a8bed273a02f30b59b66a5d499793cede5",
+      "tree": "1f46b1824e3b6c8c6ff6feb27a5022ea73756f76",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/FFmpeg": {
+      "commit": "0604b464c7cb4ebc94940cf1f324a3b26b87717c",
+      "url": "https://github.com/wmarti/FFmpeg.git",
+      "actual_head": "0604b464c7cb4ebc94940cf1f324a3b26b87717c",
+      "tree": "0d4080ea2618f948a3a12b1ab9bc8746217d3303",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/tomlplusplus": {
+      "commit": "30172438cee64926dc41fdd9c11fb3ba5b2ba9de",
+      "url": "https://github.com/marzer/tomlplusplus.git",
+      "actual_head": "30172438cee64926dc41fdd9c11fb3ba5b2ba9de",
+      "tree": "f566f1b23e28cc6afcb9a124ad5422282c3a8156",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/simde": {
+      "commit": "71fd833d9666141edcd1d3c109a80e228303d8d7",
+      "url": "https://github.com/simd-everywhere/simde.git",
+      "actual_head": "71fd833d9666141edcd1d3c109a80e228303d8d7",
+      "tree": "6c51b6a65797230ae99a32527adad0df5c10df28",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/xxHash": {
+      "commit": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+      "url": "https://github.com/Cyan4973/xxHash.git",
+      "actual_head": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+      "tree": "9d4f447c856962a98e22f144bd9b0315ab4d18f8",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/catch2": {
+      "commit": "88abf9bf325c798c33f54f6b9220ef885b267f4f",
+      "url": "https://github.com/catchorg/Catch2.git",
+      "actual_head": "88abf9bf325c798c33f54f6b9220ef885b267f4f",
+      "tree": "4b1a63974a61836ff064cd28c7ac9d8a7cb9efdb",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/imgui": {
+      "commit": "6d910d5487d11ca567b61c7824b0c78c569d62f0",
+      "url": "https://github.com/ocornut/imgui.git",
+      "actual_head": "6d910d5487d11ca567b61c7824b0c78c569d62f0",
+      "tree": "c214f2ac747f5eef3fb19ccb5270ffd5ad0bbd9c",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/cli11": {
+      "commit": "bfffd37e1f804ca4fae1caae106935791696b6a9",
+      "url": "https://github.com/CLIUtils/CLI11",
+      "actual_head": "bfffd37e1f804ca4fae1caae106935791696b6a9",
+      "tree": "ed5b2bfc192625935ce937a50aabbff65d7cd948",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/sdl3": {
+      "commit": "147a8ee32dbf9ac02f3794964490687b6bbda1bc",
+      "url": "https://github.com/libsdl-org/SDL",
+      "actual_head": "147a8ee32dbf9ac02f3794964490687b6bbda1bc",
+      "tree": "727f1804f6c7ca819501f20a402a6e4f821272e9",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/inja": {
+      "commit": "7d1b4600b68595085a949743331c2e5673f511ea",
+      "url": "https://github.com/pantor/inja.git",
+      "actual_head": "7d1b4600b68595085a949743331c2e5673f511ea",
+      "tree": "b7164bb588b6b13e177b9265d03f36e1e942afb0",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/tracy": {
+      "commit": "05cceee0df3b8d7c6fa87e9638af311dbabc63cb",
+      "url": "https://github.com/wolfpld/tracy.git",
+      "actual_head": "05cceee0df3b8d7c6fa87e9638af311dbabc63cb",
+      "tree": "73643da6e9a1abbb659ee5c289f71847e21ad067",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/excrypt": {
+      "commit": "088094585aee1694cdeef9a9330d29d14aef9203",
+      "url": "https://github.com/emoose/ExCrypt.git",
+      "actual_head": "088094585aee1694cdeef9a9330d29d14aef9203",
+      "tree": "b9bfb236fdb0025552ff595bd01feb494baceeb0",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/spdlog": {
+      "commit": "79524ddd08a4ec981b7fea76afd08ee05f83755d",
+      "url": "https://github.com/gabime/spdlog.git",
+      "actual_head": "79524ddd08a4ec981b7fea76afd08ee05f83755d",
+      "tree": "84cb8d8db0bfa07bbab5623e90799c4ea776c197",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/tlsf": {
+      "commit": "deff9ab509341f264addbd3c8ada533678591905",
+      "url": "https://github.com/mattconte/tlsf.git",
+      "actual_head": "deff9ab509341f264addbd3c8ada533678591905",
+      "tree": "763b2b634198c0aaabfd540eeb89defc97b4bdc7",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/VulkanMemoryAllocator": {
+      "commit": "0f1a757da579831283413295cc7f3b47eb521c77",
+      "url": "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git",
+      "actual_head": "0f1a757da579831283413295cc7f3b47eb521c77",
+      "tree": "a1094f7a018610faa29a4319b8d9fb8156f1687b",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/Vulkan-Headers": {
+      "commit": "9fbc2a782ee3f8a4db64e7d991e23da75e893f44",
+      "url": "https://github.com/KhronosGroup/Vulkan-Headers.git",
+      "actual_head": "9fbc2a782ee3f8a4db64e7d991e23da75e893f44",
+      "tree": "8ba5c5fcf31c33de47fa5a8c1aa4c180ce2cdaa3",
+      "symlink_paths_as_text_windows": []
+    },
+    "thirdparty/zstd": {
+      "commit": "916e8e70b33317d469a41ee837e47317807815c8",
+      "url": "https://github.com/facebook/zstd.git",
+      "actual_head": "916e8e70b33317d469a41ee837e47317807815c8",
+      "tree": "c2b3c570a97cad3f9214594a3036897bd1294d0e",
+      "symlink_paths_as_text_windows": [
+        "tests/cli-tests/bin/unzstd",
+        "tests/cli-tests/bin/zstdcat"
+      ]
+    },
+    "thirdparty/smol-v": {
+      "commit": "6303e979b59153ee7007fd14e06d3fed8687b64c",
+      "url": "https://github.com/aras-p/smol-v.git",
+      "actual_head": "6303e979b59153ee7007fd14e06d3fed8687b64c",
+      "tree": "3486b96991f9c886b8fca6817043f571aa48c648",
+      "symlink_paths_as_text_windows": []
+    }
+  }
+}

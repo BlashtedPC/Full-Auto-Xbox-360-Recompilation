@@ -1,0 +1,2 @@
+# Keep bytes exactly: source-tools/materialize.py checks every file hash.
+* -text

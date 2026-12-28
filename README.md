@@ -1,4 +1,4 @@
-<h1 align="center">Full Auto (2006) Xbox 360 Recompilation (Beta)</h1>
+<h1 align="center">Full Auto (2006) Xbox 360 Recompilation</h1>
 
 <p align="center">
 <img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Title%20Image.jpg?raw=true" alt="Full Auto Title Image" width="200">
@@ -10,8 +10,7 @@
   Originally developed by Pseudo Interactive, the Xbox 360 combat racing classic Full Auto (2006) returns as a native PC experience. Race through destructible streets and use various weaponry to blast your opponents out of the way. 
 </p>
 
-<p align="center"><strong>DISCLAIMER: This is a beta release for Windows only. Linux and Android will arrive in the future. You may encounter bugs, crashes, and performance issues, including frame rate drops during races. Some listed features may be absent or not fully functional depending on the beta build. 
-<p align="center"><strong>The current beta is locked at it's original 30fps as the game's rendering engine needs substantial work to run at 60fps smoothly on any setup.</strong></p>
+<p align="center"><strong>This release is for Windows only. Linux and Android will arrive in the future.</strong></p>
 
 ---
 
@@ -48,7 +47,7 @@
 - **GameCube and WaveBird:** Race with a wired GameCube controller or a wireless WaveBird through a compatible USB adapter. Menus and the **RexLiveless Guide** show GameCube button prompts.
 - **Adaptive controllers:** Play with the **Xbox Adaptive Controller** or **PlayStation Access controller**, with controller-specific prompts and support for custom mappings.
 - **VR virtual screen:** Play Full Auto on an optional virtual screen on Windows, with Linux/Steam Deck and compatible Android headsets covered as those ports become available. Supported Meta Quest, SteamVR, and other headset/runtime combinations use controller pointing and matching button prompts. Hand pinch and opt-in gaze selection are available for the menus where the headset and runtime support them.
-- Fine-tune the picture with full-screen or windowed mode, DirectX 12 or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, 60FPS support, and render resolutions up to 8K. 
+- Fine-tune the picture with full-screen or windowed mode, DirectX 12 (recommended) or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, 60 FPS gameplay on DirectX 12, and render resolutions up to 8K. 
 - Enable **HDR output** in **Graphics** on a compatible display, with adjustable HDR reference white and SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
@@ -94,7 +93,7 @@
   <strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
-<p align="center"><em>This beta is available on Windows only.</em></p>
+<p align="center"><em>This release is available on Windows only.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -111,7 +110,7 @@ Search for <strong>Full Auto (Xbox 360)</strong> in the RecompLauncher catalog. 
 <p align="center"><strong>Standalone Installation for Windows:</strong></p>
 
 <p align="center">
-Download and extract the Windows ZIP from Releases. Double-click <code>Start Full Auto.cmd</code>, then select your Xbox 360 Full Auto (<code>.iso</code>) or (<code>.svod</code>) and Title Update #1. Review any prompts to install missing build tools. After setup, launch the game from the <strong>Full Auto (2006)</strong> desktop shortcut or by running <code>Start Full Auto.cmd</code> again. Standalone checks for updates in the background and keeps your saves and settings. Keep the extracted folder in place for the shortcuts. To change settings without rebuilding, close the game and open the <strong>Full Auto Settings</strong> shortcut or <code>Full Auto Settings.cmd</code>. <code>Windows.Licensing.zip</code> isn’t needed to install or play.
+Download and extract the Windows ZIP from Releases. Double-click <code>Start Full Auto.cmd</code>, then select your Xbox 360 Full Auto (<code>.iso</code>) or (<code>.svod</code>) and Title Update #1. Review any prompts to install missing build tools. After setup, launch the game from the <strong>Full Auto (2006)</strong> desktop shortcut or by running <code>Start Full Auto.cmd</code> again. Standalone checks for updates in the background and keeps your saves and settings. When the game says a newer version is out, choose <strong>RexLiveless Guide → Preferences → Update and Restart</strong>. Keep the extracted folder in place for the shortcuts. To change settings without rebuilding, close the game and open the <strong>Full Auto Settings</strong> shortcut or <code>Full Auto Settings.cmd</code>. <code>Windows.Licensing.zip</code> isn’t needed to install or play.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -161,4 +160,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 
 <p align="center">Building from source</p>
 
-<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. See <code>BUILDING.md</code> for the source preparation and Windows build steps. The source layout corresponds to the v0.5.0 Windows beta; use your own compatible Full Auto game and title update. See <code>THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>
+<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. The source is in <code>source/</code>; see <code>source/BUILDING.md</code> for the preparation and Windows build steps. It corresponds to the v1.0.0 Windows release; use your own compatible Full Auto game and title update. See <code>docs/THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>
