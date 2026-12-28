@@ -1,5 +1,5 @@
 {
- "release_sha256": "637303c221a3aa863cb1746a55645ff1701e9263b0b63ab96c8d700bf44e3aa0",
+ "release_sha256": "470dd7e6b18f0cfe07ceb264de4ca29694ee87a28cd8d62c202de42f8edc93f9",
  "entries": [
   {
    "path": "Full Auto Settings.cmd",
@@ -477,13 +477,13 @@
   },
   {
    "path": "port/guide/full_auto_version_gate.h",
-   "sha256": "2d3679d3ab1a4e9cabad5475d3f3adcad2726e41ccd5afad91600edaaec0fa6c",
+   "sha256": "0ac4bfbf7eafb9af7edeedd67f9a2b07d5da3295f5b63f5f4d8986f6767c6782",
    "bytes": 8283,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/guest_bridge.cpp",
-   "sha256": "85d2bafe0b8ed0038af3114935671c66ef1b16780132c434de54c7ecd69fd642",
+   "sha256": "cb754408e8f9ce9071b6148a0f833c92ef76447bc2a1396c456c4c01dc9abc2f",
    "bytes": 22555,
    "mode": "repo_source"
   },
@@ -513,7 +513,7 @@
   },
   {
    "path": "port/guide/guide.cpp",
-   "sha256": "f2c830b8cf4900186595ed14cd3285205d6a8dd7dce8eb29c25296990ecd80c6",
+   "sha256": "fc5f63ff38522ecd265e4528f2296308da7f844386315de4e8788cb6a5767104",
    "bytes": 226066,
    "mode": "repo_source"
   },
@@ -1389,7 +1389,7 @@
   },
   {
    "path": "port/guide/r130_host/guide/guide.cpp",
-   "sha256": "5e815d246e3151794f145e2b441d80f3d0bbc82ec6995933f68610dde9b0da47",
+   "sha256": "c700fc4adac266a0d6ea0a50284673b022cab7b4db2148f9358b935974278236",
    "bytes": 263187,
    "mode": "repo_source"
   },
@@ -2175,8 +2175,8 @@
   },
   {
    "path": "port/recomplauncher.json",
-   "sha256": "00e3a59d55b7f3ead22072999b8ec790b74ec593cd3c92e8453c16ba833d7f8f",
-   "bytes": 25903,
+   "sha256": "cf1906e3b4178aed7daaf5817d2e31c6773c4eab8a3c32e882e8f00e1bce47f5",
+   "bytes": 25756,
    "mode": "repo_source"
   },
   {
@@ -3159,13 +3159,13 @@
   },
   {
    "path": "recomplauncher.json",
-   "sha256": "00e3a59d55b7f3ead22072999b8ec790b74ec593cd3c92e8453c16ba833d7f8f",
-   "bytes": 25903,
+   "sha256": "cf1906e3b4178aed7daaf5817d2e31c6773c4eab8a3c32e882e8f00e1bce47f5",
+   "bytes": 25756,
    "mode": "repo_source"
   },
   {
    "path": "standalone-build.ps1",
-   "sha256": "f59d6104ee916132b4df264d7572e25c83b355c4d6fc228fe2152a1b55a8c98a",
+   "sha256": "ed44d9e420dbe7d9eefb076071e4951af69a9c576e0c4c459ea56eb4e30c4155",
    "bytes": 10838,
    "mode": "repo_source"
   },
@@ -3189,7 +3189,7 @@
   },
   {
    "path": "tools/build-revision.txt",
-   "sha256": "c65e34b05c4803029ca837f7b9efc873b915974e7145f622ac2e34edee66a637",
+   "sha256": "cc4dd3c9c4159551bd408b5efb60628dffdb16f55272c56c22ffc3545ef0c4ca",
    "bytes": 65,
    "mode": "stamp"
   },
@@ -3231,7 +3231,7 @@
   },
   {
    "path": "tools/host-abi.json",
-   "sha256": "a3a940ba778fec02a5ccaee20793fe0ff5f7078ea64ee684269674c8073db2fd",
+   "sha256": "2f98eb4e91c6ed72881c917350f941e69f0f4b834d786df545ecbe96f4e727ca",
    "bytes": 213563,
    "mode": "repo_source"
   },

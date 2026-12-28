@@ -4578,7 +4578,7 @@ void StartLauncherAchievementReporting(rex::kernel::TitleRuntime& runtime) {
   const std::lock_guard lock(launcher_reporting_mutex);
   if (!launcher_started) {
     // The launcher supplies the approved catalog ID through its session.
-    rl_ach_set_info(nullptr, "1.0.0");
+    rl_ach_set_info(nullptr, "1.0.1");
     rl_ach_init("x360", nullptr, nullptr);
     launcher_started = true;
   }

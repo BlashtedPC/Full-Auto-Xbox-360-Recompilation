@@ -315,7 +315,7 @@ bool EnsureLauncherCatalogStarted(rex::kernel::TitleRuntime& runtime) {
     [] {
       // Register native definitions before init: send one complete initial catalogue.
       // The launcher supplies the approved catalog ID through its session.
-      rl_ach_set_info(nullptr,"1.0.0");
+      rl_ach_set_info(nullptr,"1.0.1");
       rl_ach_init("x360",nullptr,nullptr);
     },
     [](uint32_t id){rl_ach_native_earlier(id);});

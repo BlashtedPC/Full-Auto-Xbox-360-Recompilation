@@ -440,7 +440,7 @@ std::string LeaderboardBlocked() {
 }
 
 const std::string& Build() {
-  static const std::string build = "1.0.0";
+  static const std::string build = "1.0.1";
   return build;
 }
 }  // namespace rexglue_guide::live

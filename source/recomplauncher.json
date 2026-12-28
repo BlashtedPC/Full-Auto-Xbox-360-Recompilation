@@ -7,15 +7,8 @@
     {
       "id": "game",
       "role": "game",
-      "label": "Full Auto Xbox 360 game (ISO or Games on Demand header)",
+      "label": "Full Auto Xbox 360 game (.iso or .svod)",
       "formats": [
-        {
-          "type": "file",
-          "extensions": [
-            "iso",
-            "svod"
-          ]
-        },
         {
           "type": "file"
         }
@@ -25,7 +18,7 @@
           "534507D5"
         ]
       },
-      "help": "Choose your original supported USA/Europe ISO, or Games on Demand header beside its matching .data folder. Also choose Title Update 1 below; both files are required before Next."
+      "help": "Choose your original supported USA/Europe ISO, or Games on Demand header beside its matching .data folder. Title Update 1 is also required; choose it on the Extras step."
     },
     {
       "id": "update",

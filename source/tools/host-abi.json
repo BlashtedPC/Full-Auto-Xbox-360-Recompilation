@@ -309,11 +309,11 @@
     },
     {
       "path": "port/guide/full_auto_version_gate.h",
-      "sha256": "2d3679d3ab1a4e9cabad5475d3f3adcad2726e41ccd5afad91600edaaec0fa6c"
+      "sha256": "0ac4bfbf7eafb9af7edeedd67f9a2b07d5da3295f5b63f5f4d8986f6767c6782"
     },
     {
       "path": "port/guide/guest_bridge.cpp",
-      "sha256": "85d2bafe0b8ed0038af3114935671c66ef1b16780132c434de54c7ecd69fd642"
+      "sha256": "cb754408e8f9ce9071b6148a0f833c92ef76447bc2a1396c456c4c01dc9abc2f"
     },
     {
       "path": "port/guide/guest_bridge.h",
@@ -333,7 +333,7 @@
     },
     {
       "path": "port/guide/guide.cpp",
-      "sha256": "f2c830b8cf4900186595ed14cd3285205d6a8dd7dce8eb29c25296990ecd80c6"
+      "sha256": "fc5f63ff38522ecd265e4528f2296308da7f844386315de4e8788cb6a5767104"
     },
     {
       "path": "port/guide/guide.h",
@@ -917,7 +917,7 @@
     },
     {
       "path": "port/guide/r130_host/guide/guide.cpp",
-      "sha256": "5e815d246e3151794f145e2b441d80f3d0bbc82ec6995933f68610dde9b0da47"
+      "sha256": "c700fc4adac266a0d6ea0a50284673b022cab7b4db2148f9358b935974278236"
     },
     {
       "path": "port/guide/r130_host/guide/q0/full_auto_obs_post_countdown.h",
@@ -1441,7 +1441,7 @@
     },
     {
       "path": "port/recomplauncher.json",
-      "sha256": "00e3a59d55b7f3ead22072999b8ec790b74ec593cd3c92e8453c16ba833d7f8f"
+      "sha256": "cf1906e3b4178aed7daaf5817d2e31c6773c4eab8a3c32e882e8f00e1bce47f5"
     },
     {
       "path": "port/thirdparty/recomp_achievements/LICENSE",
