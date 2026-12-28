@@ -1,4 +1,4 @@
-<h1 align="center">Full Auto (2006) Xbox 360 Recompilation (Beta)</h1>
+<h1 align="center">Full Auto (2006) Xbox 360 Recompilation</h1>
 
 <p align="center">
 <img src="https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/blob/main/Full%20Auto%20Title%20Image.jpg?raw=true" alt="Full Auto Title Image" width="200">
@@ -9,9 +9,6 @@
 <p align="center">
   Originally developed by Pseudo Interactive, the Xbox 360 combat racing classic Full Auto (2006) returns as a native PC experience. Race through destructible streets and use various weaponry to blast your opponents out of the way. 
 </p>
-
-<p align="center"><strong>DISCLAIMER: This is a beta release for Windows only. Linux and Android will arrive in the future. You may encounter bugs, crashes, and performance issues, including frame rate drops during races. Some listed features may be absent or not fully functional depending on the beta build. 
-<p align="center"><strong>The current beta is locked at it's original 30fps as the game's rendering engine needs substantial work to run at 60fps smoothly on any setup.</strong></p>
 
 ---
 
@@ -93,8 +90,6 @@
 <p align="center">
   <strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
-
-<p align="center"><em>This beta is available on Windows only.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
