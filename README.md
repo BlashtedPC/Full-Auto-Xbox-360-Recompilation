@@ -106,7 +106,7 @@
 <h1 align="center">Recommended Installation via RecompLauncher</h1>
 
 <p align="center">
-Search for <strong>Full Auto (Xbox 360)</strong> in the RecompLauncher catalog. Select <strong>Install → Easy Setup</strong>, then choose your Xbox 360 Full Auto (<code>.iso</code>) or (<code>.svod</code>) and Title Update #1. Setup reuses compatible build tools already installed and can download missing tools as needed. The first build may take several minutes.
+Search for <strong>Full Auto (Xbox 360)</strong> in the RecompLauncher catalog. Select <strong>Install → Easy Setup</strong>, then choose your Xbox 360 Full Auto (<code>.iso</code>) or (<code>.svod</code>) and Title Update #1. Setup reuses compatible build tools already installed and can download missing tools as needed. The first build may take a couple minutes.
 </p>
 
 <p align="center"><a href="https://recomplauncher.com/game/full-auto-xbox-360-recompilation"><strong>View Full Auto on RecompLauncher</strong></a></p>
@@ -171,4 +171,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 
 <p align="center">Building from source</p>
 
-<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. The source is in <code>source/</code>; see <code>source/BUILDING.md</code> for the preparation and Windows build steps. It corresponds to the v1.1.0 Windows release; use your own compatible Full Auto game and title update. See <code>docs/THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>
+<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. The source is in <code>source/</code>; see <code>source/BUILDING.md</code> for the preparation and Windows build steps. It corresponds to the v1.1.1 Windows release; use your own compatible Full Auto game and title update. See <code>docs/THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>
