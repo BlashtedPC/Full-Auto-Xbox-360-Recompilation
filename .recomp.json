@@ -4,7 +4,7 @@
   "system": "Xbox 360",
   "type": "recomp",
   "project": "Full Auto (2006) Xbox 360 Recompilation",
-  "status": "in-progress",
+  "status": "released",
   "targets": [
     "Windows"
   ],
@@ -36,5 +36,5 @@
       "url": "https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation"
     }
   ],
-  "notes": "Windows beta in active development. Requires the player's own compatible Xbox 360 copy of Full Auto and Title Update #1 matching Media ID 1D5F3880."
+  "notes": "Requires the player's own compatible Xbox 360 copy of Full Auto and Title Update #1 matching Media ID 1D5F3880."
 }
