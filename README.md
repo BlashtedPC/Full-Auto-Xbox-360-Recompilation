@@ -145,6 +145,10 @@ This is an independent, noncommercial, fan-made research project created with th
 </p>
 
 <p align="center">
+The RexLiveless Guide is an original recreation inspired by the Xbox 360 Guide. Nothing in it was extracted from Microsoft's software. Some of its artwork and its font come from other creators, who are credited in the project's notices. Xbox, Xbox 360 and related names and designs belong to Microsoft, and no ownership of them is claimed.
+</p>
+
+<p align="center">
 This project does not distribute proprietary Full Auto game files, updates, code, or DLC. You must provide your own lawfully acquired copy of Full Auto for Xbox 360 and the required Title Update #1 file. Do not redistribute proprietary Full Auto content unless you have permission from the applicable rights holder or are otherwise permitted by law. This project is available free of charge and does not accept donations or sponsorships.
 </p>
 
