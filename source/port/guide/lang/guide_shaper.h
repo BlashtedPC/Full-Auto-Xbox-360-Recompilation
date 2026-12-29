@@ -22,4 +22,12 @@ std::string Shape(std::string_view text);
 // Merge the cluster characters into the font added last, at the same size.
 void Merge(ImFontAtlas* atlas, float size);
 
+// What can draw a font file: Dear ImGui itself (stb_truetype), only HarfBuzz (CFF2 fonts, such as the
+// CJK font on newer Android, which stb_truetype cannot open and Dear ImGui crashes on), or nothing.
+enum class Reader { kNone, kImGui, kOutlines };
+// `probe` is a character the font has to have to be of any use.
+Reader Inspect(const std::string& path, int face, char32_t probe);
+// Merge a kOutlines font into the font added last, at the same size.
+void MergeOutlines(ImFontAtlas* atlas, float size, const std::string& path, int face);
+
 }  // namespace guide_lang::shaper

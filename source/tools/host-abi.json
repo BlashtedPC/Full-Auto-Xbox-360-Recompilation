@@ -589,7 +589,7 @@
     },
     {
       "path": "port/guide/lang/guide_fonts.h",
-      "sha256": "0745005ec53481f5fba0eb14e212e42219a7d341a98c2ff803503809975cf9be"
+      "sha256": "5f08978c89e5e46c8b83df8247e5e879236de8e38ad06a6e03c9dee43e254133"
     },
     {
       "path": "port/guide/lang/guide_lang.h",
@@ -617,11 +617,11 @@
     },
     {
       "path": "port/guide/lang/guide_shaper.cpp",
-      "sha256": "823ef6affb2ff6264e3d55e8811f4c03b859be8f6ae8f0d5a74f8faa1017a7d0"
+      "sha256": "f8ed221216af2b96607e7cdf6488d12b8eb0d0ae08f90f166b981721fea65128"
     },
     {
       "path": "port/guide/lang/guide_shaper.h",
-      "sha256": "3dc768bbf04bf0ebfe41222ffeb3cc89c5be620ae9ad9877001cc09d3297201c"
+      "sha256": "20a163ae99b8afcb24533562bde55d5579c3e1507033134237ee139e4d7e831d"
     },
     {
       "path": "port/guide/lang/guide_text.h",

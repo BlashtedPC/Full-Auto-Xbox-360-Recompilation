@@ -45,7 +45,21 @@ inline bool Any(std::initializer_list<std::string_view> codes) {
   return false;
 }
 
-inline std::string Find() {
+// The face of a .ttc that suits the language. Noto CJK holds Japanese, Korean, Simplified and
+// Traditional Chinese faces in that order.
+inline int FaceOf(const std::string& path) {
+  return !path.ends_with("CJK-Regular.ttc") ? 0 : Code() == "ko" ? 1 : Code() == "zh" ? 2 : Code() == "zht" ? 3 : 0;
+}
+
+// The first letter of the language's own script in its translations: a font without it is no use.
+inline char32_t Probe() {
+  for (const Row& row : kRows)
+    for (const char32_t c : Decode(row.text[Current()]))
+      if (c > 0x2FF && (c < 0x2000 || c > 0x2BFF)) return c;
+  return U'a';
+}
+
+inline std::string Find(shaper::Reader& reader) {
   std::vector<std::string> paths;
   const auto windows = [&](std::initializer_list<const char*> names) {
     for (const char* name : names) paths.push_back(std::string("C:/Windows/Fonts/") + name);
@@ -113,8 +127,12 @@ inline std::string Find() {
     elsewhere({"Roboto-Regular.ttf", "NotoSans-Regular.ttf", "DejaVuSans.ttf"});
   }
   std::error_code error;
-  for (const std::string& path : paths)
-    if (std::filesystem::exists(path, error)) return path;
+  // Only a font that can really be read: Dear ImGui crashes on one it cannot open.
+  for (const std::string& path : paths) {
+    if (!std::filesystem::exists(path, error)) continue;
+    reader = shaper::Inspect(path, FaceOf(path), Probe());
+    if (reader != shaper::Reader::kNone) return path;
+  }
   return {};
 }
 
@@ -122,6 +140,7 @@ struct Loaded {
   std::string path;
   ImVector<ImWchar> ranges;
   int face = 0;
+  shaper::Reader reader = shaper::Reader::kNone;
 };
 inline Loaded& State() {
   static Loaded loaded;
@@ -134,14 +153,13 @@ inline Loaded& State() {
 // all falls back to English when the system has no font for it.
 inline void LoadLanguageFont() {
   fonts::Loaded& loaded = fonts::State();
-  loaded.path = fonts::Find();
+  loaded.path = fonts::Find(loaded.reader);
   if (loaded.path.empty()) {
     if (fonts::Any({"ja", "ko", "zh", "zht", "ar", "fa", "ur", "ps", "he", "th", "am", "hi", "mr", "bn", "ta", "te", "pa", "gu", "kn", "ml", "my", "km", "ru", "uk", "bg", "sr", "el"}))
       SetLanguage("en");
     return;
   }
-  // Noto CJK holds Japanese, Korean, Simplified and Traditional Chinese faces in that order.
-  loaded.face = !loaded.path.ends_with("CJK-Regular.ttc") ? 0 : Code() == "ko" ? 1 : Code() == "zh" ? 2 : Code() == "zht" ? 3 : 0;
+  loaded.face = fonts::FaceOf(loaded.path);
   // Only the characters the translations use (plus what players may type), to keep the atlas small.
   ImFontGlyphRangesBuilder builder;
   for (const Row& row : kRows) {
@@ -190,7 +208,10 @@ inline void MergeLanguageFont(ImFontAtlas* atlas, float size) {
   extra.MergeMode = true;
   extra.FontNo = loaded.face;
   extra.GlyphExcludeRanges = kShapedRange;  // those characters belong to the shaper
-  atlas->AddFontFromFileTTF(loaded.path.c_str(), size, &extra, loaded.ranges.Data);
+  if (loaded.reader == shaper::Reader::kImGui)
+    atlas->AddFontFromFileTTF(loaded.path.c_str(), size, &extra, loaded.ranges.Data);
+  else
+    shaper::MergeOutlines(atlas, size, loaded.path, loaded.face);
   shaper::Merge(atlas, size);
 }
 

@@ -1,5 +1,5 @@
 {
- "release_sha256": "da53a4df367beedae6fa6d37535911f09455a2e62b5262c387361f18d04eb417",
+ "release_sha256": "93c2738272cef7fdeffced056432e5fe1bb6a0923d46b007dd0cf436afd14138",
  "entries": [
   {
    "path": "Full Auto Settings.cmd",
@@ -897,8 +897,8 @@
   },
   {
    "path": "port/guide/lang/guide_fonts.h",
-   "sha256": "0745005ec53481f5fba0eb14e212e42219a7d341a98c2ff803503809975cf9be",
-   "bytes": 10574,
+   "sha256": "5f08978c89e5e46c8b83df8247e5e879236de8e38ad06a6e03c9dee43e254133",
+   "bytes": 11396,
    "mode": "repo_source"
   },
   {
@@ -939,14 +939,14 @@
   },
   {
    "path": "port/guide/lang/guide_shaper.cpp",
-   "sha256": "823ef6affb2ff6264e3d55e8811f4c03b859be8f6ae8f0d5a74f8faa1017a7d0",
-   "bytes": 10773,
+   "sha256": "f8ed221216af2b96607e7cdf6488d12b8eb0d0ae08f90f166b981721fea65128",
+   "bytes": 17982,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/lang/guide_shaper.h",
-   "sha256": "3dc768bbf04bf0ebfe41222ffeb3cc89c5be620ae9ad9877001cc09d3297201c",
-   "bytes": 1129,
+   "sha256": "20a163ae99b8afcb24533562bde55d5579c3e1507033134237ee139e4d7e831d",
+   "bytes": 1671,
    "mode": "repo_source"
   },
   {
@@ -5607,7 +5607,7 @@
   },
   {
    "path": "tools/build-revision.txt",
-   "sha256": "339652914c9610ebad499eb584ed9190b2e7730d6e4f8b2f3f6999288b71e99d",
+   "sha256": "9c2dea4864c361cbe50d42056291bd87a6e33b8c8365d7a3c77c1d8a99f2f3a7",
    "bytes": 65,
    "mode": "stamp"
   },
@@ -5649,7 +5649,7 @@
   },
   {
    "path": "tools/host-abi.json",
-   "sha256": "acd284e80e7a42b0351a8c5fe8549b0c8bc1994cfb792cc23cbec362c14a9025",
+   "sha256": "ae6245480709d651840b6ff0756ccb0d0a83ebe47c400fa27aeaffa42760f87b",
    "bytes": 277751,
    "mode": "repo_source"
   },

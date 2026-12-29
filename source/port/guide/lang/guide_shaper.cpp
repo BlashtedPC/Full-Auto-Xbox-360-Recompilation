@@ -208,7 +208,183 @@ const ImFontLoader* Loader() {
   return &loader;
 }
 
+
+std::vector<unsigned char> ReadFile(const std::string& path) {
+  std::vector<unsigned char> data;
+  if (std::FILE* file = std::fopen(path.c_str(), "rb")) {
+    unsigned char block[65536];
+    for (size_t got; (got = std::fread(block, 1, sizeof(block), file)) > 0;) data.insert(data.end(), block, block + got);
+    std::fclose(file);
+  }
+  return data;
+}
+
+// A whole font read through HarfBuzz: glyphs by character, outlines in font units.
+hb_font_t* OpenFont(const std::vector<unsigned char>& data, int face) {
+  hb_blob_t* blob = hb_blob_create(reinterpret_cast<const char*>(data.data()), unsigned(data.size()),
+                                   HB_MEMORY_MODE_DUPLICATE, nullptr, nullptr);
+  hb_face_t* hb = hb_face_create(blob, unsigned(face));
+  hb_font_t* font = hb_font_create(hb);
+  hb_variation_t regular;  // a variable font's default can be its thinnest weight
+  if (hb_variation_from_string("wght=400", -1, &regular)) hb_font_set_variations(font, &regular, 1);
+  hb_face_destroy(hb);
+  hb_blob_destroy(blob);
+  return font;
+}
+
+using Vertices = std::vector<stbtt_vertex>;
+
+void Add(Vertices& to, unsigned char type, float x, float y, float cx = 0, float cy = 0, float cx1 = 0, float cy1 = 0) {
+  const auto unit = [](float v) { return static_cast<stbtt_vertex_type>(std::lround(v)); };
+  stbtt_vertex v{};
+  v.type = type;
+  v.x = unit(x);
+  v.y = unit(y);
+  v.cx = unit(cx);
+  v.cy = unit(cy);
+  v.cx1 = unit(cx1);
+  v.cy1 = unit(cy1);
+  to.push_back(v);
+}
+
+Vertices Outline(hb_font_t* font, hb_codepoint_t glyph) {
+  static hb_draw_funcs_t* funcs = [] {
+    hb_draw_funcs_t* f = hb_draw_funcs_create();
+    hb_draw_funcs_set_move_to_func(f, [](hb_draw_funcs_t*, void* out, hb_draw_state_t*, float x, float y, void*) {
+      Add(*static_cast<Vertices*>(out), STBTT_vmove, x, y);
+    }, nullptr, nullptr);
+    hb_draw_funcs_set_line_to_func(f, [](hb_draw_funcs_t*, void* out, hb_draw_state_t*, float x, float y, void*) {
+      Add(*static_cast<Vertices*>(out), STBTT_vline, x, y);
+    }, nullptr, nullptr);
+    hb_draw_funcs_set_quadratic_to_func(f, [](hb_draw_funcs_t*, void* out, hb_draw_state_t*, float cx, float cy,
+                                              float x, float y, void*) {
+      Add(*static_cast<Vertices*>(out), STBTT_vcurve, x, y, cx, cy);
+    }, nullptr, nullptr);
+    hb_draw_funcs_set_cubic_to_func(f, [](hb_draw_funcs_t*, void* out, hb_draw_state_t*, float cx, float cy,
+                                          float cx1, float cy1, float x, float y, void*) {
+      Add(*static_cast<Vertices*>(out), STBTT_vcubic, x, y, cx, cy, cx1, cy1);
+    }, nullptr, nullptr);
+    return f;
+  }();
+  Vertices out;
+  hb_font_draw_glyph(font, glyph, funcs, &out);
+  return out;
+}
+
+struct Outlines {
+  std::recursive_mutex mutex;
+  hb_font_t* font = nullptr;
+  std::string key;
+  float height = 1;  // ascender to descender, in font units
+};
+Outlines& GetOutlines() {
+  static Outlines outlines;
+  return outlines;
+}
+
+bool OutlineContains(ImFontAtlas*, ImFontConfig*, ImWchar codepoint) {
+  Outlines& o = GetOutlines();
+  std::lock_guard lock(o.mutex);
+  hb_codepoint_t glyph = 0;
+  return o.font && (codepoint < kFirstRtl || codepoint >= kEnd) && hb_font_get_nominal_glyph(o.font, codepoint, &glyph);
+}
+
+bool OutlineLoad(ImFontAtlas* atlas, ImFontConfig* src, ImFontBaked* baked, void*, ImWchar codepoint,
+                 ImFontGlyph* out_glyph, float* out_advance_x) {
+  Outlines& o = GetOutlines();
+  std::lock_guard lock(o.mutex);
+  hb_codepoint_t glyph = 0;
+  if (!o.font || !hb_font_get_nominal_glyph(o.font, codepoint, &glyph)) return false;
+  const float layout = baked->Size / o.height;
+  const float advance = hb_font_get_glyph_h_advance(o.font, glyph) * layout;
+  if (out_advance_x) {
+    *out_advance_x = advance;
+    return true;
+  }
+  out_glyph->Codepoint = codepoint;
+  out_glyph->AdvanceX = advance;
+  Vertices vertices = Outline(o.font, glyph);
+  if (vertices.empty()) return true;  // a space
+  int low_x = INT_MAX, low_y = INT_MAX, high_x = INT_MIN, high_y = INT_MIN;
+  const auto include = [&](int x, int y) {
+    low_x = std::min(low_x, x);
+    low_y = std::min(low_y, y);
+    high_x = std::max(high_x, x);
+    high_y = std::max(high_y, y);
+  };
+  for (const stbtt_vertex& v : vertices) {
+    include(v.x, v.y);
+    if (v.type == STBTT_vcurve || v.type == STBTT_vcubic) include(v.cx, v.cy);
+    if (v.type == STBTT_vcubic) include(v.cx1, v.cy1);
+  }
+  const float density = src->RasterizerDensity * baked->RasterizerDensity;
+  const float raster = layout * density;
+  const int left = int(std::floor(low_x * raster)), top = int(std::floor(-high_y * raster));
+  const int w = int(std::ceil(high_x * raster)) - left, h = int(std::ceil(-low_y * raster)) - top;
+  if (w <= 0 || h <= 0) return true;
+  const ImFontAtlasRectId pack = ImFontAtlasPackAddRect(atlas, w, h);
+  if (pack == ImFontAtlasRectId_Invalid) return false;
+  ImTextureRect* r = ImFontAtlasPackGetRect(atlas, pack);
+  std::vector<unsigned char> pixels(size_t(w) * h, 0);
+  stbtt__bitmap bitmap{w, h, w, pixels.data()};
+  stbtt_Rasterize(&bitmap, 0.35f, vertices.data(), int(vertices.size()), raster, raster, 0, 0, left, top, 1, nullptr);
+  const float ascent = std::round(baked->Ascent);
+  out_glyph->X0 = left / density;
+  out_glyph->Y0 = top / density + ascent;
+  out_glyph->X1 = (left + int(r->w)) / density;
+  out_glyph->Y1 = (top + int(r->h)) / density + ascent;
+  out_glyph->Visible = true;
+  out_glyph->PackId = pack;
+  ImFontAtlasBakedSetFontGlyphBitmap(atlas, baked, src, out_glyph, r, pixels.data(), ImTextureFormat_Alpha8, w);
+  return true;
+}
+
+const ImFontLoader* OutlineLoader() {
+  static ImFontLoader loader;
+  loader.Name = "guide_outlines";
+  loader.FontSrcContainsGlyph = OutlineContains;
+  loader.FontBakedLoadGlyph = OutlineLoad;
+  return &loader;
+}
+
 }  // namespace
+
+Reader Inspect(const std::string& path, int face, char32_t probe) {
+  const std::vector<unsigned char> data = ReadFile(path);
+  if (data.size() < 12) return Reader::kNone;
+  const int offset = stbtt_GetFontOffsetForIndex(data.data(), face);
+  stbtt_fontinfo info{};
+  if (offset >= 0 && stbtt_InitFont(&info, data.data(), offset))
+    return stbtt_FindGlyphIndex(&info, int(probe)) ? Reader::kImGui : Reader::kNone;
+  hb_font_t* font = OpenFont(data, face);
+  hb_codepoint_t glyph = 0;
+  const bool drawable = hb_font_get_nominal_glyph(font, probe, &glyph) && !Outline(font, glyph).empty();
+  hb_font_destroy(font);
+  return drawable ? Reader::kOutlines : Reader::kNone;
+}
+
+void MergeOutlines(ImFontAtlas* atlas, float size, const std::string& path, int face) {
+  Outlines& o = GetOutlines();
+  {
+    std::lock_guard lock(o.mutex);
+    const std::string key = path + '#' + std::to_string(face);
+    if (o.key != key) {
+      const std::vector<unsigned char> data = ReadFile(path);
+      if (data.empty()) return;
+      if (o.font) hb_font_destroy(o.font);
+      o.font = OpenFont(data, face);
+      hb_font_extents_t extents{};
+      hb_font_get_h_extents(o.font, &extents);
+      o.height = std::max(1.0f, float(extents.ascender - extents.descender));
+      o.key = key;
+    }
+  }
+  ImFontConfig config;
+  config.MergeMode = true;
+  config.SizePixels = size;
+  config.FontLoader = OutlineLoader();
+  atlas->AddFont(&config);
+}
 
 bool Load(const std::string& path, int face, std::string_view code) {
   State& state = Get();
