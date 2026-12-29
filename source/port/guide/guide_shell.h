@@ -50,6 +50,9 @@ class GuideShell {
         (steam_input_glyphs_ || ImGui::GetFrameCount()<=steam_pointer_frame_);
   }
   bool BackPressed() const { return back_pressed_; }
+  // The battery of the controller in use, in percent, for the Guide's header.
+  static constexpr int kNoPad = -1, kPadNoLevel = -2;
+  int PadBattery() const { return has_pad_ ? battery_ : kNoPad; }
   bool WestPressed() const { return west_pressed_; }
   int PageStep() const { return page_step_; }
 
@@ -58,6 +61,9 @@ class GuideShell {
   uint32_t pad_id_ = 0;
   std::unordered_map<uint32_t, uint64_t> device_activity_;
   bool has_pad_ = false;
+  int battery_ = kNoPad;
+  uint32_t battery_pad_ = 0;
+  uint64_t battery_next_ = 0;
   std::string_view retro_startup_preset_{};
   wii::WiiPhysicalAClaim ir_a_gate_;
   std::uint32_t ir_a_instance_{};

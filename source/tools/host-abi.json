@@ -13,7 +13,7 @@
     },
     {
       "path": "port/guide/Attach.cmake",
-      "sha256": "62b6bc1a2b8f01c8d2eaf3a1f410da421c6836dcd4c7a9a072c9fdaacf4d5ec6"
+      "sha256": "cd67f98a16305b3b2784ac22e1781a38ec41848e82abe4c97218b4dcb2882125"
     },
     {
       "path": "port/guide/GuestBridge.cmake",
@@ -29,7 +29,7 @@
     },
     {
       "path": "port/guide/account_age.h",
-      "sha256": "ca8705d55d66220a44b562564781ac39b564daee5183ac7537f9012cee9a84ea"
+      "sha256": "2722ce08890a811a677e96700c85065656a7bd9cdeac801f5b521ab75f2cf617"
     },
     {
       "path": "port/guide/achievement_art.h",
@@ -345,11 +345,11 @@
     },
     {
       "path": "port/guide/guide_shell.cpp",
-      "sha256": "7eb89e453e798e06ef762c7a14fde2daa79e9771412cef361183f66472b5c048"
+      "sha256": "73bed3d55fe1eaec1c509f8894f620a2d7b5095bbb0685ef4cc27d7237d9bffa"
     },
     {
       "path": "port/guide/guide_shell.h",
-      "sha256": "bd2185f8d7093ec658a6019956d086309f2fe41cec06650a9f69c4f78762dea6"
+      "sha256": "cd919d4d5f1fe66122cb0b740c5210c197483b88fc190cda4f404a53340733cf"
     },
     {
       "path": "port/guide/guide_texture.cpp",
@@ -597,7 +597,7 @@
     },
     {
       "path": "port/guide/lang/guide_lang.tsv",
-      "sha256": "f7164ddffcc5ffab397c19880471a2c80411181b24a944db6055f96f22b51471"
+      "sha256": "de850dff386e4b3aec6fcf4f3464ed6f5ca15d374f378c98e4bbd7ec06e162ba"
     },
     {
       "path": "port/guide/lang/guide_lang_codes.inc",
@@ -605,7 +605,7 @@
     },
     {
       "path": "port/guide/lang/guide_lang_table.inc",
-      "sha256": "b45a91db866858e1d7826ad4dbebaa12f890b32ebeeccc828d10f708746b1018"
+      "sha256": "934e6a01b6a0d01111c10d22b69cb6d992d83b0616cdcafbeb5a3cd330767b3a"
     },
     {
       "path": "port/guide/lang/guide_lang_ui.h",
@@ -2513,7 +2513,7 @@
     },
     {
       "path": "port/guide/r130_host/guide/guide.cpp",
-      "sha256": "6809cca830a4c52fb715d0e8069492adfb6f503023c3f22669ca0062a56674a7"
+      "sha256": "67fb64f690926db861f43f6f943ad8c0dea4a643bd35b2dfff5198aa85889c63"
     },
     {
       "path": "port/guide/r130_host/guide/q0/full_auto_obs_post_countdown.h",
@@ -2741,7 +2741,7 @@
     },
     {
       "path": "port/guide/smooth_slowmo.cpp",
-      "sha256": "b5cc83579d035a551a9cb32a6db89f7255356ad089b0780b4e6b8a36241f0873"
+      "sha256": "9d2d99d571b60925b21fa5e419537e1b348ff9d1c06f5b4ef8653a2675360e32"
     },
     {
       "path": "port/guide/soundtrack/app_music_scope.h",

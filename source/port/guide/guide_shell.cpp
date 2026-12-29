@@ -15,6 +15,7 @@
 
 #include <SDL3/SDL_gamepad.h>
 #include <SDL3/SDL_init.h>
+#include <SDL3/SDL_timer.h>
 #include <SDL3/SDL_stdinc.h>
 #include <rex/ui/ui_system.h>
 
@@ -102,6 +103,41 @@ bool GuideShell::PollOpenRequest() {
   return pressed;
 }
 
+namespace {
+// Xbox pads SDL reads through XInput report no level to it; XInput has four.
+int SystemPadBattery(SDL_Gamepad* pad) {
+#ifdef _WIN32
+  const auto type = SDL_GetGamepadType(pad);
+  if (type != SDL_GAMEPAD_TYPE_XBOX360 && type != SDL_GAMEPAD_TYPE_XBOXONE) return -1;
+  struct Information {
+    unsigned char type, level;
+  };
+  using Query = unsigned long(__stdcall*)(unsigned long, unsigned char, Information*);
+  static const Query query = [] {
+    const HMODULE module = LoadLibraryW(L"xinput1_4.dll");
+    return module ? reinterpret_cast<Query>(GetProcAddress(module, "XInputGetBatteryInformation")) : nullptr;
+  }();
+  const int slot = SDL_GetGamepadPlayerIndex(pad);
+  Information info{};
+  if (!query || slot < 0 || slot > 3 || query(static_cast<unsigned long>(slot), 0, &info) != 0) return -1;
+  // 2 and 3 are the battery types; wired and unknown have no level to show.
+  static constexpr int kLevels[] = {5, 25, 60, 100};
+  return (info.type == 2 || info.type == 3) && info.level < 4 ? kLevels[info.level] : -1;
+#else
+  return -1;
+#endif
+}
+int BatteryOf(SDL_Gamepad* pad) {
+  int percent = -1;
+  const SDL_PowerState power = SDL_GetGamepadPowerInfo(pad, &percent);
+  if ((power == SDL_POWERSTATE_ON_BATTERY || power == SDL_POWERSTATE_CHARGING || power == SDL_POWERSTATE_CHARGED) &&
+      percent >= 0)
+    return percent;
+  const int level = SystemPadBattery(pad);
+  return level >= 0 ? level : GuideShell::kPadNoLevel;
+}
+}  // namespace
+
 void GuideShell::ReadPad(bool poll_all) {
   buttons_.fill(false);
   guide_down_ = false;
@@ -155,6 +191,11 @@ void GuideShell::ReadPad(bool poll_all) {
     if (selected) {
       have_sdl_pad = true;
       has_pad_ = true;
+      if (const uint64_t now = SDL_GetTicks(); battery_pad_ != pad_id_ || now >= battery_next_) {
+        battery_ = BatteryOf(selected);
+        battery_pad_ = pad_id_;
+        battery_next_ = now + 2000;
+      }
       guide_down_ = SDL_GetGamepadButton(selected, SDL_GAMEPAD_BUTTON_GUIDE);
       for (size_t i = 0; i < kBindings.size(); ++i) {
         buttons_[i] = SDL_GetGamepadButton(selected, kBindings[i].button);

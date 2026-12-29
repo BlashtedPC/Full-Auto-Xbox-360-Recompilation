@@ -734,7 +734,7 @@ GuideDialog* current_guide = nullptr;
 
 enum class GuidePage { kAccount, kFriends, kFriendRequests, kRecentPlayers, kRecentCard, kAddFriend, kMessages, kMessageRecipient, kConversation, kConversationMessage,
                        kNotifications, kNotificationDetail, kLobbies, kAchievements, kAchievementDetail, kProgression, kGamesPlayed, kGamercard,
-                       kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticPlates, kCosmeticDecals, kCosmeticNameplates, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus };
+                       kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticPlates, kCosmeticDecals, kCosmeticNameplates, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus, kParty, kClubs };
 
 struct GuideSection {
   std::string_view name;
@@ -743,17 +743,20 @@ struct GuideSection {
 
 // Keep the same signed-in and signed-out Home row order as UNO.
 constexpr std::pair<GuidePage, const char*> kHomePages[] = {
-    {GuidePage::kFriends, "Friends"}, {GuidePage::kNotifications, "Notifications"},
+    {GuidePage::kFriends, "Friends"}, {GuidePage::kParty, "Party"},
+    {GuidePage::kNotifications, "Notifications"},
     {GuidePage::kMessages, "Messages"}, {GuidePage::kAchievements, "Achievements"},
     {GuidePage::kAccount, "My Profile"},
 };
 constexpr std::pair<GuidePage, const char*> kSignedOutHomePages[] = {
     {GuidePage::kAccount, "Sign In"}, {GuidePage::kFriends, "Friends"},
+    {GuidePage::kParty, "Party"},
     {GuidePage::kNotifications, "Notifications"}, {GuidePage::kMessages, "Messages"},
     {GuidePage::kAchievements, "Achievements"},
 };
 constexpr std::pair<GuidePage, const char*> kSocialPages[] = {
-    {GuidePage::kFriends, "Friends"}, {GuidePage::kRecentPlayers, "Recent Players"},
+    {GuidePage::kFriends, "Friends"}, {GuidePage::kClubs, "Clubs"},
+    {GuidePage::kRecentPlayers, "Recent Players"},
     {GuidePage::kFriendRequests, "Friend Requests"}, {GuidePage::kMessages, "Messages"},
     {GuidePage::kAddFriend, "Add Friend"},
 };
@@ -1733,6 +1736,20 @@ class GuideDialog final : public rex::ui::DialogBase {
             uno_frame::WithAlpha(frame.ThemeColor(uno_themes::kText), opacity), missing);
       }
     }
+    // Controller battery, top left as on the 360; a plug for one with no battery to read.
+    const auto ink = uno_frame::WithAlpha(IM_COL32(240,243,247,255), opacity);
+    const auto at = [&](float x, float y) { return ImVec2(start.x + x * scale, start.y + y * scale); };
+    if (const int battery = guide_shell.PadBattery(); battery == full_auto::GuideShell::kPadNoLevel) {
+      background->AddRectFilled(at(12, -27), at(26, -16), ink, 3.0f * scale);
+      background->AddRectFilled(at(15, -35), at(18, -27), ink);
+      background->AddRectFilled(at(21, -35), at(24, -27), ink);
+      background->AddRectFilled(at(17, -16), at(21, -10), ink);
+    } else if (battery >= 0) {
+      background->AddRect(at(4, -31), at(38, -14), ink, 3.0f * scale, 0, 2.0f * scale);
+      background->AddRectFilled(at(39, -26), at(42, -19), ink);
+      background->AddRectFilled(at(8, -27), at(8 + 26.0f * std::min(battery, 100) / 100.0f, -18),
+          battery <= 20 ? uno_frame::WithAlpha(IM_COL32(235,80,70,255), opacity) : ink);
+    }
 #ifdef _WIN32
     if (const auto now = ImGui::GetTime(); now >= header_clock_refresh_) {
       wchar_t time[64]{};
@@ -1745,7 +1762,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     const auto clock_size = blade_font->CalcTextSizeA(26.0f * scale, 1.0e9f, 0.0f,
                                                        header_clock_.c_str());
     guide_lang::AddText(*background, blade_font, 26.0f * scale,
-        ImVec2(end.x - clock_size.x - 4.0f * scale, badge.y - clock_size.y / 2),
+        ImVec2(end.x - clock_size.x - 4.0f * scale, start.y - 23.0f * scale - clock_size.y / 2),
         IM_COL32(240,243,247,255), header_clock_.c_str());
 #endif
     GuideShell::EndFont();
@@ -1898,6 +1915,7 @@ class GuideDialog final : public rex::ui::DialogBase {
             const bool needs_account = page == GuidePage::kFriends ||
                 page == GuidePage::kNotifications || page == GuidePage::kMessages ||
                 page == GuidePage::kAddFriend || page == GuidePage::kFriendRequests ||
+                page == GuidePage::kParty || page == GuidePage::kClubs ||
                 page == GuidePage::kRecentPlayers ||
                 page == GuidePage::kLobbies || page == GuidePage::kGamesPlayed ||
                 page == GuidePage::kAccountManagement || (section_ == 3 && page == GuidePage::kAccount);
@@ -1911,6 +1929,9 @@ class GuideDialog final : public rex::ui::DialogBase {
             if (selected && page==GuidePage::kMyAvatars) {
               guide_audio::Play(guide_audio::Sound::kSelect);
               open_avatar_notice=true;
+            } else if (selected && page==GuidePage::kParty) {
+              guide_audio::Play(guide_audio::Sound::kSelect);
+              NotSupported("Party", "RexLiveless does not currently support party chat.");
             } else if (selected) {
               guide_audio::Play(guide_audio::Sound::kSelect);
               back_pages_.clear();
@@ -1933,6 +1954,7 @@ class GuideDialog final : public rex::ui::DialogBase {
           }
         }
       }
+      DrawNotSupported();
       LoopMenu();
       ImGui::EndChild();
     }
@@ -1945,6 +1967,10 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
  private:
+
+  const char* notice_title_ = nullptr;
+  const char* notice_text_ = nullptr;
+  bool open_notice_ = false;
 
   bool DrawStreamerShield(ImGuiIO& io) {
     keyboard_.Cancel();
@@ -2082,7 +2108,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     std::optional<G> glyph;
     if(page==GuidePage::kFriends&&section_==0)glyph=G::kPeople;
-    if(page==GuidePage::kRecentPlayers||page==GuidePage::kLobbies)glyph=G::kPeople;
+    if(page==GuidePage::kRecentPlayers||page==GuidePage::kLobbies||page==GuidePage::kParty||page==GuidePage::kClubs)glyph=G::kPeople;
     if(page==GuidePage::kMessages||page==GuidePage::kFriendRequests)glyph=G::kInvite;
     if(page==GuidePage::kNotifications)glyph=G::kBell;
     if(page==GuidePage::kAddFriend)glyph=G::kAddPerson;
@@ -2357,6 +2383,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuidePage::kAddFriend: DrawAddFriend(); break;
       case GuidePage::kGamesPlayed: DrawGamesPlayed(); break;
       case GuidePage::kGamercard: DrawGamercard(); break;
+      case GuidePage::kClubs: DrawClubs(); break;
       case GuidePage::kGamerpics: DrawGamerpics(); break;
       case GuidePage::kGamerpicArchive: DrawGamerpicArchive(); break;
       case GuidePage::kSystem:
@@ -4168,12 +4195,12 @@ default: gl::TextDisabled("Locked"); break;
 
   void DrawFriendGamercardHeader(const rexglue_guide::Profile& profile, const std::string& presence,
                                bool self = false) {
-    const auto age = self && !mock_ ? account_age::CompletedYears(backend_.get(), profile.xuid)
-                                   : std::nullopt;
+    const auto age = mock_ ? std::nullopt :
+        self ? account_age::CompletedYears(backend_.get(), profile.xuid) : account_age::KnownYears(profile.xuid);
     const auto px = [this](float n) { return n * guide_row_scale_; };
     const auto pos = ImGui::GetCursorScreenPos();
     const ImVec2 lo(pos.x + px(14), pos.y);
-    const ImVec2 hi(pos.x + ImGui::GetContentRegionAvail().x - px(4), pos.y + px(132));
+    const ImVec2 hi(pos.x + ImGui::GetContentRegionAvail().x - px(4), pos.y + px(180));
     if (hi.x - lo.x < px(175)) {
       gl::TextUnformatted(profile.gamertag.c_str());
       gl::Text("%u G", profile.gamerscore);
@@ -4185,7 +4212,8 @@ default: gl::TextDisabled("Locked"); break;
     auto* dl = ImGui::GetWindowDrawList();
     const auto text = ImGui::GetColorU32(ImGuiCol_Text);
     const auto dim = ImGui::GetColorU32(ImGuiCol_TextDisabled);
-    const ImVec2 icon(lo.x + px(10), lo.y + px(10));
+    const float band = px(48);
+    const ImVec2 icon(lo.x + px(10), lo.y + band + px(10));
     const ImVec2 icon_end(icon.x + px(112), icon.y + px(112));
     dl->AddRectFilled(lo, hi, IM_COL32(255,255,255,16), px(8));
     UnoToast artwork{};
@@ -4205,7 +4233,30 @@ default: gl::TextDisabled("Locked"); break;
       uno_frame::Text(dl, font, size, {x,y}, ink, label);
       dl->PopClipRect();
     };
-    line(uno_frame::Semibold(),px(32),tx,icon.y+px(2),text,profile.gamertag);
+    // The gamertag sits on a gold line, as with a 360 Gold membership, ending in
+    // the player's whole years on RexLiveless once there's at least one.
+    dl->AddRectFilled(lo, {hi.x, lo.y + band}, IM_COL32(176,128,30,255), px(8), ImDrawFlags_RoundCornersTop);
+    dl->AddRectFilled({lo.x, lo.y + band - px(3)}, {hi.x, lo.y + band}, IM_COL32(245,205,96,255));
+    float name_right = right;
+    if (age && *age > 0) {
+      const auto value = std::to_string(*age);
+      name_right -= uno_frame::Measure(uno_frame::Semibold(), px(30), value).x;
+      uno_frame::Text(dl, uno_frame::Semibold(), px(30), {name_right, lo.y + px(6)}, IM_COL32_WHITE, value);
+      name_right -= px(12);
+    }
+    dl->PushClipRect({lo.x, lo.y}, {name_right, lo.y + band}, true);
+    uno_frame::Text(dl, uno_frame::Semibold(), px(32), {lo.x + px(12), lo.y + px(5)}, IM_COL32_WHITE, profile.gamertag);
+    dl->PopClipRect();
+    // Five-star rating from player feedback: empty until RexLiveless collects it.
+    for (int star = 0; star < 5; ++star) {
+      const ImVec2 c(tx + px(12) + star * px(28), icon.y + px(16));
+      ImVec2 points[10];
+      for (int k = 0; k < 10; ++k) {
+        const float angle = -1.5707963f + k * 0.62831853f, r = k % 2 ? px(5) : px(11.5f);
+        points[k] = {c.x + std::cos(angle) * r, c.y + std::sin(angle) * r};
+      }
+      dl->AddConcavePolyFilled(points, 10, IM_COL32(255,255,255,60));
+    }
     line(uno_frame::Regular(),px(20),tx,icon.y+px(44),dim,std::to_string(profile.gamerscore)+" G");
     line(uno_frame::Regular(),px(20),tx,icon.y+px(70),dim,presence);
     // UNO's platform marks: white on a dark see-through tile. Only what the server reports.
@@ -4217,24 +4268,13 @@ default: gl::TextDisabled("Locked"); break;
       if (platform_x + mark > right) break;
       if (PlatformMark(dl, name, {platform_x, platform_y}, mark)) platform_x += mark + px(5);
     }
-    if (age) {
-      const auto value = std::to_string(*age);
-      const float size = px(28);
-      const float width = px(38) + uno_frame::Measure(uno_frame::Semibold(), size, value).x;
-      const ImVec2 end(hi.x - px(12), hi.y - px(10));
-      const ImVec2 start(end.x - width, end.y - px(36));
-      dl->AddRectFilled(start, end, IM_COL32(75,48,14,235), px(6));
-      dl->AddRect(start, end, IM_COL32(220,177,70,240), px(6));
-      uno_frame::Text(dl, uno_frame::Semibold(), size, {start.x + px(12), start.y + px(2)},
-                      IM_COL32(255,213,102,255), value);
-    }
     if (!profile.motto.empty() && right - tx > px(320)) {
       const std::string motto = "\"" + profile.motto + "\"";
       const float width = uno_frame::Measure(uno_frame::Regular(),px(18),motto).x;
       const float x = std::max(tx + px(240),right-width);
-      line(uno_frame::Regular(),px(18),x,lo.y+px(14),dim,motto);
+      line(uno_frame::Regular(),px(18),x,lo.y+band+px(12),dim,motto);
     }
-    ImGui::Dummy({0,std::max(0.0f, px(144) - ImGui::GetStyle().ItemSpacing.y)});
+    ImGui::Dummy({0,std::max(0.0f, px(192) - ImGui::GetStyle().ItemSpacing.y)});
     if (backend_->signed_in() && profile.gamertag == backend_->me().gamertag) DrawEquippedCosmetics();
     if (!profile.motto.empty() && right - tx <= px(320)) gl::TextWrapped("%s", profile.motto.c_str());
   }
@@ -4278,6 +4318,7 @@ default: gl::TextDisabled("Locked"); break;
     }
     if (found == friends.end()) {
       gl::TextUnformatted("This player's card isn't available. Add them as a friend to see it.");
+      PlayerReviewRows();
       return;
     }
     const auto& profile = found->profile;
@@ -4290,6 +4331,7 @@ default: gl::TextDisabled("Locked"); break;
     if (DrawSignInRow("gamercard-message", "Send Message", 44.0f)) {
       ComposeMessage(profile.gamertag);
     }
+    PlayerReviewRows();
     const auto me = backend_->me().xuid;
     const auto& lobbies = online_.Lobbies();
     const auto is_host = [me](const auto& lobby) { return me && lobby.host_xuid == me; };
@@ -4372,6 +4414,53 @@ default: gl::TextDisabled("Locked"); break;
     } else {
       gl::TextDisabled("Loading this player's profile...");
     }
+    if (backend_->me().xuid != peer.xuid) PlayerReviewRows();
+  }
+
+  // For menus kept in their 360 places before RexLiveless can do what they offer.
+  void NotSupported(const char* title, const char* text) {
+    notice_title_ = title;
+    notice_text_ = text;
+    open_notice_ = true;
+  }
+
+  void DrawNotSupported() {
+    if (std::exchange(open_notice_, false)) gl::OpenPopup(notice_title_);
+    if (!notice_title_ || !gl::BeginPopupModal(notice_title_, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) return;
+    gl::TextUnformatted(notice_text_);
+    if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
+    if (gl::Button("OK") || guide_shell.BackPressed() || ImGui::IsKeyPressed(ImGuiKey_Escape, false))
+      ImGui::CloseCurrentPopup();
+    ImGui::EndPopup();
+  }
+
+  // Another player's card: the 360's Send Feedback and Report. RexLiveless can't
+  // take either yet, so each says so.
+  void PlayerReviewRows() {
+    if (DrawSignInRow("send-feedback", "Send Feedback", 44.0f))
+      NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
+    if (DrawSignInRow("report-player", "Report Player", 44.0f))
+      NotSupported("Report Player", "RexLiveless does not currently support reporting players.");
+  }
+
+  // The club page every member sees; Club Settings sits under it for the owner
+  // only. RexLiveless has no clubs yet, so it is empty and nobody owns one.
+  void DrawClubs() {
+    static constexpr const char* kFields[][2] = {
+        {"Club Name", "None"}, {"Club Logo", "None"},        {"Members", "0"},
+        {"Created", "Never"},  {"Favorite Game", "Not Set"}, {"Clan Tag", "None"},
+    };
+    const float column = ImGui::GetContentRegionAvail().x * 0.55f;
+    for (const auto& field : kFields) {
+      gl::TextUnformatted(field[0]);
+      ImGui::SameLine(column);
+      gl::TextUnformatted(field[1]);
+    }
+    const bool owner = false;  // the signed-in player owns this club
+    const auto unsupported = [this] { NotSupported("Clubs", "RexLiveless does not currently support clubs."); };
+    if (owner && DrawSignInRow("club-settings", "Club Settings", 44.0f)) unsupported();
+    if (DrawSignInRow("club-create", "Create Club", 44.0f)) unsupported();
+    if (DrawSignInRow("club-join", "Join Club", 44.0f)) unsupported();
   }
 
   void DrawFriends() {

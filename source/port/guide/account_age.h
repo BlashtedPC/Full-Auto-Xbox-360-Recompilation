@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <ctime>
 #include <limits>
+#include <map>
 #include <mutex>
 #include <optional>
 #include <string_view>
@@ -93,13 +94,9 @@ inline void Observe(const void* backend, uint64_t xuid, const nlohmann::json& pr
   if (self.backend != backend || self.xuid != xuid) self = {backend, xuid, 0};
   if (xuid && created) self.created = created;
 }
-inline std::optional<int> CompletedYears(const void* backend, uint64_t xuid,
-                                         int64_t now = std::time(nullptr)) {
-  std::lock_guard lock(mutex);
-  if (!xuid || self.backend != backend || self.xuid != xuid || self.created <= 0 ||
-      self.created > now) return std::nullopt;
+inline int YearsSince(int64_t created, int64_t now) {
   using namespace std::chrono;
-  const year_month_day joined{floor<days>(sys_seconds(seconds(self.created)))};
+  const year_month_day joined{floor<days>(sys_seconds(seconds(created)))};
   const year_month_day today{floor<days>(sys_seconds(seconds(now)))};
   int years = int(today.year()) - int(joined.year());
   const auto anniversary = today.year() / joined.month() / joined.day();
@@ -107,5 +104,30 @@ inline std::optional<int> CompletedYears(const void* backend, uint64_t xuid,
       sys_days(today.year() / joined.month() / last);
   if (sys_days(today) < anniversary_day) --years;
   return std::max(0, years);
+}
+inline std::optional<int> CompletedYears(const void* backend, uint64_t xuid,
+                                         int64_t now = std::time(nullptr)) {
+  std::lock_guard lock(mutex);
+  if (!xuid || self.backend != backend || self.xuid != xuid || self.created <= 0 ||
+      self.created > now) return std::nullopt;
+  return YearsSince(self.created, now);
+}
+// Other players' creation dates, from any profile the server sends with one.
+inline std::map<uint64_t, int64_t> others;
+inline void Remember(uint64_t xuid, const nlohmann::json& profile) {
+  int64_t created = 0;
+  for (const char* key : {"created_at", "created", "account_created_at"}) {
+    if (const auto field = profile.find(key); field != profile.end()) created = ParseAccountCreation(*field);
+    if (created) break;
+  }
+  if (!xuid || !created) return;
+  std::lock_guard lock(mutex);
+  others[xuid] = created;
+}
+inline std::optional<int> KnownYears(uint64_t xuid, int64_t now = std::time(nullptr)) {
+  std::lock_guard lock(mutex);
+  const auto found = others.find(xuid);
+  if (found == others.end() || found->second > now) return std::nullopt;
+  return YearsSince(found->second, now);
 }
 }  // namespace full_auto::account_age

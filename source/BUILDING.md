@@ -6,7 +6,7 @@ This folder holds the port source, build scripts, the preparer's C# source and t
 
 - Windows 64-bit with Python 3, Git and the Windows .NET Framework C# compiler.
 - Visual Studio Build Tools, Windows SDK, CMake, Ninja and Clang (setup checks these).
-- The exact [v1.1.1 Windows ZIP](https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/releases/tag/v1.1.1) (SHA-256 `db7970f600e84b9165c96076c67fa17a253813eaea888624dcec87c5891c80cc`), used only for the pinned SDK, Discord runtime and VR helper binaries.
+- The exact [v1.1.1 Windows ZIP](https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/releases/tag/v1.1.1) (SHA-256 `58f34c67d0144c1fe966d196bbeb2235a527345bed256e59ba6d5524e33d2ddc`), used only for the pinned SDK, Discord runtime and VR helper binaries.
 
 From this folder in PowerShell (replace both paths):
 
