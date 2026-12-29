@@ -1,0 +1,333 @@
+1	Käytä tuetun ratin siivekkeitä alkuperäiseen käsivaihteistoon
+2	Valmistellaan varjostimia
+3	Tämä tehdään vain kerran ja voi kestää useita minuutteja. Se estää nykimisen kisoissa.
+4	Viikonloppuhaaste käynnissä
+5	Voita 100 kisaa
+6	Pe–su klo 18–24
+7	Ikkuna
+8	Himmeä teksti
+9	Painikkeet
+10	Aktiiviset aulat
+11	Rekisterikilvet
+12	Tarrat
+13	Maalaukset
+14	Kutsu hyväksytty. Full Auto yrittää liittyä.
+15	Ei verkossa
+16	Kirjauduttu RexLivelessiin
+17	Full Auto verkossa
+18	Kirjaudutaanko ulos?
+19	Saavutus
+20	Viesti
+21	Ilmoitus
+22	Tekijät
+23	Näppäinmääritykset
+24	Edistymisen tiedot
+25	Xbox 360 -avatarit
+26	Tämä peli ei tue avatareja.
+27	Tämä peli ei tue Xbox 360 -avatareja.
+28	Striimaajatila on päällä
+29	RexLiveless-opas, viestit, kutsut ja aulan tiedot on piilotettu täällä.
+30	Muita sovelluksia ja järjestelmän peittokuvia ei piiloteta.
+31	Poista OBS-peittokuva käytöstä
+32	Ota OBS-peittokuva käyttöön
+33	Paikallinen OBS-peittokuva ei kuuntele.
+34	Discord Rich Presence: ei saatavilla (valinnaista työpöytäkirjastoa ei ole asennettu).
+35	Sulje opas
+36	Poista striimaajatila käytöstä
+37	Ota striimaajatila käyttöön
+38	Kirjaudu sisään nähdäksesi pelatut pelit.
+39	Takaisin pelattuihin peleihin
+40	Saavutuksia ei ole vielä avattu.
+41	Ladataan pelejä…
+42	Ei vielä pelattuja pelejä.
+43	Verkon tila: {}
+44	Synkronoi paikallisesti ansaitut saavutukset
+45	Oppaan versio: 1.0
+46	Kirjaudu sisään hallitaksesi tiliäsi.
+47	Lopetetaanko Full Auto?
+48	Et ole enää kirjautunut RexLivelessiin. Palaa Full Autoon ja kirjaudu valitsemalla Xbox Live.
+49	RexLiveless-profiilisi on kirjautunut, mutta palveluun ei ole yhteyttä. Tarkista yhteys ja kokeile Xbox Livea uudelleen.
+50	Yhdistetty RexLivelessiin. Palaa Full Autoon ja jatka valitsemalla Xbox Live.
+51	Takaisin Full Autoon
+52	Virallinen DLC
+53	Full Autolle ei ole julkaistu virallista pelisisältö-DLC:tä.
+54	Epäviralliset paikalliset modit
+55	Paikalliset modit
+56	Paikallinen sisältökansio ei ole käytettävissä.
+57	Päivitä modit
+58	Tämä paikallinen modikansio ei ole käytettävissä.
+59	Tarkistetaan paikallisia modikansioita…
+60	Tuettuja modiluetteloita ei löytynyt.
+61	Paikallinen esikatselu ei ole saatavilla.
+62	Tarkistetaan esikatselua…
+63	Maalaus
+64	Tarra
+65	Nimikyltti
+66	Rekisterikilpi
+67	Vain ensimmäinen valittu sarja näytetään.
+68	Vain esikatselu. Näitä tiedostoja ei käytetä autoissa eikä jaeta verkossa.
+69	Vain esikatselu
+70	Koristeiden esikatselu on pois päältä. Ota Näytä koristeet käyttöön pelin asetuksissa.
+71	Koristetta ei ole valittu
+72	Avattu. Ota käyttöön valitsemalla uudelleen.
+73	Kuvan esikatselu ei ole saatavilla.
+74	Palkintovalinnat
+75	Ei rekisterikilpeä
+76	Ei tarraa
+77	Ei nimikylttiä
+78	Alkuperäinen maali
+79	Peliputki: 7 päivää
+80	Peliputki: 30 päivää
+81	Kiinnitetty palkinnon esikatselu
+82	Maamerkin esikatselu. Selaaminen ei aseta aulan lippua.
+83	Maamerkkien esikatselut
+84	Ei lippua
+85	Oma musiikki ei ole käytettävissä aktiiviselle paikalliselle profiilille.
+86	Äänireitti ei ole käytettävissä.
+87	Alkuperäinen ääniraita
+88	Valmistellaan kappaletta…
+89	Odotetaan ääniraidan luovutusta…
+90	Soi: {}
+91	Palautetaan alkuperäinen ääniraita…
+92	Oma musiikki ei voinut varmistaa turvallista äänireittiä.
+93	Pois (alkuperäinen ääniraita)
+94	Sekoita kappaleet
+95	WAV-kappaleita ei löytynyt.
+96	Kappaleet
+97	Discord-tila: päällä
+98	Discord-tila: pois
+99	Grafiikka
+100	Näytön elementit
+101	Saavutettavuus
+102	F6 avaa pelin asetukset suoraan. Muutokset tallennetaan paikallisesti.
+103	Tallennettu. Ota muutokset käyttöön käynnistämällä Full Auto uudelleen.
+104	Full Auton asetuksia ei voitu tallentaa. Aiempaa tiedostoa ei muutettu.
+105	Nykyinen käynnistys on lukinnut tämän asetuksen.
+106	Ota asetus käyttöön käynnistämällä Full Auto uudelleen.
+107	Tallennetaan…
+108	Wii Remote -ohjaimen infrapunakalibrointi
+109	Kalibroi Wii Remoten tähtäys
+110	Aseta virtaa saava anturipalkki näytön lähelle. Valitse Wii Remote ja aloita kalibrointi. Pidä ohjain paikallaan jokaisen merkin kohdalla ja valitse Tallenna kohta.
+111	Etsi Wii Remote -ohjaimia
+112	Yhteensopivaa Wii Remotea ei löytynyt.
+113	Valitse Wii Remote.
+114	Valitse Wii Remote
+115	Wii Remote {}
+116	Kaukoohjain
+117	Lataa tallennettu kalibrointi
+118	Tämän ohjaimen tallennettu kalibrointi ladattu.
+119	Tälle profiilille ja Wii Remotelle ei ole tallennettua kalibrointia.
+120	Aloita kalibrointi
+121	Odotetaan uutta signaalia anturipalkista.
+122	Valitse yhdistetty Wii Remote ja yritä uudelleen.
+123	Tallenna kohta
+124	Tähtäys on vakaa. Valitse Tallenna kohta.
+125	Kalibrointi tallennettu. Lataa se uudelleenyhdistämisen jälkeen.
+126	Kalibrointi otettu tälle yhteydelle. Uudelleen käytettävää kalibrointia ei voitu tallentaa tälle ohjaimelle.
+127	Kalibrointi epäonnistui. Tarkista anturipalkki ja yritä uudelleen.
+128	Kalibrointi peruttiin. Yhdistä uudelleen ja valitse ohjain.
+129	Pidä ohjain paikallaan, kunnes merkki on valmis.
+130	Paikallinen pelaajaprofiili vaaditaan.
+131	Wii Remoten kalibrointi
+132	Kalibroi Wii Remote
+133	Siirry peli-ikkunaan ja päivitä laitteet. Kalibrointi peruttiin.
+134	Pidä Wii Remotea vaakasuorassa. Kallistusohjaus koskee yksinpelattavia offline-kisoja. Pysyvällä laitetunnuksella varustettu ohjain voi muistaa kalibroinnin tällä Windows-tilillä.
+135	Päivitä Wii Remote -ohjaimet
+136	Yhteensopivaa Wii Remotea ilman lisälaitetta ei löytynyt.
+137	Ohjain
+138	Aloita kalibrointi
+139	Ei voi aloittaa. Varmista, että ohjain on yhdistetty ilman lisälaitetta, ja päivitä.
+140	Pidä ohjain keskellä.
+141	Kallista vasemmalle ja pidä.
+142	Kallista oikealle ja pidä.
+143	Tallenna asento
+144	Asentoa ei tallennettu. Pidä pyydetty asento ja yritä uudelleen.
+145	Käytä tätä kalibrointia
+146	Kalibrointia ei voitu vahvistaa.
+147	Kalibrointi tallennettu tälle tietokoneelle. Ota Wii-kallistusohjaus käyttöön Ohjaimet-kohdassa.
+148	Kalibroitu tälle istunnolle. Ota Wii-kallistusohjaus käyttöön Ohjaimet-kohdassa.
+149	Sulje Wii-määritys
+150	Ratin ja vaihdekepin käsivaihde: päällä
+151	Ratin ja vaihdekepin käsivaihde: pois
+152	Ota käsivaihteisto käyttöön, jotta voit käyttää määritettyä vaihdekeppiä tai siivekkeitä. Erilliset polkimet toimivat myös automaatilla.
+153	Wii Remoten kallistusohjaus: päällä
+154	Wii Remoten kallistusohjaus: pois
+155	Wii-osoitus oppaassa: päällä
+156	Wii-osoitus oppaassa: pois
+157	Erilliset polkimet ja vaihdekeppi
+158	Ratin määritys vaatii aktiivisen ikkunan ja tuetun paikallisen asetuskansion.
+159	Anna enintään kaksi näppäimen nimeä pilkulla erotettuina.
+160	Anna kelvolliset näppäinten nimet pilkuilla erotettuina.
+161	Mukautettu
+162	Palautetaanko tämä sivu?
+163	Päivitä aulat
+164	Full Auto -istuntoja ei ole nyt listalla.
+165	Tuntematon isäntä
+166	Kilpailullinen
+167	Kutsu kaveri
+168	Valitse paikalla oleva kaveri
+169	Tallennettua oppaan teemaa ei voitu lukea.
+170	Taustakuvaa ei voitu tallentaa.
+171	Oppaan teema tallennettu tälle tietokoneelle.
+172	Teemaa ei voitu tallentaa.
+173	Tila: tumma
+174	Tila: vaalea
+175	Teema: {}
+176	Näytä arkaluonteiset teemat: päällä
+177	Näytä arkaluonteiset teemat: pois
+178	Oppaan äänet: päällä
+179	Oppaan äänet: pois
+180	Viestit: vain kavereilta
+181	Viestit: kaikilta
+182	Ponnahdusilmoitukset: päällä
+183	Ponnahdusilmoitukset: pois
+184	Puhechat: pois käytöstä
+185	Saavutusten synkronointi: päällä
+186	Saavutusten synkronointi: pois
+187	Valinnaisia oppaan ääniä ei ole mukana.
+188	Poista tykkäys teemasta
+189	Teeman nimi
+190	Jaa teema RexLivelessiin
+191	Muokataan: {}
+192	Taustan peittävyys
+193	Taustakuvan sumennus
+194	PNG- tai JPEG-taustan polku
+195	Lataa tausta
+196	Valitse alle 8 MiB:n PNG tai JPEG, enintään 4096 pikseliä sivua kohti.
+197	Poista tausta
+198	Tallenna teema
+199	Yhteisön teema otettu käyttöön. Tallenna teema, jotta se säilyy tällä tietokoneella.
+200	Tätä yhteisön teemaa ei voitu lukea.
+201	Valitse luettava, alle 1 MiB:n PNG.
+202	Valitse 256 × 256 -kokoinen PNG.
+203	Kirjaudu sisään vaihtaaksesi pelaajakuvaa.
+204	Pelaajakuva {}
+205	Selaa pelaajakuvia yhdistämällä RexLivelessiin.
+206	Etsi pelejä
+207	Takaisin kuvatietokantaan
+208	Edellinen
+209	Seuraava
+210	Yhteys katkaistu
+211	Oma palvelin:
+212	Kirjaudu sisään lisätäksesi kaverin.
+213	Lisää kaveri
+214	Lähetä kaveripyyntö
+215	Kirjaudu sisään nähdäksesi kaveripyynnöt.
+216	Ei odottavia kaveripyyntöjä.
+217	{}  (sinun lähettämäsi)
+218	Juuri nyt
+219	Kirjaudu sisään nähdäksesi profiileja.
+220	Tämän pelaajan korttia ei voi näyttää. Lisää kaveriksi nähdäksesi sen.
+221	Kirjaudu sisään nähdäksesi viimeisimmät pelaajat.
+222	Pelaa verkko-ottelu, niin pelaajat näkyvät täällä.
+223	RexLiveless-pelaaja
+224	Ladataan pelaajan profiilia…
+225	Kirjaudu sisään nähdäksesi kaverit.
+226	Kutsu kisaan
+227	Kirjaudu sisään nähdäksesi viestit.
+228	Poista painamalla uudelleen
+229	Poistaa tältä laitteelta
+230	Etsitään kutsuttua istuntoa.
+231	Kyseiseen Full Auto -istuntoon ei voitu liittyä.
+232	Korosta haaste nähdäksesi sen palkinnon.
+233	Peliaika yhteensä: {}
+234	Tämä laite
+235	Peliaika yhteensä: ei saatavilla
+236	Tämän laitteen kisatilastot
+237	Loppuun ajetut kisat: {#}    Voitetut kisat: {#}
+238	Varmennettuja paikallisia tilastoja ei vielä ole.
+239	Saavutukset latautuvat pelin mukana.
+240	Full Auton saavutustiedot eivät ole valmiina. Tarkista tai korjaa pelin asennus.
+241	Saavutus ei ole saatavilla.
+242	Avattu
+243	Valitse tulostaulukko
+244	Kirjaudu RexLivelessiin tai pelaa offline.
+245	Näyttötila
+246	Ikkunassa
+247	Pystytahdistus
+248	Kuinka tarkasti peli piirretään. Automaattinen seuraa työpöydän tarkkuutta. Laske, jos näytönohjain ei pysy 60 FPS:ssä. Full Auto tehtiin 720p:lle ja skaalautuu kokonaisin askelin, joten 1080p piirretään 1440p:nä ja pienennetään. Ota käyttöön käynnistämällä Full Auto uudelleen.
+249	Automaattinen (työpöydän tarkkuus)
+250	720p (alkuperäinen)
+251	Asettaa pelin sisäisen oppaan ja Full Auton omien tekstien kielen, jos pelissä on kyseinen kieli. Käynnistä uudelleen ottaaksesi käyttöön.
+252	Lukitse kuvataajuus
+253	Pitää pelin 60 tai 30 kuvassa sekunnissa. 60 on sulavampi. 30 on helpompi pitää ruuhkaisissa kisoissa hitailla koneilla. Tulee voimaan heti pelin sisäisestä oppaasta.
+254	Anisotrooppinen suodatus
+255	Kuten alkuperäispelissä
+256	Renderöijä
+257	DirectX 12 on oletus ja pysyy 60 FPS:ssä. Vulkan on hitaampi: kisat voivat pudota selvästi alle 60:n, varsinkin 4K:ssa ja varjostimien ensimmäisen käännöksen aikana. Käynnistä Full Auto uudelleen renderöijän vaihdon jälkeen.
+258	Näytä FPS-laskuri
+259	Näytä pieni kuvalaskuri kellon vieressä valikoissa ja kisoissa.
+260	Näytä kello oikeassa yläkulmassa.
+261	Näytä käynnissä olevien otteluiden määrä päävalikossa.
+262	Näytä päivän viesti
+263	Näytä päivän viesti päävalikossa.
+264	Näytä tekijä- ja kiitosrivit päävalikossa.
+265	Näytä uutisnauha
+266	Näytä vierivä uutisnauha kellon vieressä.
+267	Näytä viikonloppu- ja kausihaasteet
+268	Näytä haastekortit päävalikossa.
+269	Näytä saavutusten ja avausten ponnahdusikkunat.
+270	Näytä valinnaiset kuvien esikatselut RexLiveless-oppaassa. Esikatselu ei ota koristetta käyttöön eikä jaa sitä.
+271	Piilota RexLiveless-oppaan sisältö ja ponnahdusikkunat striimatessa. Muita sovelluksia tai peittokuvia ei piiloteta.
+272	OBS-selainlähde
+273	Valinnainen julkinen toimintamerkintä paikallisesta selainlähteestä. Vaatii striimaajatilan; tili- tai ottelutietoja ei jaeta.
+274	Näppäimistö ja hiiri peliohjaimena
+275	Tehostettu ohjainpalaute (vaatii uudelleenkäynnistyksen)
+276	Lisää liipaisinvärinän yhteensopiviin SDL-ohjaimiin. Pelin tavallinen värinä toimii, vaikka tämä on pois päältä.
+277	Vasemman sauvan katvealue (%) (vaatii uudelleenkäynnistyksen)
+278	Ohita vasemman sauvan pienet liikkeet SDL-ohjaimissa. Ei muuta oikeaa sauvaa tai rattia. Ota käyttöön käynnistämällä Full Auto uudelleen.
+279	Oletus: Esc-näppäimen alla oleva ` / ~ (ilman Vaihtoa).
+280	Avaa RexLiveless-opas
+281	Kaasu / oikea liipaisin
+282	Jarru / vasen liipaisin
+283	Ohjaa vasemmalle
+284	Ohjaa oikealle
+285	A-painike
+286	B-painike
+287	X-painike
+288	Y-painike
+289	Vasen olkapainike
+290	Oikea olkapainike
+291	Monoääni
+292	Miksaa pelin ääni samanlaisena vasempaan ja oikeaan etukanavaan.
+293	HDR-ulostulo
+294	Käyttää Direct3D 12 scRGB:tä, kun Windowsin HDR on käytössä näytöllä.
+295	HDR-paperinvalkoinen (nitit)
+296	Valkoisen kirkkaus HDR:ssä. Säädettävissä käynnistämättä HDR-istuntoa uudelleen.
+297	HDR-mustan taso (0,001 nitin askelin)
+298	Nosta HDR-mustaa vain, jos tummat yksityiskohdat katoavat. 0 säilyttää täysin mustan; 1000 on 1 nitti.
+299	Värinäkö
+300	Säätää pelin värejä Direct3D 12 -renderöijässä.
+301	Suuri kontrasti
+302	Lisää pelikuvan kontrastia Direct3D 12 -renderöijässä.
+303	Alkuperäiset painikevihjeet valikoissa (vaatii uudelleenkäynnistyksen)
+304	Vaihtaa seuraavassa käynnistyksessä ladattavat alkuperäiset painikekuvat. Ei muuta painikemäärityksiä. RexLiveless-opas seuraa käytössä olevaa laitetta erikseen.
+305	Automaattinen (viimeisin laite)
+306	Alkuperäinen Steam Controller
+307	Steam Controllerin ohjauslevy
+308	Käytä kumpaa tahansa ohjauslevyä tuetussa toisen sukupolven laitteessa. Jos Steam Input tuottaa hiiren, valitse Steam Input ja määritä levy hiireksi ja levyn painallus vasemmaksi napsautukseksi. Pois poistaa vain sisäänrakennetun osoittimen.
+309	Oikea ohjauslevy (automaattinen)
+310	Vasen ohjauslevy
+311	Steam Input -hiiri ja painikevihjeet
+312	Pois (tavallinen osoitin)
+313	VR-virtuaalinäyttö (vaatii uudelleenkäynnistyksen)
+314	Näyttää pelin virtuaalinäytöllä Windows OpenXR -laseissa. Käynnistä ensin Meta Horizon Link, Air Link tai SteamVR ja pidä peli-ikkuna näkyvissä ja valittuna tietokoneella.
+315	VR-osoitin (vaatii uudelleenkäynnistyksen)
+316	Miten valikoita osoitetaan VR:ssä. Kädet ja katse vaativat niitä tukevat lasit ja ohjelmiston; muuten käytetään ohjaimia.
+317	Ohjaimet
+318	Kädet (osoita ja nipistä)
+319	Katse (valitse pitämällä)
+320	VR-katseen kesto (ms) (vaatii uudelleenkäynnistyksen)
+321	Kuinka kauan kohdetta pitää katsoa sen valitsemiseksi. Vain katseosoittimelle.
+322	Näytä julkinen valikko-, aula- tai kisatoiminta Discordissa, kun se on mahdollista. Striimaajatila poistaa sen käytöstä.
+323	Avaa opas ja valitse Asetukset > Päivitä ja käynnistä uudelleen.
+324	Offline-esikatselu
+325	Ei verkossa
+326	Haaste ({}): voita 100 kisaa
+327	Viikonloppuhaaste: {}
+328	{#} / {#} avattu  |  {#} / {#} G
+329	LUKITTU
+330	AVATTU
+331	KÄYTÖSSÄ
+332	Kirjaudutaanko ulos RexLivelessistä?
+333	Palkinnon esikatselu: {}

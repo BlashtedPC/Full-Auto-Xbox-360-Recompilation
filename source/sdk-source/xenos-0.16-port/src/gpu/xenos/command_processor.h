@@ -296,6 +296,8 @@ class REX_GPU_XENOS_API CommandProcessor : public rex::NonCopyable {
    *                it, so it stays 0 there.
    */
   virtual void PrepareForWait(bool is_memory = false, u32 address = 0, u32 attempt = 0);
+  // Called while there are no guest commands to run.
+  virtual void OnIdle() {}
 
   /**
    * Called after the back-off of a wait prepared by PrepareForWait, with the same details, so a

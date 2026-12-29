@@ -1,4 +1,5 @@
 #pragma once
+#include "fa_key_layout.h"
 #include <array>
 #include <string>
 #include <string_view>
@@ -31,6 +32,8 @@ inline std::string RacerKeyLabel(std::string_view value, std::string_view fallba
     const auto first = token.find_first_not_of(" \t");
     if (first != std::string_view::npos) {
       token = token.substr(first, token.find_last_not_of(" \t") - first + 1);
+      const std::string local = uno::keys::LocalName(token);  // as printed on the player's keyboard
+      token = local;
       if (token == "Return") token = "Enter";
       if (token == "Escape") token = "Esc";
       if (!text.empty()) {

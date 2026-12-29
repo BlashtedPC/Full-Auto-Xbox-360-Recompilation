@@ -45,36 +45,39 @@ const std::string& ClockText() {
 #include "full_auto_ticker.inc"
 
 void DrawClock(const ImGuiViewport& viewport, const char* fps, bool ticker_clear) {
-  const auto& clock = ClockText();
-  if (clock.empty()) { ResetFullAutoTickerTiming(); return; }
+  const std::string clock = hud_settings.show_clock.Get() ? ClockText() : std::string();
   char combined[48]{};
   const char* label = clock.c_str();
   if (fps && *fps) {
-    std::snprintf(combined, sizeof(combined), "%s  |  %s", clock.c_str(), fps);
+    std::snprintf(combined, sizeof(combined), "%s%s%s", clock.c_str(), clock.empty() ? "" : "  |  ", fps);
     label = combined;
   }
 
-  const float scale = std::clamp(viewport.Size.y / 540.0f, 0.6f, 4.0f);
+  const float scale = std::clamp(std::min(viewport.Size.y / 540.0f, viewport.Size.x / 960.0f), 0.4f, 4.0f);
   const float inset = 16.0f * scale;
-  const float pad_x = 9.0f * scale;
-  const float pad_y = 4.0f * scale;
-  const float font_size = 13.0f * scale;
+  // The clock/FPS box and the ticker are drawn 15% smaller; their margins stay.
+  const float box = 0.85f * scale;
+  const float pad_x = 9.0f * box;
+  const float pad_y = 4.0f * box;
+  const float font_size = 13.0f * box;
   auto* font = GuideShell::SemiboldFont();
   auto* draw = ImGui::GetBackgroundDrawList();
   const ImVec2 edge{viewport.Pos.x + viewport.Size.x - inset, viewport.Pos.y + 10.0f * scale};
   const auto size = font->CalcTextSizeA(font_size, FLT_MAX, 0, label);
   const ImVec2 start{edge.x - size.x - 2 * pad_x, edge.y};
   const float height = font_size + 2 * pad_y;
-  DrawFullAutoTicker(viewport, start, height, scale, ticker_clear);
-  DrawUnoPanel(*draw, start, {edge.x, edge.y + height}, 5 * scale);
-  draw->AddText(font, font_size, {start.x + pad_x, start.y + pad_y}, kPanelGold, label);
+  if (hud_settings.show_ticker.Get()) DrawFullAutoTicker(viewport, start, height, box, ticker_clear);
+  else ResetFullAutoTickerTiming();
+  if (!*label) return;
+  DrawUnoPanel(*draw, start, {edge.x, edge.y + height}, 5 * box);
+  guide_lang::AddText(*draw, font, font_size, {start.x + pad_x, start.y + pad_y}, kPanelGold, label);
 }
 
 struct UnoHudSidebar { ImVec2 top_left; float right; float pad; };
 std::optional<UnoHudSidebar> DrawUnoHud(const ImGuiIO& io, const ImGuiViewport* viewport, const char* match_count,
                 const char* message, const char* creator, const char* thanks) {
   const float viewport_scale = std::clamp(std::min(io.DisplaySize.y / 1080.0f,
-                                                    io.DisplaySize.x / 1920.0f), 0.6f, 3.0f);
+                                                    io.DisplaySize.x / 1920.0f), 0.2f, 3.0f);
   const float scale = (0.72f * 1.2f * 1.2f * 1.2f) * viewport_scale;
   const float margin = 24.0f * viewport_scale;
   const float pad = 13.0f * scale;
@@ -94,30 +97,38 @@ std::optional<UnoHudSidebar> DrawUnoHud(const ImGuiIO& io, const ImGuiViewport* 
     ImU32 color;
     bool divider = false;
   };
+  const std::string matches = guide_lang::Trs(match_count);
   const std::array<MenuText, 4> lines{{
-      {match_count, semibold, kPanelGold},
+      {matches.c_str(), semibold, kPanelGold},
       {message, regular, kPanelCream},
       {creator, semibold, kPanelGold, true},
       {thanks, regular, kPanelMuted},
   }};
   const float gap = 7.0f * scale;
-  float panel_height = 2 * pad + gap * (lines.size() - 1);
-  for (const auto& line : lines) panel_height += height(line.font, line.text);
+  // Lines the player has hidden are empty and take no space.
+  float panel_height = 2 * pad - gap;
+  for (const auto& line : lines)
+    if (*line.text) panel_height += height(line.font, line.text) + gap;
+  // The game picture stays 16:9: keep clear of its prompts when the window has black bars.
+  const float picture = std::min(viewport->WorkSize.y, viewport->WorkSize.x * 9.0f / 16.0f);
+  const float bar = (viewport->WorkSize.y - picture) * 0.5f;
   const ImVec2 end{viewport->WorkPos.x + viewport->WorkSize.x - margin,
-                   viewport->WorkPos.y + viewport->WorkSize.y - margin - viewport->WorkSize.y * 0.15f};
+                   viewport->WorkPos.y + viewport->WorkSize.y - bar - margin - picture * 0.15f};
   const ImVec2 start{end.x - width, end.y - panel_height};
   if (start.y < viewport->WorkPos.y) return {};
 
+  if (panel_height <= 2 * pad) return UnoHudSidebar{end, end.x, pad};
   auto* draw = ImGui::GetBackgroundDrawList();
   DrawUnoPanel(*draw, start, end, 9 * scale);
   const float x = start.x + pad;
   float y = start.y + pad;
   for (size_t i = 0; i < lines.size(); ++i) {
     const auto& line = lines[i];
-    if (line.divider) {
+    if (!*line.text) continue;
+    if (line.divider && y > start.y + pad) {
       draw->AddLine({x, y - gap / 2}, {end.x - pad, y - gap / 2}, IM_COL32(167, 112, 65, 130));
     }
-    draw->AddText(line.font, size, {x, y}, line.color, line.text, nullptr, wrap);
+    guide_lang::AddText(*draw, line.font, size, {x, y}, line.color, line.text, nullptr, wrap);
     y += height(line.font, line.text) + gap;
   }
   return UnoHudSidebar{start,end.x,pad};

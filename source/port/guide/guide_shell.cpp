@@ -19,6 +19,10 @@
 #include <rex/ui/ui_system.h>
 
 #include "guide_fonts.inc"
+#include <filesystem>
+#include <span>
+#include <string>
+#include "lang/guide_fonts.h"
 
 namespace full_auto {
 namespace {
@@ -62,16 +66,18 @@ void GuideShell::InstallFonts(rex::ui::IUISystem& ui) {
   // UNO uses 28/56px pre-bakes. This SDK's ImGui dynamically bakes the
   // requested size; keep the small baseline and the same font rasterizer.
   constexpr float kGuideBaseSize = 28.0f;
-  static constexpr ImWchar kGuideRanges[] = {
-      0x0020, 0x00FF, 0x0152, 0x0153, 0x0160, 0x0161, 0x0178, 0x0178,
-      0x2013, 0x2026, 0x20AC, 0x20AC, 0,
+  // The player's language: a system font supplies the letters the Guide's own fonts lack (lang/guide_fonts.h).
+  guide_lang::LoadLanguageFont();
+  config.GlyphExcludeRanges = guide_lang::kShapedRange;
+  const auto add = [&](const unsigned char* data, int bytes) {
+    ImFont* font = atlas.AddFontFromMemoryTTF(const_cast<unsigned char*>(data), bytes, kGuideBaseSize, &config,
+                                              guide_lang::kBaseRanges);
+    guide_lang::MergeLanguageFont(&atlas, kGuideBaseSize);
+    return font;
   };
-  guide_body = atlas.AddFontFromMemoryTTF(const_cast<unsigned char*>(kGuideRegular),
-      sizeof(kGuideRegular), kGuideBaseSize, &config, kGuideRanges);
-  guide_heading = atlas.AddFontFromMemoryTTF(const_cast<unsigned char*>(kGuideSemibold),
-      sizeof(kGuideSemibold), kGuideBaseSize, &config, kGuideRanges);
-  guide_light = atlas.AddFontFromMemoryTTF(const_cast<unsigned char*>(kGuideLight),
-      sizeof(kGuideLight), kGuideBaseSize, &config, kGuideRanges);
+  guide_body = add(kGuideRegular, sizeof(kGuideRegular));
+  guide_heading = add(kGuideSemibold, sizeof(kGuideSemibold));
+  guide_light = add(kGuideLight, sizeof(kGuideLight));
 }
 
 void GuideShell::BeginBodyFont(float size) { ImGui::PushFont(guide_body, size); }

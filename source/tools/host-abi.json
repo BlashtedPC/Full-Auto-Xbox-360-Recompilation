@@ -13,11 +13,11 @@
     },
     {
       "path": "port/guide/Attach.cmake",
-      "sha256": "510e04b97b76a5818238038731af7ed0b537e09d3f3c107540236178b2a33bf9"
+      "sha256": "62b6bc1a2b8f01c8d2eaf3a1f410da421c6836dcd4c7a9a072c9fdaacf4d5ec6"
     },
     {
       "path": "port/guide/GuestBridge.cmake",
-      "sha256": "b79613d53c1ed8b7b9f9fdc2876ce89df91ecfdfa0e6ea2c492160d038ac793b"
+      "sha256": "2ee0b31c17818ef5a0740ddc69da92933c8ce2086bd0c30e7291a1667fdf8c8a"
     },
     {
       "path": "port/guide/LICENSE.kenney-input-prompts.txt",
@@ -240,6 +240,10 @@
       "sha256": "0ee76b650ac9fba736bbdcfd58647be522e9a4881a728cdbede0f401c5bc6305"
     },
     {
+      "path": "port/guide/fa_key_layout.h",
+      "sha256": "381c7b3eed8f503683357f1b60618075fde43f0903123022067f4ab2bbad8e61"
+    },
+    {
       "path": "port/guide/full_auto_crash.cpp",
       "sha256": "e8e9a6e45a5aad41cd2a77bc8a582b954b29d9796390b373e4a9872b14b214aa"
     },
@@ -293,11 +297,11 @@
     },
     {
       "path": "port/guide/full_auto_ticker.inc",
-      "sha256": "5e1bfd7c139a23bc83d8a19e8f9e6fcef942bf148c4ac3c2d2933f3f9ab6a12f"
+      "sha256": "4031fca9a5f140066128bc118943e3b27dac299e1c260ff26cf748886d9dd3c4"
     },
     {
       "path": "port/guide/full_auto_ticker_model.h",
-      "sha256": "4104478c6e98b7885ae39fc5533987c345c6700b75914d0ed6f8c487ac449296"
+      "sha256": "0b0de1995849d623202141cc6e9aaff01cd6191f3a48604ece992d4076013f63"
     },
     {
       "path": "port/guide/full_auto_trivia.inc",
@@ -309,15 +313,15 @@
     },
     {
       "path": "port/guide/full_auto_version_gate.h",
-      "sha256": "0ac4bfbf7eafb9af7edeedd67f9a2b07d5da3295f5b63f5f4d8986f6767c6782"
+      "sha256": "0f2c5c980bfb94bff41ca512f4512461068ee8169fd72871ede046dba222b2b9"
     },
     {
       "path": "port/guide/guest_bridge.cpp",
-      "sha256": "cb754408e8f9ce9071b6148a0f833c92ef76447bc2a1396c456c4c01dc9abc2f"
+      "sha256": "8df7e6728d32da6b14642373e342828be7f8868bc734c0e8136d73315c8d7ade"
     },
     {
       "path": "port/guide/guest_bridge.h",
-      "sha256": "51b19b506a25594e6dcfb95caae5dfc069cab6b7c56830dee302c18345aa0f04"
+      "sha256": "c3457f75d0e7a7b0a7a404cfc9f1a1a0b2a90efde1eb27b4e52195472d37bf4e"
     },
     {
       "path": "port/guide/guest_enumerator.cpp",
@@ -341,7 +345,7 @@
     },
     {
       "path": "port/guide/guide_shell.cpp",
-      "sha256": "f92b5b824b6f912e1d224e385b03d247ce080849693e6d1c11c530ca20138017"
+      "sha256": "7eb89e453e798e06ef762c7a14fde2daa79e9771412cef361183f66472b5c048"
     },
     {
       "path": "port/guide/guide_shell.h",
@@ -364,6 +368,1590 @@
       "sha256": "8cb302817225ea6aa27d0a29a4f2ac499484830c24f392b1246e67f40472dcf8"
     },
     {
+      "path": "port/guide/lang/README.md",
+      "sha256": "1cb9c7b536345bddc01942540f64443c2cea8ebe929c83357a090845644a9dad"
+    },
+    {
+      "path": "port/guide/lang/coverage.py",
+      "sha256": "100de385f979cc4df8cf31f51087ed553c36cebe7eb0c82a0953f164d47f3999"
+    },
+    {
+      "path": "port/guide/lang/fa_extra.tsv",
+      "sha256": "175515687bdb39a2270bc86e17173eb5e388929d20b9741677d09783e0eaf5a2"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/af.txt",
+      "sha256": "e4da7588fb29e3c2848a51b8718d5e83ab4d50cdb17e198a2a897b29cbbf89ba"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/am.txt",
+      "sha256": "81f7135a34a6ba37f8c5bc03dc47e1fe137cd01497614f2b6413be0155c4b54b"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ar.txt",
+      "sha256": "02643b4f77f93315c66b60866e8d29ca00135b5f9642d2bc079cd15c0647537e"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/bg.txt",
+      "sha256": "f0e11850763bd703dc32b567560c526ee0113e49ac03d98d91c2e68457c945ea"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/bn.txt",
+      "sha256": "5d8c131360ce6d4a5f769e6574744640c3f02048e29ca46c626c965b189b3b43"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ca.txt",
+      "sha256": "7fb72f6bd55c3c827df905e67f5f0667dc42159ab86e4866993c501439af582b"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/cs.txt",
+      "sha256": "5b78d328f93d3566cbba5e0ea9e3a568cf2082ecaa865fb91780bc2d8aef52e0"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/da.txt",
+      "sha256": "918bf21bf8da06068758e72d272bf1b02fbd601f1b37169416739c33fe25d114"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/el.txt",
+      "sha256": "9aa5ee7659b7ad782ffa46b5ab7b73de757181bbb019b808850ab4ca01e48c4f"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/et.txt",
+      "sha256": "f747ccb4ab4bc0c73d07794f6ddecb4c9b7af06611a39d7d56b315c0b4cb6d18"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/fa.txt",
+      "sha256": "32f4020e349f65dc803bd93dad070cd9134b646aa596a9442d508219c5ea3ed8"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/fi.txt",
+      "sha256": "78326205229ec665de76d8b388bee74377a1b821dfc080dca36f240500c655cd"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/fil.txt",
+      "sha256": "7a82459d2cd225cdaf8008365bd014a9a3db64d74ca1c093b6d248715c39b119"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/gu.txt",
+      "sha256": "2fb23f212ced993f07b7ec4170c5142a5b593ce655c7053804c32ec78a868c96"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ha.txt",
+      "sha256": "e58c338022c3421ba572d8ab75bebd01c024ddefd40a5e3b1014101ef00e63e6"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/he.txt",
+      "sha256": "1dd08fc3372c37eb6d970ec8f75db4ab25a8f1c4d5fcce7136e3e78309627314"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/hi.txt",
+      "sha256": "2728df872730c35621aac5c3f40de91f7e98e76bac0ddb436719f2fed8ca3cbe"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/hr.txt",
+      "sha256": "6787eeb483af8ecdd55ff035991c32e2bd75af811787c45cb9b8978a72ccece1"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/hu.txt",
+      "sha256": "1131a86ff83a0c27be33acaadf4a7e56a8a0ee922ddae58c35fe2afe1eda58ae"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/id.txt",
+      "sha256": "035fd7342f67fc8f2e25b78cb30a567c7d143936548b667a13a7f74e1e5362f1"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/is.txt",
+      "sha256": "2f78d7c3548baf791fecca9b315aff3214190717c84ec7c10ecd6742efde071d"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/jv.txt",
+      "sha256": "381deda6573598e923e5ff9e3c7aaa0221121fa7d536e94cc6951437dc08449e"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/km.txt",
+      "sha256": "1dd22d1c6f338ff7983a23ab2f02e8577f096586f58ff50147a2bac6db92d4f3"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/kn.txt",
+      "sha256": "0d58d228c9aa9f4901be183528772ed5863cb3252970891690be74229fe9da32"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/lt.txt",
+      "sha256": "668669bc5c41f35c84a8d498299c15ff7948ea6022f7a703e4f3a7dfe79923ad"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/lv.txt",
+      "sha256": "d0036ecf84e5c40b10d96c08d235bc1126fcf987fbe0d2d8d29c0293cf8db325"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ml.txt",
+      "sha256": "9ed105786911d2a8d5ce6923d5b42c4a0ce0f7c036e6058bc4df1552572fab72"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/mr.txt",
+      "sha256": "5a3ab150e1a9e5e9a5f6fcdc96cf3c769f9ba6a73ea6078bcfa9dff66ce01954"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ms.txt",
+      "sha256": "c3b6c8f3e5da0400d0de7e39674060d662fd779f9786e5f2fd007677a346cf9d"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/my.txt",
+      "sha256": "7035769bf4572667441d64414cc9f6eb544dd0dabdfcf51f787c2ea3397f8fca"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/nb.txt",
+      "sha256": "7afcdb387397adad63289ae2b96352a4811255960e419dd4e4c08a2ca48b2b93"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/nl.txt",
+      "sha256": "893deca7ae75a3bfd677f4ec4682dabdb90ff1fa741402276075cfb287f2b93d"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/pa.txt",
+      "sha256": "17e44ea07d9aecaa9317c1b382e280763750d20bfa903a4698489e37b74e562e"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/pl.txt",
+      "sha256": "c2c642d09467bddb5fd81bd1fdc3ec5258dbb3f2abcc2f971845404e33e74eaa"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ps.txt",
+      "sha256": "c025229c6d2cce5f2ce9d16567847da7bfa49d3234320f7299b42695be5cc92c"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ro.txt",
+      "sha256": "ae7f3af0a9ec18efae3826ea6e51a89a2c9cd48616f20f1150f0a4dea56100ff"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ru.txt",
+      "sha256": "5434c448db95d50f8681ea5d0d40c5367fe8ff8ab781720565ee19951bd421cd"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/sk.txt",
+      "sha256": "cbeab04522f817b9b2e102e746c17ebd171448864cd8fc41bdfeceeb0cef029d"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/sl.txt",
+      "sha256": "c50eb4d4157b199c7a01c02c3cbe96aca945c8671568e47df86dc05997a991a7"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/sr.txt",
+      "sha256": "a8743e94274568ddc81b87cf10e24ebff7d2f0a3bbea10ec50b3f4ca0c12e133"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/sv.txt",
+      "sha256": "144493008d0c77104a930f5b18c9fa97b01464394ec4a5820f39bfdb7a5f5b98"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/sw.txt",
+      "sha256": "4192683d6fcc7dea0cb09b2cdf00e1c85c4d375850c0537389b62b888ad17dc3"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ta.txt",
+      "sha256": "62f2fd026dada12ee459da1b44b75afa10220e9efb0357bd3ca0f27addeb5c90"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/te.txt",
+      "sha256": "14a0152cfda79af868fe4a644c0a4159a0699fdf2d9234eeec5f0a33adada200"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/th.txt",
+      "sha256": "1531f9e0c5a6c1b36e22b1c43eb91c125c781345c0a91da7ca4da2fea8ee3320"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/tr.txt",
+      "sha256": "d944dd7da26759de19210e520792d66c62f15682b672531bc1513e9144189200"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/uk.txt",
+      "sha256": "7b25aa2a41beacd3b8e0053d2c7910980144f3de4915e12282c9bfa042d0a8c4"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/ur.txt",
+      "sha256": "16bdf7806266453d7aa13ff8c79e29394eb5f8158e095e858c515748e83916fd"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/uz.txt",
+      "sha256": "f83cc367b369f87c3257ed39bdf4be36e1720c493dfd7106aa9d901666cc9a99"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/vi.txt",
+      "sha256": "3639a9b1bc9d42f1e126dd70ff2929e96efc833db996a2b12908cc17f5cfb8dc"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/zh.txt",
+      "sha256": "53ae634d15641bca7792d03ea06726a69ade0fefecce6f9b50740e499599ee16"
+    },
+    {
+      "path": "port/guide/lang/fa_tr/zht.txt",
+      "sha256": "7b0be3be206282509856b6ce2992e63ddedb1803a1ed1d8c0d0bb0e98baa1227"
+    },
+    {
+      "path": "port/guide/lang/guide_fonts.h",
+      "sha256": "0745005ec53481f5fba0eb14e212e42219a7d341a98c2ff803503809975cf9be"
+    },
+    {
+      "path": "port/guide/lang/guide_lang.h",
+      "sha256": "39c8a59ce4541416d03ba5fc29a60c47fffe56328f0d4e1d43961a9b91a6b0bb"
+    },
+    {
+      "path": "port/guide/lang/guide_lang.tsv",
+      "sha256": "f7164ddffcc5ffab397c19880471a2c80411181b24a944db6055f96f22b51471"
+    },
+    {
+      "path": "port/guide/lang/guide_lang_codes.inc",
+      "sha256": "35105ca4216a7c474e3953bd6695d4a8412f45ac31c2fad78e8f5047626b6b4e"
+    },
+    {
+      "path": "port/guide/lang/guide_lang_table.inc",
+      "sha256": "e3a2267ee1b7a49d76ca4fbfbae82e9961f90a3abe89d4ec37c8a2849153b41e"
+    },
+    {
+      "path": "port/guide/lang/guide_lang_ui.h",
+      "sha256": "ca96f5cfefbddfff8914747a897bb1db0db651c73e313fc21a651b60e96f6660"
+    },
+    {
+      "path": "port/guide/lang/guide_shape.h",
+      "sha256": "097649932739684220ff767f521748ae85faf8819af8a889186c6b5500f94f94"
+    },
+    {
+      "path": "port/guide/lang/guide_shaper.cpp",
+      "sha256": "823ef6affb2ff6264e3d55e8811f4c03b859be8f6ae8f0d5a74f8faa1017a7d0"
+    },
+    {
+      "path": "port/guide/lang/guide_shaper.h",
+      "sha256": "3dc768bbf04bf0ebfe41222ffeb3cc89c5be620ae9ad9877001cc09d3297201c"
+    },
+    {
+      "path": "port/guide/lang/guide_text.h",
+      "sha256": "3579ead81e01d1ee3ca443361e9d611ed45446dfe0abaa3505c58f797f551e82"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/COPYING",
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Color/CBDT/CBDT.hh",
+      "sha256": "1cbc69c870ffb0daec3bde127f6c482cea09f369734c2cc2ba4ed195c36916c6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Color/COLR/COLR.hh",
+      "sha256": "f75c345e78eac944fb246277ed965d7ac1a02f70dbb07469344b9d0027be56a7"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Color/CPAL/CPAL.hh",
+      "sha256": "39cd55165d6ac7210f7735618cf547b7547f9c7ec291b30bf87b11c2468076f3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Color/sbix/sbix.hh",
+      "sha256": "f50c0ee6949668c7d04e4999d3a0bafcc6bc59fcc54126d46b04f3c7fb3692dd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Color/svg/svg.hh",
+      "sha256": "68ada99b35ec69cc6fb402eae5b09d4aa5861f2bbcbe258f34cf3df6cdaa5217"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/Common/Coverage.hh",
+      "sha256": "5d37d67f91f527b69666ae7d22c15fe1e0b1d2e77a6ce6c2cfa35b24c3b8acb8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/Common/CoverageFormat1.hh",
+      "sha256": "8eb8feeeb0c93800f5b69d9b0f5337c226be51de4f7f44088ff4f0cf9c5a16f5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/Common/CoverageFormat2.hh",
+      "sha256": "034cc25dfc648f765940da36564470decd4be3d61337ac20ca9e5c624c50602e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/Common/RangeRecord.hh",
+      "sha256": "1c582e181d078b40018a2d3d7306b4ee0bdf67adf69313886a999aa8fce06526"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GDEF/GDEF.hh",
+      "sha256": "332320f9da9961a1f1dacfa190b884487204bac65685c55e7f13496d425bf054"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/Anchor.hh",
+      "sha256": "ee4ba0170a507354cc67c4cce763c3aa442b9394a1ee4bbc4023c04d12be5ae4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/AnchorFormat1.hh",
+      "sha256": "e5a65b7ebb17411027802ada680b43d9cbe74f022d687da6910a6e05dd36350b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/AnchorFormat2.hh",
+      "sha256": "cbffb2662d989c60bd9adbadfcbe31812a6208698c0352b1992377d79cfdb1d0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/AnchorFormat3.hh",
+      "sha256": "2a35ff6b02e36c48ebedb69b35aa96e5bb89e6dd4cc325066269ed6a3833da63"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/AnchorMatrix.hh",
+      "sha256": "39d923f87e17b44761ab7ebbac2bd407cc369d3f7504d68bc6b59e780839d7da"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/ChainContextPos.hh",
+      "sha256": "c34439da36999ba2ea22c8e3f79e3d8ac7e5f1526b2952574ee9b89db3b20b46"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/Common.hh",
+      "sha256": "872f3b5db7166920f185333a2eb5d5f0ebce328a6ae897ed4d3bef1da56f51ba"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/ContextPos.hh",
+      "sha256": "76cc7ef26c40970e39d96f6343f1ecfdc1e06369810db6e3cc4f4dff46f57e65"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/CursivePos.hh",
+      "sha256": "479716818eccf5848b5b8b97dad44404e3a449656c1b95d9ae75a255b4bd2ccc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/CursivePosFormat1.hh",
+      "sha256": "ed7739acea0ce5ba75ece93df295667e9f3c7c7e9b0fed158a726a9f28ab15ed"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/ExtensionPos.hh",
+      "sha256": "5a80507ba337f036a614e37c619d59a90e9ac8589a835705aa3510e76fa5278b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/GPOS.hh",
+      "sha256": "2278e29cc5a5091feb4091d9a84aa5dc034709dfe69b2de87d351884744f6b8d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/LigatureArray.hh",
+      "sha256": "85dd611ba46bec48e32211e2d2729aef1cbdc0f4c52ac38aff17323890409de8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkArray.hh",
+      "sha256": "248c827a41a72294d3ffd0aeb6f2159b1d1432335f20c0eeddc98f315d683dc4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkBasePos.hh",
+      "sha256": "29853d36341eea95a6ccd6c2e120a68d99d888751d7f9c6641102cd4f09b1aeb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkBasePosFormat1.hh",
+      "sha256": "4c42347a7330cfcf849884da8fb7ab4d5cffefb2ea4839b1f64d51b060a450e8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkLigPos.hh",
+      "sha256": "b2f606e62aa0be5ff8836cc6d29ee77cab4970edcb967d6d41c99decc39db92e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkLigPosFormat1.hh",
+      "sha256": "03cf85cfd64b0f0950747739639701cd3a9f06ef32fa8eb8f5808ad2c2f8dbf3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkMarkPos.hh",
+      "sha256": "4eb6cd4e3638f60d77950cafcc7bb04f29751c11e94f8683b238e60af4e89077"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkMarkPosFormat1.hh",
+      "sha256": "74a6923170bce7cf427894bd76d9e7b57590f3b7bfd378ab5ed804aa4a1a871f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/MarkRecord.hh",
+      "sha256": "fea28da68d47dd8750ba954df6277934dbb01eaf7071bbf9ff7a97028126fb3c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PairPos.hh",
+      "sha256": "914bff124a1ed3b50870643b555277ceceac067f2977255cef0b43338a669d08"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PairPosFormat1.hh",
+      "sha256": "496bca3116421b7c67ccbbdd7f57a6a032e418a56be7ae8dbf0b26c4c164fdd8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PairPosFormat2.hh",
+      "sha256": "2f56943821070da16dea81fa78f8272e9055b13538af65103502c2de710d36b9"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PairSet.hh",
+      "sha256": "426f7b459312de1d5c039eaf73892e02d5c0e0e22d641caa80c365eac5c82627"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PairValueRecord.hh",
+      "sha256": "266f9601fbd4af8dfde1cbe0f00dc3e288d3de1bf72838b8ddbb2b4ce864434b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PosLookup.hh",
+      "sha256": "3d5dc44eae59aa662f1a9654a88c7601cd36983ab57dae039610172d1570539e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/PosLookupSubTable.hh",
+      "sha256": "f10808258ccf4e9aa92522cb72e73392113a01c147beaa066e77e2a8aaeea99a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/SinglePos.hh",
+      "sha256": "e7895dcd7f3d4c54d57a3a8da26e9c9c6555aad2f1e795c4930c36f78bc7df19"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/SinglePosFormat1.hh",
+      "sha256": "7bfe7d87bf12acf1eacf07745445520b257ff0cf74b25740ab7d3675f77eef27"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/SinglePosFormat2.hh",
+      "sha256": "c9b86e4e0dcabc019f4abfe60a313fc57e1af83a82255602541d8df9af4f2d68"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GPOS/ValueFormat.hh",
+      "sha256": "d8cb2ab9ed2321b67dd83af1132b5bebd596fdf42876fb99f38e5856450546ba"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/AlternateSet.hh",
+      "sha256": "b3c2cf8392be627cf824321b38d2fa7af25981b88fe0a4bdf2b03787de5e5b09"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/AlternateSubst.hh",
+      "sha256": "45d930e8d031f92b5f05e966b837ffd75e7cbaa556c78f05f5d35baca7418327"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/AlternateSubstFormat1.hh",
+      "sha256": "de567826417474c40d490009c137feafdbd968066f5ac82b2698665c7ff730c8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/ChainContextSubst.hh",
+      "sha256": "906b673e7e03c5dcf9da4f60596299b2d3336a26e4553b60325b4a5536e95344"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/Common.hh",
+      "sha256": "ce87391d986275cafe7b830db774c538b2a799ede2fc762786a0ae602a07a9d7"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/ContextSubst.hh",
+      "sha256": "188c24bb3603b4f580ca8b6c2c415fc7766b23ad8b2e519723622f85f76bf4d8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/ExtensionSubst.hh",
+      "sha256": "ed6003a5fb8e6196367d1c474e646c12c008bc26c551f987e94b9fef210e4383"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/GSUB.hh",
+      "sha256": "811a1b1fd0a1df4e1371028d33c72f7da34dc4cf49acc1d59315a21f6d8a6a8f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/Ligature.hh",
+      "sha256": "02542fc8644f4a3df073bed89c04b676be4228b52990c0def09a18a572b340bc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/LigatureSet.hh",
+      "sha256": "25d8c9e08667f1acb086f58c3b1710dc966b9c23b51e47fbadb72709a04e37fc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/LigatureSubst.hh",
+      "sha256": "7222de83f1fd252cb25a8ed4ad3c677acdf1bdb6182af29c48d3135b7daebdf6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/LigatureSubstFormat1.hh",
+      "sha256": "ce1d73c5b71a89cc3bfabf102a730d5a052c285385ecaf69a10bb84a72de8a13"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/MultipleSubst.hh",
+      "sha256": "bdc5e7fb09c0a86a27cbe6e512f21d58f876b18bf3170bff8f627a5a05dccd6d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/MultipleSubstFormat1.hh",
+      "sha256": "33fd52d20e9f7123603996b189b8f916f551c77b20266e34df48aef83313073e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/ReverseChainSingleSubst.hh",
+      "sha256": "31a9ebab1e66bd3a9886e8ddb2598432f70eacd149acbca7986cde778303da81"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/ReverseChainSingleSubstFormat1.hh",
+      "sha256": "68a950b7ba4ef45aac932806af2e527e66b44587fdd6b2ee98b7dc74b170f5b4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/Sequence.hh",
+      "sha256": "2c1c1de66b71b14aac472b676928af34121f052ba6995765d7a69d42fdb69a79"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/SingleSubst.hh",
+      "sha256": "31fa6ce5d9b3bb4c48d184956b55d60187b1d6d18350c3d30ce6b426cc58923b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/SingleSubstFormat1.hh",
+      "sha256": "9385d8fa856e6f173b9475bf04b8d3641de2e86e8088428dd772da1db50444c4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/SingleSubstFormat2.hh",
+      "sha256": "c6484ff2a57aea7d95deccf3387343acefca673537c6082d98345dd16768a7c6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/SubstLookup.hh",
+      "sha256": "2397fefd5bdb68abe1c2a010cfe39ddd3d398848c15ffc1e23840d7f5a7217ac"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Layout/GSUB/SubstLookupSubTable.hh",
+      "sha256": "300b2624319fbcb6f07a5de36f3cb41c9ae1b739972d3510531b75a273cfd51c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Var/VARC/VARC.cc",
+      "sha256": "833567d4b90c1f48b81ee6e8d86d50a31802b29a333ce9e110ef3dafa30da950"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Var/VARC/VARC.hh",
+      "sha256": "de1b219a19d5a4e6139286c0920211ea9943756750af928b88ed63bc70bf6539"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/Var/VARC/coord-setter.hh",
+      "sha256": "c681f66bcd365e0818a9db801da38a4677be962f11cf82cbc7ef96d022e48bf0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/CompositeGlyph.hh",
+      "sha256": "401dd22844d9ea9d92f4430b52e3b28e3c898d5c1f15470b6e76caac8067ba5f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/Glyph.hh",
+      "sha256": "42bd39d82881cf9a7ef62ad74536a51b5bde5297249b623ab41b935b3844b8f7"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/GlyphHeader.hh",
+      "sha256": "097358c6babebac698266e9783d510db5a93890defb1199597ab9c11de3755e8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/SimpleGlyph.hh",
+      "sha256": "a6506ea778f2ab4c37831ff9afe1f07d03ac5cea5a30ed5d883301a73491f4e6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/SubsetGlyph.hh",
+      "sha256": "9ffc15e03908441ca820bef7aca2dcdb6af85d68274a6e2cf2082ee2ba526b0d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/composite-iter.hh",
+      "sha256": "45934080ed391569ef8d62e19b72b87be1dc11900b39fc086e1a980cc9bbd94e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/glyf-helpers.hh",
+      "sha256": "9d13166196002f35534ee79216f59d52f543037a7c092535638781a84314df93"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/glyf.hh",
+      "sha256": "8ddaa361f85245821722315c672e2a24e857300cec1cf7619a1112bd7034b8d5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/loca.hh",
+      "sha256": "456a15abb15bb31e4adc5a2472591d445b1192824c7fce2556f4fcd11c0b5aeb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/glyf/path-builder.hh",
+      "sha256": "7517428e5bdf0c0042539bff9d3509a3dc47ec017b364b6b522e0ccf96a6b79f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/OT/name/name.hh",
+      "sha256": "b503d5f932a2fb817e03a26d63bbe0b11290f67ec89b541acdf6189d3eefc411"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/harfbuzz.cc",
+      "sha256": "2dbf1ffa1228a3fcad35a369fef67a469326b847786d7fa5add6a6b7716d1e44"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-ankr-table.hh",
+      "sha256": "b6941750b297df62c7ed1fa398e23021e58975fadb162184b96eb33707de2de2"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-bsln-table.hh",
+      "sha256": "e51fb035be527da629509c96a9d9690197c5e287635ca144d43a691b719a5e5a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-common.hh",
+      "sha256": "ff7a8e9698dae33276c5edfc6372981b00ccb8dd708316714116440866963785"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-feat-table.hh",
+      "sha256": "0b5fb75d201410351ebc9a30ebe7ce05cd86d5fa695c99737d17870eee2f4c0e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-just-table.hh",
+      "sha256": "fb044098c7ad9aecdee121af61360bcde182cb1b09bbb4d7bd7abf33b4fd813b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-kerx-table.hh",
+      "sha256": "f0e23caf71f270de3b455fe35b93604e033792f7f0e05b21da6c18b48b73c364"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-morx-table.hh",
+      "sha256": "1b6259f99474f192fd13f1b4de87b45dad5a34ceaadab172ed330bb08e555769"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-opbd-table.hh",
+      "sha256": "6494e88fbb9817e2264d7823bd28546c23407ced0ad91b3be04b47495e8d665a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout-trak-table.hh",
+      "sha256": "4a32f426900bebc09966816a24f6682af071c37b5b63eb8fb9a93dd0b8bc1f07"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout.cc",
+      "sha256": "1e7cb3975d90aecdb98a7cff0a8efd1f90248b3f4e021ad82f3564b5a5f50433"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout.h",
+      "sha256": "19260855effa365dabbea60543813bdb88c67835aa347b7970e416906f3ff392"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-layout.hh",
+      "sha256": "1a0eb4aac2efc702de0714180dc66669b9b9dbe57bac5470986630f447a3885f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-ltag-table.hh",
+      "sha256": "2ccd9a900fb18d1dcb9e894d33f7e815a8f94c76c55a76f894eb0baa54de3195"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-map.cc",
+      "sha256": "40f434da95676fd13d634d397f0e66cd91f53ab172dd6cc91d28df113359c5cd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat-map.hh",
+      "sha256": "092becb2645754271f09c74b2c2acc125218e55c7fdf975d3ad82afb3d2daedc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-aat.h",
+      "sha256": "bce10093cad39cfbd5355d763368b22a04ae2bec9289ef0642e5f752bd6e79ff"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-algs.hh",
+      "sha256": "216c105c1a08fe7868ee480728317de01adf7094abb71b75c9c73d505d984e65"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-alloc-pool.hh",
+      "sha256": "60d402ed5b22471a8890e2345722cac0f7850276c5a703551a3cfbfd4d2d8bb4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-array.hh",
+      "sha256": "8f2ebb4dd2e946b9d92aed294ad879d3d17a64182ba2a70f0e7f9c6592c81b33"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-atomic.hh",
+      "sha256": "6570d5f9cb4ee4af00eb59f4cd95eb6b37292dd241c5a88c0d2c8275f2a5c1fd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-bimap.hh",
+      "sha256": "5abb964152afb19caa923e8614bc31a8712ba1c40699ad64d4cef30a1af0674b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-bit-page.hh",
+      "sha256": "3caf6f20d657e92c6f6f38510b0be9b2750be8fc8b1b77ae2a15c85fb9a80d4b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-bit-set-invertible.hh",
+      "sha256": "88291acf80e3523f6e691a8fbd82ec0dd8f277fd400bca3c4e1c8f894f26ea7c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-bit-set.hh",
+      "sha256": "ed4c0b14e38b59820f28c7a34e7588c315bd836e566a92c2e6608e094eaf2574"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-bit-vector.hh",
+      "sha256": "cf04f39e2a38c297777d5714e641e2f192904e8e6103ac745c63a9fd156dd880"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-blob.cc",
+      "sha256": "c2acba1bc99929996eef56989579b2762077bb69d396dc4f4e070508271c8a67"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-blob.h",
+      "sha256": "710fe0a1be3b3a344154939be9bf6cc30674f6abd4ae0fcc0d3144b9d6b9a6bd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-blob.hh",
+      "sha256": "f5c7be3d6fb057bcda705cc1ed1102923678600d70c9edcf7c75709f8d137a74"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer-deserialize-json.hh",
+      "sha256": "8fb43286ed2238c53c84c8384930b54d892bb0c1ed4a36128c96764f51c9b748"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer-deserialize-text-glyphs.hh",
+      "sha256": "a14f20821d18c76fb9f8ded17a513c1469013544fccdf86e1a9cfe567033e488"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer-deserialize-text-unicode.hh",
+      "sha256": "ecfe7268d81ebc6710d8927722864afc571eb502dd4606626a9a97a7a0b7ae11"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer-serialize.cc",
+      "sha256": "8ee61d3bcc49f3d2e6f89b08cc501445c94b391dd8a806542c395d37dfc804f4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer-verify.cc",
+      "sha256": "006a176586dd05e1696bcfd57eb9088116d8e9b62da810d47251096c8c025a56"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer.cc",
+      "sha256": "9827995d602d95ee2f24fdcf59f76cf88a0257067ad3f714aaa8a8437d695186"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer.h",
+      "sha256": "6a5baa80420a7bb89e02ad575609cd3b94cc5f0dcc7a58fbb60be9af9ec2d5f0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-buffer.hh",
+      "sha256": "1165942a181c527e4aaf0d0c65c3fd87d4249766e0a277b23172978a067bce52"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cache.hh",
+      "sha256": "5ffb45141ba2dcdfb9cfede2f3bd10ecfd2e929aa7ec4eb15e0310f92b317657"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cff-interp-common.hh",
+      "sha256": "620592e14d420acc8962558e8a56dddfbc88f89a6f93756b4f2559a61181db09"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cff-interp-cs-common.hh",
+      "sha256": "115763e44c89436aa076223ada96bd85d7beaf6041caa73729acdb5768cc749b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cff-interp-dict-common.hh",
+      "sha256": "2cbab301bd81efd977119f045c88dad244223edda15ab331a9a9d66ef577e799"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cff1-interp-cs.hh",
+      "sha256": "6847830ef885432a712818c1b1b67e16dd8f12cca9b5e42791b67185118eebbd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cff2-interp-cs.hh",
+      "sha256": "4478cf480d838e881f7c52584ddeb42d5a7c26d379b65cb8ddbc82cf685d336a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-common.cc",
+      "sha256": "78afe977c2402ed238cd2437de3f8acd4b801b3ed9a73c93327b3b7fc0be30d8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-common.h",
+      "sha256": "5238d77823c4fc37ad37aff7422b1fe5157fcd10c706862db7c37dcb975e3b37"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-config.hh",
+      "sha256": "276cce94e27e14d3ea125502c11f750ebb87dc66d23855b55e67e6283d79dfc9"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-coretext-font.cc",
+      "sha256": "b855159c5f00f5610c143d30175912b50fa016e5f15d658c5f697c860cccc5b5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-coretext-shape.cc",
+      "sha256": "4ad0aa9a6bf6fd25f8330f4f71ae5426de5681bd824fbaea22f79c5efb385d5e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-coretext.cc",
+      "sha256": "af57d0429a8fca8f8dea2843a54bfd4d9bc73e0e70b6abdd15506b3d6ffa4e05"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-cplusplus.hh",
+      "sha256": "e6aa3fee07a1384316172a4ab28ba2b710cc2710c952d2bdbfead348c7887b0e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-debug.hh",
+      "sha256": "1396c1705610fb92e7103672e8e1eaf4b2e7f81386a29b7aa713dc3353871967"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-decycler.hh",
+      "sha256": "0632868b53758e45ee832a0910e3a8e23f82e0407a2c7d19603e16ca0b1e2558"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-depend-data.hh",
+      "sha256": "f23be36f4c58418c736d8c61676451f525a0f4616bd36b97a2350227d9bd99c4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-deprecated.h",
+      "sha256": "0e957a731ee97c5bc813fe9f3e01600a0e61e43af557581874a5a82079d069cb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-directwrite-font.cc",
+      "sha256": "8cff1c8ae570f276ebfd3207c5eb69e4febfcca9a8ca7f250c7b9ef48ad48910"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-directwrite-shape.cc",
+      "sha256": "d80f5223140594e6f2d6f84be204b9afc5dce094317043f1bdc47cbe02f5d0f4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-directwrite.cc",
+      "sha256": "1ccd179f546a606a702b5581c6c4332d013d9236e9196316f1714efc69af225d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-dispatch.hh",
+      "sha256": "38359a6994ce7e90db1a9473c16e0b692ca0bc4770f2427bae09becd0024ad80"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-draw.cc",
+      "sha256": "570e2671edb01a876236d5c992b1d0d6a69f8eeb634760d701cdca7d4787e782"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-draw.h",
+      "sha256": "c121d6ffed28256074ff4ac921231d330e47f81ac51c65aff9a534a60ddf6af4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-draw.hh",
+      "sha256": "47bf75cd132357371c5cc7c5e14a889084185027ed6cb25a8552a9016554539c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-face-builder.cc",
+      "sha256": "04ed3d648ec1d512633841b45f9f7dc4e8afc25e11486c3c4055c519231a4dfd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-face.cc",
+      "sha256": "2371e53909c544baefb274c40f97a7a2eca7dc39a2a3654105bbe26b4ff872e0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-face.h",
+      "sha256": "fd53fe46728fbd055f2e7232d9c38510320a879ee508147e7c1a2b1c9b5cbaba"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-face.hh",
+      "sha256": "c64d60bef1054ace2578eeea862e343465796fc1fd0c890bfafd39f2367be9e8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-fallback-shape.cc",
+      "sha256": "03c6ea4985478a3132ce8447c52fbbaae3b65a3bcf7271d56d3e5713e0f283e0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-font.cc",
+      "sha256": "3f24492b1957995639bafa1578d540bb9e0aeb103ba45c4b111a6a7519bbca61"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-font.h",
+      "sha256": "7b969a428cbb7e5fe010f96c137ebe27b7e98e333b04aa0056055c5e9e3bd65a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-font.hh",
+      "sha256": "ad7b1279c0306d8f8dd1831ceb4b55c4105326010c8415539a14556a6d8cf3e3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-free-pool.hh",
+      "sha256": "a6418d89a9cada235861c64ca4ea5b406c1504198b1e0c31880132b57a9c1754"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ft.cc",
+      "sha256": "833c36c7a6e7c341647d91ce28937151ed2a91e26c205ed0eec618a648ce9c4a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-gdi.cc",
+      "sha256": "bf108f1e3f43fda03c92c419faef829b8e5fe04b3ee67e76678e5e25c5289d09"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-geometry.hh",
+      "sha256": "bce880dd6f4bb7cdd28c843558081a3bb9bd24d31919b17751e323d4bcbf4721"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-glib.cc",
+      "sha256": "ba847c349b06e1e84d9f6e8a15954172e7bd363312a088f95fdfe0857341b107"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-graphite2.cc",
+      "sha256": "1337fd50dc52accdd352d30f70d3f0e155bb2f73089c4491f4b2cc6aa114fc5a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-iter.hh",
+      "sha256": "b1035c7209779afabeb7aab77a08c9788b4dc96dd2e7b69df6ed794d2194ee3f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-kern.hh",
+      "sha256": "27cd6fcbb38ebcb410d015a6b0e1aa2cca9ffa6f32c545dca6410e1ced591790"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-limits.hh",
+      "sha256": "8e171b8d4abad7235b0468a59401d10bbd9048f81aef3bfaf3c599bdd56dc9d3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-machinery.hh",
+      "sha256": "19e09f7bb8573b4c95bc6035620f7f0713a170e9bbb9789d3c74a0d5df730ca4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-map.cc",
+      "sha256": "123f976e0db59c148b6f5e647be0e491a95ddbc90f8358476e25b44ffbb3f303"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-map.h",
+      "sha256": "b073aa19718e43e3535caeddc0015a4e45a89032a76059cc5ab8f3f0d220bece"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-map.hh",
+      "sha256": "de25f7e7c18eb30a509a09d6793154c760f4072255ec8e6f4d24158e46c9aae6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-meta.hh",
+      "sha256": "96544d789d1736fcfdc9f74cc9dba44435f5f61b7b7ad529a939d6a739626916"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-multimap.hh",
+      "sha256": "f16feac27df49c23231915e72553996889ec42c2c1a2d63ab1ee931bf669f5bc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-mutex.hh",
+      "sha256": "450e83b3636c77424bb0dc693eb59bddd7241ff6847f170f8a194225680b820f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-null.hh",
+      "sha256": "aabbf2801c94b1c5283c03b769b6be9b79d7b0941c3354103384462fc1428ae7"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-number-parser.hh",
+      "sha256": "a6e261f48f3790991a36981b843f9b34c78c743d87167b023e58a6f392b90ece"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-number.cc",
+      "sha256": "0a190eee5c8a77519cce73802a336f402f15d966a4978eaf7d76eb5001e034c8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-number.hh",
+      "sha256": "44f1c28c9317ab5c125aa9d837fde597f340e00a7e2dba670f9879405439eb4f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-object.hh",
+      "sha256": "5ae613317e85ce4ccd082b628aec4879ac8232c8d67f2b1c5dfba6409e32a718"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-open-file.hh",
+      "sha256": "0ec9dd249a6d025003ac447253ed1fab8391efe5b6aae3b9bf27da37f394a5dc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-open-type.hh",
+      "sha256": "dd32aaebf59644ee451fc48371ed539ade0dec7aef4480c77e89265b134e333e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cff-common.hh",
+      "sha256": "f20353009f7f0a3c548f67e9a09ab396db266a41839811e47eb175191f0626b1"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cff1-std-str.hh",
+      "sha256": "319cc1238cb5c72dd04684858e0df16bdfaf5d1051b504cd8447528c9378aad0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cff1-table.cc",
+      "sha256": "5bd4358efdc44478d3b68c690d07525504d800aad21f9aae47398c7b4c281a94"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cff1-table.hh",
+      "sha256": "3fb444b96fe0bb584b48a05d000772ec2442db50f71a7663e8ff506e86b950fd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cff2-table.cc",
+      "sha256": "b9f2f8dfdf3f89ee7fd5dab635de7d5f6d8a25fa00828e3c869f0fd2a461e12e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cff2-table.hh",
+      "sha256": "7d02b5f7d090e202fda1f8a36d64c81a6f9543d850f5562b264794752ce70ee3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-cmap-table.hh",
+      "sha256": "e582210e7f4eb9c6753437002ac5fceced922f5e11260c4fe452c2ea09cc1f11"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-color.cc",
+      "sha256": "4bf18d0dbe6bff108628dcb54c4d2dd25a905c010b120adffbcc90df1331771f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-color.h",
+      "sha256": "187e95990bb37e5e124ba7fc2fa8b42975717502531759a0f298916df17d5158"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-deprecated.h",
+      "sha256": "c3a9878ac0633d5e6d7e16821114ad4555458a6924100581f0d16fef5728b1c4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-dual.hh",
+      "sha256": "b7205f2cb19b1b910269554aab9f79e0f5306d4212ba5beb3e2b133b46d16b29"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-face-table-list.hh",
+      "sha256": "1770acc46c8cc82d3c68560fb42d5a2aba18b4c7db629c07289eae48b3663be2"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-face.cc",
+      "sha256": "a8cdc4a58bc5dcc48ba691e529af05067aa7e71c3bc848f66f3fb5615ba1338a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-face.hh",
+      "sha256": "4cb9eae2d5462f763c251f6cd973d51984e836e99aa83b91357993457aec84ff"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-fetch.cc",
+      "sha256": "ab8a252c3c0a191fb6747ce9b70d30f6fdc8b6d46463806f4de0ad68310e6ace"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-fetch.h",
+      "sha256": "e574d686e1a00e3df6d31f2b92849b8330ba295012556bb190056fc7a5d00296"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-font.cc",
+      "sha256": "6890d726d9a3a41b2e0a005ed81e340bbeb247d2cb43f39a5f7a046d5014e01b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-font.h",
+      "sha256": "e62d178aa73ef9c80b08d3c076db3e99bb8cb4e8219e978e793ef7ffe965f8f1"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-gasp-table.hh",
+      "sha256": "0c50108328bceb4d568ad6d5661b4905963abceafa97717d7752d50bb61777dc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-glyf-table.hh",
+      "sha256": "b9631df8e7c3a6f72cc44918b7f5163202ddf645eb8c38648a6bf9459c58b49a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-head-table.hh",
+      "sha256": "e09c6b3de1c584b0b203d78a7c45f3c4b2cf2044ecaf88f164f0ad13c050e04a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-hhea-table.hh",
+      "sha256": "4681e93426e8bd04ddc04f0558d15c8022b1f6b51481122b3b902c942bfc90f2"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-hmtx-table.hh",
+      "sha256": "557fbc5cc9591d88d903c6bfe34ccaeec4fb903cee29585fb1b9fc4436da87be"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-kern-table.hh",
+      "sha256": "067d50b10f289bf73f87782d063431c8fded0ebfb91192f25b9035c6d3e87bf4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-base-table.hh",
+      "sha256": "bd36ac24b7c4178ec3bd9fddf2ef951c90020cfe2bb56b635fc4ad4920dfac58"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-common.hh",
+      "sha256": "4defa36d0334ac473903c1ab7ce48e6f8b4ccf19896ea659441ec47673a56be3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-gdef-table.hh",
+      "sha256": "f19e79b06516c0d999d38aca145ecf6f85aa3528c7f17f4f42df031fe1d78e0e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-gpos-table.hh",
+      "sha256": "f57deb908794cfca8dca3d570e8fb4e9009614c56a2b03f86a10745295a9aedb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-gsub-table.hh",
+      "sha256": "937d172281861ff404c03ea7f74808019b2641392394fbad11afaeb830e1fd93"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-gsubgpos.hh",
+      "sha256": "bc8d34bab400d1e2c4abb5a6b4b352874540e0e4ef3b5f5c93aa5522b98426a0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout-jstf-table.hh",
+      "sha256": "c75cf7394cc6543b563cbd0802b2780ac37c73f7a4e38269c4a97cfd8225ccad"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout.cc",
+      "sha256": "5f42609f54160572624ad7cbcbec305e5998c1854ff8b56d72b192f77f29b724"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout.h",
+      "sha256": "073f5222dba1761dccfb55ad38fedf0560259e1d63f037bf3414e9276be3bb8c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-layout.hh",
+      "sha256": "e1b0a898295ad709b9ca01f72a5805c6ade8f4026f9d4bbe1589caac6c0dd1d5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-map.cc",
+      "sha256": "bd94ad93aa52ccc73ceec6dc5960a40aab2ae3349cea20abc453b0747ec97dda"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-map.hh",
+      "sha256": "4ad8d51d3f537a4027338129679f48f140e3bca409bedddb8b183ceac29efd7c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-math-table.hh",
+      "sha256": "c79a5bd0488e8281d05ec464ab9f8cc4f8429c150a9d9289b47e9e7d6f09144b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-math.cc",
+      "sha256": "d55ceeb69164b30b8fd2646d10019a9026cce5657c93cbe1d0025ca33f9db338"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-math.h",
+      "sha256": "4e737e5ed9dcb3db18a64534a1ff2faf638ef720dc30db0ee821324099432f90"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-maxp-table.hh",
+      "sha256": "6432e1791063858d587690a0df2bb38a948dfd57e5d223a9102c6e721cc54e49"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-meta-table.hh",
+      "sha256": "352b74d60296ca9a66ca6c02cd63b74b9bb5bb20ee97b14449a648ecaff6a44c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-meta.cc",
+      "sha256": "398cf15b2dbc9f3418fc5409fe5fb7c4a6ecb439b40738a1678aca81da2f5a0b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-meta.h",
+      "sha256": "1d38c9bcbc0d417f8b7e0e818c2f5f9b83d2abddc39f2f116cc0ae84157a572d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-metrics.cc",
+      "sha256": "4a48ff150cc3d227c8a9e1cd81fe3973840726954ce85f450df6624ed0871f8d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-metrics.h",
+      "sha256": "788a493674bd17b8b5995b2e050cb3eedcd3ad812e79033a017487b5ae6fdbb5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-metrics.hh",
+      "sha256": "85b44bf5a04c6a859e87bbc4602774ffd1ec984730a600ae4d6a2e57e9bf375f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-name-language-static.hh",
+      "sha256": "9d3e308fd1467443c18b251545360efe80a2bbf68e02ab9fdba6f08f285b2167"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-name-language.hh",
+      "sha256": "a70e2231ad126d79c75009034485ff1c205ba584df1a4d711c3c5232d4745288"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-name-table.hh",
+      "sha256": "9ff82369883b752f707560c3e4b6aa9f24370bd3f9eaf88d30141f0a33d5df2f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-name.cc",
+      "sha256": "bdcab8554abf1e7cd36dfd59c157f9e10f371768bdb864dcea0124cde5ff78ab"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-name.h",
+      "sha256": "5be924687f71a0f98149b1987f3de3fd766ed9e84c4e144250e97048a36cb1ac"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-os2-table.hh",
+      "sha256": "3cab67644860f2573e175e72b421bfcdf5a9213cc28341a9a484edcbdb385cc1"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-os2-unicode-ranges.hh",
+      "sha256": "71e0410f0469d6471978ccfa31a2421068bb65a31d3c6f6c13b20664bcce49fa"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-post-macroman.hh",
+      "sha256": "48463e4ce19ad6726ccafc0decffdcc1fe12ea30b2a2b4d46c8a4d11aad4c594"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-post-table.hh",
+      "sha256": "fe8c8b1046cd287bb837435177a14f71ebc29e8eedf6e432bc392b500863ad83"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape-fallback.cc",
+      "sha256": "aae652f7618e77861fd497ec917b39d8b410bb58f12f430765acb2592bf84336"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape-fallback.hh",
+      "sha256": "7b6deee5ae42fd6ce433b4d64425fb47e3511c2c4feecfc7a68856ae0711f6f0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape-normalize.cc",
+      "sha256": "b33055e9752c6767319828e56477cd751e7d5f2927ba62a1a136ccaecec6606f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape-normalize.hh",
+      "sha256": "381d0a03e6051977f79a9f4e84a7dff13fbf729b73fa620de6fa89dc8df05e32"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape.cc",
+      "sha256": "9a6d76a4607b4a92ca64005bbcf0320c7dfadbc656fa91b9e9c0de1024955514"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape.h",
+      "sha256": "fd484f67e5c0d99cd428a2debadface7e80f7163b9c1be150cf1860fabe050c6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shape.hh",
+      "sha256": "2dfa92bd46cfa143ccd7a1bacac35174c6eb4edf754aef20f4b2295418d5b225"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic-fallback.hh",
+      "sha256": "17af4b8dc7fafa07f2d1a89eaa6c3f8f8ef3d87847117162ad9fdbf713218d9d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic-joining-list.hh",
+      "sha256": "cd80914c08f1be9c29b94c3bc3e4f1e12b7e7c2d4cc34a945b937a7fb9dfe7cd"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic-pua.hh",
+      "sha256": "4f7a6f501b364b89982f1da22eac5798831421cbfba1ea1dbb9468f88a98ecb2"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic-table.hh",
+      "sha256": "8fef6413088130a71bde584d0e42e7cc1a916c01b2da1a50be586d2cf6297441"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic-win1256.hh",
+      "sha256": "b62763d69a5238444f74163d37dae7bf52ee16686097e345a0d75704b02f30d5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic.cc",
+      "sha256": "18be6a6c19d5540e1e546c208c56874c679a624c6a3d5b07e5978721c4ac1f2b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-arabic.hh",
+      "sha256": "080c66f82955bf2a4578fbf946a54cd2c230f9aa241950419ee6630442920b8e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-default.cc",
+      "sha256": "0035a3cf8b359f4b4a59ff59b36998c36578174ba836fa74bf00310754451e66"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-hangul.cc",
+      "sha256": "479bdacdcaabb8d98dae2df02c030815bcc9888f9c72a260a5a4145696641789"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-hebrew.cc",
+      "sha256": "4dbb5128ec416028ae347ddac1047a13f5e43cc69df5c3101554577667862a01"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-indic-machine.hh",
+      "sha256": "b4133ffe1d2a2d393fd024845d1656365a0acb56609abd6d6429ddf9f8d44a05"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-indic-table.cc",
+      "sha256": "135cfa7cefb52fef78a8a710e848c62efb0c48e9d902c8b44a31c50b3258f8ef"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-indic.cc",
+      "sha256": "4f74698c5a752402a3cc6721770e80e709a216f434e6be73c5cfa22bf69e2777"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-indic.hh",
+      "sha256": "3c6ddb7bc92ac5d641ba1b0206b091e40b0e8f41569f97704a7a6d8eac47d405"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-khmer-machine.hh",
+      "sha256": "b4ccfb6e22a4e0980a169e151010a391144a2f0ace2e9aadc4dcaf2c73ed5b96"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-khmer.cc",
+      "sha256": "892f0b5f6e891fa7f11219cd1b2b1fa077c56b23ab11db046699a6256a21ee1d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-myanmar-machine.hh",
+      "sha256": "874d812aee2bf91e4e59e4bc075c1d75c033b7599935a277bdfa934ba87821a7"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-myanmar.cc",
+      "sha256": "b487d9a2875bbacc9d414e9aa9a05b699ae2257daf11f6c8cc3b1b5b6352414d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-syllabic.cc",
+      "sha256": "2152ba9988c54c13d61b66210992d73d8b8b6c2618ef547c28d83aef85aa80fb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-syllabic.hh",
+      "sha256": "75dca86fdee296f9d1c98a4c37e417b509429ed19128c7efa272f3d29cd7f8cc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-thai.cc",
+      "sha256": "77ff4f4b92c7dcdf7c56dd506f1590bcc94a631ae2446bbc7c4343399ea96262"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-use-machine.hh",
+      "sha256": "b9fe46c2ba3ef811b965cf84e0432ba8d97af28e6add1d9edd76d60082c71196"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-use-table.hh",
+      "sha256": "e987a2c9454d8f528bf65e529c41898faca6722a176c74fb7d7d0f7573f8f5d9"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-use.cc",
+      "sha256": "0cf3dcd7fa7149dd5356f1d307488217570b01e9d3182f37e7715a93b1d6d923"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-vowel-constraints.cc",
+      "sha256": "d5af84db15f3867adb89a55417bc8ad586366a1fa051acc5877ac178185c51f5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper-vowel-constraints.hh",
+      "sha256": "310be59d8c3baec5f34d9997f304a867205d5dda885038be0d808b7a5eecea4a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-shaper.hh",
+      "sha256": "3eb84b0a89a8c4dbee0930e66bd071bb374d76e9f2748ac441d84e79dc34cce3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-stat-table.hh",
+      "sha256": "fa13e8e1af8d7293329e5dd129583c710f9f19a4fa6c66fa296d3563693662a2"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-tag-table.hh",
+      "sha256": "19dd8ad0e75c6d0eaef0c9ccd0ba23d213ac4592ea702322f3afcff1e010e9b1"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-tag.cc",
+      "sha256": "6bcd8c41ec3bd40185c1b26b3ef1743f3fb3175d1f176cbc131dc50b6fa60e55"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-avar-table.hh",
+      "sha256": "a1fdc6b3e2034a5ac237de708c71069eb12fd44efc28f95ae2d5f0b78bc40a59"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-common.hh",
+      "sha256": "f4d928fe476c23f91f114fc09e6aa953e1096042c87c4ac1989713edf602bc2a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-fvar-table.hh",
+      "sha256": "d257cc622c9f0368d9044eac016413457fb5a37a94f55a5d893a7f9bdf4b239e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-gvar-table.hh",
+      "sha256": "a8198eacbc75f8cb7bdfd75336946fff0b7620023868fe9e5cb996656e47d5c6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-hvar-table.hh",
+      "sha256": "ae32c18d6a3c854aa8ad709e6d89048b88cb607614ebeaef57213304292d0544"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-mvar-table.hh",
+      "sha256": "c8fd8805d7f8f034fd66a4547c75137f8ab560a1295bffdce408277a63a67f9c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var-varc-table.hh",
+      "sha256": "be2e2ce15201b49fe629052e43e2c30d284d00224c3d45f64760d7ad9027dced"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var.cc",
+      "sha256": "f5e59b1937d8d055a080aba3b1300a7ecbd71bda3c505a0b45bfa8c70f2eb947"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-var.h",
+      "sha256": "9c438bc34f43afcc95c3f5f390b929903156af93e19473fc29daa650d98cf20e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot-vorg-table.hh",
+      "sha256": "37111607b0829b3b0e3298d6eef8d20e2de0b0961a4e7fa0b50253104c593e1f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ot.h",
+      "sha256": "b1f9eb217039400ca9031f6a84a85cb879fc16fa0ca927ed453c17d2c3e05429"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-outline.cc",
+      "sha256": "2f21f5bc5ab216cd5ae79f17dceb995b3928634873e1209d3bc2d266c527124d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-outline.hh",
+      "sha256": "344b8222a24d304a8cba318e37ab7db97e4a314d134fa8a8b7a6884e19ecff40"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint-bounded.cc",
+      "sha256": "c91c273c22cb739a8fb70adad65616373385dd9a75d0774b77276e8764407835"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint-bounded.hh",
+      "sha256": "732efedcb24a64197d493e86a82a664a28d53f10516af0b017a1cdb6ace44cc3"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint-extents.cc",
+      "sha256": "f5851b289b2761870c5437b169d060ba71de5d8cd48314ce675677fbc0f62d5c"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint-extents.hh",
+      "sha256": "ef254cbd4cf8aecfbbbeda44f4a355e0afeb6616ecc8aef36d7b2589b2d3ecc7"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint.cc",
+      "sha256": "f1bc1354c177e61b594d406586d34c343d923ba7c08a5bdb6f3b5389ebaf58c0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint.h",
+      "sha256": "ba9e2d78eebed719ef0b7c21229d4fe0d55466e891d15abcde7e1f94de17788d"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-paint.hh",
+      "sha256": "f0820c01a97ee95f87137e9435397406ef96905b8b59a26060d3cb556c3fb403"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-priority-queue.hh",
+      "sha256": "73d07c7c91b1353bc6ef9c94177227c0ade7dbb3f5772d670dd78762fffa8d63"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-sanitize.hh",
+      "sha256": "bd1c2fdaf48e415a090157df5bc243a7d858aa79e951d670e04b0f8a362499c6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-script-list.h",
+      "sha256": "898de25adaf9253471d9f1351a6c90e3547e1470dd2f468ab19a86561868182b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-serialize.hh",
+      "sha256": "87ada1d08554fa3321341d18c04549ba11126084f9891b59b7fa42c2c8d9f52a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-set-digest.hh",
+      "sha256": "1c28fce757504caac550e087d1035b7dbdc6eebabbe188104ee49b2e8dadc216"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-set.cc",
+      "sha256": "68a4a7bc456b217b82d1e0bd6d995257e6be595c537c202f043b6aad18f4b0e9"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-set.h",
+      "sha256": "f19c6a8dea1733d749f6cebe6a7366a9ece37a0020bd1153b233f1fbb72d3440"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-set.hh",
+      "sha256": "401d54b77e586486432119b0f9a10f79483992113b6670e83cb2a032eebcdeda"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shape-plan.cc",
+      "sha256": "6bb8126212a8b43f5079cd5e732592645f319be588deda9a7af37e7598152db6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shape-plan.h",
+      "sha256": "03555c82558fa347e96549ec99698fae790c2cfb9ee795c5ea48ff4134e06224"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shape-plan.hh",
+      "sha256": "2c0596333430546d947368752020afa34510a9f4e684558fecf2f4c610fe3c1e"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shape.cc",
+      "sha256": "03e5e5e761768032afd4ca802e0db1f5ed1affbb03ffe3202776a9b6bdd19b87"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shape.h",
+      "sha256": "3adfcf510853bc118a120b7633c0e4d15134e4ac4bdf7911cb85511887e7e328"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shaper-impl.hh",
+      "sha256": "459fb7af72bdcce6a46899f23f3d5fcd68dbc311c65973a533bcb53051a3f485"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shaper-list.hh",
+      "sha256": "92e227c4dacf188e3f26b624fa15eead49018dc622c691dfdf445211adfd367f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shaper.cc",
+      "sha256": "6f2084e14e002982c4cbf61884cc7d76b05850706e243fa1f83ee9fb850652c6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-shaper.hh",
+      "sha256": "173cca48acdaa448dfefd111bf28674e68f4520df29aec4263e471535ca56055"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-static.cc",
+      "sha256": "fc77554422daaf33be8ab2f33b22106b0e0e2931ebf54b01bc19cc4a186b2498"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-string-array.hh",
+      "sha256": "f45ed87b8b6d99fd0f5d1a49e0dfccafaa093b435e6aad769e6e781c48ed4dcc"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-style.cc",
+      "sha256": "616f89f2e983e2a0ba27e86f534ff01ff9b985a00c3b4d381459c81d1ae3291b"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-style.h",
+      "sha256": "6e88aec3ae6db176b37e4d6089923f78859134a26fd12b33b40b772e91673b5a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-accelerator.hh",
+      "sha256": "8a29588d8a138aac2d304dd1774ba61ba034ad2e80a503ecf7f30aa993e07141"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-cff-common.hh",
+      "sha256": "0aa70ede23eeaa80cc2cd96bf3776f827edcca0c1c1ae137eee2ef660483ede6"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-depend.h",
+      "sha256": "10c59339844a027d2938e1fcbe5432de529ca47f931e3bf9e20feda9a14c4147"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-input.hh",
+      "sha256": "0ec2ac9e31e09d6334e3f6de0e6627307a373897ce0f8c42055d81e309e1f07f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-instancer-iup.hh",
+      "sha256": "d91eacc26737276b3aa5516251fcdd277d2d9c114e62f49684098a0ba3d40619"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-instancer-solver.hh",
+      "sha256": "938647626f474387fbcfbb8403aa48b271a2cecb71c5cda320d5710ab813ebdb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-plan-member-list.hh",
+      "sha256": "e4fa2f09c104d1cd07f326376189c78f17aaeff25f14d85e06b79e3325b04e56"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-plan.hh",
+      "sha256": "7b8188ce014f2687a79f75b60cd6cdc26d2f992d4fefa8afe2a1e11f6c97d6e0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset-serialize.h",
+      "sha256": "3c6e7ba4adabe6d07c80c7cfa6f8e731a7b10bc64b195c806810025a13277241"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset.h",
+      "sha256": "d21606af530ed77b54239ec70b71a31cf89ea49142d10b1b5cbfb3d232ef99b5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-subset.hh",
+      "sha256": "37744c17495877162ee66ef423e9a33a66cb3ba30252c829360a0979eab57d82"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ucd-table.hh",
+      "sha256": "a106db3cfd36f1e3baa3223c3863e083d114dcb4c315364d403178291ef10f2f"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-ucd.cc",
+      "sha256": "becfbe951e8fb0b1a582f1a106ea94ea4c74bad4805f855b1ef2412a6e7afb85"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-unicode-emoji-table.hh",
+      "sha256": "04dcc8caf9c4e10720d56a0f721dde631ee56ca9c05fa380f659d447b3390ba8"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-unicode.cc",
+      "sha256": "2c4825a02154815244c971f23078066e8322c4a3d662936b368c7135ac624b94"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-unicode.h",
+      "sha256": "6131f0eb9e411fa392101f58793f4e4347ec3bc6fe45226736b186004cea8038"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-unicode.hh",
+      "sha256": "8c15f338fe6e3cb11315d2cf9368abac64525c6d84f391353f78e9d4518655a4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-uniscribe.cc",
+      "sha256": "f8d468ccaab4892a65fecb3fecf6f2c7747e30cedef705af6aa4e9ddceae4b1a"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-utf.hh",
+      "sha256": "694ac8ba7122abbe6bd77d046007753eb786955421f15fb14f7f8a39e3acf8eb"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-vector.hh",
+      "sha256": "7d719783d88adae28972ac4efccfba35191efac31d47c71bd37e5674ae812875"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-version.h",
+      "sha256": "ab64ea96d266921b56672d897af99852e3a9a4d4d74d5c1a797a3bcb0ae5dcd0"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-wasm-api.cc",
+      "sha256": "8cfbdfbf4d48d54dabd0d50e265d80d6d8999823454e9df37174d97f6cc035c5"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-wasm-shape.cc",
+      "sha256": "622ac9e94afba2cf5b4f0b8e24d16046a13776aae0c33aa87919b7f25f0c5ec4"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb-zlib.hh",
+      "sha256": "457fa8a066d2e50223aa0fa02a59da1a317409721e287585265725c9cb2fc809"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb.h",
+      "sha256": "31a1b53db3ee4395916e6d4f105b2c64772b8037bbb97d0e6d1e4a905eb6c6c9"
+    },
+    {
+      "path": "port/guide/lang/harfbuzz/src/hb.hh",
+      "sha256": "af90464c2a4cb5ff04b578be0aa11cb67d646dc9742a426bd4149ea9f99abe57"
+    },
+    {
+      "path": "port/guide/lang/make_table.py",
+      "sha256": "a657e9284660a3fb92ff81cf914b7681001130251a2642ac19b178e88f91174c"
+    },
+    {
       "path": "port/guide/launcher_scores.h",
       "sha256": "51e0ca3314531f13d72d3a8325c3673ea51f8457140b7adfd2033f3fc1e7a406"
     },
@@ -373,7 +1961,7 @@
     },
     {
       "path": "port/guide/main.cpp",
-      "sha256": "036efb04e78fca07a33020be40800a92bff71a72a20cb95fec6bad5d25b38653"
+      "sha256": "d36c6a03af055b4d0817461988dda6d54b7c7e19da073672398a8673f1e6e1c8"
     },
     {
       "path": "port/guide/manual_wheel_title.cpp",
@@ -785,7 +2373,7 @@
     },
     {
       "path": "port/guide/port_inputs/FullAuto-WheelAudit/current-wheel-sdk-rebase/wheel_setup_view.h",
-      "sha256": "6467f7c39e64d6e77f11fa3639730b8ec49b45207a607029c5ae6900f829c8c3"
+      "sha256": "c515737b2564301c01eb988fe21a5f5559b08ea58a6b74e4fb5a4e4836021a0b"
     },
     {
       "path": "port/guide/port_inputs/FullAuto-WheelAudit/current-wheel-sdk-rebase/windows_accessory_lane_client.h",
@@ -912,12 +2500,20 @@
       "sha256": "3069028892ae83dc01372b6b42fdcae18483864c771c8dc6846c0913da81be57"
     },
     {
+      "path": "port/guide/r130_host/guide/full_auto_founders.h",
+      "sha256": "2b61750ff9dbf0e505059e7ceeee05da05b2172e1046c163ed136777c99d15dc"
+    },
+    {
+      "path": "port/guide/r130_host/guide/full_auto_platform_icons.inc",
+      "sha256": "b5adbf4e18ba120c6f3d74781f5a7f9547cb8f1ac48d2f754ced108ca7c6bcef"
+    },
+    {
       "path": "port/guide/r130_host/guide/full_auto_sidebar_plus20.inc",
-      "sha256": "9bf8445b2095cb6538c2816d465c6e91d1433b53c802cbcc0ce3b9a8e41e5eb4"
+      "sha256": "b37c5354bf2887efa2db76e76d728d5a9abbc680e34ef842efc22929eec76d24"
     },
     {
       "path": "port/guide/r130_host/guide/guide.cpp",
-      "sha256": "c700fc4adac266a0d6ea0a50284673b022cab7b4db2148f9358b935974278236"
+      "sha256": "f393f0dde56733401bb7ed2490ecf51844f015fee6325755f9fbbeaa738330ec"
     },
     {
       "path": "port/guide/r130_host/guide/q0/full_auto_obs_post_countdown.h",
@@ -977,7 +2573,7 @@
     },
     {
       "path": "port/guide/r130_host/guide/uno_shared_frame.inc",
-      "sha256": "a916d74d1b1711baca9d2896de8a7853c5718b0b43ea9c820c44ac582bfae083"
+      "sha256": "60855aaabe7fa3958f80d058d4c38cbafac5d7bcae68c3610b669893e115ee08"
     },
     {
       "path": "port/guide/r130_host/manual_wheel_title/manual_wheel_title.cpp",
@@ -1005,11 +2601,11 @@
     },
     {
       "path": "port/guide/r130_host/native_mouse/arcade-hover-route.h",
-      "sha256": "14b54ad2091c10b82573f7ba005e976a8192f51fdb3a104d3fb8e3fb5dfebd0a"
+      "sha256": "dc1dee27339881cb6adbe7a848c8609ad76df6be4e3c1b3eef620abf81bfe758"
     },
     {
       "path": "port/guide/r130_host/native_mouse/native_mouse.cpp",
-      "sha256": "f3c4b142fc6058d1486676406b1fe29048b12a0cf4f24b8c69c07da9258d1861"
+      "sha256": "2263aae9897c5555d8dd82d0d8d0bdee9773b848a3996540e94aa1a5afc6becb"
     },
     {
       "path": "port/guide/r130_host/native_mouse/prompt-pointer-intent.h",
@@ -1033,7 +2629,7 @@
     },
     {
       "path": "port/guide/r130_host/native_mouse/q4/settings_main_blank_fence.h",
-      "sha256": "034234f14fa559a2cb4f9c40c37ab01e0798dbb26f7b1538b580ff09482e1f86"
+      "sha256": "4e70dbdca3a373a8a98f8779245ec7a02b00768fee55217310b9dade0c5d2fec"
     },
     {
       "path": "port/guide/r130_host/native_mouse/q4/settings_main_category_click.h",
@@ -1105,7 +2701,7 @@
     },
     {
       "path": "port/guide/racer_keyboard.h",
-      "sha256": "03cfca6fcc90bbf3b984f6743095af51a14178b458631b3168292400b162adff"
+      "sha256": "938c0d8f93adaa4310ecc01748e136073652a93746bf82f790d897f31e252d85"
     },
     {
       "path": "port/guide/ranked_registration.inc",
@@ -1117,7 +2713,7 @@
     },
     {
       "path": "port/guide/recomp_credits.h",
-      "sha256": "190033ee613aea3452fed3bec0b3c873b5d2dfbaf67aeeb5ccea05c0ad7d933d"
+      "sha256": "804ee2c8be644ceeaddb5e0825c4c2e271bea3414763136df8e732bfadc17f81"
     },
     {
       "path": "port/guide/sdl_crash_led.h",
@@ -1142,6 +2738,10 @@
     {
       "path": "port/guide/settings_profile.h",
       "sha256": "33842d610a0b0fcb7621d6abb6b414e024b428e50c7af9d439bd2a8e413a81f4"
+    },
+    {
+      "path": "port/guide/smooth_slowmo.cpp",
+      "sha256": "17bb51a9f02b857ad18357e395adc18a510a9c17ba08a25e4ef052ce9aa67c0b"
     },
     {
       "path": "port/guide/soundtrack/app_music_scope.h",
@@ -1385,11 +2985,11 @@
     },
     {
       "path": "port/guide/uno_keyboard.cpp",
-      "sha256": "ffb52c6973fec4e9462cae0cdb7d7891c35e1b58bdac556f6ecb6a66ffb7b8b0"
+      "sha256": "e8a2696a0c543a6f1728b2493d5c6c480f75ace2e3d84cae7b1e192e160db211"
     },
     {
       "path": "port/guide/uno_keyboard.h",
-      "sha256": "4f29a2eee955c21ec72077cbc9e39c16552590564e5bdd95456676645972396a"
+      "sha256": "77a1e57e64bd5c1c1954ecd21088d50bbce03ef1369ba3f3c2a5a57ee3558885"
     },
     {
       "path": "port/guide/uno_keyboard_icons.h",
@@ -1413,11 +3013,11 @@
     },
     {
       "path": "port/guide/uno_shared_frame.inc",
-      "sha256": "85763f1c5740159d5dffac3cb8a4bb81aebde94be7c83a6b11cfce64d2effbec"
+      "sha256": "7f22f950aecada2ff5a72524c684b5756322eaf8b87f3da9236189e806acac20"
     },
     {
       "path": "port/guide/uno_shared_hud.inc",
-      "sha256": "498ed3ee74e17646a604d6365fbe58dc7182a11d5a935fa6ecae5dc83d053b0e"
+      "sha256": "74d1a1c89e31de7a82434567924535ecbe2cafe8b19c20d54b4af71a1d245d05"
     },
     {
       "path": "port/guide/uno_shared_toasts.h",
@@ -1436,12 +3036,24 @@
       "sha256": "5c004b282df1c36a892cffbc33ebe5f074707fc1c9ef66a0bafada68ebdbdf6b"
     },
     {
+      "path": "port/prewarm/534507D5.idx",
+      "sha256": "57fac22dba7344bf1b9d23f677cc0e2043d99938b784ff3f0d70933ae562faca"
+    },
+    {
+      "path": "port/prewarm/534507D5.more.xpso",
+      "sha256": "0faa2f64cb5778b8b824dee24a9cb00be81b036606b41c58d6060088b0ebafdb"
+    },
+    {
+      "path": "port/prewarm/534507D5.xpso",
+      "sha256": "e8bacaf9b34a6c09a8c4d09656eae852b5ec6f97473cedecd74454bb7c72e7fc"
+    },
+    {
       "path": "port/recomplauncher-achievements.json",
       "sha256": "7bd2f37d3a09141bee4851668e12c9eed4d3ccf287f4ae7f38604902fa5d7a67"
     },
     {
       "path": "port/recomplauncher.json",
-      "sha256": "cf1906e3b4178aed7daaf5817d2e31c6773c4eab8a3c32e882e8f00e1bce47f5"
+      "sha256": "7cfeed944845a5014c17898bd7d5bd46c3a1d91b448f82fc42218d892910ec8b"
     },
     {
       "path": "port/thirdparty/recomp_achievements/LICENSE",
@@ -2101,7 +3713,7 @@
     },
     {
       "path": "tools/build-full-auto.ps1",
-      "sha256": "bd1ef9e3d23db31c506fd0fa70aa9fd1c5366226b3cabf30570752b0f7675481"
+      "sha256": "0e778c999a5fe906222450100ad3d09e3b6aa7692fddf339cf033ee25e119fe7"
     },
     {
       "path": "tools/discord-runtime/License-Notices.txt",
@@ -2165,7 +3777,7 @@
     },
     {
       "path": "tools/sdk/bin/rexgpu-xenos-d3d12.dll",
-      "sha256": "8aa9bdc059ec7d01305af7abc52a262af7bf829965cd6a7266c4f48374eb790a"
+      "sha256": "4831ebd0b4cec466c57e36b03ae5b525419e4ade2b3572017301d753ce16dd3f"
     },
     {
       "path": "tools/sdk/bin/rexgpu-xenos-null.dll",
@@ -2173,7 +3785,7 @@
     },
     {
       "path": "tools/sdk/bin/rexgpu-xenos-vulkan.dll",
-      "sha256": "1ec1e6491873c58ddf905ba1c901d009139a14e36b880f67fdb59751222ce9f0"
+      "sha256": "5e0fca227fa048a90f7139185151a4782ece4e7d0a3539e8daa80fd7f048b7cd"
     },
     {
       "path": "tools/sdk/bin/rexgpu.dll",
@@ -2181,7 +3793,7 @@
     },
     {
       "path": "tools/sdk/bin/rexhid-sdl3.dll",
-      "sha256": "a840ad13d5cc045caba6c8c5e11db53481d9a996a1b2d136aa3f69198aa9e66c"
+      "sha256": "279f9f460ae499014836ab95e12bf2566129f665a7f8ffdb23cfcbf29f3f2be0"
     },
     {
       "path": "tools/sdk/bin/rexhid-xinput.dll",

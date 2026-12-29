@@ -1,0 +1,333 @@
+1	Támogatott kormány váltófüleinek használata az eredeti kézi váltóhoz
+2	Shaderek előkészítése
+3	Ez csak egyszer történik meg, és több percig is tarthat. Megelőzi az akadozást a versenyek alatt.
+4	Hétvégi kihívás aktív
+5	Nyerj 100 versenyt
+6	P–V, 18:00-tól éjfélig
+7	Ablak
+8	Halvány szöveg
+9	Gombok
+10	Aktív előszobák
+11	Rendszámtáblák
+12	Matricák
+13	Fényezések
+14	Meghívás elfogadva. A Full Auto megpróbál csatlakozni.
+15	Nem online
+16	Bejelentkezve a RexLivelessbe
+17	Full Auto online
+18	Kijelentkezel?
+19	Teljesítmény
+20	Üzenet
+21	Értesítés
+22	Stáblista
+23	Billentyűkiosztás
+24	Haladás részletei
+25	Xbox 360 avatárok
+26	Ez a játék nem támogatja az avatárokat.
+27	Ez a játék nem támogatja az Xbox 360 avatárokat.
+28	A streamer mód be van kapcsolva
+29	A RexLiveless útmutató, az üzenetek, a meghívások és az előszoba adatai itt rejtve vannak.
+30	A többi alkalmazás és a rendszer átfedései nincsenek elrejtve.
+31	OBS-átfedés kikapcsolása
+32	OBS-átfedés bekapcsolása
+33	A helyi OBS-átfedés nem figyel.
+34	Discord Rich Presence: nem elérhető (az opcionális asztali könyvtár nincs telepítve).
+35	Útmutató bezárása
+36	Streamer mód kikapcsolása
+37	Streamer mód bekapcsolása
+38	Jelentkezz be a játszott játékok megtekintéséhez.
+39	Vissza a játszott játékokhoz
+40	Még nincs feloldott teljesítmény.
+41	Játékok betöltése…
+42	Még nincs játszott játék.
+43	Hálózat állapota: {}
+44	Helyben szerzett teljesítmények szinkronizálása
+45	Útmutató verziója: 1.0
+46	Jelentkezz be a fiókod kezeléséhez.
+47	Kilépsz a Full Autóból?
+48	Már nem vagy bejelentkezve a RexLivelessbe. Térj vissza a Full Autóba, és válaszd az Xbox Live-ot a bejelentkezéshez.
+49	A RexLiveless profilod be van jelentkezve, de a szolgáltatás nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra az Xbox Live-ot.
+50	Csatlakozva a RexLivelesshez. Térj vissza a Full Autóba, és a folytatáshoz válaszd az Xbox Live-ot.
+51	Vissza a Full Autóhoz
+52	Hivatalos DLC
+53	A Full Autóhoz nem jelent meg hivatalos játéktartalmi DLC.
+54	Nem hivatalos helyi modok
+55	Helyi modok
+56	A helyi tartalommappa nem érhető el.
+57	Modok frissítése
+58	Ez a helyi modmappa nem érhető el.
+59	Helyi modmappák ellenőrzése…
+60	Nem található támogatott modleíró.
+61	A helyi előnézet nem érhető el.
+62	Előnézet ellenőrzése…
+63	Fényezés
+64	Matrica
+65	Névtábla
+66	Rendszámtábla
+67	Csak az első bejelölt készlet jelenik meg.
+68	Csak előnézet. Ezek a fájlok nem kerülnek az autókra, és nem osztódnak meg online.
+69	Csak előnézet
+70	A díszek előnézete ki van kapcsolva. Kapcsold be a Díszek megjelenítése lehetőséget a játékbeállításokban.
+71	Nincs kiválasztott dísz
+72	Feloldva. A felszereléshez válaszd újra.
+73	A kép előnézete nem érhető el.
+74	Jutalomválasztás
+75	Nincs rendszámtábla
+76	Nincs matrica
+77	Nincs névtábla
+78	Eredeti fényezés
+79	Játéksorozat: 7 nap
+80	Játéksorozat: 30 nap
+81	Rögzített jutalom-előnézet
+82	Országjelvény előnézete. A böngészés nem állít be zászlót az előszobában.
+83	Országjelvények előnézete
+84	Nincs zászló
+85	Az egyéni zene nem érhető el az aktív helyi profilhoz.
+86	A hangútvonal nem érhető el.
+87	Eredeti zene
+88	Szám előkészítése…
+89	Várakozás a zene átadására…
+90	Most szól: {}
+91	Eredeti zene visszaállítása…
+92	Az egyéni zene nem tudott biztonságos hangútvonalat igazolni.
+93	Ki (eredeti zene)
+94	Számok keverése
+95	Nem található WAV-szám.
+96	Számok
+97	Discord-állapot: be
+98	Discord-állapot: ki
+99	Grafika
+100	Képernyős megjelenítés
+101	Kisegítő lehetőségek
+102	Az F6 közvetlenül a játékbeállításokat nyitja meg. A módosítások helyben mentődnek.
+103	Mentve. A módosítások alkalmazásához indítsd újra a Full Autót.
+104	A Full Auto beállításait nem sikerült menteni. A meglévő fájl nem változott.
+105	Ezt a beállítást a jelenlegi indítás zárolta.
+106	A beállítás alkalmazásához indítsd újra a Full Autót.
+107	Mentés…
+108	Wii Remote infravörös kalibrálása
+109	Wii Remote célzásának kalibrálása
+110	Helyezz egy árammal ellátott érzékelősávot a képernyő közelébe. Válassz egy Wii Remote-ot, és indítsd el a kalibrálást. Minden jelölőnél tartsd mozdulatlanul, és válaszd a Rögzítés lehetőséget.
+111	Wii Remote-ok keresése
+112	Nem található kompatibilis Wii Remote.
+113	Válassz egy Wii Remote-ot.
+114	Wii Remote kiválasztása
+115	Wii Remote {}
+116	Távirányító
+117	Mentett kalibrálás betöltése
+118	A távirányító mentett kalibrálása betöltve.
+119	Ehhez a profilhoz és Wii Remote-hoz nincs mentett kalibrálás.
+120	Kalibrálás indítása
+121	Várakozás új jelre az érzékelősávtól.
+122	Válassz egy csatlakoztatott Wii Remote-ot, és próbáld újra.
+123	Rögzítés
+124	A célzás stabil. Válaszd a Rögzítés lehetőséget.
+125	Kalibrálás mentve. Újracsatlakozás után töltsd be.
+126	A kalibrálás ehhez a kapcsolathoz rögzítve. Ehhez a távirányítóhoz nem sikerült újra használható kalibrálást menteni.
+127	A kalibrálás nem sikerült. Ellenőrizd az érzékelősávot, és próbáld újra.
+128	Kalibrálás megszakítva. Csatlakoztasd újra, és válaszd ki ismét a távirányítót.
+129	Tartsd mozdulatlanul a távirányítót, amíg a jelölő elkészül.
+130	Helyi játékosprofil szükséges.
+131	Wii Remote kalibrálása
+132	Wii Remote kalibrálása
+133	Válts a játék ablakára, és frissítsd az eszközöket. A kalibrálás megszakadt.
+134	Tartsd a Wii Remote-ot vízszintesen. A döntéses kormányzás az egyszemélyes offline versenyekre vonatkozik. A rögzített eszközazonosítóval rendelkező távirányító megjegyezheti a kalibrálást ezen a Windows-fiókon.
+135	Wii Remote-ok frissítése
+136	Nem található kiegészítő nélküli kompatibilis Wii Remote.
+137	Vezérlő
+138	Kalibrálás indítása
+139	Nem indítható. Ellenőrizd, hogy a távirányító kiegészítő nélkül csatlakozik-e, majd frissíts.
+140	Tartsd a távirányítót középen.
+141	Döntsd balra, és tartsd úgy.
+142	Döntsd jobbra, és tartsd úgy.
+143	Helyzet rögzítése
+144	A helyzet nem lett rögzítve. Tartsd a kért testhelyzetet, és próbáld újra.
+145	Ezt a kalibrálást használom
+146	A kalibrálást nem sikerült megerősíteni.
+147	Kalibrálás mentve ezen a gépen. Kapcsold be a Wii döntéses kormányzást az Irányítás menüben.
+148	Kalibrálva erre a munkamenetre. Kapcsold be a Wii döntéses kormányzást az Irányítás menüben.
+149	Wii-beállítás bezárása
+150	Kézi váltás kormánnyal és váltókarral: be
+151	Kézi váltás kormánnyal és váltókarral: ki
+152	A hozzárendelt váltókar vagy kormányfülek használatához kapcsold be a kézi váltót. A külön pedálok automata váltóval is működnek.
+153	Wii Remote döntéses kormányzás: be
+154	Wii Remote döntéses kormányzás: ki
+155	Wii-mutatás az útmutatóban: be
+156	Wii-mutatás az útmutatóban: ki
+157	Külön pedálok és váltókar
+158	A kormány beállításához aktív ablak és támogatott helyi beállításmappa szükséges.
+159	Legfeljebb két billentyűnevet adj meg, vesszővel elválasztva.
+160	Érvényes billentyűneveket adj meg, vesszővel elválasztva.
+161	Egyéni
+162	Visszaállítod ezt az oldalt?
+163	Előszobák frissítése
+164	Jelenleg nincs listázott Full Auto játékmenet.
+165	Ismeretlen házigazda
+166	Versengő
+167	Barát meghívása
+168	Válassz egy online barátot
+169	A mentett útmutatótéma nem olvasható.
+170	A háttérkép nem menthető.
+171	Az útmutató témája mentve ezen a gépen.
+172	A téma nem menthető.
+173	Mód: sötét
+174	Mód: világos
+175	Téma: {}
+176	Kényes témák megjelenítése: be
+177	Kényes témák megjelenítése: ki
+178	Útmutató hangjai: be
+179	Útmutató hangjai: ki
+180	Üzenetek: csak barátoktól
+181	Üzenetek: mindenkitől
+182	Felugró értesítések: be
+183	Felugró értesítések: ki
+184	Hangcsevegés: letiltva
+185	Teljesítmények szinkronizálása: be
+186	Teljesítmények szinkronizálása: ki
+187	Az útmutató opcionális hangjai nincsenek mellékelve.
+188	Téma kedvelésének visszavonása
+189	Téma neve
+190	Téma megosztása a RexLivelessen
+191	Szerkesztés: {}
+192	Háttér átlátszatlansága
+193	Háttérkép elmosása
+194	PNG vagy JPEG háttér elérési útja
+195	Háttér betöltése
+196	8 MiB-nál kisebb, oldalanként legfeljebb 4096 képpontos PNG vagy JPEG képet válassz.
+197	Háttér törlése
+198	Téma mentése
+199	Közösségi téma alkalmazva. Mentsd el, hogy ezen a gépen maradjon.
+200	Ez a közösségi téma nem olvasható.
+201	1 MiB-nál kisebb, olvasható PNG-t válassz.
+202	256 × 256-os PNG-t válassz.
+203	A játékoskép módosításához jelentkezz be.
+204	Játékoskép {}
+205	A játékosképek böngészéséhez csatlakozz a RexLivelesshez.
+206	Játékok keresése
+207	Vissza a képadatbázishoz
+208	Előző
+209	Következő
+210	Lekapcsolódva
+211	Egyéni kiszolgáló:
+212	Barát hozzáadásához jelentkezz be.
+213	Barát hozzáadása
+214	Barátkérés küldése
+215	A barátkérések megtekintéséhez jelentkezz be.
+216	Nincs függőben lévő barátkérés.
+217	{}  (te küldted)
+218	Az imént
+219	A profilok megtekintéséhez jelentkezz be.
+220	Ennek a játékosnak a kártyája nem érhető el. Jelöld barátnak, hogy lásd.
+221	A legutóbbi játékosok megtekintéséhez jelentkezz be.
+222	Játssz egy online mérkőzést, hogy itt játékosokat láss.
+223	RexLiveless játékos
+224	A játékos profiljának betöltése…
+225	A barátok megtekintéséhez jelentkezz be.
+226	Meghívás versenyre
+227	Az üzenetek megtekintéséhez jelentkezz be.
+228	Törléshez nyomd meg újra
+229	Törli erről az eszközről
+230	A meghívott játékmenet keresése.
+231	Nem sikerült csatlakozni ehhez a Full Auto játékmenethez.
+232	Jelölj ki egy kihívást a jutalma megtekintéséhez.
+233	Összes játékidő: {}
+234	Ez az eszköz
+235	Összes játékidő: nem elérhető
+236	Versenyeredmények ezen az eszközön
+237	Befejezett versenyek: {#}    Megnyert versenyek: {#}
+238	Még nincs ellenőrzött helyi adat.
+239	A teljesítmények a játékkal együtt töltődnek be.
+240	A Full Auto teljesítményadatai nem állnak készen. Ellenőrizd vagy javítsd a játék telepítését.
+241	A teljesítmény nem érhető el.
+242	Feloldva
+243	Válassz ranglistát
+244	Jelentkezz be a RexLivelessbe, vagy játssz offline.
+245	Megjelenítési mód
+246	Ablakban
+247	VSync
+248	Milyen élesen rajzolódik a játék. Az Automatikus az asztal felbontását követi. Csökkentsd, ha a videokártya nem tartja a 60 FPS-t. A Full Auto 720p-re készült, és egész lépésekben méreteződik, ezért az 1080p 1440p-ben rajzolódik, majd lekicsinyül. Az alkalmazáshoz indítsd újra a Full Autót.
+249	Automatikus (asztal felbontása)
+250	720p (eredeti)
+251	A játékon belüli útmutató és a Full Auto saját szövegeinek nyelvét állítja be, ha a játékban megvan az a nyelv. Az alkalmazáshoz indítsd újra.
+252	Képkockasebesség rögzítése
+253	A játékot 60 vagy 30 képkocka/másodpercen tartja. A 60 simább. A 30 könnyebben tartható zsúfolt versenyeken, lassabb gépeken. A játékon belüli útmutatóból azonnal érvényes.
+254	Anizotróp szűrés
+255	Mint az eredeti játékban
+256	Renderelő
+257	A DirectX 12 az alapértelmezett, és tartja a 60 FPS-t. A Vulkan lassabb: a versenyek jóval 60 alá eshetnek, főleg 4K-ban és a shaderek első fordítása közben. Renderelőváltás után indítsd újra a Full Autót.
+258	FPS-számláló megjelenítése
+259	Kis képkockaszámláló az óra mellett a menükben és versenyeken.
+260	Óra megjelenítése jobbra fent.
+261	Az aktív mérkőzések számának megjelenítése a főmenüben.
+262	Napi üzenet megjelenítése
+263	A napi üzenet megjelenítése a főmenüben.
+264	A készítőre és a köszönetre vonatkozó sorok megjelenítése a főmenüben.
+265	Hírsáv megjelenítése
+266	A futó hírsáv megjelenítése az óra mellett.
+267	Hétvégi és idénykihívások megjelenítése
+268	A kihíváskártyák megjelenítése a főmenüben.
+269	Teljesítmény- és feloldási felugró ablakok megjelenítése.
+270	Opcionális képelőnézetek a RexLiveless útmutatóban. Az előnézet nem szerel fel és nem oszt meg díszt.
+271	A RexLiveless útmutató tartalmának és felugró ablakainak elrejtése streamelés közben. Más alkalmazásokat és átfedéseket nem rejt el.
+272	OBS böngészőforrás
+273	Opcionális nyilvános tevékenységcímke helyi böngészőforrásból. Streamer mód szükséges; fiók- vagy mérkőzésadat nem kerül megosztásra.
+274	Gamepad billentyűzettel és egérrel
+275	Bővített vezérlő-visszajelzés (újraindítás szükséges)
+276	Ravaszrezgést ad a kompatibilis SDL-vezérlőkhöz. A játék normál rezgése kikapcsolva is működik.
+277	Bal kar holtsávja (%) (újraindítás szükséges)
+278	A bal kar apró mozdulatainak figyelmen kívül hagyása SDL-gamepadeken. A jobb kart és a kormányt nem érinti. Az alkalmazáshoz indítsd újra a Full Autót.
+279	Alapértelmezett: az Esc alatti ` / ~ billentyű (Shift nélkül).
+280	RexLiveless útmutató megnyitása
+281	Gáz / jobb ravasz
+282	Fék / bal ravasz
+283	Kormányzás balra
+284	Kormányzás jobbra
+285	A gomb
+286	B gomb
+287	X gomb
+288	Y gomb
+289	Bal vállgomb
+290	Jobb vállgomb
+291	Monó hang
+292	A játék hangját azonos bal és jobb első csatornára keveri.
+293	HDR-kimenet
+294	Direct3D 12 scRGB-t használ, ha a kijelzőn aktív a Windows HDR.
+295	HDR papírfehér (nit)
+296	A fehér fényereje HDR-ben. A HDR-munkamenet újraindítása nélkül állítható.
+297	HDR feketeszint (0,001 nites lépések)
+298	Csak akkor emeld a HDR feketét, ha elvesznek a sötét részletek. A 0 megtartja a teljes feketét; az 1000 1 nit.
+299	Színlátás
+300	A játék színeit igazítja a Direct3D 12 renderelőben.
+301	Nagy kontraszt
+302	Növeli a játékkép kontrasztját a Direct3D 12 renderelőben.
+303	Eredeti gombjelzések a menükben (újraindítás szükséges)
+304	A következő indításkor betöltött eredeti gombképeket módosítja. A gombokat nem osztja át. A RexLiveless útmutató külön követi az aktív eszközt.
+305	Automatikus (utolsó eszköz)
+306	Eredeti Steam Controller
+307	Steam Controller érintőpad
+308	Használd bármelyik érintőpadot a támogatott második generációs hardveren. Ha a Steam Input adja az egeret, válaszd a Steam Inputot, és rendeld a padot egérként, a pad lenyomását bal kattintásként. A Ki csak a beépített mutatót tiltja le.
+309	Jobb érintőpad (automatikus)
+310	Bal érintőpad
+311	Steam Input egér és gombjelzések
+312	Ki (normál mutató)
+313	VR virtuális képernyő (újraindítás szükséges)
+314	A játékot virtuális képernyőn jeleníti meg egy Windows OpenXR headsetben. Előbb indítsd el a Meta Horizon Linket, az Air Linket vagy a SteamVR-t, és tartsd a játék ablakát láthatóan és kijelölve a gépen.
+315	VR-mutató (újraindítás szükséges)
+316	Hogyan mutass a menükre VR-ben. A kezekhez és a szemkövetéshez támogató headset és szoftver kell; különben a vezérlők működnek.
+317	Vezérlők
+318	Kezek (mutatás és csippentés)
+319	Tekintet (tartsd a kijelöléshez)
+320	VR tekintet tartási ideje (ms) (újraindítás szükséges)
+321	Mennyi ideig kell egy elemre nézni a kijelöléséhez. Csak a tekintetmutatóhoz.
+322	Ha lehet, a nyilvános menü-, előszoba- vagy versenytevékenység megjelenítése a Discordon. A streamer mód kikapcsolja.
+323	Nyisd meg az útmutatót, és válaszd a Beállítások > Frissítés és újraindítás lehetőséget.
+324	Offline előnézet
+325	Nem online
+326	Kihívás ({}): nyerj 100 versenyt
+327	Hétvégi kihívás: {}
+328	{#} / {#} feloldva  |  {#} / {#} G
+329	ZÁROLVA
+330	FELOLDVA
+331	FELSZERELVE
+332	Kijelentkezel a RexLivelessből?
+333	Jutalom előnézete: {}

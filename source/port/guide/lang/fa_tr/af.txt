@@ -1,0 +1,333 @@
+1	Gebruik die stuurwielflappe van 'n ondersteunde wiel vir die oorspronklike handratkas
+2	Berei shaders voor
+3	Dit gebeur net een keer en kan 'n paar minute neem. Dit keer gehakkel tydens resies.
+4	Naweekuitdaging aktief
+5	Wen 100 resies
+6	Vr–So, 18:00 tot middernag
+7	Venster
+8	Gedempte teks
+9	Knoppies
+10	Aktiewe voorportale
+11	Nommerplate
+12	Plakkers
+13	Verfwerk
+14	Uitnodiging aanvaar. Full Auto sal probeer aansluit.
+15	Nie aanlyn nie
+16	By RexLiveless aangemeld
+17	Full Auto aanlyn
+18	Meld af?
+19	Prestasie
+20	Boodskap
+21	Kennisgewing
+22	Krediete
+23	Sleutelbindings
+24	Vorderingsbesonderhede
+25	Xbox 360-avatars
+26	Hierdie speletjie ondersteun nie avatars nie.
+27	Hierdie speletjie ondersteun nie Xbox 360-avatars nie.
+28	Stroommodus is aan
+29	Die RexLiveless-gids, boodskappe, uitnodigings en voorportaalbesonderhede is hier versteek.
+30	Ander toepassings en stelseloorlegsels word nie versteek nie.
+31	Skakel OBS-oorlegsel af
+32	Skakel OBS-oorlegsel aan
+33	Die plaaslike OBS-oorlegsel luister nie.
+34	Discord Rich Presence: nie beskikbaar nie (die opsionele rekenaarbiblioteek is nie geïnstalleer nie).
+35	Maak gids toe
+36	Skakel stroommodus af
+37	Skakel stroommodus aan
+38	Meld aan om gespeelde speletjies te sien.
+39	Terug na gespeelde speletjies
+40	Nog geen prestasies ontsluit nie.
+41	Laai speletjies…
+42	Nog geen speletjies gespeel nie.
+43	Netwerkstatus: {}
+44	Sinkroniseer plaaslik verdiende prestasies
+45	Gidsweergawe: 1.0
+46	Meld aan om jou rekening te bestuur.
+47	Verlaat Full Auto?
+48	Jy is nie meer by RexLiveless aangemeld nie. Gaan terug na Full Auto en kies Xbox Live om aan te meld.
+49	Jou RexLiveless-profiel is aangemeld, maar die diens is nie verbind nie. Gaan die verbinding na en probeer Xbox Live weer.
+50	Aan RexLiveless verbind. Gaan terug na Full Auto en kies Xbox Live om voort te gaan.
+51	Terug na Full Auto
+52	Amptelike DLC
+53	Geen amptelike speletjie-inhoud-DLC is vir Full Auto uitgereik nie.
+54	Nie-amptelike plaaslike mods
+55	Plaaslike mods
+56	Die plaaslike inhoudsvouer is nie beskikbaar nie.
+57	Verfris mods
+58	Hierdie plaaslike modvouer is nie beskikbaar nie.
+59	Gaan plaaslike modvouers na…
+60	Geen ondersteunde modmanifeste gevind nie.
+61	Plaaslike voorskou is nie beskikbaar nie.
+62	Gaan voorskou na…
+63	Verfwerk
+64	Plakker
+65	Naambord
+66	Nommerplaat
+67	Slegs die eerste gemerkte stel word gewys.
+68	Slegs voorskou. Hierdie lêers word nie op motors toegepas of aanlyn gedeel nie.
+69	Slegs voorskou
+70	Voorskoue van versierings is af. Skakel Wys versierings in die spelinstellings aan.
+71	Geen versiering gekies nie
+72	Ontsluit. Kies weer om dit aan te sit.
+73	Beeldvoorskou is nie beskikbaar nie.
+74	Beloningskeuses
+75	Geen nommerplaat
+76	Geen plakker
+77	Geen naambord
+78	Oorspronklike verf
+79	Agtereenvolgende spel: 7 dae
+80	Agtereenvolgende spel: 30 dae
+81	Vasgespelde beloningsvoorskou
+82	Voorskou van landkenteken. Blaai stel nie 'n vlag in die voorportaal nie.
+83	Voorskoue van landkentekens
+84	Geen vlag
+85	Eie musiek is nie vir die aktiewe plaaslike profiel beskikbaar nie.
+86	Die klankroete is nie beskikbaar nie.
+87	Oorspronklike klankbaan
+88	Berei snit voor…
+89	Wag vir die oorhandiging van die klankbaan…
+90	Speel: {}
+91	Herstel die oorspronklike klankbaan…
+92	Eie musiek kon nie 'n veilige klankroete bevestig nie.
+93	Af (oorspronklike klankbaan)
+94	Skommel snitte
+95	Geen WAV-snitte gevind nie.
+96	Snitte
+97	Discord-status: aan
+98	Discord-status: af
+99	Grafika
+100	Skermelemente
+101	Toeganklikheid
+102	F6 maak die spelinstellings direk oop. Veranderinge word plaaslik gestoor.
+103	Gestoor. Herbegin Full Auto om die veranderinge toe te pas.
+104	Kon nie Full Auto se instellings stoor nie. Die bestaande lêer is nie verander nie.
+105	Hierdie instelling is deur die huidige begin gesluit.
+106	Herbegin Full Auto om hierdie instelling toe te pas.
+107	Stoor tans…
+108	Wii Remote-infrarooikalibrasie
+109	Kalibreer Wii Remote-mik
+110	Sit 'n aangedrewe sensorbalk naby die skerm. Kies 'n Wii Remote en begin kalibrasie. Hou dit stil by elke merker en kies Vang vas.
+111	Soek Wii Remotes
+112	Geen versoenbare Wii Remote gevind nie.
+113	Kies 'n Wii Remote.
+114	Kies Wii Remote
+115	Wii Remote {}
+116	Afstandbeheer
+117	Laai gestoorde kalibrasie
+118	Gestoorde kalibrasie vir hierdie afstandbeheer gelaai.
+119	Daar is geen gestoorde kalibrasie vir hierdie profiel en Wii Remote nie.
+120	Begin kalibrasie
+121	Wag vir 'n nuwe sensorbalksein.
+122	Kies 'n gekoppelde Wii Remote en probeer weer.
+123	Vang vas
+124	Mik is stabiel. Kies Vang vas.
+125	Kalibrasie gestoor. Laai dit ná herkoppeling.
+126	Kalibrasie vir hierdie verbinding vasgevang. Kon nie 'n herbruikbare kalibrasie vir hierdie afstandbeheer stoor nie.
+127	Kalibrasie het misluk. Gaan die sensorbalk na en probeer weer.
+128	Kalibrasie gekanselleer. Koppel weer en kies die afstandbeheer weer.
+129	Hou die afstandbeheer stil totdat die merker gereed is.
+130	'n Plaaslike spelerprofiel is nodig.
+131	Wii Remote-kalibrasie
+132	Kalibreer 'n Wii Remote
+133	Skakel na die spelvenster en verfris die toestelle. Kalibrasie gekanselleer.
+134	Hou die Wii Remote horisontaal. Kantelstuur geld vir vanlyn solo-resies. 'n Afstandbeheer met 'n vaste ID kan die kalibrasie op hierdie Windows-rekening onthou.
+135	Verfris Wii Remotes
+136	Geen versoenbare Wii Remote sonder bykomstighede gevind nie.
+137	Beheerder
+138	Begin kalibrasie
+139	Kan nie begin nie. Maak seker die afstandbeheer is sonder bykomstighede gekoppel en verfris.
+140	Hou die afstandbeheer in die middel.
+141	Kantel links en hou.
+142	Kantel regs en hou.
+143	Vang posisie vas
+144	Posisie nie vasgevang nie. Hou die gevraagde houding en probeer weer.
+145	Gebruik hierdie kalibrasie
+146	Die kalibrasie kon nie bevestig word nie.
+147	Kalibrasie op hierdie rekenaar gestoor. Skakel Wii-kantelstuur onder Kontroles aan.
+148	Vir hierdie sessie gekalibreer. Skakel Wii-kantelstuur onder Kontroles aan.
+149	Maak Wii-opstelling toe
+150	Handrat met stuurwiel en rathefboom: aan
+151	Handrat met stuurwiel en rathefboom: af
+152	Skakel die handratkas aan om jou gebonde rathefboom of wielflappe te gebruik. Aparte pedale werk ook met outomaties.
+153	Wii Remote-kantelstuur: aan
+154	Wii Remote-kantelstuur: af
+155	Wii-wys in die gids: aan
+156	Wii-wys in die gids: af
+157	Aparte pedale en rathefboom
+158	Stuurwielopstelling vereis 'n aktiewe venster en 'n ondersteunde plaaslike instellingsvouer.
+159	Voer hoogstens twee sleutelname in, met 'n komma geskei.
+160	Voer geldige sleutelname in, met kommas geskei.
+161	Pasgemaak
+162	Stel hierdie bladsy terug?
+163	Verfris voorportale
+164	Geen Full Auto-sessies word nou gelys nie.
+165	Onbekende gasheer
+166	Mededingend
+167	Nooi 'n vriend
+168	Kies 'n aanlyn vriend
+169	Die gestoorde gidstema kon nie gelees word nie.
+170	Die agtergrondbeeld kon nie gestoor word nie.
+171	Gidstema op hierdie rekenaar gestoor.
+172	Die tema kon nie gestoor word nie.
+173	Modus: donker
+174	Modus: lig
+175	Tema: {}
+176	Wys sensitiewe temas: aan
+177	Wys sensitiewe temas: af
+178	Gidsklanke: aan
+179	Gidsklanke: af
+180	Boodskappe van: net vriende
+181	Boodskappe van: almal
+182	Opspringkennisgewings: aan
+183	Opspringkennisgewings: af
+184	Stemklets: gedeaktiveer
+185	Sinkronisering van prestasies: aan
+186	Sinkronisering van prestasies: af
+187	Opsionele gidsklanke is nie ingesluit nie.
+188	Hou nie meer van tema nie
+189	Temanaam
+190	Deel tema op RexLiveless
+191	Redigeer: {}
+192	Dekking van agtergrond
+193	Vervaging van agtergrondbeeld
+194	Pad na PNG- of JPEG-agtergrond
+195	Laai agtergrond
+196	Kies 'n PNG of JPEG onder 8 MiB en hoogstens 4096 piksels per sy.
+197	Verwyder agtergrond
+198	Stoor tema
+199	Gemeenskapstema toegepas. Stoor dit om dit op hierdie rekenaar te hou.
+200	Hierdie gemeenskapstema kon nie gelees word nie.
+201	Kies 'n leesbare PNG onder 1 MiB.
+202	Kies 'n 256 × 256-PNG.
+203	Meld aan om jou spelerprent te verander.
+204	Spelerprent {}
+205	Verbind aan RexLiveless om deur spelerprente te blaai.
+206	Soek speletjies
+207	Terug na die prentdatabasis
+208	Vorige
+209	Volgende
+210	Ontkoppel
+211	Eie bediener:
+212	Meld aan om 'n vriend by te voeg.
+213	Voeg vriend by
+214	Stuur vriendversoek
+215	Meld aan om vriendversoeke te sien.
+216	Geen hangende vriendversoeke nie.
+217	{}  (deur jou gestuur)
+218	Sopas
+219	Meld aan om profiele te bekyk.
+220	Hierdie speler se kaart is nie beskikbaar nie. Voeg hulle as vriend by om dit te sien.
+221	Meld aan om onlangse spelers te sien.
+222	Speel 'n aanlyn wedstryd om spelers hier te sien.
+223	RexLiveless-speler
+224	Laai spelerprofiel…
+225	Meld aan om vriende te sien.
+226	Nooi na resies
+227	Meld aan om boodskappe te sien.
+228	Druk weer om te skrap
+229	Skrap van hierdie toestel
+230	Soek die uitgenooide sessie.
+231	Kon nie by daardie Full Auto-sessie aansluit nie.
+232	Merk 'n uitdaging om die beloning te sien.
+233	Totale speeltyd: {}
+234	Hierdie toestel
+235	Totale speeltyd: nie beskikbaar nie
+236	Resiesrekord op hierdie toestel
+237	Voltooide resies: {#}    Gewen: {#}
+238	Nog geen geverifieerde plaaslike rekords nie.
+239	Prestasies laai saam met die speletjie.
+240	Full Auto se prestasiedata is nie gereed nie. Gaan die installasie na of herstel dit.
+241	Prestasie nie beskikbaar nie.
+242	Ontsluit
+243	Kies 'n ranglys
+244	Meld by RexLiveless aan of speel vanlyn.
+245	Vertoonmodus
+246	In 'n venster
+247	VSync
+248	Hoe skerp die speletjie geteken word. Outomaties volg die werkskerm se resolusie. Verlaag dit as die grafikakaart nie 60 FPS kan hou nie. Full Auto is vir 720p gemaak en skaal in heel stappe, so 1080p word teen 1440p geteken en verklein. Herbegin Full Auto om toe te pas.
+249	Outomaties (werkskermresolusie)
+250	720p (oorspronklik)
+251	Stel die taal vir die gids in die speletjie en Full Auto se eie teks, as die speletjie daardie taal het. Herbegin om toe te pas.
+252	Sluit raamtempo
+253	Hou die speletjie op 60 of 30 rame per sekonde. 60 is gladder. 30 is makliker om in besige resies op stadiger rekenaars te hou. Uit die gids in die speletjie geld dit dadelik.
+254	Anisotropiese filtering
+255	Soos die oorspronklike speletjie
+256	Weergeenjin
+257	DirectX 12 is die verstek en hou 60 FPS. Vulkan is stadiger: resies kan ver onder 60 val, veral in 4K en terwyl shaders die eerste keer saamgestel word. Herbegin Full Auto ná 'n verandering.
+258	Wys FPS-teller
+259	'n Klein raamteller langs die horlosie in kieslyste en resies.
+260	Wys die horlosie regs bo.
+261	Wys die aantal aktiewe wedstryde in die hoofkieslys.
+262	Wys boodskap van die dag
+263	Wys die boodskap van die dag in die hoofkieslys.
+264	Wys die reëls oor die skepper en dankie in die hoofkieslys.
+265	Wys nuusband
+266	Wys die rollende teks langs die horlosie.
+267	Wys naweek- en seisoenuitdagings
+268	Wys die uitdagingkaarte in die hoofkieslys.
+269	Wys opspringers vir prestasies en ontsluitings.
+270	Wys opsionele beeldvoorskoue in die RexLiveless-gids. 'n Voorskou sit niks aan en deel niks nie.
+271	Versteek die RexLiveless-gids se inhoud en opspringers tydens stroming. Dit versteek nie ander toepassings of oorlegsels nie.
+272	OBS-blaaierbron
+273	Opsionele openbare aktiwiteitsetiket uit 'n plaaslike blaaierbron. Vereis stroommodus; geen rekening- of wedstryddata word gedeel nie.
+274	Sleutelbord en muis as spelbeheerder
+275	Verbeterde beheerderterugvoer (vereis herbegin)
+276	Voeg snellervibrasie by op versoenbare SDL-beheerders. Gewone spelvibrasie werk selfs as dit af is.
+277	Dooie sone van linkerstok (%) (vereis herbegin)
+278	Ignoreer klein bewegings van die linkerstok op SDL-beheerders. Verander nie die regterstok of stuurwiel nie. Herbegin Full Auto om toe te pas.
+279	Verstek: die ` / ~-sleutel onder Esc (sonder Shift).
+280	Maak die RexLiveless-gids oop
+281	Versneller / regtersneller
+282	Rem / linkersneller
+283	Stuur links
+284	Stuur regs
+285	A-knoppie
+286	B-knoppie
+287	X-knoppie
+288	Y-knoppie
+289	Linkerskouerknoppie
+290	Regterskouerknoppie
+291	Monoklank
+292	Meng die spelklank in eenderse linker- en regtervoorkanale.
+293	HDR-uitvoer
+294	Gebruik Direct3D 12 scRGB wanneer Windows HDR op die skerm aktief is.
+295	HDR-papierwit (nit)
+296	Helderheid van wit in HDR. Kan verstel word sonder om die HDR-sessie te herbegin.
+297	HDR-swartvlak (stappe van 0,001 nit)
+298	Lig HDR-swart net as donker detail verlore gaan. 0 hou volle swart; 1000 is 1 nit.
+299	Kleurvisie
+300	Pas spelkleure in die Direct3D 12-weergeenjin aan.
+301	Hoë kontras
+302	Verhoog die beeldkontras in die Direct3D 12-weergeenjin.
+303	Oorspronklike knoppiewenke in kieslyste (vereis herbegin)
+304	Verander die oorspronklike knoppieprente wat by die volgende begin gelaai word. Dit herbind nie knoppies nie. Die RexLiveless-gids volg die aktiewe toestel apart.
+305	Outomaties (laaste toestel)
+306	Oorspronklike Steam Controller
+307	Steam Controller-raakblad
+308	Gebruik enige raakblad op ondersteunde hardeware van die tweede generasie. As Steam Input die muis verskaf, kies Steam Input en bind 'n blad as muis en die druk daarop as linkerklik. Af skakel net die ingeboude wyser af.
+309	Regterraakblad (outomaties)
+310	Linkerraakblad
+311	Steam Input-muis en knoppiewenke
+312	Af (gewone wyser)
+313	Virtuele VR-skerm (vereis herbegin)
+314	Wys die speletjie op 'n virtuele skerm in 'n Windows OpenXR-kopstuk. Begin eers Meta Horizon Link, Air Link of SteamVR en hou die spelvenster sigbaar en gekies op die rekenaar.
+315	VR-wyser (vereis herbegin)
+316	Hoe om in VR na kieslyste te wys. Hande en oogblik vereis 'n kopstuk en sagteware wat dit ondersteun; anders word die beheerders gebruik.
+317	Beheerders
+318	Hande (wys en knyp)
+319	Oogblik (hou om te kies)
+320	VR-kykduur (ms) (vereis herbegin)
+321	Hoe lank om na 'n item te kyk om dit te kies. Slegs vir die oogwyser.
+322	Wys openbare kieslys-, voorportaal- of resiesaktiwiteit op Discord wanneer moontlik. Stroommodus skakel dit af.
+323	Maak die gids oop en kies Voorkeure > Werk by en herbegin.
+324	Vanlyn voorskou
+325	Nie aanlyn nie
+326	Uitdaging ({}): wen 100 resies
+327	Naweekuitdaging: {}
+328	{#} / {#} ontsluit  |  {#} / {#} G
+329	GESLUIT
+330	ONTSLUIT
+331	AANGESIT
+332	Meld van RexLiveless af?
+333	Beloningsvoorskou: {}

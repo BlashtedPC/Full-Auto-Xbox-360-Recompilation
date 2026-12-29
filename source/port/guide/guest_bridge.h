@@ -40,9 +40,11 @@ void GuestComplete(const PPCContext& caller, uint32_t overlap, uint32_t result,
 
 void PublishGuestAccount(const rexglue_guide::LiveSnapshot& account);
 
-enum class GuestGuidePage { kNone, kAccount, kFriends, kHomeSignIn, kHomeConnection };
+enum class GuestGuidePage { kNone, kAccount, kFriends, kHomeSignIn, kHomeConnection, kDownloadContent, kGamercard };
 
 GuestGuidePage TakeGuestGuideRequest();
+// The player whose card the game last asked to see (kGamercard).
+uint64_t GuestGamercardXuid();
 
 unsigned RouteHomeXboxLive(uint32_t native_result);
 

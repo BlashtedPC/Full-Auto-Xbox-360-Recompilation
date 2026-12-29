@@ -10,7 +10,7 @@ $faOtherModules=@($env:PSModulePath -split [IO.Path]::PathSeparator | Where-Obje
 $env:PSModulePath=(@($faSystemModules)+$faOtherModules) -join [IO.Path]::PathSeparator
 Import-Module (Join-Path $faSystemModules 'Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1') -ErrorAction Stop
 
-$baseVersion = [version]'1.0.1'
+$baseVersion = [version]'1.1.0'
 # Stable release: updates to newer stable releases only. Beta distributions set this to $true.
 $followBeta = $false
 $homeDir = Join-Path $env:LOCALAPPDATA 'FullAuto-Recomp'
@@ -132,6 +132,7 @@ try {
         $savedErrorAction = $ErrorActionPreference
         try {
             $ErrorActionPreference = 'Continue'
+            Write-Host 'Building your copy of Full Auto. This may take several minutes to complete. If build tools are missing, setup will ask before installing them.'
             & $prep @argsForPrep 2>&1 | Tee-Object -FilePath $log | Out-Host
             $code = $LASTEXITCODE
         } finally { $ErrorActionPreference = $savedErrorAction }

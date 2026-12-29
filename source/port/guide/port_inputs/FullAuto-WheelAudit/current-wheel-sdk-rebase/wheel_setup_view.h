@@ -14,9 +14,9 @@ class WheelSetupView {
   void Draw(bool focused) {
     flow_.SetVisible(true,focused);
     if(!focused){status_="Focus lost. Refresh and select a device to start again.";rows_={};return;}
-    if(!flow_.Active()){ImGui::TextWrapped("Could not read local wheel settings.");return;}
-    ImGui::TextWrapped("Configure separate USB pedals or a sequential shifter. The wheel does not have to be active. Save and restart Full Auto to apply changes. Closing the dialog before saving discards the draft.");
-    if(ImGui::Button("Refresh devices"))Refresh();
+    if(!flow_.Active()){gl::TextWrapped("Could not read local wheel settings.");return;}
+    gl::TextWrapped("Configure separate USB pedals or a sequential shifter. The wheel does not have to be active. Save and restart Full Auto to apply changes. Closing the dialog before saving discards the draft.");
+    if(gl::Button("Refresh devices"))Refresh();
     const bool taking_pedals=flow_.PedalStep().has_value();
     const bool taking_shifter=flow_.ShifterStep().has_value();
     if(!taking_pedals&&!taking_shifter){
@@ -28,15 +28,15 @@ class WheelSetupView {
         ImGui::SliderInt("Throttle axis", &throttle_, 1, static_cast<int>(d->axes));
         ImGui::BeginDisabled(brake_==throttle_||brake_<1||throttle_<1||
                             brake_>static_cast<int>(d->axes)||throttle_>static_cast<int>(d->axes));
-        if(ImGui::Button("Calibrate pedals"))
+        if(gl::Button("Calibrate pedals"))
           status_=flow_.BeginPedals(d->instance,brake_-1,throttle_-1)?"":"Could not open the selected pedals. Refresh and try again.";
         ImGui::EndDisabled();
       }
-      if(d&&d->buttons>=2&&ImGui::Button("Map shifter"))
+      if(d&&d->buttons>=2&&gl::Button("Map shifter"))
         status_=flow_.BeginShifter(d->instance)?"":"Could not open the selected shifter. Refresh and try again.";
-      if(flow_.Draft().pedals&&ImGui::Button("Remove separate pedals"))flow_.ClearPedals();
-      if(flow_.Draft().shifter&&ImGui::Button("Remove separate shifter"))flow_.ClearShifter();
-      if(ImGui::Button("Save wheel settings")){
+      if(flow_.Draft().pedals&&gl::Button("Remove separate pedals"))flow_.ClearPedals();
+      if(flow_.Draft().shifter&&gl::Button("Remove separate shifter"))flow_.ClearShifter();
+      if(gl::Button("Save wheel settings")){
         switch(flow_.Save()){
           case SetupResult::Saved:status_="Saved. Restart Full Auto to apply wheel settings.";break;
           case SetupResult::NoChange:status_="No changes to save.";break;
@@ -55,20 +55,20 @@ class WheelSetupView {
         using Step=ShifterSetupCapture::Step;
         hint=*s==Step::Upshift?"Hold upshift.":*s==Step::Downshift?"Hold downshift.":"Release both shifter buttons.";
       }
-      ImGui::TextWrapped("%s",hint);
-      if(ImGui::Button("Capture position"))
+      gl::TextWrapped("%s",hint);
+      if(gl::Button("Capture position"))
         status_=flow_.Capture(GetTickCount64())?"":"Position not captured. Check the device and follow the prompt.";
       ImGui::SameLine();
-      if(ImGui::Button("Cancel this capture")){flow_.CancelCapture();status_.clear();}
+      if(gl::Button("Cancel this capture")){flow_.CancelCapture();status_.clear();}
     }
-    if(!status_.empty())ImGui::TextWrapped("%s",status_.c_str());
+    if(!status_.empty())gl::TextWrapped("%s",status_.c_str());
   }
  private:
   struct Inventory { RawAccessoryCensus operator()() const {return ScanRawSetupAccessories();} };
   void Refresh(){flow_.CancelCapture();rows_=inventory_();selected_=0;status_.clear();}
   const RawAccessoryCandidate* Pick() {
     if(!rows_.complete||!rows_.count){
-      ImGui::TextDisabled("No compatible separate USB devices found.");return nullptr;
+      gl::TextDisabled("No compatible separate USB devices found.");return nullptr;
     }
     const RawAccessoryCandidate* result=nullptr;
     const auto name=[](unsigned index,const RawAccessoryCandidate& d){
@@ -80,11 +80,11 @@ class WheelSetupView {
     std::string display="Choose a device";
     for(unsigned i=0;i<rows_.count;++i)
       if(rows_.devices[i].instance==selected_)display=name(i,rows_.devices[i]);
-    if(ImGui::BeginCombo("Separate device",display.c_str())){
+    if(gl::BeginCombo("Separate device",display.c_str())){
       for(unsigned i=0;i<rows_.count;++i){
         const auto& candidate=rows_.devices[i];
         if(!SetupIdentity(rows_,candidate.instance))continue;
-        if(ImGui::Selectable(name(i,candidate).c_str(),selected_==candidate.instance)){
+        if(gl::Selectable(name(i,candidate).c_str(),selected_==candidate.instance)){
           selected_=candidate.instance;brake_=1;throttle_=2;status_.clear();
         }
       }

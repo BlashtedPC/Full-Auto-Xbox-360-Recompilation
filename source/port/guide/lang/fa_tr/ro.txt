@@ -1,0 +1,333 @@
+1	Folosește padelele unui volan compatibil pentru cutia manuală originală
+2	Se pregătesc shaderele
+3	Se întâmplă o singură dată și poate dura câteva minute. Previne sacadările în curse.
+4	Provocare de weekend activă
+5	Câștigă 100 de curse
+6	Vin.–dum., de la 18:00 la miezul nopții
+7	Fereastră
+8	Text estompat
+9	Butoane
+10	Lobby-uri active
+11	Plăcuțe de înmatriculare
+12	Autocolante
+13	Vopsiri
+14	Invitație acceptată. Full Auto va încerca să se alăture.
+15	Neconectat
+16	Conectat la RexLiveless
+17	Full Auto online
+18	Te deconectezi?
+19	Realizare
+20	Mesaj
+21	Notificare
+22	Credite
+23	Asocieri de taste
+24	Detalii despre progres
+25	Avataruri Xbox 360
+26	Acest joc nu acceptă avataruri.
+27	Acest joc nu acceptă avataruri Xbox 360.
+28	Modul streamer este activ
+29	Ghidul RexLiveless, mesajele, invitațiile și detaliile lobby-ului sunt ascunse aici.
+30	Alte aplicații și suprapuneri de sistem nu sunt ascunse.
+31	Dezactivează suprapunerea OBS
+32	Activează suprapunerea OBS
+33	Suprapunerea OBS locală nu ascultă.
+34	Discord Rich Presence: indisponibil (biblioteca opțională pentru desktop nu este instalată).
+35	Închide Ghidul
+36	Dezactivează modul streamer
+37	Activează modul streamer
+38	Conectează-te pentru a vedea jocurile jucate.
+39	Înapoi la jocurile jucate
+40	Nicio realizare deblocată încă.
+41	Se încarcă jocurile…
+42	Niciun joc jucat încă.
+43	Stare rețea: {}
+44	Sincronizează realizările obținute local
+45	Versiune Ghid: 1.0
+46	Conectează-te pentru a-ți gestiona contul.
+47	Ieși din Full Auto?
+48	Nu mai ești conectat la RexLiveless. Revino în Full Auto și alege Xbox Live pentru a te conecta.
+49	Profilul tău RexLiveless este conectat, dar serviciul nu este disponibil. Verifică conexiunea și încearcă din nou Xbox Live.
+50	Conectat la RexLiveless. Revino în Full Auto și alege Xbox Live pentru a continua.
+51	Înapoi la Full Auto
+52	DLC oficial
+53	Pentru Full Auto nu s-a lansat niciun DLC de joc oficial.
+54	Moduri locale neoficiale
+55	Moduri locale
+56	Folderul local de conținut nu este disponibil.
+57	Reîmprospătează modurile
+58	Acest folder local de moduri nu este disponibil.
+59	Se verifică folderele locale de moduri…
+60	Nu s-au găsit manifeste de mod compatibile.
+61	Previzualizarea locală nu este disponibilă.
+62	Se verifică previzualizarea…
+63	Vopsire
+64	Autocolant
+65	Plăcuță cu nume
+66	Plăcuță de înmatriculare
+67	Se afișează doar primul set bifat.
+68	Doar previzualizare. Fișierele nu se aplică mașinilor și nu se distribuie online.
+69	Doar previzualizare
+70	Previzualizarea cosmeticelor este dezactivată. Activează Afișează cosmeticele în Setările jocului.
+71	Niciun element cosmetic selectat
+72	Deblocat. Alege din nou pentru a-l folosi.
+73	Previzualizarea imaginii nu este disponibilă.
+74	Recompense la alegere
+75	Fără plăcuță de înmatriculare
+76	Fără autocolant
+77	Fără plăcuță cu nume
+78	Vopsea originală
+79	Joc consecutiv: 7 zile
+80	Joc consecutiv: 30 de zile
+81	Previzualizare recompensă fixată
+82	Previzualizare insignă de țară. Răsfoirea nu setează un steag în lobby.
+83	Previzualizări insigne de țară
+84	Fără steag
+85	Muzica personalizată nu este disponibilă pentru profilul local activ.
+86	Traseul audio nu este disponibil.
+87	Coloana sonoră originală
+88	Se pregătește melodia…
+89	Se așteaptă predarea coloanei sonore…
+90	Se redă: {}
+91	Se restabilește coloana sonoră originală…
+92	Muzica personalizată nu a putut confirma un traseu audio sigur.
+93	Oprit (coloana sonoră originală)
+94	Amestecă melodiile
+95	Nu s-au găsit melodii WAV.
+96	Melodii
+97	Prezență Discord: activă
+98	Prezență Discord: oprită
+99	Grafică
+100	Afișare pe ecran
+101	Accesibilitate
+102	F6 deschide direct setările jocului. Modificările se salvează local.
+103	Salvat. Repornește Full Auto pentru a aplica modificările.
+104	Setările Full Auto nu au putut fi salvate. Fișierul existent nu a fost modificat.
+105	Această setare este blocată de lansarea curentă.
+106	Repornește Full Auto pentru a aplica această setare.
+107	Se salvează…
+108	Calibrare în infraroșu Wii Remote
+109	Calibrează țintirea cu Wii Remote
+110	Pune o bară de senzori alimentată lângă ecran. Alege un Wii Remote și pornește calibrarea. Ține-l nemișcat la fiecare reper și alege Captează.
+111	Caută telecomenzi Wii Remote
+112	Nu s-a găsit niciun Wii Remote compatibil.
+113	Alege un Wii Remote.
+114	Selectează Wii Remote
+115	Wii Remote {}
+116	Telecomandă
+117	Încarcă calibrarea salvată
+118	Calibrarea salvată a fost încărcată pentru această telecomandă.
+119	Nu există o calibrare salvată pentru acest profil și Wii Remote.
+120	Pornește calibrarea
+121	Se așteaptă un semnal nou de la bara de senzori.
+122	Alege un Wii Remote conectat și încearcă din nou.
+123	Captează
+124	Țintire stabilă. Alege Captează.
+125	Calibrare salvată. Încarc-o după reconectare.
+126	Calibrare captată pentru această conexiune. Nu s-a putut salva o calibrare reutilizabilă pentru această telecomandă.
+127	Calibrarea a eșuat. Verifică bara de senzori și încearcă din nou.
+128	Calibrare anulată. Reconectează și selectează din nou telecomanda.
+129	Ține telecomanda nemișcată până când reperul este pregătit.
+130	Este necesar un profil local de jucător.
+131	Calibrare Wii Remote
+132	Calibrează un Wii Remote
+133	Revino la fereastra jocului și reîmprospătează dispozitivele. Calibrarea a fost anulată.
+134	Ține Wii Remote orizontal. Virajul prin înclinare este pentru curse offline solo. O telecomandă cu ID stabil poate reține calibrarea pe acest cont Windows.
+135	Reîmprospătează telecomenzile Wii Remote
+136	Nu s-a găsit un Wii Remote compatibil fără accesorii.
+137	Controler
+138	Pornește calibrarea
+139	Nu se poate porni. Verifică dacă telecomanda este conectată fără accesorii, apoi reîmprospătează.
+140	Ține telecomanda în centru.
+141	Înclină spre stânga și menține.
+142	Înclină spre dreapta și menține.
+143	Captează poziția
+144	Poziția nu a fost captată. Menține poziția cerută și încearcă din nou.
+145	Folosește această calibrare
+146	Calibrarea nu a putut fi confirmată.
+147	Calibrare salvată pe acest PC. Activează virajul prin înclinare Wii în Comenzi.
+148	Calibrat pentru această sesiune. Activează virajul prin înclinare Wii în Comenzi.
+149	Închide configurarea Wii
+150	Cutie manuală cu volan/schimbător: activă
+151	Cutie manuală cu volan/schimbător: oprită
+152	Activează cutia manuală pentru a folosi schimbătorul asociat sau padelele volanului. Pedalele separate funcționează și cu cutia automată.
+153	Viraj prin înclinarea Wii Remote: activ
+154	Viraj prin înclinarea Wii Remote: oprit
+155	Indicare în Ghid cu Wii: activă
+156	Indicare în Ghid cu Wii: oprită
+157	Pedale și schimbător separate
+158	Configurarea volanului necesită o fereastră activă și un folder local de setări compatibil.
+159	Introdu cel mult două nume de taste, separate prin virgulă.
+160	Introdu nume de taste valide, separate prin virgule.
+161	Personalizat
+162	Resetezi această pagină?
+163	Reîmprospătează lobby-urile
+164	Nu există sesiuni Full Auto listate acum.
+165	Gazdă necunoscută
+166	Competitiv
+167	Invită un prieten
+168	Alege un prieten conectat
+169	Tema salvată a Ghidului nu poate fi citită.
+170	Imaginea de fundal nu poate fi salvată.
+171	Tema Ghidului a fost salvată pe acest PC.
+172	Tema nu poate fi salvată.
+173	Mod: întunecat
+174	Mod: luminos
+175	Temă: {}
+176	Afișează teme sensibile: activ
+177	Afișează teme sensibile: oprit
+178	Sunetele Ghidului: active
+179	Sunetele Ghidului: oprite
+180	Mesaje de la: doar prieteni
+181	Mesaje de la: oricine
+182	Notificări pop-up: active
+183	Notificări pop-up: oprite
+184	Chat vocal: dezactivat
+185	Sincronizarea realizărilor: activă
+186	Sincronizarea realizărilor: oprită
+187	Nu sunt incluse sunete opționale pentru Ghid.
+188	Retrage aprecierea temei
+189	Numele temei
+190	Distribuie tema pe RexLiveless
+191	Se editează: {}
+192	Opacitatea fundalului
+193	Estomparea imaginii de fundal
+194	Calea către un fundal PNG sau JPEG
+195	Încarcă fundalul
+196	Alege un PNG sau JPEG sub 8 MiB și de cel mult 4096 pixeli pe latură.
+197	Elimină fundalul
+198	Salvează tema
+199	Tema comunității a fost aplicată. Salveaz-o pentru a o păstra pe acest PC.
+200	Această temă a comunității nu poate fi citită.
+201	Alege un PNG lizibil sub 1 MiB.
+202	Alege un PNG de 256 × 256.
+203	Conectează-te pentru a-ți schimba imaginea de jucător.
+204	Imagine de jucător {}
+205	Conectează-te la RexLiveless pentru a răsfoi imaginile de jucător.
+206	Caută jocuri
+207	Înapoi la baza de imagini
+208	Anterior
+209	Următor
+210	Deconectat
+211	Server personalizat:
+212	Conectează-te pentru a adăuga un prieten.
+213	Adaugă prieten
+214	Trimite cerere de prietenie
+215	Conectează-te pentru a vedea cererile de prietenie.
+216	Nicio cerere de prietenie în așteptare.
+217	{}  (trimisă de tine)
+218	Chiar acum
+219	Conectează-te pentru a vedea profiluri.
+220	Cardul acestui jucător nu este disponibil. Adaugă-l ca prieten pentru a-l vedea.
+221	Conectează-te pentru a vedea jucătorii recenți.
+222	Joacă un meci online pentru a vedea jucători aici.
+223	Jucător RexLiveless
+224	Se încarcă profilul jucătorului…
+225	Conectează-te pentru a vedea prietenii.
+226	Invită în cursă
+227	Conectează-te pentru a vedea mesajele.
+228	Apasă din nou pentru a șterge
+229	Șterge de pe acest dispozitiv
+230	Se caută sesiunea la care ai fost invitat.
+231	Nu te-ai putut alătura acelei sesiuni Full Auto.
+232	Selectează o provocare pentru a-i vedea recompensa.
+233	Timp total de joc: {}
+234	Acest dispozitiv
+235	Timp total de joc: indisponibil
+236	Istoricul curselor pe acest dispozitiv
+237	Curse terminate: {#}    Curse câștigate: {#}
+238	Încă nu există date locale verificate.
+239	Realizările se încarcă odată cu jocul.
+240	Datele realizărilor Full Auto nu sunt gata. Verifică sau repară instalarea jocului.
+241	Realizare indisponibilă.
+242	Deblocat
+243	Alege un clasament
+244	Conectează-te la RexLiveless sau joacă offline.
+245	Mod de afișare
+246	În fereastră
+247	VSync
+248	Cât de clar este desenat jocul. Automat urmează rezoluția desktopului. Redu-o dacă placa video nu poate menține 60 FPS. Full Auto a fost făcut pentru 720p și se scalează în pași întregi, deci 1080p se desenează la 1440p și se micșorează. Repornește Full Auto pentru aplicare.
+249	Automat (rezoluția desktopului)
+250	720p (original)
+251	Stabilește limba Ghidului din joc și a textelor proprii Full Auto, dacă jocul are limba respectivă. Repornește pentru aplicare.
+252	Blochează rata de cadre
+253	Menține jocul la 60 sau 30 de cadre pe secundă. 60 este mai fluid. 30 se menține mai ușor în curse aglomerate pe PC-uri lente. Se aplică imediat din Ghidul din joc.
+254	Filtrare anizotropă
+255	Ca în jocul original
+256	Motor de randare
+257	DirectX 12 este implicit și menține 60 FPS. Vulkan este mai lent: cursele pot coborî mult sub 60, mai ales în 4K și la prima compilare a shaderelor. Repornește Full Auto după schimbarea motorului.
+258	Afișează contorul FPS
+259	Afișează un mic contor de cadre lângă ceas în meniuri și curse.
+260	Afișează ceasul în dreapta sus.
+261	Afișează numărul de meciuri active în meniul principal.
+262	Afișează mesajul zilei
+263	Afișează mesajul zilei în meniul principal.
+264	Afișează în meniul principal rândurile despre creator și mulțumiri.
+265	Afișează banda de știri
+266	Afișează textul derulant lângă ceas.
+267	Afișează provocările de weekend și de sezon
+268	Afișează cardurile de provocări în meniul principal.
+269	Afișează ferestrele pop-up pentru realizări și deblocări.
+270	Afișează previzualizări opționale de imagini în Ghidul RexLiveless. Previzualizarea nu echipează și nu distribuie cosmetice.
+271	Ascunde conținutul și ferestrele pop-up ale Ghidului RexLiveless în timpul transmisiunii. Nu ascunde alte aplicații sau suprapuneri.
+272	Sursă browser OBS
+273	Etichetă publică opțională de activitate dintr-o sursă browser locală. Necesită modul streamer; nu se distribuie date de cont sau de meci.
+274	Gamepad din tastatură și mouse
+275	Feedback îmbunătățit al controlerului (necesită repornire)
+276	Adaugă vibrații la declanșatoare pe controlerele SDL compatibile. Vibrația normală a jocului funcționează și când este oprit.
+277	Zona moartă a stickului stâng (%) (necesită repornire)
+278	Ignoră mișcările mici ale stickului stâng pe gamepaduri SDL. Nu modifică stickul drept sau volanul. Repornește Full Auto pentru aplicare.
+279	Implicit: tasta ` / ~ de sub Esc (fără Shift).
+280	Deschide Ghidul RexLiveless
+281	Accelerație / declanșator drept
+282	Frână / declanșator stâng
+283	Virează la stânga
+284	Virează la dreapta
+285	Butonul A
+286	Butonul B
+287	Butonul X
+288	Butonul Y
+289	Bumper stâng
+290	Bumper drept
+291	Sunet mono
+292	Mixează sunetul jocului în canale frontale identice, stânga și dreapta.
+293	Ieșire HDR
+294	Folosește Direct3D 12 scRGB când HDR din Windows este activ pe ecran.
+295	Alb de hârtie HDR (niți)
+296	Luminozitatea albului în HDR. Se poate ajusta fără repornirea sesiunii HDR.
+297	Nivel de negru HDR (pași de 0,001 niți)
+298	Ridică negrul HDR doar dacă se pierd detaliile întunecate. 0 păstrează negrul absolut; 1000 înseamnă 1 nit.
+299	Vedere cromatică
+300	Ajustează culorile jocului în motorul Direct3D 12.
+301	Contrast ridicat
+302	Crește contrastul imaginii jocului în motorul Direct3D 12.
+303	Indicații originale de butoane în meniuri (necesită repornire)
+304	Schimbă imaginile originale ale butoanelor încărcate la următoarea lansare. Nu reasociază butoanele. Ghidul RexLiveless urmează separat dispozitivul activ.
+305	Automat (ultimul dispozitiv)
+306	Steam Controller original
+307	Trackpad Steam Controller
+308	Folosește oricare trackpad pe hardware compatibil din a doua generație. Dacă Steam Input furnizează mouse-ul, alege Steam Input și asociază un pad ca mouse și apăsarea lui ca clic stânga. Oprit dezactivează doar indicatorul integrat.
+309	Trackpad drept (automat)
+310	Trackpad stâng
+311	Mouse Steam Input și indicații de butoane
+312	Oprit (indicator normal)
+313	Ecran virtual VR (necesită repornire)
+314	Afișează jocul pe un ecran virtual într-o cască Windows OpenXR. Pornește mai întâi Meta Horizon Link, Air Link sau SteamVR și păstrează fereastra jocului vizibilă și selectată pe PC.
+315	Indicator VR (necesită repornire)
+316	Cum indici în meniuri în VR. Mâinile și privirea necesită o cască și software care le acceptă; altfel se folosesc controlerele.
+317	Controlere
+318	Mâini (indică și ciupește)
+319	Privire (menține pentru a selecta)
+320	Durata privirii în VR (ms) (necesită repornire)
+321	Cât timp privești un element ca să-l selectezi. Doar pentru indicatorul cu privirea.
+322	Afișează în Discord activitatea publică din meniu, lobby sau cursă, când se poate. Modul streamer o dezactivează.
+323	Deschide Ghidul și alege Preferințe > Actualizează și repornește.
+324	Previzualizare offline
+325	Neconectat
+326	Provocare ({}): câștigă 100 de curse
+327	Provocare de weekend: {}
+328	{#} / {#} deblocate  |  {#} / {#} G
+329	BLOCAT
+330	DEBLOCAT
+331	ECHIPAT
+332	Te deconectezi de la RexLiveless?
+333	Previzualizare recompensă: {}

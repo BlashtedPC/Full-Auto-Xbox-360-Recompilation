@@ -365,6 +365,7 @@ void CommandProcessor::WorkerThreadMain() {
       PrepareForWait();
       do {
         const int wait_time_ms = 5;
+        OnIdle();
         rex::platform::Wait(write_ptr_index_event_.get(), true,
                             std::chrono::milliseconds(wait_time_ms));
         write_ptr_index = write_ptr_index_.load();

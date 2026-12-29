@@ -1,0 +1,333 @@
+1	Gunakan tuas paddle setir balap yang didukung untuk transmisi manual asli
+2	Menyiapkan shader
+3	Ini hanya terjadi sekali dan bisa memakan beberapa menit. Ini mencegah tersendat saat balapan.
+4	Tantangan akhir pekan aktif
+5	Menangkan 100 balapan
+6	Jum-Min, pukul 18.00 hingga tengah malam
+7	Jendela
+8	Teks redup
+9	Tombol
+10	Lobi aktif
+11	Pelat nomor
+12	Decal
+13	Cat
+14	Undangan diterima. Full Auto akan mencoba bergabung.
+15	Tidak online
+16	Masuk ke RexLiveless
+17	Full Auto online
+18	Keluar akun?
+19	Pencapaian
+20	Pesan
+21	Notifikasi
+22	Kredit
+23	Pemetaan tombol
+24	Rincian progres
+25	Avatar Xbox 360
+26	Game ini tidak mendukung avatar.
+27	Game ini tidak mendukung avatar Xbox 360.
+28	Mode streamer aktif
+29	Panduan RexLiveless, pesan, undangan, dan rincian lobi disembunyikan di sini.
+30	Aplikasi lain dan overlay sistem tidak disembunyikan.
+31	Matikan overlay OBS
+32	Nyalakan overlay OBS
+33	Overlay OBS lokal tidak sedang mendengarkan.
+34	Discord Rich Presence: tidak tersedia (pustaka desktop opsional tidak terpasang).
+35	Tutup Panduan
+36	Matikan mode streamer
+37	Nyalakan mode streamer
+38	Masuk untuk melihat game yang dimainkan.
+39	Kembali ke game yang dimainkan
+40	Belum ada pencapaian yang terbuka.
+41	Memuat game…
+42	Belum ada game yang dimainkan.
+43	Status jaringan: {}
+44	Sinkronkan pencapaian yang diraih secara lokal
+45	Versi Panduan: 1.0
+46	Masuk untuk mengelola akun Anda.
+47	Keluar dari Full Auto?
+48	Anda tidak lagi masuk ke RexLiveless. Kembali ke Full Auto dan pilih Xbox Live untuk masuk.
+49	Profil RexLiveless Anda sudah masuk, tetapi layanan belum terhubung. Periksa koneksi Anda lalu coba Xbox Live lagi.
+50	Terhubung ke RexLiveless. Kembali ke Full Auto dan pilih Xbox Live untuk melanjutkan.
+51	Kembali ke Full Auto
+52	DLC resmi
+53	Tidak ada DLC gameplay resmi yang dirilis untuk Full Auto.
+54	Mod lokal tidak resmi
+55	Mod lokal
+56	Folder konten lokal tidak tersedia.
+57	Segarkan mod
+58	Folder mod lokal ini tidak tersedia.
+59	Memeriksa folder mod lokal…
+60	Tidak ditemukan manifes mod yang didukung.
+61	Pratinjau lokal tidak tersedia.
+62	Memeriksa pratinjau…
+63	Cat
+64	Decal
+65	Papan nama
+66	Pelat nomor
+67	Hanya set pertama yang dicentang yang ditampilkan.
+68	Hanya pratinjau. File ini tidak diterapkan ke mobil atau dibagikan online.
+69	Hanya pratinjau
+70	Pratinjau kosmetik mati. Nyalakan Tampilkan kosmetik di Pengaturan game.
+71	Tidak ada kosmetik dipilih
+72	Terbuka. Pilih lagi untuk memakainya.
+73	Pratinjau gambar tidak tersedia.
+74	Pilihan hadiah
+75	Tanpa pelat nomor
+76	Tanpa decal
+77	Tanpa papan nama
+78	Cat asli
+79	Main beruntun: 7 hari
+80	Main beruntun: 30 hari
+81	Pratinjau hadiah disematkan
+82	Pratinjau lencana negara. Menjelajah tidak memasang bendera lobi.
+83	Pratinjau lencana negara
+84	Tanpa bendera
+85	Musik kustom tidak tersedia untuk profil lokal yang aktif.
+86	Jalur audio tidak tersedia.
+87	Soundtrack asli
+88	Menyiapkan lagu…
+89	Menunggu peralihan soundtrack…
+90	Memutar: {}
+91	Memulihkan soundtrack asli…
+92	Musik kustom tidak dapat memastikan jalur audio yang aman.
+93	Mati (soundtrack asli)
+94	Acak lagu
+95	Tidak ditemukan lagu WAV.
+96	Lagu
+97	Status Discord: aktif
+98	Status Discord: mati
+99	Grafis
+100	Tampilan layar
+101	Aksesibilitas
+102	F6 langsung membuka pengaturan game. Perubahan disimpan secara lokal.
+103	Tersimpan. Mulai ulang Full Auto untuk menerapkan perubahan.
+104	Tidak dapat menyimpan pengaturan Full Auto. File yang ada tidak diubah.
+105	Pengaturan ini dikunci oleh peluncuran saat ini.
+106	Mulai ulang Full Auto untuk menerapkan pengaturan ini.
+107	Menyimpan…
+108	Kalibrasi inframerah Wii Remote
+109	Kalibrasi bidikan Wii Remote
+110	Letakkan sensor bar berdaya di dekat layar. Pilih Wii Remote lalu mulai kalibrasi. Tahan diam di setiap penanda dan pilih Tangkap.
+111	Cari Wii Remote
+112	Tidak ada Wii Remote yang kompatibel.
+113	Pilih Wii Remote.
+114	Pilih Wii Remote
+115	Wii Remote {}
+116	Remote
+117	Muat kalibrasi tersimpan
+118	Kalibrasi tersimpan dimuat untuk remote ini.
+119	Tidak ada kalibrasi tersimpan untuk profil dan Wii Remote ini.
+120	Mulai kalibrasi
+121	Menunggu sinyal sensor bar baru.
+122	Pilih Wii Remote yang terhubung lalu coba lagi.
+123	Tangkap
+124	Bidikan stabil. Pilih Tangkap.
+125	Kalibrasi tersimpan. Muat setelah menghubungkan kembali.
+126	Kalibrasi ditangkap untuk koneksi ini. Kalibrasi yang bisa dipakai ulang tidak dapat disimpan untuk remote ini.
+127	Kalibrasi gagal. Periksa sensor bar lalu coba lagi.
+128	Kalibrasi dibatalkan. Hubungkan kembali dan pilih remote lagi.
+129	Tahan remote tetap diam sampai penandanya siap.
+130	Diperlukan profil pemain lokal.
+131	Kalibrasi Wii Remote
+132	Kalibrasi Wii Remote
+133	Kembali ke jendela game dan segarkan perangkat. Kalibrasi dibatalkan.
+134	Pegang Wii Remote secara horizontal. Setir miring untuk balapan offline sendiri. Remote dengan ID perangkat tetap dapat mengingat kalibrasi di akun Windows ini.
+135	Segarkan Wii Remote
+136	Tidak ada Wii Remote kompatibel tanpa aksesori.
+137	Kontroler
+138	Mulai kalibrasi
+139	Tidak dapat memulai. Pastikan remote terhubung tanpa aksesori, lalu segarkan.
+140	Tahan remote di tengah.
+141	Miringkan ke kiri dan tahan.
+142	Miringkan ke kanan dan tahan.
+143	Tangkap posisi
+144	Posisi belum tertangkap. Tahan posisi yang diminta lalu coba lagi.
+145	Gunakan kalibrasi ini
+146	Tidak dapat mengonfirmasi kalibrasi ini.
+147	Kalibrasi disimpan di PC ini. Nyalakan setir miring Wii di Kontrol.
+148	Terkalibrasi untuk sesi ini. Nyalakan setir miring Wii di Kontrol.
+149	Tutup pengaturan Wii
+150	Transmisi manual setir/tuas: aktif
+151	Transmisi manual setir/tuas: mati
+152	Aktifkan transmisi manual untuk memakai tuas yang dipetakan atau paddle setir. Pedal terpisah juga berfungsi pada otomatis.
+153	Setir miring Wii Remote: aktif
+154	Setir miring Wii Remote: mati
+155	Penunjuk Panduan Wii: aktif
+156	Penunjuk Panduan Wii: mati
+157	Pedal dan tuas terpisah
+158	Pengaturan setir memerlukan jendela aktif dan folder pengaturan lokal yang didukung.
+159	Masukkan paling banyak dua nama tombol, dipisahkan koma.
+160	Masukkan nama tombol yang valid, dipisahkan koma.
+161	Kustom
+162	Setel ulang halaman ini?
+163	Segarkan lobi
+164	Saat ini tidak ada sesi Full Auto yang terdaftar.
+165	Host tidak dikenal
+166	Kompetitif
+167	Undang teman
+168	Pilih teman yang online
+169	Tidak dapat membaca tema Panduan yang tersimpan.
+170	Tidak dapat menyimpan gambar latar.
+171	Tema Panduan tersimpan di PC ini.
+172	Tidak dapat menyimpan tema.
+173	Mode: gelap
+174	Mode: terang
+175	Tema: {}
+176	Tampilkan tema sensitif: aktif
+177	Tampilkan tema sensitif: mati
+178	Suara Panduan: aktif
+179	Suara Panduan: mati
+180	Pesan dari: teman saja
+181	Pesan dari: semua orang
+182	Notifikasi pop-up: aktif
+183	Notifikasi pop-up: mati
+184	Obrolan suara: dinonaktifkan
+185	Sinkronisasi pencapaian: aktif
+186	Sinkronisasi pencapaian: mati
+187	Tidak ada suara Panduan opsional yang disertakan.
+188	Batal suka tema
+189	Nama tema
+190	Bagikan tema ke RexLiveless
+191	Mengedit: {}
+192	Opasitas latar
+193	Keburaman gambar latar
+194	Lokasi latar PNG atau JPEG
+195	Muat latar
+196	Pilih PNG atau JPEG di bawah 8 MiB dan maksimal 4096 piksel per sisi.
+197	Hapus latar
+198	Simpan tema
+199	Tema komunitas diterapkan. Simpan tema agar tetap ada di PC ini.
+200	Tidak dapat membaca tema komunitas ini.
+201	Pilih PNG yang terbaca dan di bawah 1 MiB.
+202	Pilih PNG 256 × 256.
+203	Masuk untuk mengubah gamerpic Anda.
+204	Gamerpic {}
+205	Hubungkan ke RexLiveless untuk melihat gamerpic.
+206	Cari game
+207	Kembali ke database gamerpic
+208	Sebelumnya
+209	Berikutnya
+210	Terputus
+211	Server kustom:
+212	Masuk untuk menambah teman.
+213	Tambah teman
+214	Kirim permintaan teman
+215	Masuk untuk melihat permintaan teman.
+216	Tidak ada permintaan teman tertunda.
+217	{}  (Anda kirim)
+218	Baru saja
+219	Masuk untuk melihat profil.
+220	Kartu pemain ini tidak tersedia. Tambahkan sebagai teman untuk melihatnya.
+221	Masuk untuk melihat pemain terbaru.
+222	Mainkan pertandingan online untuk melihat pemain di sini.
+223	Pemain RexLiveless
+224	Memuat profil pemain ini…
+225	Masuk untuk melihat teman.
+226	Undang ke balapan
+227	Masuk untuk melihat pesan.
+228	Tekan lagi untuk menghapus
+229	Menghapus dari perangkat ini
+230	Mencari sesi yang diundang.
+231	Tidak dapat bergabung ke sesi Full Auto itu.
+232	Sorot sebuah tantangan untuk melihat hadiahnya.
+233	Total waktu bermain: {}
+234	Perangkat ini
+235	Total waktu bermain: tidak tersedia
+236	Catatan balapan perangkat ini
+237	Balapan selesai: {#}    Balapan menang: {#}
+238	Belum ada catatan lokal terverifikasi.
+239	Pencapaian dimuat bersama game.
+240	Data pencapaian Full Auto belum siap. Periksa atau perbaiki instalasi game.
+241	Pencapaian tidak tersedia.
+242	Terbuka
+243	Pilih papan peringkat
+244	Masuk ke RexLiveless atau main offline.
+245	Mode tampilan
+246	Berjendela
+247	VSync
+248	Seberapa tajam game digambar. Otomatis mengikuti resolusi desktop. Turunkan jika kartu grafis tidak mampu 60 FPS. Full Auto dibuat untuk 720p dan diskalakan per kelipatan bulat, jadi 1080p digambar di 1440p lalu diperkecil. Mulai ulang Full Auto untuk menerapkan.
+249	Otomatis (resolusi desktop)
+250	720p (asli)
+251	Mengatur bahasa Panduan dalam game dan teks milik Full Auto jika game memiliki bahasa itu. Mulai ulang untuk menerapkan.
+252	Kunci frame rate
+253	Menahan game di 60 atau 30 frame per detik. 60 lebih mulus. 30 lebih mudah dipertahankan saat balapan ramai di PC lambat. Langsung berlaku dari Panduan dalam game.
+254	Penyaringan anisotropik
+255	Seperti di game asli
+256	Renderer
+257	DirectX 12 adalah bawaan dan bertahan di 60 FPS. Vulkan lebih lambat: balapan bisa jauh di bawah 60, terutama di 4K dan saat shader pertama kali dikompilasi. Mulai ulang Full Auto setelah mengganti renderer.
+258	Tampilkan penghitung FPS
+259	Tampilkan penghitung frame kecil di samping jam di menu dan balapan.
+260	Tampilkan jam di kanan atas.
+261	Tampilkan jumlah pertandingan aktif di menu utama.
+262	Tampilkan pesan harian
+263	Tampilkan pesan harian di menu utama.
+264	Tampilkan baris pembuat dan ucapan terima kasih di menu utama.
+265	Tampilkan teks berjalan
+266	Tampilkan teks berjalan di samping jam.
+267	Tampilkan tantangan akhir pekan dan musiman
+268	Tampilkan kartu tantangan di menu utama.
+269	Tampilkan pop-up pencapaian dan pembukaan item.
+270	Tampilkan pratinjau gambar opsional di Panduan RexLiveless. Pratinjau tidak memakai atau membagikan kosmetik.
+271	Sembunyikan konten dan pop-up Panduan RexLiveless saat streaming. Ini tidak menyembunyikan aplikasi atau overlay lain.
+272	Sumber browser OBS
+273	Label aktivitas publik opsional dari sumber browser lokal. Memerlukan mode streamer; data akun atau pertandingan tidak dibagikan.
+274	Gamepad keyboard dan mouse
+275	Umpan balik kontroler tambahan (perlu mulai ulang)
+276	Menambah getaran pelatuk pada kontroler SDL yang kompatibel. Getaran normal game tetap berfungsi saat ini mati.
+277	Zona mati stik kiri (%) (perlu mulai ulang)
+278	Abaikan gerakan kecil stik kiri pada gamepad SDL. Tidak mengubah stik kanan atau setir balap. Mulai ulang Full Auto untuk menerapkan.
+279	Bawaan: tombol ` / ~ di bawah Esc (tanpa Shift).
+280	Buka Panduan RexLiveless
+281	Gas / pelatuk kanan
+282	Rem / pelatuk kiri
+283	Belok kiri
+284	Belok kanan
+285	Tombol A
+286	Tombol B
+287	Tombol X
+288	Tombol Y
+289	Bumper kiri
+290	Bumper kanan
+291	Audio mono
+292	Gabungkan audio game ke kanal depan kiri dan kanan yang sama.
+293	Keluaran HDR
+294	Menggunakan Direct3D 12 scRGB saat HDR Windows aktif di layar.
+295	Putih kertas HDR (nit)
+296	Kecerahan putih pada HDR. Bisa diubah tanpa memulai ulang sesi HDR.
+297	Tingkat hitam HDR (langkah 0,001 nit)
+298	Naikkan hitam HDR hanya jika detail gelap hilang. 0 mempertahankan hitam mutlak; 1000 sama dengan 1 nit.
+299	Penglihatan warna
+300	Menyesuaikan warna game di renderer Direct3D 12.
+301	Kontras tinggi
+302	Meningkatkan kontras gambar game di renderer Direct3D 12.
+303	Petunjuk tombol asli di menu (perlu mulai ulang)
+304	Mengubah gambar tombol asli yang dimuat saat peluncuran berikutnya. Tidak memetakan ulang tombol. Panduan RexLiveless memakai perangkat input aktif secara terpisah.
+305	Otomatis (perangkat input terakhir)
+306	Steam Controller asli
+307	Trackpad Steam Controller
+308	Gunakan salah satu trackpad pada perangkat generasi kedua yang didukung. Jika Steam Input memberikan mouse, pilih Steam Input lalu petakan pad sebagai mouse dan tekan pad sebagai klik kiri. Mati hanya menonaktifkan penunjuk bawaan.
+309	Trackpad kanan (otomatis)
+310	Trackpad kiri
+311	Mouse Steam Input dan petunjuk tombol
+312	Mati (penunjuk biasa)
+313	Layar virtual VR (perlu mulai ulang)
+314	Menampilkan game pada layar virtual di headset Windows OpenXR. Jalankan Meta Horizon Link, Air Link, atau SteamVR dulu dan biarkan jendela game terlihat dan terpilih di PC.
+315	Penunjuk VR (perlu mulai ulang)
+316	Cara menunjuk menu di VR. Tangan dan tatapan mata memerlukan headset dan perangkat lunak PC yang mendukungnya; jika tidak, kontroler dipakai.
+317	Kontroler
+318	Tangan (tunjuk dan cubit)
+319	Tatapan mata (tahan untuk memilih)
+320	Waktu tatap VR (ms) (perlu mulai ulang)
+321	Berapa lama Anda menatap sebuah item untuk memilihnya. Hanya untuk penunjuk tatapan.
+322	Tampilkan aktivitas menu, lobi, atau balapan publik di Discord jika tersedia. Mode streamer mematikannya.
+323	Buka Panduan lalu pilih Preferensi > Perbarui dan mulai ulang.
+324	Pratinjau offline
+325	Tidak online
+326	Tantangan {}: menangkan 100 balapan
+327	Tantangan akhir pekan: {}
+328	{#} / {#} terbuka  |  {#} / {#} G
+329	TERKUNCI
+330	TERBUKA
+331	DIPAKAI
+332	Keluar dari RexLiveless?
+333	Pratinjau hadiah: {}

@@ -1,0 +1,333 @@
+1	Nggunakake pedal setir sing didhukung kanggo transmisi manual asli
+2	Nyiapake shader
+3	Iki mung kedadeyan sepisan lan bisa butuh pirang-pirang menit. Kanggo nyegah macet nalika balapan.
+4	Tantangan akhir minggu lagi aktif
+5	Menangna 100 balapan
+6	Jum–Ahad, jam 18.00 nganti tengah wengi
+7	Jendhela
+8	Teks surem
+9	Tombol
+10	Lobi aktif
+11	Plat nomer
+12	Stiker
+13	Cet mobil
+14	Ulem ditampa. Full Auto bakal nyoba gabung.
+15	Ora online
+16	Wis mlebu RexLiveless
+17	Full Auto online
+18	Metu saka akun?
+19	Prestasi
+20	Pesen
+21	Kabar
+22	Sing nggawe
+23	Setelan tombol
+24	Rincian kemajuan
+25	Avatar Xbox 360
+26	Dolanan iki ora ndhukung avatar.
+27	Dolanan iki ora ndhukung avatar Xbox 360.
+28	Mode streamer urip
+29	Pandhuan RexLiveless, pesen, ulem lan rincian lobi didhelikake ing kene.
+30	Aplikasi liya lan lapisan sistem ora didhelikake.
+31	Patenana lapisan OBS
+32	Uripna lapisan OBS
+33	Lapisan OBS lokal ora ngrungokake.
+34	Discord Rich Presence: ora ana (pustaka komputer pilihan durung dipasang).
+35	Tutup Pandhuan
+36	Patenana mode streamer
+37	Uripna mode streamer
+38	Mlebua kanggo ndeleng dolanan sing wis didolani.
+39	Bali menyang dolanan sing wis didolani
+40	Durung ana prestasi sing kabukak.
+41	Ngemot dolanan…
+42	Durung ana dolanan sing didolani.
+43	Status jaringan: {}
+44	Sinkronake prestasi sing dipikolehi ing piranti
+45	Versi Pandhuan: 1.0
+46	Mlebua kanggo ngatur akunmu.
+47	Metu saka Full Auto?
+48	Sampeyan wis ora mlebu RexLiveless. Bali menyang Full Auto lan pilih Xbox Live kanggo mlebu.
+49	Profil RexLiveless-mu wis mlebu, nanging layanane ora kesambung. Priksa sambungan banjur coba Xbox Live maneh.
+50	Kesambung menyang RexLiveless. Bali menyang Full Auto lan pilih Xbox Live kanggo nerusake.
+51	Bali menyang Full Auto
+52	DLC resmi
+53	Ora ana DLC isi dolanan resmi sing dirilis kanggo Full Auto.
+54	Mod lokal ora resmi
+55	Mod lokal
+56	Folder isi lokal ora ana.
+57	Anyari mod
+58	Folder mod lokal iki ora ana.
+59	Mriksa folder mod lokal…
+60	Ora ana manifes mod sing didhukung.
+61	Pratinjau lokal ora ana.
+62	Mriksa pratinjau…
+63	Cet
+64	Stiker
+65	Papan jeneng
+66	Plat nomer
+67	Mung set pisanan sing dicenthang sing dituduhake.
+68	Pratinjau wae. Berkas iki ora dipasang ing mobil utawa dibagekake online.
+69	Pratinjau wae
+70	Pratinjau hiasan dipateni. Uripna Tuduhake hiasan ing setelan dolanan.
+71	Durung milih hiasan
+72	Wis kabukak. Pilih maneh kanggo nganggo.
+73	Pratinjau gambar ora ana.
+74	Pilihan hadiah
+75	Tanpa plat nomer
+76	Tanpa stiker
+77	Tanpa papan jeneng
+78	Cet asli
+79	Dolanan urut-urutan: 7 dina
+80	Dolanan urut-urutan: 30 dina
+81	Pratinjau hadiah sing disemat
+82	Pratinjau lencana negara. Ndeleng-ndeleng ora masang gendera ing lobi.
+83	Pratinjau lencana negara
+84	Tanpa gendera
+85	Musik dhewe ora ana kanggo profil lokal sing aktif.
+86	Dalan audio ora ana.
+87	Musik asli
+88	Nyiapake lagu…
+89	Ngenteni serah terima musik…
+90	Lagi muter: {}
+91	Mbalekake musik asli…
+92	Musik dhewe ora bisa mesthekake dalan audio sing aman.
+93	Mati (musik asli)
+94	Acak lagu
+95	Ora ana lagu WAV.
+96	Lagu
+97	Status ing Discord: urip
+98	Status ing Discord: mati
+99	Grafis
+100	Tampilan layar
+101	Aksesibilitas
+102	F6 mbukak setelan dolanan langsung. Owah-owahan disimpen ing piranti.
+103	Wis disimpen. Uripna maneh Full Auto supaya owah-owahan lumaku.
+104	Ora bisa nyimpen setelan Full Auto. Berkas sing wis ana ora diowahi.
+105	Setelan iki dikunci dening cara mbukak saiki.
+106	Uripna maneh Full Auto supaya setelan iki lumaku.
+107	Nyimpen…
+108	Kalibrasi inframerah Wii Remote
+109	Kalibrasi bidikan Wii Remote
+110	Selehna bar sensor sing ana listrike cedhak layar. Pilih Wii Remote lan wiwiti kalibrasi. Cekelen anteng ing saben tandha banjur pilih Rekam.
+111	Golek Wii Remote
+112	Ora ana Wii Remote sing cocog.
+113	Pilih Wii Remote.
+114	Pilih Wii Remote
+115	Wii Remote {}
+116	Remot
+117	Muat kalibrasi sing disimpen
+118	Kalibrasi sing disimpen kanggo remot iki wis dimuat.
+119	Ora ana kalibrasi sing disimpen kanggo profil lan Wii Remote iki.
+120	Wiwiti kalibrasi
+121	Ngenteni sinyal anyar saka bar sensor.
+122	Pilih Wii Remote sing kesambung banjur coba maneh.
+123	Rekam
+124	Bidikan wis anteng. Pilih Rekam.
+125	Kalibrasi disimpen. Muaten sawise nyambung maneh.
+126	Kalibrasi direkam kanggo sambungan iki. Ora bisa nyimpen kalibrasi sing bisa dienggo maneh kanggo remot iki.
+127	Kalibrasi gagal. Priksa bar sensor banjur coba maneh.
+128	Kalibrasi dibatalake. Sambungna maneh lan pilih remote maneh.
+129	Cekelen remot anteng nganti tandha siyap.
+130	Butuh profil pemain lokal.
+131	Kalibrasi Wii Remote
+132	Kalibrasi siji Wii Remote
+133	Pindhah menyang jendhela dolanan lan anyari piranti. Kalibrasi dibatalake.
+134	Cekelen Wii Remote mendatar. Setir miring kanggo balapan dhewekan offline. Remot sing duwe ID tetep bisa ngeling-eling kalibrasi ing akun Windows iki.
+135	Anyari Wii Remote
+136	Ora ana Wii Remote sing cocog tanpa tambahan.
+137	Kontroler
+138	Wiwiti kalibrasi
+139	Ora bisa diwiwiti. Priksa remot kesambung tanpa tambahan banjur anyari.
+140	Cekelen remot ing tengah.
+141	Miringna ngiwa lan tahan.
+142	Miringna nengen lan tahan.
+143	Rekam posisi
+144	Posisi durung direkam. Tahan posisi sing dijaluk banjur coba maneh.
+145	Gunakake kalibrasi iki
+146	Kalibrasi ora bisa dipesthekake.
+147	Kalibrasi disimpen ing komputer iki. Uripna setir miring Wii ing Kontrol.
+148	Wis dikalibrasi kanggo sesi iki. Uripna setir miring Wii ing Kontrol.
+149	Tutup setelan Wii
+150	Manual nganggo setir lan tuas: urip
+151	Manual nganggo setir lan tuas: mati
+152	Uripna transmisi manual kanggo nggunakake tuas persneling utawa pedal setir. Pedal kapisah uga bisa dienggo karo otomatis.
+153	Setir miring Wii Remote: urip
+154	Setir miring Wii Remote: mati
+155	Nuding ing Pandhuan nganggo Wii: urip
+156	Nuding ing Pandhuan nganggo Wii: mati
+157	Pedal lan tuas persneling kapisah
+158	Nyetel setir butuh jendhela aktif lan folder setelan lokal sing didhukung.
+159	Lebokna paling akeh rong jeneng tombol, dipisah koma.
+160	Lebokna jeneng tombol sing bener, dipisah koma.
+161	Dhewe
+162	Balekake kaca iki?
+163	Anyari lobi
+164	Saiki ora ana sesi Full Auto sing kadhaptar.
+165	Tuan omah ora dingerteni
+166	Kompetitif
+167	Ulemi kanca
+168	Pilih kanca sing online
+169	Ora bisa maca tema Pandhuan sing disimpen.
+170	Ora bisa nyimpen gambar latar.
+171	Tema Pandhuan disimpen ing komputer iki.
+172	Ora bisa nyimpen tema.
+173	Mode: peteng
+174	Mode: padhang
+175	Tema: {}
+176	Tuduhake tema sensitif: iya
+177	Tuduhake tema sensitif: ora
+178	Swara Pandhuan: urip
+179	Swara Pandhuan: mati
+180	Pesen saka: kanca wae
+181	Pesen saka: sapa wae
+182	Kabar munggah: urip
+183	Kabar munggah: mati
+184	Obrolan swara: dipateni
+185	Sinkronisasi prestasi: urip
+186	Sinkronisasi prestasi: mati
+187	Swara Pandhuan pilihan ora disertakake.
+188	Batalna seneng tema
+189	Jeneng tema
+190	Bagekake tema ing RexLiveless
+191	Nyunting: {}
+192	Kandele latar
+193	Burem gambar latar
+194	Dalan latar PNG utawa JPEG
+195	Muat latar
+196	Pilih PNG utawa JPEG ngisor 8 MiB lan paling akeh 4096 piksel saben sisih.
+197	Busak latar
+198	Simpen tema
+199	Tema komunitas dipasang. Simpenen supaya tetep ing komputer iki.
+200	Ora bisa maca tema komunitas iki.
+201	Pilih PNG sing bisa diwaca ngisor 1 MiB.
+202	Pilih PNG 256 × 256.
+203	Mlebua kanggo ngganti gambar pemain.
+204	Gambar pemain {}
+205	Sambung menyang RexLiveless kanggo ndeleng gambar pemain.
+206	Golek dolanan
+207	Bali menyang basis gambar
+208	Sadurunge
+209	Sabanjure
+210	Pedhot
+211	Server dhewe:
+212	Mlebua kanggo nambah kanca.
+213	Tambah kanca
+214	Kirim panjalukan kekancan
+215	Mlebua kanggo ndeleng panjalukan kekancan.
+216	Ora ana panjalukan kekancan sing ngenteni.
+217	{}  (sampeyan sing ngirim)
+218	Lagi wae
+219	Mlebua kanggo ndeleng profil.
+220	Kertu pemain iki ora ana. Dadekna kanca supaya bisa ndeleng.
+221	Mlebua kanggo ndeleng pemain anyar-anyar iki.
+222	Dolanan tandhing online supaya pemain katon ing kene.
+223	Pemain RexLiveless
+224	Ngemot profil pemain…
+225	Mlebua kanggo ndeleng kanca.
+226	Ulemi balapan
+227	Mlebua kanggo ndeleng pesen.
+228	Pencet maneh kanggo mbusak
+229	Mbusak saka piranti iki
+230	Nggoleki sesi sing diulemi.
+231	Ora bisa gabung sesi Full Auto kuwi.
+232	Sorot tantangan kanggo ndeleng hadiahe.
+233	Total wektu dolanan: {}
+234	Piranti iki
+235	Total wektu dolanan: ora ana
+236	Cathetan balapan ing piranti iki
+237	Balapan rampung: {#}    Menang: {#}
+238	Durung ana cathetan lokal sing wis dipriksa.
+239	Prestasi dimuat bareng dolanan.
+240	Data prestasi Full Auto durung siyap. Priksa utawa dandani pamasangan dolanan.
+241	Prestasi ora ana.
+242	Kabukak
+243	Pilih papan peringkat
+244	Mlebua RexLiveless utawa dolanan offline.
+245	Mode tampilan
+246	Ing jendhela
+247	VSync
+248	Sepira landhepe dolanan digambar. Otomatis manut resolusi desktop. Mudhunna yen kertu grafis ora kuwat 60 FPS. Full Auto digawe kanggo 720p lan digedhekake kanthi langkah wutuh, mula 1080p digambar ing 1440p banjur dicilikake. Uripna maneh Full Auto supaya lumaku.
+249	Otomatis (resolusi desktop)
+250	720p (asli)
+251	Nyetel basa Pandhuan ing dolanan lan teks Full Auto dhewe, yen dolanan duwe basa kuwi. Uripna maneh supaya lumaku.
+252	Kunci laju pigura
+253	Njaga dolanan ing 60 utawa 30 pigura saben detik. 60 luwih alus. 30 luwih gampang dijaga ing balapan rame ing komputer alon. Saka Pandhuan ing dolanan langsung lumaku.
+254	Panyaringan anisotropik
+255	Kaya dolanan asli
+256	Perender
+257	DirectX 12 iku baku lan kuwat 60 FPS. Vulkan luwih alon: balapan bisa mudhun adoh ngisor 60, utamane ing 4K lan nalika pisanan nyusun shader. Uripna maneh Full Auto sawise ngganti.
+258	Tuduhake etungan FPS
+259	Etungan pigura cilik ing sandhing jam ing menu lan balapan.
+260	Tuduhake jam ing ndhuwur tengen.
+261	Tuduhake cacahe tandhing aktif ing menu utama.
+262	Tuduhake pesen dina iki
+263	Tuduhake pesen dina iki ing menu utama.
+264	Tuduhake baris sing nggawe lan matur nuwun ing menu utama.
+265	Tuduhake pita warta
+266	Tuduhake teks mlaku ing sandhing jam.
+267	Tuduhake tantangan akhir minggu lan musiman
+268	Tuduhake kertu tantangan ing menu utama.
+269	Tuduhake jendhela prestasi lan bukaan.
+270	Tuduhake pratinjau gambar pilihan ing Pandhuan RexLiveless. Pratinjau ora masang utawa mbagekake hiasan.
+271	Dhelikake isi lan jendhela Pandhuan RexLiveless nalika streaming. Ora ndhelikake aplikasi utawa lapisan liya.
+272	Sumber browser OBS
+273	Label kagiyatan umum pilihan saka sumber browser lokal. Butuh mode streamer; data akun utawa tandhing ora dibagekake.
+274	Gamepad saka keyboard lan mouse
+275	Umpan balik kontroler sing luwih apik (kudu diuripake maneh)
+276	Nambah geter pelatuk ing kontroler SDL sing cocog. Geter dolanan biasa tetep lumaku sanajan iki mati.
+277	Zona mati stik kiwa (%) (kudu diuripake maneh)
+278	Ora nggatekake obahe stik kiwa sing cilik ing gamepad SDL. Ora ngowahi stik tengen utawa setir. Uripna maneh Full Auto supaya lumaku.
+279	Baku: tombol ` / ~ ngisor Esc (tanpa Shift).
+280	Bukak Pandhuan RexLiveless
+281	Gas / pelatuk tengen
+282	Rem / pelatuk kiwa
+283	Menggok ngiwa
+284	Menggok nengen
+285	Tombol A
+286	Tombol B
+287	Tombol X
+288	Tombol Y
+289	Tombol pundhak kiwa
+290	Tombol pundhak tengen
+291	Audio mono
+292	Nyampur swara dolanan dadi saluran ngarep kiwa lan tengen sing padha.
+293	Keluaran HDR
+294	Nggunakake Direct3D 12 scRGB nalika HDR Windows aktif ing layar.
+295	Putih kertas HDR (nit)
+296	Padhange warna putih ing HDR. Bisa diatur tanpa ngurip maneh sesi HDR.
+297	Tingkat ireng HDR (langkah 0,001 nit)
+298	Unggahna ireng HDR mung yen rincian peteng ilang. 0 njaga ireng wutuh; 1000 yaiku 1 nit.
+299	Penglihatan warna
+300	Nyetel warna dolanan ing perender Direct3D 12.
+301	Kontras dhuwur
+302	Nambah kontras gambar ing perender Direct3D 12.
+303	Tandha tombol asli ing menu (kudu diuripake maneh)
+304	Ngganti gambar tombol asli sing dimuat nalika dibukak sabanjure. Ora ngowahi setelan tombol. Pandhuan RexLiveless ngetutake piranti aktif dhewe.
+305	Otomatis (piranti pungkasan)
+306	Steam Controller asli
+307	Trackpad Steam Controller
+308	Gunakake trackpad endi wae ing piranti generasi kaloro sing didhukung. Yen Steam Input sing nyedhiyakake mouse, pilih Steam Input lan setel pad dadi mouse, lan pencetane dadi klik kiwa. Mati mung mateni penuding bawaan.
+309	Trackpad tengen (otomatis)
+310	Trackpad kiwa
+311	Mouse Steam Input lan tandha tombol
+312	Mati (penuding biasa)
+313	Layar virtual VR (kudu diuripake maneh)
+314	Nuduhake dolanan ing layar virtual ing headset Windows OpenXR. Uripna dhisik Meta Horizon Link, Air Link utawa SteamVR lan jarna jendhela dolanan katon lan kapilih ing komputer.
+315	Penuding VR (kudu diuripake maneh)
+316	Carane nuding menu ing VR. Tangan lan paningal butuh headset lan piranti alus sing ndhukung; yen ora, kontroler sing dienggo.
+317	Kontroler
+318	Tangan (nuding lan njiwit)
+319	Paningal (tahan kanggo milih)
+320	Suwene nyawang ing VR (ms) (kudu diuripake maneh)
+321	Sepira suwene nyawang barang kanggo milih. Mung kanggo penuding paningal.
+322	Yen bisa, tuduhake kagiyatan umum menu, lobi utawa balapan ing Discord. Mode streamer mateni iki.
+323	Bukak Pandhuan lan pilih Preferensi > Anyari lan Uripake Maneh.
+324	Pratinjau offline
+325	Ora online
+326	Tantangan ({}): menangna 100 balapan
+327	Tantangan akhir minggu: {}
+328	{#} / {#} kabukak  |  {#} / {#} G
+329	KAKUNCI
+330	KABUKAK
+331	DIENGGO
+332	Metu saka RexLiveless?
+333	Pratinjau hadiah: {}

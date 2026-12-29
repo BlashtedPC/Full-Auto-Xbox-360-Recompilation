@@ -21,10 +21,12 @@ ImFont* Regular() { return GuideShell::RegularFont(); }
 ImFont* Semibold() { return GuideShell::SemiboldFont(); }
 ImFont* Light() { return GuideShell::LightFont(); }
 ImVec2 Measure(ImFont* f, float size, std::string_view text) {
+  text = guide_lang::Tr(text);
   return f->CalcTextSizeA(size, FLT_MAX, 0, text.data(), text.data() + text.size());
 }
 void Text(ImDrawList* dl, ImFont* f, float size, ImVec2 p, ImU32 ink, std::string_view text) {
-  dl->AddText(f, size, ImVec2(std::floor(p.x), std::floor(p.y)), ink, text.data(), text.data()+text.size());
+  text = guide_lang::Tr(text);
+  guide_lang::AddText(*dl, f, size, ImVec2(std::floor(p.x), std::floor(p.y)), ink, text.data(), text.data()+text.size());
 }
 ImU32 WithAlpha(ImU32 col, float alpha) {
   const float a = float((col >> IM_COL32_A_SHIFT) & 0xFF) * std::clamp(alpha, 0.0f, 1.0f);
@@ -79,17 +81,28 @@ std::string Upper(std::string_view text) {
   for (char& c : result) {
     if (c >= 'a' && c <= 'z') c = static_cast<char>(c - 'a' + 'A');
   }
+  // Accented Latin-1 lowercase letters (UTF-8 C3 A0..BE, except the division sign).
+  for (size_t i = 0; i + 1 < result.size(); ++i) {
+    const auto next = static_cast<unsigned char>(result[i + 1]);
+    if (static_cast<unsigned char>(result[i]) == 0xC3 && next >= 0xA0 && next <= 0xBE && next != 0xB7) result[i + 1] = static_cast<char>(next - 0x20);
+  }
   return result;
 }
 
 float CapsWidth(ImFont* font, float size, std::string_view text, float spacing) {
-  const std::string upper = Upper(text);
-  return Measure(font, size, upper).x + spacing * float(std::max<size_t>(upper.size(), 1) - 1);
+  const std::string upper = guide_lang::TrCapitals(text);
+  const size_t letters = static_cast<size_t>(std::ranges::count_if(upper, [](char c) { return (c & 0xC0) != 0x80; }));
+  return Measure(font, size, upper).x + spacing * float(std::max<size_t>(letters, 1) - 1);
 }
 
 void Caps(ImDrawList* dl, ImFont* font, float size, ImVec2 pos, ImU32 col, std::string_view text,
           float spacing) {
-  const std::string upper = Upper(text);
+  const std::string upper = guide_lang::TrCapitals(text);
+  // Joined and right-to-left scripts can't be drawn letter by letter.
+  if (guide_lang::WholeWords(upper)) {
+    guide_lang::AddText(*dl, font, size, pos, col, upper.c_str());
+    return;
+  }
   float x = pos.x;
   size_t i = 0;
   while (i < upper.size()) {

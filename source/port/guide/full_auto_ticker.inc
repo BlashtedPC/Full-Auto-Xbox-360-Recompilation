@@ -35,7 +35,8 @@ void DrawFullAutoTicker(const ImGuiViewport& v, ImVec2 clock, float height, floa
   static float tail=0;
   static int queue_day=-1;
   if(queue_day!=day){queue_day=day;items.clear();tail=0;timing=ticker::Time{};}
-  timing.Update(ImGui::GetTime());
+  // A real clock: ImGui's time adds up frame deltas and drifts from what reaches the screen.
+  timing.Update(std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count());
   auto* draw=ImGui::GetBackgroundDrawList();
   auto* semibold=GuideShell::SemiboldFont();
   auto* regular=GuideShell::RegularFont();
@@ -58,13 +59,20 @@ void DrawFullAutoTicker(const ImGuiViewport& v, ImVec2 clock, float height, floa
     tail=end_at+42;
   }
   DrawUnoPanel(*draw,start,end,5*scale);
-  draw->AddText(semibold,size,{title_x,y},kPanelGold,title);
+  guide_lang::AddText(*draw, semibold,size,{title_x,y},kPanelGold,title);
   draw->AddLine({clip-5*scale,start.y+4*scale},{clip-5*scale,end.y-4*scale},IM_COL32(209,154,79,105));
   draw->PushClipRect({clip,start.y},{right,end.y},true);
   for(const auto& i:items){
     const float x=clip+(i.x-timing.distance)*scale;
-    draw->AddText(semibold,size,{x,y},kPanelGold,i.prefix.data(),i.prefix.data()+i.prefix.size());
-    draw->AddText(regular,size,{x+(i.prefix_w+8)*scale,y},kPanelCream,i.text.data(),i.text.data()+i.text.size());
+    // ImGui snaps text to whole pixels, which makes slow scrolling judder: put the fraction back.
+    const auto scrolled=[&](ImFont* font,float at,ImU32 ink,std::string_view text){
+      const int first=draw->VtxBuffer.Size;
+      guide_lang::AddText(*draw, font,size,{at,y},ink,text.data(),text.data()+text.size());
+      const float fraction=at-std::trunc(at);
+      for(int v=first;v<draw->VtxBuffer.Size;++v)draw->VtxBuffer[v].pos.x+=fraction;
+    };
+    scrolled(semibold,x,kPanelGold,i.prefix);
+    scrolled(regular,x+(i.prefix_w+8)*scale,kPanelCream,i.text);
   }
   draw->PopClipRect();
 }

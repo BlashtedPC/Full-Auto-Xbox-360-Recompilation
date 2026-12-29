@@ -1,3 +1,4 @@
+#include <unordered_map>
 #include "opening_skip_gate.h"
 #include "boot_media_timeline.h"
 #include <rex/xam/input.h>
@@ -40,6 +41,7 @@ LiveSnapshot account_snapshot;
 std::vector<std::function<void(Backend&)>> callbacks;
 Backend* ui_backend = nullptr;
 std::atomic<full_auto::GuestGuidePage> requested_page{full_auto::GuestGuidePage::kNone};
+std::atomic<uint64_t> requested_card{0};
 std::atomic<bool> front_end{false};
 std::atomic<bool> race_scene{false};
 std::atomic<bool> native_menu_selectable{false};
@@ -152,6 +154,33 @@ std::string_view FullAutoBootMovieLeaf(const PPCContext& p) {
  for(const std::string_view key:{"pseudo720.wmv","attractloop720.wmv","attractloopalt_final.wmv","credits.wmv","fa_frontend.pix"})
    if(leaf==key)return key;
  return {};
+}
+
+// The preparing screen only covers the picture, so the intro movie is held back until it is done.
+// Same limits as the screen itself (PreparingDialog).
+void WaitForShaders() {
+  static std::atomic<bool> held{false};  // the movie file is opened more than once
+  if (held.exchange(true)) return;
+  using Progress = void (*)(unsigned*, unsigned*);
+  const HMODULE plugin = GetModuleHandleW(L"rexgpu-xenos-d3d12.dll");
+  const auto progress = plugin ? reinterpret_cast<Progress>(GetProcAddress(plugin, "FullAutoPrewarmProgress")) : nullptr;
+  if (!progress) return;
+  const auto start = std::chrono::steady_clock::now();
+  auto changed = start;
+  unsigned best = 0;
+  for (;;) {
+    unsigned done = 0, total = 0;
+    progress(&done, &total);
+    if (!total || done >= total) break;
+    const auto now = std::chrono::steady_clock::now();
+    if (done > best) { best = done; changed = now; }
+    const auto idle = now - changed;
+    if ((idle > std::chrono::seconds(2) && done >= total * 9 / 10) || idle > std::chrono::seconds(30) ||
+        now - start > std::chrono::seconds(180)) break;
+    Sleep(50);
+  }
+  REXSYS_INFO("Intro held for shader preparation: {} ms",
+              std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count());
 }
 
 void TrackFrontEndFile(const PPCContext& ctx) {
@@ -325,6 +354,8 @@ unsigned RouteHomeXboxLive(uint32_t native_result) {
   return 1u;  // Stay on Home while sign-in or a previously queued Guide action shows.
 }
 
+uint64_t GuestGamercardXuid() { return requested_card.load(); }
+
 GuestGuidePage TakeGuestGuideRequest() {
   return requested_page.exchange(GuestGuidePage::kNone);
 }
@@ -393,7 +424,16 @@ bool IsFullAutoCreditsIntro() {
 }  // namespace full_auto
 
 namespace rexglue_guide::guest {
+static Func Lookup(const char* name);
 Func Original(const char* name) {
+  // Hooks call this on every guest call (input is read many times a frame): look each name up once.
+  static thread_local std::unordered_map<const char*, Func> found;
+  if (const auto it = found.find(name); it != found.end()) return it->second;
+  const auto func = Lookup(name);
+  if (func) found.emplace(name, func);
+  return func;
+}
+static Func Lookup(const char* name) {
 #ifdef _WIN32
   const auto runtime = GetModuleHandleW(L"rexkernel.dll");
   return runtime ? reinterpret_cast<Func>(GetProcAddress(runtime, name)) : nullptr;
@@ -520,8 +560,16 @@ extern "C" REX_FUNC(__imp__XamShowFriendsUI) {
   Return(ctx, 0);
 }
 
+// The lobby's "view gamercard" button: show the Guide's player card instead.
+extern "C" REX_FUNC(__imp__XamShowGamerCardUIForXUID) {
+  requested_card = ctx.r4.u64;
+  requested_page = full_auto::GuestGuidePage::kGamercard;
+  Return(ctx, 0);
+}
+
 extern "C" REX_FUNC(__imp__XamShowMarketplaceUI) {
-  // Full Auto has no downloadable content; do not open a dead Guide page.
+  // The game's Xbox LIVE Marketplace opens the Guide's Download Content page.
+  requested_page = full_auto::GuestGuidePage::kDownloadContent;
   Return(ctx, 0);
 }
 
@@ -595,6 +643,7 @@ extern "C" REX_FUNC(__imp__XamInputGetState) {
 
 extern "C" REX_FUNC(__imp__NtCreateFile) {
   const auto leaf=FullAutoBootMovieLeaf(ctx);
+  if(leaf=="pseudo720.wmv")WaitForShaders();
   TrackFrontEndFile(ctx);
   CallOriginal("__imp__NtCreateFile", ctx, base);
   if(ctx.r3.u32==0&&!leaf.empty())IntroOpened(leaf);
@@ -602,6 +651,7 @@ extern "C" REX_FUNC(__imp__NtCreateFile) {
 
 extern "C" REX_FUNC(__imp__NtOpenFile) {
   const auto leaf=FullAutoBootMovieLeaf(ctx);
+  if(leaf=="pseudo720.wmv")WaitForShaders();
   TrackFrontEndFile(ctx);
   CallOriginal("__imp__NtOpenFile", ctx, base);
   if(ctx.r3.u32==0&&!leaf.empty())IntroOpened(leaf);

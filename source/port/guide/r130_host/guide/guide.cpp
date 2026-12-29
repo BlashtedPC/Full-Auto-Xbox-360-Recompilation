@@ -12,6 +12,7 @@
 #include "music_guide_registration.h"
 #include "full_auto_soundtrack.h"
 #include "guide.h"
+#include "lang/guide_lang_ui.h"
 #include "local_race_card_port.h"
 #include "stock_record_app_link.h"
 #include "manual_wheel_title.h"
@@ -104,6 +105,8 @@ namespace full_auto { bool CopyLockedCarHoverQuad(float (&out)[8]); }
 #include "theme_art.h"
 #include "uno_themes.h"
 #include "uno_guide_audio.h"
+#include "full_auto_platform_icons.inc"
+#include "full_auto_founders.h"
 #include "launcher_scores.h"
 #include "recomp_credits.h"
 #include "uno_shared_toasts.h"
@@ -234,6 +237,18 @@ void PublishNativeCarBadges(rex::ui::IUISystem& ui,const uno_keyboard::PadStyle&
 }
 #endif
 
+// Up on the first row goes to the last one and down on the last to the first. Call inside a list's window.
+void LoopMenu() { ImGui::NavMoveRequestTryWrapping(ImGui::GetCurrentWindow(), ImGuiNavMoveFlags_LoopY); }
+
+// One highlight: when the mouse moves onto a row, keyboard and pad focus move there with it.
+void FollowMouse(const ImGuiIO& io) {
+  ImGuiContext& g = *ImGui::GetCurrentContext();
+  const ImGuiID id = g.HoveredIdPreviousFrame;
+  if ((io.MouseDelta.x == 0.f && io.MouseDelta.y == 0.f) || !g.HoveredWindow || !id || id == g.NavId || g.ActiveId) return;
+  g.NavWindow = g.HoveredWindow;
+  ImGui::SetNavID(id, ImGuiNavLayer_Main, g.HoveredWindow->NavRootFocusScopeId, ImRect());
+}
+
 constexpr char kClockName[] = "full_auto_clock";
 bool guide_owns_clock = false;  // UI thread; avoid the second HUD clock over the Guide.
 class FullAutoHudSettings final : public rex::SettingOwner {
@@ -246,9 +261,16 @@ class FullAutoHudSettings final : public rex::SettingOwner {
   REX_SETTING(bool, obs_overlay, false, "Enable the public-only localhost OBS Browser Source (requires Streamer Mode)");
   REX_SETTING(bool, discord_presence, true, "Show public menu, lobby or race activity in Discord when verified");
   REX_SETTING(bool, show_fps, true, "Show a small FPS counter next to the clock");
-  REX_SETTING(bool, wii_ir_pointing, false, "Use a calibrated Wii Remote as a Guide pointer");
-  REX_SETTING(bool, wii_tilt_steering, false, "Use a calibrated Wii Remote as a steering wheel in local solo races");
-  REX_SETTING(bool, manual_wheel_transmission, false,
+  REX_SETTING(bool, show_clock, true, "Show the clock in the top-right corner");
+  REX_SETTING(bool, show_active_matches, true, "Show the active match count at the main menu");
+  REX_SETTING(bool, show_news, true, "Show the message of the day at the main menu");
+  REX_SETTING(bool, show_credits, true, "Show the creator and thanks lines at the main menu");
+  REX_SETTING(bool, show_ticker, true, "Show the scrolling ticker beside the clock");
+  REX_SETTING(bool, show_challenges, true, "Show the challenge cards at the main menu");
+  REX_SETTING(bool, show_unlock_notifications, true, "Show achievement and unlock pop-ups");
+  REX_SETTING(bool, wii_ir_pointing, true, "Use a calibrated Wii Remote as a Guide pointer");
+  REX_SETTING(bool, wii_tilt_steering, true, "Use a calibrated Wii Remote as a steering wheel in local solo races");
+  REX_SETTING(bool, manual_wheel_transmission, true,
               "Use supported racing wheel paddles for the original manual transmission");
   REX_SETTING(std::string, guide_key, "Backtick", "Keyboard shortcut for the RexLiveless Guide");
 };
@@ -372,7 +394,8 @@ std::string ReadMessageOfTheDay() {
   file.read(buffer.data(), buffer.size());
   std::string message = file.gcount() > 0
       ? std::string(buffer.data(), static_cast<size_t>(file.gcount()))
-      : "Welcome to Full Auto 1.0. Thank you for playing!";
+      : "Welcome to Full Auto! Enjoy your time reliving the destructive mayhem of "
+        "Full Auto and be sure to leave feedback!";
   return message;
 }
 
@@ -415,6 +438,93 @@ class ClockDialog final : public rex::ui::DialogBase {
   char label_[16] = "-- FPS";
 };
 
+// Holds the player at the start of a first launch while the graphics plugin builds the effects it
+// knows about, so that none of that work happens during a race.
+class PreparingDialog final : public rex::ui::DialogBase {
+ public:
+  explicit PreparingDialog(rex::ui::IUISystem&) {}
+  bool WantsExclusiveInput() const override { return active_; }
+  bool Draw(ImGuiIO&) override {
+    if (finished_) return true;
+    using Progress = void (*)(unsigned*, unsigned*);
+    static Progress progress = nullptr;
+    if (!progress) {
+      if (const HMODULE plugin = GetModuleHandleW(L"rexgpu-xenos-d3d12.dll"))
+        progress = reinterpret_cast<Progress>(GetProcAddress(plugin, "FullAutoPrewarmProgress"));
+      if (!progress) return true;
+    }
+    unsigned done = 0, total = 0;
+    progress(&done, &total);
+    if (!total) return true;
+    const auto now = ImGui::GetTime();
+    if (!started_) { started_ = now; changed_ = now; }
+    if (done > best_) { best_ = done; changed_ = now; }
+    // A few effects never appear before a level does; do not wait for those.
+    const bool stalled = now - changed_ > 2.0 && done >= total * 9 / 10;
+    if (done >= total || stalled || now - started_ > 180.0 || now - changed_ > 30.0) {
+      finished_ = true;
+      active_ = false;
+      return true;
+    }
+    // A warm launch finishes at once: no screen for that.
+    if (now - started_ < 1.5) return true;
+    active_ = true;
+    const auto& vp = *ImGui::GetMainViewport();
+    auto* draw = ImGui::GetForegroundDrawList();
+    const ImVec2 end(vp.Pos.x + vp.Size.x, vp.Pos.y + vp.Size.y);
+    draw->AddRectFilled(vp.Pos, end, IM_COL32(8, 8, 10, 255));
+    const float size = vp.Size.y / 30.0f;
+    const auto line = [&](const char* english, float y, float scale, ImU32 color) {
+      const std::string shown = guide_lang::Trs(english);
+      const char* text = shown.c_str();
+      ImFont* font = ImGui::GetFont();
+      const auto extent = font->CalcTextSizeA(size * scale, FLT_MAX, 0.0f, text);
+      guide_lang::AddText(*draw, font, size * scale, ImVec2(vp.Pos.x + (vp.Size.x - extent.x) * 0.5f, y), color, text);
+    };
+    const float middle = vp.Pos.y + vp.Size.y * 0.5f;
+    line("Preparing shaders", middle - size * 3.0f, 1.6f, IM_COL32(255, 255, 255, 255));
+    line("This happens once and may take several minutes. It stops stutter during races.", middle - size, 0.9f,
+         IM_COL32(185, 185, 190, 255));
+    const float half = vp.Size.x * 0.2f, center = vp.Pos.x + vp.Size.x * 0.5f, bar = size * 0.45f;
+    const float amount = std::clamp(static_cast<float>(done) / total, 0.0f, 1.0f);
+    draw->AddRectFilled(ImVec2(center - half, middle + size), ImVec2(center + half, middle + size + bar),
+                        IM_COL32(60, 60, 66, 255), bar * 0.5f);
+    draw->AddRectFilled(ImVec2(center - half, middle + size),
+                        ImVec2(center - half + 2.0f * half * amount, middle + size + bar),
+                        IM_COL32(255, 176, 0, 255), bar * 0.5f);
+    char percent[16];
+    std::snprintf(percent, sizeof percent, "%d%%", static_cast<int>(amount * 100.0f));
+    line(percent, middle + size * 2.2f, 1.0f, IM_COL32(255, 255, 255, 255));
+    return true;
+  }
+ private:
+  double started_ = 0.0, changed_ = 0.0;
+  unsigned best_ = 0;
+  bool active_ = false, finished_ = false;
+};
+
+// "Dec 1, 2026 - Feb 28, 2027": the first and last day of the season (its end is exclusive).
+std::string SeasonRunsText(const recomp::season::Period& period) {
+  using namespace std::chrono;
+  constexpr std::array<std::string_view, 12> months{
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+  const auto day = [&](const year_month_day& date) {
+    return std::string(months[unsigned(date.month()) - 1]) + " " + std::to_string(unsigned(date.day())) +
+           ", " + std::to_string(int(date.year()));
+  };
+  const year_month_day last{sys_days{year_month_day{period.end}} - days{1}};
+  // Month names are English; other languages get the numbers, which need no translating.
+  if (guide_lang::Current() != 0) {
+    const auto iso = [](const year_month_day& date) {
+      char text[16];
+      std::snprintf(text, sizeof text, "%04d-%02u-%02u", int(date.year()), unsigned(date.month()), unsigned(date.day()));
+      return std::string(text);
+    };
+    return iso(year_month_day{period.start}) + " \u2013 " + iso(last);
+  }
+  return day(year_month_day{period.start}) + " \u2013 " + day(last);
+}
+
 class HomeChallengeHud {
  public:
   void Reset() { challenge_focus_.Update(0,0,false); }
@@ -456,12 +566,12 @@ class HomeChallengeHud {
     if (weekend_preview_size<=0 || weekend_preview_size>=int(sizeof weekend_reward)) return false;
     // UNO v1.6.3 960x540 reference: 136px cards, 67px seasonal,
     // 94px weekend, 5px gap; scale the original design as a unit.
-    const float scale=std::clamp(std::min(vp.Size.y/540.f,vp.Size.x/960.f),0.6f,4.f);
+    const float scale=std::clamp(std::min(vp.Size.y/540.f,vp.Size.x/960.f),0.35f,4.f);
     const float font_size=10.f*scale, body_size=9.f*scale, pad=7.f*scale;
     auto* font=GuideShell::SemiboldFont();
     auto* body=GuideShell::RegularFont();
     auto* draw=ImGui::GetBackgroundDrawList();
-    const auto text_width=[&](const char* line){return font->CalcTextSizeA(font_size,FLT_MAX,0,line).x+2*pad;};
+    const auto text_width=[&](const char* line){return font->CalcTextSizeA(font_size,FLT_MAX,0,guide_lang::Trs(line).c_str()).x+2*pad;};
     constexpr char goal[]="Win 100 races";
     const float card_width=136.f*scale, season_height=67.f*scale, weekend_height=94.f*scale;
     const float preview_height=21.f*scale;
@@ -480,13 +590,20 @@ class HomeChallengeHud {
         pressed=SDL_GetGamepadButton(pad,SDL_GAMEPAD_BUTTON_RIGHT_STICK);
       SDL_UnlockJoysticks();
     }
-    const auto layout=challenge_home::PlaceMixedAboveStatus(viewport,status_anchor,card_width,card_width,
+    auto layout=challenge_home::PlaceMixedAboveStatus(viewport,status_anchor,card_width,card_width,
         std::max(text_width(reward),text_width(weekend_reward)),
         season_height,weekend_height,preview_height,5.f*scale,true);
     if (!layout) return false;
+    // The weekend card is shown only while its challenge is running, never as
+    // "upcoming". Without it the seasonal card drops into the space it leaves.
+    if (!event.live) {
+      const float drop=layout->weekend.hi.y-layout->season.hi.y;
+      layout->season.lo.y+=drop; layout->season.hi.y+=drop;
+      layout->reward.lo.y+=drop; layout->reward.hi.y+=drop;
+    }
     auto panel=[&](const challenge_home::Rect& rect,const char* line) {
       DrawUnoPanel(*draw,{rect.lo.x,rect.lo.y},{rect.hi.x,rect.hi.y},5.f*scale);
-      draw->AddText(font,font_size,{rect.lo.x+pad,rect.lo.y+4.f*scale},kPanelGold,line);
+      guide_lang::AddText(*draw, font,font_size,{rect.lo.x+pad,rect.lo.y+4.f*scale},kPanelGold,guide_lang::Trs(line).c_str());
     };
     const auto card_panel=[&](const challenge_home::Rect& card) {
       DrawUnoPanel(*draw,{card.lo.x,card.lo.y},{card.hi.x,card.hi.y},5.f*scale);
@@ -495,7 +612,13 @@ class HomeChallengeHud {
                          const char* line,float offset,ImU32 ink,float wrap=0.f) {
       draw->PushClipRect({card.lo.x+pad,card.lo.y+2.f*scale},
                          {card.hi.x-pad,card.hi.y-2.f*scale},true);
-      draw->AddText(f,size,{card.lo.x+pad,card.lo.y+offset*scale},ink,line,nullptr,wrap);
+      const std::string shown=guide_lang::Trs(line);
+      // A translation longer than the card is drawn smaller rather than cut off.
+      if(wrap<=0.f){
+        const float wide=f->CalcTextSizeA(size,FLT_MAX,0,shown.c_str()).x, room=card.hi.x-card.lo.x-2.f*pad;
+        if(wide>room && wide>0.f) size*=room/wide;
+      }
+      guide_lang::AddText(*draw, f,size,{card.lo.x+pad,card.lo.y+offset*scale},ink,shown.c_str(),nullptr,wrap);
       draw->PopClipRect();
     };
     const auto progress=[&](const challenge_home::Rect& card,const std::string& count,
@@ -509,7 +632,7 @@ class HomeChallengeHud {
           draw->AddRectFilled(bar_a,{bar_a.x+std::clamp(fraction,0.f,1.f)*(bar_b.x-bar_a.x),bar_b.y},
                              kPanelGold,2.f*scale);
       }
-      draw->AddText(font,body_size,{card.hi.x-pad-value.x,card.lo.y+value_offset*scale},kPanelGold,count.c_str());
+      guide_lang::AddText(*draw, font,body_size,{card.hi.x-pad-value.x,card.lo.y+value_offset*scale},kPanelGold,count.c_str());
     };
     const auto& card=layout->season;
     card_panel(card);
@@ -521,24 +644,37 @@ class HomeChallengeHud {
         recomp::season::LocalDate(time),recomp::season::OSHemisphere(),season_card_->period));
     progress(card,meter.text,meter.fraction,53.f,50.f);
     const auto& weekend=layout->weekend;
+    if (event.live) {
     card_panel(weekend);
-    card_text(weekend,font,font_size,event.live?"Tonight's Challenge":"Upcoming Weekend",8.f,kPanelGold);
+    card_text(weekend,font,font_size,"Tonight's Challenge",8.f,kPanelGold);
     card_text(weekend,body,body_size,"Fri-Sun, 6 p.m. to midnight",21.f,kPanelCream);
     const std::string weekend_goal(text);
     card_text(weekend,body,body_size,weekend_goal.c_str(),34.f,kPanelCream,card_width-2*pad);
     card_text(weekend,body,body_size,"Unlock: Weekend reward",61.f,kPanelMuted);
     progress(weekend,"\xE2\x80\x94/"+std::to_string(event.challenge->target),0.f,80.f,77.f);
+    }
     // No ImGui window or input capture: pointer hover cannot steal a menu click.
     const challenge_home::Point pointer{io.MousePos.x,io.MousePos.y};
     using Focus=challenge_home::PreviewFocus::Value;
     const auto focus=challenge_focus_.Update(scope,pad_id,pressed);
     const auto hovered=layout->season.Contains(pointer)?Focus::season:
-        layout->weekend.Contains(pointer)?Focus::weekend:Focus::none;
-    const auto active=hovered!=Focus::none?hovered:focus;
-    if (active==Focus::season) panel(layout->reward,reward);
+        event.live&&layout->weekend.Contains(pointer)?Focus::weekend:Focus::none;
+    auto active=hovered!=Focus::none?hovered:focus;
+    if (!event.live && active==Focus::weekend) active=Focus::none;
+    // Hovering the seasonal card also says how long the season runs, as UNO does.
+    if (active==Focus::season) {
+      const std::string dates=SeasonRunsText(season_card_->period);
+      const float line=font_size+3.f*scale;
+      challenge_home::Rect box=layout->reward;
+      box.lo.y-=line;
+      box.lo.x=std::min(box.lo.x,box.hi.x-font->CalcTextSizeA(font_size,FLT_MAX,0,dates.c_str()).x-2.f*pad);
+      DrawUnoPanel(*draw,{box.lo.x,box.lo.y},{box.hi.x,box.hi.y},5.f*scale);
+      guide_lang::AddText(*draw, font,font_size,{box.lo.x+pad,box.lo.y+4.f*scale},kPanelCream,dates.c_str());
+      guide_lang::AddText(*draw, font,font_size,{box.lo.x+pad,box.lo.y+4.f*scale+line},kPanelGold,guide_lang::Trs(reward).c_str());
+    }
     else if (active==Focus::weekend) panel(layout->reward,weekend_reward);
-    if (hovered==Focus::none && focus!=Focus::none) {
-      const auto& focused=focus==Focus::season?layout->season:layout->weekend;
+    if (hovered==Focus::none && active!=Focus::none) {
+      const auto& focused=active==Focus::season?layout->season:layout->weekend;
       draw->AddRect({focused.lo.x,focused.lo.y},{focused.hi.x,focused.hi.y},
           kPanelGold,5.f*scale,0,std::max(1.f,scale));
     }
@@ -597,7 +733,7 @@ class GuideDialog;
 GuideDialog* current_guide = nullptr;
 
 enum class GuidePage { kAccount, kFriends, kFriendRequests, kRecentPlayers, kRecentCard, kAddFriend, kMessages, kMessageRecipient, kConversation, kConversationMessage,
-                       kNotifications, kNotificationDetail, kLobbies, kLeaderboards, kAchievements, kAchievementDetail, kProgression, kGamesPlayed, kGamercard,
+                       kNotifications, kNotificationDetail, kLobbies, kAchievements, kAchievementDetail, kProgression, kGamesPlayed, kGamercard,
                        kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticPlates, kCosmeticDecals, kCosmeticNameplates, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus };
 
 struct GuideSection {
@@ -623,7 +759,7 @@ constexpr std::pair<GuidePage, const char*> kSocialPages[] = {
 };
 constexpr std::pair<GuidePage, const char*> kGamesPages[] = {
     {GuidePage::kAchievements, "Achievements"}, {GuidePage::kProgression, "Progression"},
-    {GuidePage::kLeaderboards, "Leaderboards"},
+    {GuidePage::kLobbies, "Active Lobbies"},
     {GuidePage::kGamesPlayed, "Games Played"},
     {GuidePage::kDownloadContent, "Download Content"},
     {GuidePage::kMyAvatars, "My Avatars"},
@@ -668,6 +804,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     // Keep the provider token beside, rather than inside, the cloud save root.
     directory_ = REX_PATHS().user_root.Get().parent_path() /
                  (mock_ ? "rexliveless-mock" : "rexliveless");
+    garage_.Load(directory_);
     if (!mock_) recent_players::Store().Configure(directory_ / "recent-players.json");
     backend_ = mock_ ? rexglue_guide::CreateMockBackend(directory_)
                      : rexglue_guide::CreateServerBackend(directory_);
@@ -726,6 +863,12 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   uno_keyboard::Keyboard keyboard_;
   std::map<std::string, GuideTexture, std::less<>> keyboard_icons_;
+  std::map<std::string, GuideTexture, std::less<>> platform_marks_;
+  std::map<std::string, GuideTexture, std::less<>> game_tiles_;
+  std::set<std::string> hidden_messages_;
+  full_auto::founders::Garage garage_;
+  std::string delete_asked_;
+  bool hidden_loaded_ = false;
   std::future<std::string> invite_result_;
   uint64_t accepted_notice_ = 0;
   std::optional<rexglue_guide::Notification> opened_notice_;
@@ -770,6 +913,33 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuestGuidePage::kAccount:
         section_ = 2;
         page_ = GuidePage::kAccount;
+        break;
+      case GuestGuidePage::kGamercard: {
+        const uint64_t xuid = GuestGamercardXuid();
+        section_ = 0;
+        card_subject_.clear();
+        card_xuid_ = xuid;
+        page_ = GuidePage::kGamercard;
+        // Someone who isn't a friend: their Recent Players card, if they have one.
+        const auto& friends = backend_->friends();
+        if (xuid != backend_->me().xuid && !mock_ &&
+            std::ranges::none_of(friends, [&](const auto& f) { return f.profile.xuid == xuid; })) {
+          const auto scope = recent_players::ScopeOf(backend_->Snapshot());
+          if (scope) {
+            for (const auto& peer : recent_players::Store().List(scope)) {
+              if (peer.xuid != xuid) continue;
+              recent_card_ = peer;
+              recent_card_scope_ = scope;
+              page_ = GuidePage::kRecentCard;
+              break;
+            }
+          }
+        }
+        break;
+      }
+      case GuestGuidePage::kDownloadContent:
+        section_ = 1;
+        page_ = GuidePage::kDownloadContent;
         break;
       case GuestGuidePage::kNone:
         return;
@@ -921,11 +1091,14 @@ class GuideDialog final : public rex::ui::DialogBase {
         gap=true;
       }
     }
-    const auto status=DrawUnoHud(ImGui::GetIO(), view, count.c_str(), paragraph.c_str(),
-                                 kRecompCreator, kRecompThanks);
+    const bool show_credits=hud_settings.show_credits.Get();
+    const auto status=DrawUnoHud(ImGui::GetIO(), view, hud_settings.show_active_matches.Get() ? count.c_str() : "",
+                                 hud_settings.show_news.Get() ? paragraph.c_str() : "",
+                                 show_credits ? kRecompCreator : "",
+                                 show_credits ? kRecompThanks : "");
     const bool verified=IsNativeHomeHudReady()&&ui_.IsFocused()&&
         ticker::VerifiedViewport(view->Size.x,view->Size.y,view->WorkSize.x,view->WorkSize.y);
-    if (!status||!verified||!home_challenge_hud.Draw(*view,ImGui::GetIO(),*status))
+    if (!status||!verified||!hud_settings.show_challenges.Get()||!home_challenge_hud.Draw(*view,ImGui::GetIO(),*status))
       home_challenge_hud.Reset();
   }
 
@@ -1071,6 +1244,7 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
   bool QueueToast(UnoToast toast) {
+    if (toast.kind == UnoToastKind::kAchievement && !hud_settings.show_unlock_notifications.Get()) return false;
     if (full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get()) ||
         !popups_ || !toast_queue_.Push(std::move(toast))) return false;
     guide_audio::Play(guide_audio::Sound::kNotify);
@@ -1209,7 +1383,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     if(MailToastMatches(*toast)&&toast_queue_.Alpha()>.25f)visible_mail_=*toast;
     const auto* view = ImGui::GetMainViewport();
-    const float scale = std::clamp(std::min(view->Size.x / 1920.0f, view->Size.y / 1080.0f), 0.5f, 4.0f);
+    const float scale = std::clamp(std::min(view->Size.x / 1920.0f, view->Size.y / 1080.0f), 0.2f, 4.0f);
     const auto px = [scale](float n) { return n * scale; };
     const auto a = toast_queue_.Alpha();
     const auto rise = toast_queue_.Slide();
@@ -1277,7 +1451,7 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawOriginalCreditsHeader() {
     const auto* view = ImGui::GetMainViewport();
-    const auto scale = std::clamp(view->Size.y / 1080.0f, 0.55f, 4.0f);
+    const auto scale = std::clamp(view->Size.y / 1080.0f, 0.25f, 4.0f);
     const auto width = std::min(view->Size.x - 50.0f * scale, 870.0f * scale);
     const auto p0 = ImVec2(view->Pos.x + (view->Size.x - width) / 2, view->Pos.y + 35.0f * scale);
     auto* draw = ImGui::GetForegroundDrawList();
@@ -1286,9 +1460,9 @@ class GuideDialog final : public rex::ui::DialogBase {
     const auto wrap = width - 44.0f * scale;
     const auto body_size = body->CalcTextSizeA(24.0f * scale, FLT_MAX, wrap, kRecompThanks);
     draw->AddRectFilled(p0, {p0.x+width,p0.y+body_size.y+76.0f*scale}, IM_COL32(26,31,38,235), 10.0f*scale);
-    draw->AddText(heading, 31.0f*scale, {p0.x+22.0f*scale,p0.y+12.0f*scale},
+    guide_lang::AddText(*draw, heading, 31.0f*scale, {p0.x+22.0f*scale,p0.y+12.0f*scale},
                   uno_frame::color::kText, kRecompCreator);
-    draw->AddText(body, 24.0f*scale, {p0.x+22.0f*scale,p0.y+54.0f*scale},
+    guide_lang::AddText(*draw, body, 24.0f*scale, {p0.x+22.0f*scale,p0.y+54.0f*scale},
                   IM_COL32(176,186,199,255), kRecompThanks, nullptr, wrap);
   }
 
@@ -1375,6 +1549,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     PumpWiiGuidePointer(io);
     guide_shell.PollNavigation(io, true);
+    FollowMouse(io);
     wii_ir_control_.StartFrame(wii_ir_frame_scene_ ^ (wii_ir_layout_epoch_<<32),wii_ir_profile_,
         wii_ir_generation_,wii_ir_frame_.claim_a&&(wii_ir_frame_.cursor||wii_ir_frame_.click),
         guide_shell.WiiIrOwnedPress(),guide_shell.WiiIrOwnedRelease()&&wii_ir_frame_.click.has_value());
@@ -1451,7 +1626,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     const float width_budget = guide_signin_surface ? 1060.0f :
         uno_frame::GuideDialog::GuideLogicalViewportWidth(std::size(kGuideSections));
     frame.scale = std::min(
-        std::clamp(std::min(io.DisplaySize.x / 1920.0f, io.DisplaySize.y / 1080.0f), 0.5f, 4.0f),
+        std::clamp(std::min(io.DisplaySize.x / 1920.0f, io.DisplaySize.y / 1080.0f), 0.2f, 4.0f),
         std::min(view->WorkSize.x / width_budget, view->WorkSize.y / 620.0f));
     frame.signed_in = backend_->signed_in();
     frame.pad = guide_shell.UsesPad();
@@ -1553,7 +1728,7 @@ class GuideDialog final : public rex::ui::DialogBase {
         background->AddCircleFilled(badge, radius, uno_frame::WithAlpha(IM_COL32(90,100,115,255), opacity), 48);
         constexpr const char* missing = "?";
         const auto badge_size = blade_font->CalcTextSizeA(28.0f * scale, 1.0e9f, 0.0f, missing);
-        background->AddText(blade_font, 28.0f * scale,
+        guide_lang::AddText(*background, blade_font, 28.0f * scale,
             ImVec2(badge.x - badge_size.x / 2, badge.y - badge_size.y / 2),
             uno_frame::WithAlpha(frame.ThemeColor(uno_themes::kText), opacity), missing);
       }
@@ -1569,7 +1744,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     const auto clock_size = blade_font->CalcTextSizeA(26.0f * scale, 1.0e9f, 0.0f,
                                                        header_clock_.c_str());
-    background->AddText(blade_font, 26.0f * scale,
+    guide_lang::AddText(*background, blade_font, 26.0f * scale,
         ImVec2(end.x - clock_size.x - 4.0f * scale, badge.y - clock_size.y / 2),
         IM_COL32(240,243,247,255), header_clock_.c_str());
 #endif
@@ -1624,7 +1799,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     if (ImGui::Begin("RexLiveless Guide##full_auto", nullptr, flags)) {
       if (frame.home_sign_out && !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
           (guide_shell.WestPressed() || ImGui::IsKeyPressed(ImGuiKey_X, false))) {
-        ImGui::OpenPopup("Sign out?##home");
+        gl::OpenPopup("Sign out?##home");
       }
       DrawSignOutConfirmation("Sign out?##home");
       ImGui::SetCursorScreenPos(frame.list_start);
@@ -1691,6 +1866,7 @@ class GuideDialog final : public rex::ui::DialogBase {
                 }
                 DrawProgressionRaceAndChallenges();
               }
+              LoopMenu();
               ImGui::EndChild();
             } else {
               if (focus_nav_) {
@@ -1723,11 +1899,11 @@ class GuideDialog final : public rex::ui::DialogBase {
                 page == GuidePage::kNotifications || page == GuidePage::kMessages ||
                 page == GuidePage::kAddFriend || page == GuidePage::kFriendRequests ||
                 page == GuidePage::kRecentPlayers ||
-                page == GuidePage::kLeaderboards || page == GuidePage::kGamesPlayed ||
+                page == GuidePage::kLobbies || page == GuidePage::kGamesPlayed ||
                 page == GuidePage::kAccountManagement || (section_ == 3 && page == GuidePage::kAccount);
             const bool locked = needs_account && !backend_->signed_in();
             ImGui::BeginDisabled(locked);
-            const bool selected = ImGui::Selectable("##menu", false, ImGuiSelectableFlags_None,
+            const bool selected = gl::Selectable("##menu", false, ImGuiSelectableFlags_None,
                                                     ImVec2(hi.x - lo.x, row_height));
             ImGui::EndDisabled();
             const bool highlighted = selected || ImGui::IsItemHovered() || ImGui::IsItemFocused();
@@ -1747,16 +1923,17 @@ class GuideDialog final : public rex::ui::DialogBase {
           }
           ImGui::PopStyleVar();
           ImGui::PopStyleColor(3);
-          if(open_avatar_notice)ImGui::OpenPopup("Xbox 360 avatars");
-          if(ImGui::BeginPopupModal("Xbox 360 avatars",nullptr,ImGuiWindowFlags_AlwaysAutoResize)){
-            ImGui::TextUnformatted("This game doesn't support avatars.");
+          if(open_avatar_notice)gl::OpenPopup("Xbox 360 avatars");
+          if(gl::BeginPopupModal("Xbox 360 avatars",nullptr,ImGuiWindowFlags_AlwaysAutoResize)){
+            gl::TextUnformatted("This game doesn't support avatars.");
             if(ImGui::IsWindowAppearing())ImGui::SetKeyboardFocusHere();
-            if(ImGui::Button("OK")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false))
+            if(gl::Button("OK")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false))
               ImGui::CloseCurrentPopup();
             ImGui::EndPopup();
           }
         }
       }
+      LoopMenu();
       ImGui::EndChild();
     }
     ImGui::End();
@@ -1789,23 +1966,23 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(ImGui::Begin("##FullAutoStreamerShield",nullptr,flags)){
       ImGui::SetCursorPos(ImVec2(std::max(16.f,view->Size.x*.18f),std::max(16.f,view->Size.y*.24f)));
       ImGui::BeginGroup();
-      ImGui::TextUnformatted("Streamer Mode is on");
-      ImGui::TextUnformatted("RexLiveless Guide, messages, invites and lobby details are hidden here.");
-      ImGui::TextDisabled("Other apps and system overlays are not hidden.");
+      gl::TextUnformatted("Streamer Mode is on");
+      gl::TextUnformatted("RexLiveless Guide, messages, invites and lobby details are hidden here.");
+      gl::TextDisabled("Other apps and system overlays are not hidden.");
 #ifdef _WIN32
       const bool obs_enabled=hud_settings.obs_overlay.Get();
-      if(ImGui::Button(obs_enabled?"Turn off OBS overlay":"Turn on OBS overlay"))
+      if(gl::Button(obs_enabled?"Turn off OBS overlay":"Turn on OBS overlay"))
         (void)ChangeGuideSettings({{"full_auto.obs_overlay",obs_enabled?"false":"true"}});
       if(obs_browser_listening)
-        ImGui::TextUnformatted(full_auto::streamer_obs::kOverlayURL);
-      else if(obs_enabled) ImGui::TextDisabled("The local OBS overlay is not listening.");
+        gl::TextUnformatted(full_auto::streamer_obs::kOverlayURL);
+      else if(obs_enabled) gl::TextDisabled("The local OBS overlay is not listening.");
       if(!full_auto::streamer::discord_static::ConfiguredProductAppId())
-        ImGui::TextDisabled("Discord Rich Presence: unavailable (optional desktop runtime not installed).");
+        gl::TextDisabled("Discord Rich Presence: unavailable (optional desktop runtime not installed).");
 #endif
       ImGui::Spacing();
-      if(ImGui::Button("Close Guide"))RequestGuideClose();
+      if(gl::Button("Close Guide"))RequestGuideClose();
       ImGui::SameLine();
-      if(ImGui::Button("Turn off Streamer Mode")){
+      if(gl::Button("Turn off Streamer Mode")){
         (void)ChangeGuideSettings({{"full_auto.streamer_mode","false"}});
         RequestGuideClose(); // reopen the Guide deliberately to show its details
       }
@@ -1905,7 +2082,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     std::optional<G> glyph;
     if(page==GuidePage::kFriends&&section_==0)glyph=G::kPeople;
-    if(page==GuidePage::kRecentPlayers||page==GuidePage::kLeaderboards)glyph=G::kPeople;
+    if(page==GuidePage::kRecentPlayers||page==GuidePage::kLobbies)glyph=G::kPeople;
     if(page==GuidePage::kMessages||page==GuidePage::kFriendRequests)glyph=G::kInvite;
     if(page==GuidePage::kNotifications)glyph=G::kBell;
     if(page==GuidePage::kAddFriend)glyph=G::kAddPerson;
@@ -1998,12 +2175,72 @@ class GuideDialog final : public rex::ui::DialogBase {
     std::string title_error;
     bool title_pending = false;
     rexglue_guide::PlayedGameDetail detail;
+    int64_t icon = 0;
   };
 
-  void DrawGamesPlayed() {
-    if (!backend_->signed_in()) {
+  // A game's tile from the server, or null while it downloads or when it has none.
+  ImTextureData* GameTileIcon(const std::string& title_id, int64_t version) {
+    if (!version) return nullptr;
+    const std::string key = title_id + "_" + std::to_string(version);
+    auto found = game_tiles_.find(key);
+    if (found == game_tiles_.end()) {
+      const std::string file = backend_->TitleIcon(title_id, version);
+      if (file.empty()) return nullptr;
+      found = game_tiles_.emplace(key, DecodeGuideTexture(file)).first;
+    }
+    return found->second.get();
+  }
+
+  // One row in the Achievements screen's layout: picture, name, a second line.
+  bool DrawGameRow(const char* id, const std::string& name, const std::string& sub_text,
+                   ImTextureData* icon, bool star, bool earned = false) {
+    const auto& c = uno_theme_.palette(dark_theme_).colors;
+    const float s = guide_row_scale_;
+    using namespace uno_frame;
+    const auto lo = ImGui::GetCursorScreenPos();
+    const float w = ImGui::GetContentRegionAvail().x;
+    const ImVec2 hi(lo.x + w, lo.y + 63.0f * s);
+    ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0, 0, 0, 0));
+    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0, 0, 0, 0));
+    ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0, 0, 0, 0));
+    ImGui::PushID(id);
+    const bool pressed = gl::Selectable("##row", false, ImGuiSelectableFlags_None, {w, hi.y - lo.y});
+    const bool focus = ImGui::IsItemFocused() || ImGui::IsItemHovered();
+    ImGui::PopID();
+    ImGui::PopStyleColor(3);
+    if (!ImGui::IsItemVisible()) return pressed;
+    auto* draw = ImGui::GetWindowDrawList();
+    const auto sub = c[focus ? uno_themes::kSelectedSub : uno_themes::kTextDim];
+    if (focus) draw->AddRectFilled(lo, hi, c[uno_themes::kAccent], 6.0f * s);
+    const ImVec2 icon_lo(lo.x + 8 * s, lo.y + 8 * s), icon_hi(lo.x + 55 * s, lo.y + 55 * s);
+    if (icon) {
+      draw->AddImageRounded(icon->GetTexRef(), icon_lo, icon_hi, {0, 0}, {1, 1}, IM_COL32_WHITE, 6.0f * s);
+    } else {
+      draw->AddRectFilled(icon_lo, icon_hi, IM_COL32(96, 105, 117, 140), 6.0f * s);
+      const char* mark = earned ? "G" : "?";
+      const float mw = Measure(Semibold(), 22 * s, mark).x;
+      Text(draw, Semibold(), 22 * s, {(icon_lo.x + icon_hi.x - mw) * 0.5f, icon_lo.y + 11 * s}, sub, mark);
+    }
+    draw->PushClipRect(lo, {hi.x - 34 * s, hi.y}, true);
+    Text(draw, Semibold(), 20 * s, {lo.x + 65 * s, lo.y + (sub_text.empty() ? 20 : 7) * s}, c[uno_themes::kText], name);
+    if (!sub_text.empty()) Text(draw, Regular(), 16 * s, {lo.x + 65 * s, lo.y + 34 * s}, sub, sub_text);
+    draw->PopClipRect();
+    if (star) {
+      const ImVec2 center(hi.x - 20 * s, lo.y + 31 * s);
+      const auto point = [&](int j) {
+        const float angle = -1.57079633f + 0.62831853f * float(j);
+        const float r = 10.0f * s * ((j % 2) ? 0.45f : 1.0f);
+        return ImVec2(center.x + std::cos(angle) * r, center.y + std::sin(angle) * r);
+      };
+      for (int i = 0; i < 10; ++i)
+        draw->AddTriangleFilled(center, point(i), point(i + 1), IM_COL32(255, 213, 102, 255));
+    }
+    return pressed;
+  }
+
+  void DrawGamesPlayed() {    if (!backend_->signed_in()) {
       played_games_ = std::make_shared<PlayedGamesState>();
-      ImGui::TextUnformatted("Sign in to view games played.");
+      gl::TextUnformatted("Sign in to view games played.");
       return;
     }
     const auto tag = games_subject_.empty() ? backend_->me().gamertag : games_subject_;
@@ -2013,30 +2250,33 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     if (!played_games_->title.empty()) {
       const auto state = played_games_;
-      if (ImGui::Button("Back to Games Played")) {
+      if (gl::Button("Back to Games Played")) {
         state->title.clear();
         return;
       }
-      ImGui::SeparatorText(state->title_name.c_str());
-      if (state->title_pending) ImGui::TextUnformatted("Loading...");
-      if (!state->title_error.empty()) ImGui::TextWrapped("%s", state->title_error.c_str());
+      DrawGameRow("game-title", state->title_name, {}, GameTileIcon(state->title, state->icon), false);
+      if (state->title_pending) gl::TextUnformatted("Loading...");
+      if (!state->title_error.empty()) gl::TextWrapped("%s", state->title_error.c_str());
       for (const auto& achievement : state->detail.achievements) {
-        ImGui::TextWrapped("%s", achievement.label.c_str());
+        std::string line = std::to_string(achievement.gamerscore) + " G";
         using namespace std::chrono;
         if (achievement.unlocked > 0 &&
             achievement.unlocked <= static_cast<int64_t>(std::time(nullptr))) {
           const year_month_day earned{floor<days>(sys_seconds(seconds(achievement.unlocked)))};
-          ImGui::TextDisabled("%u G | Earned %04d-%02u-%02u", achievement.gamerscore,
-                              int(earned.year()), unsigned(earned.month()), unsigned(earned.day()));
-        } else {
-          ImGui::TextDisabled("%u G", achievement.gamerscore);
+          char date[32];
+          std::snprintf(date, sizeof(date), "  |  Earned %04d-%02u-%02u", int(earned.year()),
+                        unsigned(earned.month()), unsigned(earned.day()));
+          line += date;
         }
+        ImGui::PushID(static_cast<int>(achievement.id));
+        DrawGameRow("earned", achievement.label, line, nullptr, false, true);
+        ImGui::PopID();
       }
       if (!state->title_pending && state->title_error.empty() && state->detail.achievements.empty())
-        ImGui::TextUnformatted("No achievements unlocked yet.");
+        gl::TextUnformatted("No achievements unlocked yet.");
       return;
     }
-    const bool refresh = ImGui::Button("Refresh##games_played");
+    const bool refresh = gl::Button("Refresh##games_played");
     if ((!played_games_->requested || refresh) && !played_games_->pending) {
       const auto state = played_games_;
       state->requested = true;
@@ -2048,15 +2288,21 @@ class GuideDialog final : public rex::ui::DialogBase {
         state->pending = false;
       });
     }
-    if (played_games_->pending) ImGui::TextUnformatted("Loading games...");
-    if (!played_games_->error.empty()) ImGui::TextWrapped("%s", played_games_->error.c_str());
+    if (played_games_->pending) gl::TextUnformatted("Loading games...");
+    if (!played_games_->error.empty()) gl::TextWrapped("%s", played_games_->error.c_str());
     for (const auto& game : played_games_->games) {
       ImGui::PushID(game.title_id.c_str());
-      if (ImGui::Selectable(game.name.c_str()) && game.title_id.size() == 8 &&
+      const std::string counts = std::to_string(game.achievements) + " of " +
+          std::to_string(game.achievements_total) + " achievements  |  " +
+          std::to_string(game.gamerscore) + " / " + std::to_string(game.gamerscore_total) + " G";
+      const bool complete = game.achievements_total > 0 && game.achievements == game.achievements_total;
+      if (DrawGameRow("game", game.name, counts, GameTileIcon(game.title_id, game.icon), complete) &&
+          game.title_id.size() == 8 &&
           game.title_id.find_first_not_of("0123456789abcdefABCDEF") == std::string::npos) {
         const auto state = played_games_;
         state->title = game.title_id;
         state->title_name = game.name;
+        state->icon = game.icon;
         state->title_error.clear();
         state->title_pending = true;
         state->detail = {};
@@ -2070,41 +2316,21 @@ class GuideDialog final : public rex::ui::DialogBase {
               state->title_pending = false;
             });
       }
-      ImGui::Text("%u/%u achievements", game.achievements, game.achievements_total);
-      ImGui::Text("%u/%u gamerscore", game.gamerscore, game.gamerscore_total);
-      if (game.achievements_total > 0 && game.achievements == game.achievements_total) {
-        ImGui::SameLine();
-        const auto at = ImGui::GetCursorScreenPos();
-        const float radius = ImGui::GetTextLineHeight() * 0.45f;
-        // Draw in geometry so the badge does not depend on the loaded font's glyph coverage.
-        const ImVec2 center{at.x + radius, at.y + ImGui::GetTextLineHeight() * 0.5f};
-        for (int i = 0; i < 10; ++i) {
-          const auto point = [center, radius](int j) {
-            const float angle = -1.57079633f + 0.62831853f * float(j);
-            const float r = (j % 2) ? radius * 0.45f : radius;
-            return ImVec2{center.x + std::cos(angle) * r, center.y + std::sin(angle) * r};
-          };
-          ImGui::GetWindowDrawList()->AddTriangleFilled(center, point(i), point(i + 1),
-                                                        IM_COL32(255, 213, 102, 255));
-        }
-        ImGui::Dummy({radius * 2.0f, ImGui::GetTextLineHeight()});
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("All achievements unlocked");
-      }
       ImGui::PopID();
     }
     if (!played_games_->pending && played_games_->error.empty() && played_games_->games.empty())
-      ImGui::TextUnformatted("No games played yet.");
+      gl::TextUnformatted("No games played yet.");
   }
 
   void DrawSignOutConfirmation(const char* popup) {
-    if (!ImGui::BeginPopupModal(popup, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) return;
-    ImGui::TextUnformatted("Sign out of RexLiveless?");
+    if (!gl::BeginPopupModal(popup, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) return;
+    gl::TextUnformatted("Sign out of RexLiveless?");
     if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
-    if (ImGui::Button("Cancel") || guide_shell.BackPressed() ||
+    if (gl::Button("Cancel") || guide_shell.BackPressed() ||
         ImGui::IsKeyPressed(ImGuiKey_Escape, false)) ImGui::CloseCurrentPopup();
     ImGui::SameLine();
-    if (ImGui::Button("Sign Out")) {
-      sync_achievements_ = false;
+    if (gl::Button("Sign Out")) {
+      sync_achievements_ = true;
       theme_previews_.clear();
       message_friend_.clear();
       opened_message_.reset();
@@ -2134,12 +2360,12 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuidePage::kGamerpics: DrawGamerpics(); break;
       case GuidePage::kGamerpicArchive: DrawGamerpicArchive(); break;
       case GuidePage::kSystem:
-        ImGui::Text("Network Status: %s", backend_->connected() ? "Connected" : "Offline");
-        ImGui::TextWrapped("%s", backend_->server_name().c_str());
-        if (ImGui::Button("Config")) PushPage(GuidePage::kConfig);
+        gl::Text("Network Status: %s", backend_->connected() ? "Connected" : "Offline");
+        gl::TextWrapped("%s", backend_->server_name().c_str());
+        if (gl::Button("Config")) PushPage(GuidePage::kConfig);
         if (backend_->signed_in())
-          ImGui::Checkbox("Sync local achievement unlocks", &sync_achievements_);
-        ImGui::TextUnformatted("Guide Version: 1.0");
+          gl::Checkbox("Sync local achievement unlocks", &sync_achievements_);
+        gl::TextUnformatted("Guide Version: 1.0");
         if (DrawSignInRow("system-credits", "Credits")) PushPage(GuidePage::kCredits);
         if (DrawSignInRow("system-quit", "Quit Game")) PushPage(GuidePage::kQuit);
         break;
@@ -2156,21 +2382,21 @@ class GuideDialog final : public rex::ui::DialogBase {
         break;
       case GuidePage::kAccountManagement:
         if (!backend_->signed_in()) {
-          ImGui::TextUnformatted("Sign in to manage your account.");
+          gl::TextUnformatted("Sign in to manage your account.");
         } else {
-          if (ImGui::Button("Sign Out")) ImGui::OpenPopup("Sign out?");
+          if (gl::Button("Sign Out")) gl::OpenPopup("Sign out?");
           DrawSignOutConfirmation("Sign out?");
         }
         break;
       case GuidePage::kQuit:
-        if (DrawSignInRow("quit", "Quit Game")) ImGui::OpenPopup("Quit Full Auto?");
-        if (ImGui::BeginPopupModal("Quit Full Auto?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-          ImGui::TextWrapped("Any progress since your last save will be lost.");
+        if (DrawSignInRow("quit", "Quit Game")) gl::OpenPopup("Quit Full Auto?");
+        if (gl::BeginPopupModal("Quit Full Auto?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+          gl::TextWrapped("Any progress since your last save will be lost.");
           if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
-          if (ImGui::Button("Cancel") || guide_shell.BackPressed() ||
+          if (gl::Button("Cancel") || guide_shell.BackPressed() ||
               ImGui::IsKeyPressed(ImGuiKey_Escape, false)) ImGui::CloseCurrentPopup();
           ImGui::SameLine();
-          if (ImGui::Button("Quit Game")) {
+          if (gl::Button("Quit Game")) {
             ImGui::CloseCurrentPopup();
             rex::app::RequestShutdown(0);
           }
@@ -2186,22 +2412,21 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuidePage::kXboxConnectionStatus: {
         const auto state = backend_->Snapshot();
         if (!state.signed_in || !state.me.xuid) {
-          ImGui::TextWrapped("RexLiveless sign-in is no longer active. Return to Full Auto and select Xbox Live to sign in.");
+          gl::TextWrapped("RexLiveless sign-in is no longer active. Return to Full Auto and select Xbox Live to sign in.");
         } else if (!state.connected) {
-          ImGui::TextWrapped("Your RexLiveless profile is signed in, but the service is not connected. Check your connection and try Xbox Live again.");
+          gl::TextWrapped("Your RexLiveless profile is signed in, but the service is not connected. Check your connection and try Xbox Live again.");
         } else {
-          ImGui::TextWrapped("Connected to RexLiveless. Return to Full Auto and select Xbox Live to continue.");
+          gl::TextWrapped("Connected to RexLiveless. Return to Full Auto and select Xbox Live to continue.");
         }
-        if (ImGui::Button("Return to Full Auto")) RequestGuideClose();
+        if (gl::Button("Return to Full Auto")) RequestGuideClose();
         break;
       }
       case GuidePage::kLobbies: DrawLobbyBrowser(); break;
-      case GuidePage::kLeaderboards: DrawLeaderboards(); break;
       case GuidePage::kAchievements: DrawAchievements(); break;
       case GuidePage::kAchievementDetail: DrawAchievementDetail(); break;
       case GuidePage::kProgression: DrawOwnedLocalRaceCard(); break;
       case GuidePage::kDownloadContent: DrawDownloadContent(); break;
-      case GuidePage::kMyAvatars: ImGui::TextUnformatted("This game does not support Xbox 360 avatars."); break;
+      case GuidePage::kMyAvatars: gl::TextUnformatted("This game does not support Xbox 360 avatars."); break;
       case GuidePage::kCosmeticFlags: DrawFlagPreviews(); break;
       case GuidePage::kCosmeticPlates: DrawGarageArtwork("plates"); break;
       case GuidePage::kCosmeticDecals: DrawGarageArtwork("decals"); break;
@@ -2211,8 +2436,8 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuidePage::kThemeGallery: DrawThemeGallery(); break;
       case GuidePage::kThemeDesigner: DrawThemeDesigner(); break;
       case GuidePage::kCredits:
-        ImGui::TextUnformatted(kRecompCreator);
-        ImGui::TextWrapped("%s", kRecompThanks);
+        gl::TextUnformatted(kRecompCreator);
+        gl::TextWrapped("%s", kRecompThanks);
         break;
     }
   }
@@ -2290,31 +2515,31 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
   void DrawDownloadContent() {
     using namespace full_auto::mods;
-    ImGui::TextUnformatted("Official DLC");
-    ImGui::TextDisabled("No official gameplay DLC was released for Full Auto.");
+    gl::TextUnformatted("Official DLC");
+    gl::TextDisabled("No official gameplay DLC was released for Full Auto.");
     ImGui::Spacing();
-    ImGui::TextUnformatted("Unofficial local mods");
-    ImGui::TextWrapped("Put a mod folder containing mod.json in DLC/Mods next to full_auto.toml. This folder isn't included in Cloud Saves.");
+    gl::TextUnformatted("Unofficial local mods");
+    gl::TextWrapped("Put a mod folder containing mod.json in DLC/Mods next to full_auto.toml. This folder isn't included in Cloud Saves.");
     const auto content=full_auto::local_media::DataRoot(REX_PATHS().config_file.Get(),REX_PATHS().user_root.Get());
     if(!content||full_auto::GuestTitleId()!=0x534507D5u){
       ClearLocalModCatalog();
-      ImGui::TextDisabled("The local content folder is unavailable.");
+      gl::TextDisabled("The local content folder is unavailable.");
       return;
     }
     if(!mod_worker_)mod_worker_=std::make_unique<AsyncModCatalog>();
     const auto& root=*content;
-    const bool refresh=ImGui::Button("Refresh Mods");
+    const bool refresh=gl::Button("Refresh Mods");
     if(!mod_list_requested_||mod_catalog_root_!=root||refresh){
       mod_catalog_root_=root;
       mod_list_requested_=true;
       mod_preview_texture_.reset(); mod_preview_ticket_=seen_mod_preview_=0;
       mod_list_available_=mod_worker_->Request(root);
     }
-    if(!mod_list_available_){ImGui::TextDisabled("This local mods folder is unavailable.");return;}
+    if(!mod_list_available_){gl::TextDisabled("This local mods folder is unavailable.");return;}
     const auto found=mod_worker_->View(root);
-    if(!found){ImGui::TextDisabled("Checking local mod folders...");return;}
-    if(found->unavailable){ImGui::TextDisabled("This local mods folder is unavailable.");return;}
-    if(found->entries.empty())ImGui::TextDisabled("No supported mod manifests found.");
+    if(!found){gl::TextDisabled("Checking local mod folders...");return;}
+    if(found->unavailable){gl::TextDisabled("This local mods folder is unavailable.");return;}
+    if(found->entries.empty())gl::TextDisabled("No supported mod manifests found.");
     const auto ready=mod_worker_->Preview(root,mod_preview_ticket_);
     if(ready&&seen_mod_preview_!=ready->request){
       seen_mod_preview_=ready->request;
@@ -2331,7 +2556,7 @@ class GuideDialog final : public rex::ui::DialogBase {
          ImGui::Image(mod_preview_texture_->GetTexRef(),{fit*w,fit*h});
        }
     }else if(mod_preview_ticket_){
-      ImGui::TextDisabled(ready?"Local preview unavailable.":"Checking preview...");
+      gl::TextDisabled(ready?"Local preview unavailable.":"Checking preview...");
     }
     if(!found->entries.empty()&&ImGui::BeginChild("Local mods", {0, -58.0f*guide_row_scale_}, ImGuiChildFlags_NavFlattened)){
       for(const auto& mod:found->entries) {
@@ -2344,7 +2569,7 @@ class GuideDialog final : public rex::ui::DialogBase {
         }
         const auto name=mod.label+" ("+std::string(kind)+")";
         ImGui::PushID(mod.id.c_str());
-        if(ImGui::Selectable(name.c_str(),ready&&ready->id==mod.id))
+        if(gl::Selectable(name.c_str(),ready&&ready->id==mod.id))
           if(auto t=mod_worker_->RequestPreview(root,mod.id)){
             mod_preview_texture_.reset();
             mod_preview_ticket_=*t;
@@ -2352,9 +2577,9 @@ class GuideDialog final : public rex::ui::DialogBase {
         ImGui::PopID();
       }
     }
-    if(!found->entries.empty())ImGui::EndChild();
-    if(found->limited)ImGui::TextDisabled("Only the first checked set is shown.");
-    ImGui::TextDisabled("Preview only. These files are not applied to cars or shared online.");
+    if(!found->entries.empty()){LoopMenu();ImGui::EndChild();}
+    if(found->limited)gl::TextDisabled("Only the first checked set is shown.");
+    gl::TextDisabled("Preview only. These files are not applied to cars or shared online.");
   }
   void DrawReferenceCosmeticsTabs(uno_frame::GuideDialog& frame) {
     const float s=frame.scale;
@@ -2383,7 +2608,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::PushID(i);
       const auto lo=ImGui::GetCursorScreenPos();
       const ImVec2 hi{lo.x+width,lo.y+36*s};
-      if(ImGui::Selectable("##category",false,ImGuiSelectableFlags_None,{width,36*s})){
+      if(gl::Selectable("##category",false,ImGuiSelectableFlags_None,{width,36*s})){
         cosmetics_tab_=i;reward_preview_id_="none";
       }
       auto* dl=ImGui::GetWindowDrawList();
@@ -2404,25 +2629,49 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(cosmetics_tab_==4){DrawFlagPreviews(preview_pos,preview_width);return;}
     DrawGarageArtwork(groups[cosmetics_tab_],preview_pos,preview_width);
   }
+  void LoadRewardAtlas() {
+    static constexpr unsigned char bytes[] = {
+#include "full_auto_reward_preview.inc"
+    };
+    if (reward_preview_attempted_) return;
+    reward_preview_attempted_ = true;
+    reward_preview_texture_ = DecodeGuideTexture(
+        std::string_view(reinterpret_cast<const char*>(bytes), sizeof(bytes)));
+  }
+
+  // The player's own equipped nameplate and license plate, under their player card.
+  void DrawEquippedCosmetics() {
+    using namespace full_auto::reward_preview;
+    if (!hud_settings.show_cosmetics.Get()) return;
+    const float s = guide_row_scale_;
+    bool first = true;
+    for (const char* group : {"nameplates", "plates"}) {
+      const std::string id = garage_.Equipped(group);
+      for (const auto& art : kAssets) {
+        if (art.id != id) continue;
+        LoadRewardAtlas();
+        if (!reward_preview_texture_) return;
+        const auto columns = static_cast<unsigned>(kColumns);
+        const auto x = art.slot % columns, y = art.slot / columns;
+        if (!first) ImGui::SameLine();
+        first = false;
+        ImGui::Image(reward_preview_texture_->GetTexRef(), {144.0f * s, 90.0f * s},
+                     {(x + 0.5f / 192) / kColumns, (y + 0.5f / 120) / kRows},
+                     {(x + 1 - 0.5f / 192) / kColumns, (y + 1 - 0.5f / 120) / kRows});
+      }
+    }
+  }
+
   void DrawGarageArtwork(std::string_view group, ImVec2 external_pos={},float external_width=0.f) {
     using namespace full_auto::reward_preview;
     if(!hud_settings.show_cosmetics.Get()){
-      ImGui::TextDisabled("Cosmetic previews are off. Turn on Show Cosmetics under Game Settings.");
+      gl::TextDisabled("Cosmetic previews are off. Turn on Show Cosmetics under Game Settings.");
       return;
     }
     const auto garage_readout = full_auto::rewards::garage::title_garage_readout.Read(
         full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get()));
-    ImGui::TextWrapped("Preview garage artwork. Browsing does not earn or equip rewards.");
-    if (!garage_readout.available)
-      ImGui::TextDisabled("Reward ownership is not shown.");
-    static constexpr unsigned char bytes[] = {
-#include "full_auto_reward_preview.inc"
-    };
-    if (!reward_preview_attempted_) {
-      reward_preview_attempted_ = true;
-      reward_preview_texture_ = DecodeGuideTexture(
-          std::string_view(reinterpret_cast<const char*>(bytes), sizeof(bytes)));
-    }
+    LoadRewardAtlas();
+    const std::string equipped = garage_.Equipped(group);
     const Asset* preview = nullptr;
     for (const auto& art : kAssets) {
       if (art.group != group) continue;
@@ -2432,14 +2681,16 @@ class GuideDialog final : public rex::ui::DialogBase {
     if (!preview) return;
     const bool no_preview=reward_preview_id_.empty()||reward_preview_id_=="none";
     const auto draw_art=[&](float height_portion) {
-      if(no_preview){ImGui::TextDisabled("No cosmetic selected");return;}
-      ImGui::TextWrapped("%s",preview->name.data());
+      if(no_preview){gl::TextDisabled("No cosmetic selected");return;}
+      gl::TextWrapped("%s",preview->name.data());
       using RewardStatus = full_auto::rewards::garage::Status;
-      switch (garage_readout.For(preview->id)) {
-        case RewardStatus::locked_local: ImGui::TextDisabled("Not earned on this local profile"); break;
-        case RewardStatus::earned_local: ImGui::TextDisabled("Earned on this local profile"); break;
-        case RewardStatus::equipped_local: ImGui::TextDisabled("Local selection saved; artwork preview only"); break;
-        default: break;
+      const auto shown = garage_.Earned(preview->id) ? RewardStatus::earned_local : garage_readout.For(preview->id);
+      if (equipped == preview->id) gl::TextDisabled("Equipped");
+      else switch (shown) {
+        case RewardStatus::locked_local: gl::TextDisabled("Locked"); break;
+        case RewardStatus::earned_local:
+        case RewardStatus::equipped_local: gl::TextDisabled("Unlocked. Select it again to equip."); break;
+default: gl::TextDisabled("Locked"); break;
       }
       if (reward_preview_texture_) {
         constexpr unsigned columns = static_cast<unsigned>(kColumns);
@@ -2454,7 +2705,7 @@ class GuideDialog final : public rex::ui::DialogBase {
                        {(x + 1 - 0.5f / 192) / kColumns, (y + 1 - 0.5f / 120) / kRows});
         }
       } else {
-        ImGui::TextDisabled("Artwork preview is unavailable.");
+        gl::TextDisabled("Artwork preview is unavailable.");
       }
     };
     const auto draw_rows=[&](float list_width) {
@@ -2473,7 +2724,7 @@ class GuideDialog final : public rex::ui::DialogBase {
         };
         const auto empty_lo=ImGui::GetCursorScreenPos();
         if(focus_nav_){ImGui::SetKeyboardFocusHere();focus_nav_=false;}
-        if(ImGui::Selectable("##no-cosmetic",false,ImGuiSelectableFlags_None,{0,54*s}))reward_preview_id_="none";
+        if(gl::Selectable("##no-cosmetic",false,ImGuiSelectableFlags_None,{0,54*s})){reward_preview_id_="none";garage_.Equip(group,{});}
         const auto empty_hi=ImGui::GetItemRectMax();
         lit(empty_lo,empty_hi,no_preview||ImGui::IsItemFocused()||ImGui::IsItemHovered(),false);
         uno_frame::Text(dl,uno_frame::Regular(),26*s,{empty_lo.x+72*s,(empty_lo.y+empty_hi.y-26*s)*.5f},palette[uno_themes::kText],empty_label);
@@ -2483,12 +2734,15 @@ class GuideDialog final : public rex::ui::DialogBase {
         for(int pass=0;pass<2;++pass)for (const auto& art : kAssets) {
           if (art.group != group) continue;
           const auto status=garage_readout.For(art.id);
-          const bool earned=status==RewardStatus::earned_local||status==RewardStatus::equipped_local;
+          const bool earned=garage_.Earned(art.id)||status==RewardStatus::earned_local||status==RewardStatus::equipped_local;
           if(earned!=(pass==0))continue;
-          const bool locked=status==RewardStatus::locked_local;
+          const bool locked=!earned;  // As UNO: whatever is not earned looks locked.
           ImGui::PushID(art.id.data());
           const auto lo=ImGui::GetCursorScreenPos();
-          if(ImGui::Selectable("##reward",false,ImGuiSelectableFlags_None,{0,54*s}))reward_preview_id_=art.id;
+          if(gl::Selectable("##reward",false,ImGuiSelectableFlags_None,{0,54*s})){
+            reward_preview_id_=art.id;
+            if(earned)garage_.Equip(group,equipped==art.id?std::string_view{}:art.id);
+          }
           const auto hi=ImGui::GetItemRectMax();const auto cy=(lo.y+hi.y)*.5f;
           const bool selected=(!no_preview&&art.id==preview->id)||ImGui::IsItemHovered()||ImGui::IsItemFocused();
           lit(lo,hi,selected,locked);
@@ -2500,8 +2754,7 @@ class GuideDialog final : public rex::ui::DialogBase {
               locked?IM_COL32(255,255,255,120):IM_COL32_WHITE);
           }
           float right=hi.x-18*s;
-          const char* status_text=locked?"LOCKED":status==RewardStatus::equipped_local?"LOCAL SELECTION":
-            status==RewardStatus::earned_local?"EARNED":"";
+          const char* status_text=locked?"LOCKED":equipped==art.id?"EQUIPPED":"UNLOCKED";
           if(*status_text){
             const float dw=uno_frame::CapsWidth(uno_frame::Semibold(),14*s,status_text,1.2f*s);
             uno_frame::Caps(dl,uno_frame::Semibold(),14*s,{right-dw,cy-7*s},palette[uno_themes::kTextDim],status_text,1.2f*s);
@@ -2518,6 +2771,7 @@ class GuideDialog final : public rex::ui::DialogBase {
         }
         ImGui::PopStyleVar();ImGui::PopStyleColor(3);
       }
+      LoopMenu();
       ImGui::EndChild();
     };
     const auto avail=ImGui::GetContentRegionAvail();
@@ -2530,7 +2784,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize,2.f*guide_row_scale_);
       if(ImGui::Begin("##full-auto-cosmetics-preview",nullptr,ImGuiWindowFlags_NoDecoration|
           ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoFocusOnAppearing|ImGuiWindowFlags_NoInputs|ImGuiWindowFlags_NoScrollbar)){
-        ImGui::TextUnformatted("Preview");draw_art(.90f);
+        gl::TextUnformatted("Preview");draw_art(.90f);
       }
       ImGui::End();ImGui::PopStyleVar();ImGui::PopStyleColor(2);
     }else if(avail.x>=366.0f*guide_row_scale_&&avail.y>=130.0f*guide_row_scale_){
@@ -2549,7 +2803,7 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawFlagPreviews(ImVec2 external_pos={},float external_width=0.f) {
     if(!hud_settings.show_cosmetics.Get()){
-      ImGui::TextDisabled("Cosmetic previews are off. Turn on Show Cosmetics under Game Settings.");
+      gl::TextDisabled("Cosmetic previews are off. Turn on Show Cosmetics under Game Settings.");
       return;
     }
     static constexpr unsigned char bytes[] = {
@@ -2560,8 +2814,8 @@ class GuideDialog final : public rex::ui::DialogBase {
       flag_preview_texture_=DecodeGuideTexture(std::string_view(
           reinterpret_cast<const char*>(bytes),sizeof(bytes)));
     }
-    ImGui::TextWrapped("Country badge preview. Browsing does not set a lobby flag.");
-    ImGui::InputTextWithHint("##country search","Find country",flag_search_.data(),flag_search_.size());
+    gl::TextWrapped("Country badge preview. Browsing does not set a lobby flag.");
+    gl::InputTextWithHint("##country search","Find country",flag_search_.data(),flag_search_.size());
     const auto fold=[](std::string s){
       for(auto& c:s)if(c>='A'&&c<='Z')c=char(c+'a'-'A');
       return s;
@@ -2575,7 +2829,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }();
     if(ImGui::BeginChild("Country badge previews",{0,0},ImGuiChildFlags_NavFlattened)){
       if(focus_nav_){ImGui::SetKeyboardFocusHere();focus_nav_=false;}
-      if(ImGui::Selectable("No flag",flag_preview_selection_<0))flag_preview_selection_=-1;
+      if(gl::Selectable("No flag",flag_preview_selection_<0))flag_preview_selection_=-1;
       for(const auto i:order){
         const auto name=uno::kCountryFlagNames[i];
         if(!query.empty()&&fold(std::string(name)).find(query)==std::string::npos)continue;
@@ -2586,11 +2840,12 @@ class GuideDialog final : public rex::ui::DialogBase {
           ImGui::SameLine();
         }
         ImGui::PushID(static_cast<int>(i));
-        if(ImGui::Selectable(std::string(name).c_str(),flag_preview_selection_==static_cast<int>(i)))
+        if(gl::Selectable(std::string(name).c_str(),flag_preview_selection_==static_cast<int>(i)))
           flag_preview_selection_=static_cast<int>(i);
         ImGui::PopID();
       }
     }
+    LoopMenu();
     ImGui::EndChild();
     if(external_width>0.f){
       ImGui::SetNextWindowPos(external_pos,ImGuiCond_Always);
@@ -2600,18 +2855,18 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize,2.f*guide_row_scale_);
       if(ImGui::Begin("##full-auto-flag-preview",nullptr,ImGuiWindowFlags_NoDecoration|
             ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoFocusOnAppearing|ImGuiWindowFlags_NoInputs|ImGuiWindowFlags_NoScrollbar)){
-        ImGui::TextUnformatted("Preview");
+        gl::TextUnformatted("Preview");
         const auto i=flag_preview_selection_;
-        if(i<0||static_cast<size_t>(i)>=uno::kCountryFlagNames.size())ImGui::TextDisabled("No flag");
+        if(i<0||static_cast<size_t>(i)>=uno::kCountryFlagNames.size())gl::TextDisabled("No flag");
         else{
-          ImGui::TextWrapped("%s",std::string(uno::kCountryFlagNames[i]).c_str());
+          gl::TextWrapped("%s",std::string(uno::kCountryFlagNames[i]).c_str());
           if(flag_preview_texture_){
             const auto x=i%16,y=i/16;const float w=std::min(external_width-24.f*guide_row_scale_,180.f*guide_row_scale_);
             ImGui::Image(flag_preview_texture_->GetTexRef(),{w,w*.75f},
               {(x+.03f)/16,(y+.03f)/16},{(x+.97f)/16,(y+.97f)/16});
           }
         }
-        ImGui::TextDisabled("Preview only");
+        gl::TextDisabled("Preview only");
       }
       ImGui::End();ImGui::PopStyleVar();ImGui::PopStyleColor(2);
     }
@@ -2620,18 +2875,18 @@ class GuideDialog final : public rex::ui::DialogBase {
     using namespace full_auto::music_guide;
     const auto view=ViewMusicSettings();
     if(!view.library) {
-      ImGui::TextDisabled("Custom Music is unavailable for the active local profile.");
+      gl::TextDisabled("Custom Music is unavailable for the active local profile.");
       return;
     }
-    ImGui::TextWrapped("Add WAV tracks to Music next to full_auto.toml, or put playlists in Music/Playlists. This folder isn't included in Cloud Saves.");
+    gl::TextWrapped("Add WAV tracks to Music next to full_auto.toml, or put playlists in Music/Playlists. This folder isn't included in Cloud Saves.");
     switch(view.phase) {
-      case Phase::unavailable: ImGui::TextDisabled("Audio route unavailable."); break;
-      case Phase::off: ImGui::TextDisabled("Original soundtrack"); break;
-      case Phase::preparing: ImGui::TextDisabled("Preparing track..."); break;
-      case Phase::music_quiet_requested: ImGui::TextDisabled("Waiting for the soundtrack to hand off..."); break;
-      case Phase::playing: ImGui::Text("Playing: %s",view.current_label.c_str()); break;
-      case Phase::restoring: ImGui::TextDisabled("Restoring original soundtrack..."); break;
-      case Phase::failed: ImGui::TextDisabled("Custom Music could not confirm a safe audio route."); break;
+      case Phase::unavailable: gl::TextDisabled("Audio route unavailable."); break;
+      case Phase::off: gl::TextDisabled("Original soundtrack"); break;
+      case Phase::preparing: gl::TextDisabled("Preparing track..."); break;
+      case Phase::music_quiet_requested: gl::TextDisabled("Waiting for the soundtrack to hand off..."); break;
+      case Phase::playing: gl::Text("Playing: %s",view.current_label.c_str()); break;
+      case Phase::restoring: gl::TextDisabled("Restoring original soundtrack..."); break;
+      case Phase::failed: gl::TextDisabled("Custom Music could not confirm a safe audio route."); break;
     }
     if(DrawSignInRow("custom-music-off","Off (Original Soundtrack)",44.0f))
       full_auto::music_guide::RequestMusicSetting(view,{Kind::off,0});
@@ -2639,12 +2894,12 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(!view.library->tracks.empty()&&DrawSignInRow("custom-music-shuffle","Shuffle Tracks",44.0f,choose))
       full_auto::music_guide::RequestMusicSetting(view,{Kind::shuffle,0});
     if(view.library->tracks.empty()&&view.library->playlists.empty()){
-      ImGui::TextDisabled("No WAV tracks found.");
+      gl::TextDisabled("No WAV tracks found.");
       return;
     }
     const auto section=[&](const auto& names,Kind kind,const char* title,const char* id){
       if(names.empty())return;
-      ImGui::TextDisabled("%s",title);
+      gl::TextDisabled("%s",title);
       for(unsigned i=0;i<names.size();++i){
         ImGui::PushID(static_cast<int>(i));
         if(DrawSignInRow(id,names[i].c_str(),44.0f,choose))
@@ -2672,10 +2927,10 @@ class GuideDialog final : public rex::ui::DialogBase {
         return;
       }
     } else {
-      ImGui::TextDisabled("Discord Rich Presence: unavailable (optional desktop runtime not installed).");
+      gl::TextDisabled("Discord Rich Presence: unavailable (optional desktop runtime not installed).");
     }
 #endif
-    static constexpr std::array groups{"Display", "Graphics", "Audio", "Controls", "Keyboard & Mouse", "Accessibility"};
+    static constexpr std::array groups{"Display", "Graphics", "Audio", "Controls", "Keyboard & Mouse", "On-Screen Display", "Accessibility"};
     for (const auto* label : groups) {
       if (DrawSignInRow(label, label)) {
         config_group_label_ = label;
@@ -2683,8 +2938,8 @@ class GuideDialog final : public rex::ui::DialogBase {
         return;
       }
     }
-    ImGui::TextWrapped("F6 opens Game Settings directly. Changes are saved locally.");
-    if (!config_status_.empty()) ImGui::TextWrapped("%s", config_status_.c_str());
+    gl::TextWrapped("F6 opens Game Settings directly. Changes are saved locally.");
+    if (!config_status_.empty()) gl::TextWrapped("%s", config_status_.c_str());
   }
 
   void FlushGuideSettings(bool now = false) {
@@ -2819,18 +3074,18 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(DrawSignInRow("wii-ir-calibration","Calibrate Wii Remote pointing")){
       wii_ir_devices_.clear();wii_ir_choice_=0;wii_ir_notice_.clear();
       (void)wii_ir_owner_.RefreshDriver();
-      ImGui::OpenPopup(popup);
+      gl::OpenPopup(popup);
     }
     ImGui::SetNextWindowSize(ImVec2(485,0),ImGuiCond_Appearing);
-    if(!ImGui::BeginPopupModal(popup,nullptr,ImGuiWindowFlags_AlwaysAutoResize))return;
+    if(!gl::BeginPopupModal(popup,nullptr,ImGuiWindowFlags_AlwaysAutoResize))return;
     wii_ir_draw_frame_=ImGui::GetFrameCount();
     const auto now=SDL_GetTicks();
     // Do not activate the IR transport while racing, and do not infer a user
     // from the SDL pad order. Explicit selection and a Begin click are required.
     const bool focus=ui_.IsFocused()&&IsFullAutoFrontEnd();
-    ImGui::TextWrapped("Place a powered sensor bar near the screen. Select a Wii Remote, then start calibration. Hold the remote steady at each marker and choose Capture.");
+    gl::TextWrapped("Place a powered sensor bar near the screen. Select a Wii Remote, then start calibration. Hold the remote steady at each marker and choose Capture.");
     ImGui::BeginDisabled(!focus||!owner||wii_ir_owner_.Collecting());
-    if(ImGui::Button("Find Wii Remotes")){
+    if(gl::Button("Find Wii Remotes")){
       wii_ir_devices_.clear();wii_ir_choice_=0;
       if(wii_ir_owner_.RefreshDriver()){
         int count=0;
@@ -2845,21 +3100,21 @@ class GuideDialog final : public rex::ui::DialogBase {
       const auto selected=std::ranges::find(wii_ir_devices_,wii_ir_choice_);
       const auto label=selected==wii_ir_devices_.end()?std::string("Choose Wii Remote"):
           "Wii Remote "+std::to_string(std::distance(wii_ir_devices_.begin(),selected)+1);
-      if(ImGui::BeginCombo("Remote##wii-ir",label.c_str())){
+      if(gl::BeginCombo("Remote##wii-ir",label.c_str())){
         for(std::size_t i=0;i<wii_ir_devices_.size();++i){
           const auto name="Wii Remote "+std::to_string(i+1);
-          if(ImGui::Selectable(name.c_str(),wii_ir_choice_==wii_ir_devices_[i]))wii_ir_choice_=wii_ir_devices_[i];
+          if(gl::Selectable(name.c_str(),wii_ir_choice_==wii_ir_devices_[i]))wii_ir_choice_=wii_ir_devices_[i];
         }
         ImGui::EndCombo();
       }
     }
-    if(wii_ir_choice_&&ImGui::Button("Load Saved Calibration")){
+    if(wii_ir_choice_&&gl::Button("Load Saved Calibration")){
       const auto folder=local_media::DataRoot(REX_PATHS().config_file.Get(),REX_PATHS().user_root.Get());
       if(folder&&wii_ir_owner_.LoadFrom(*folder,wii_ir_choice_,owner,title,focus))
         wii_ir_notice_="Saved calibration loaded for this remote.";
       else wii_ir_notice_="No saved calibration matched this profile and Wii Remote.";
     }
-    if(wii_ir_choice_&&ImGui::Button("Begin Calibration")){
+    if(wii_ir_choice_&&gl::Button("Begin Calibration")){
       if(wii_ir_owner_.Begin(wii_ir_choice_,owner,title,focus))
         wii_ir_notice_="Waiting for a fresh signal from the sensor bar.";
       else wii_ir_notice_="Select a connected Wii Remote and try again.";
@@ -2873,9 +3128,9 @@ class GuideDialog final : public rex::ui::DialogBase {
       const ImVec2 p{marker->x,marker->y};
       top->AddCircleFilled(p,9.f,IM_COL32(21,35,60,255),20);
       top->AddCircle(p,9.f,IM_COL32(255,255,255,255),20,1.5f);
-      ImGui::TextUnformatted(marker->instruction);
+      gl::TextUnformatted(marker->instruction);
     }
-    const bool capture=awaiting&&focus&&ImGui::Button("Capture");
+    const bool capture=awaiting&&focus&&gl::Button("Capture");
     const auto status=wii_ir_owner_.Pump(owner,title,now,focus,true,capture);
     if(status==Status::Ready)wii_ir_notice_="Aim held steady. Choose Capture.";
     else if(status==Status::Calibrated){
@@ -2887,9 +3142,9 @@ class GuideDialog final : public rex::ui::DialogBase {
     else if(status==Status::Failed)wii_ir_notice_="Calibration failed. Check the sensor bar and try again.";
     else if(awaiting&&status==Status::Unknown)wii_ir_notice_="Calibration cancelled. Reconnect and choose the remote again.";
     else if(status==Status::Aiming)wii_ir_notice_="Hold the remote steady until the marker is ready.";
-    if(!wii_ir_notice_.empty())ImGui::TextWrapped("%s",wii_ir_notice_.c_str());
-    if(!owner)ImGui::TextDisabled("A local player profile is required.");
-    if(ImGui::Button("Done##wii-ir")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
+    if(!wii_ir_notice_.empty())gl::TextWrapped("%s",wii_ir_notice_.c_str());
+    if(!owner)gl::TextDisabled("A local player profile is required.");
+    if(gl::Button("Done##wii-ir")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
       (void)wii_ir_owner_.Pump(owner,title,now,false,false,false);
       wii_ir_owner_.Stop();
       ImGui::CloseCurrentPopup();
@@ -2902,30 +3157,30 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(DrawSignInRow("wii-setup-open","Calibrate a Wii Remote")){
       wii_setup_status_.clear();
       ScanWiiSetupDevices();
-      ImGui::OpenPopup(popup);
+      gl::OpenPopup(popup);
     }
     ImGui::SetNextWindowSize(ImVec2(480,0),ImGuiCond_Appearing);
-    if(!ImGui::BeginPopupModal(popup,nullptr,ImGuiWindowFlags_AlwaysAutoResize))return;
+    if(!gl::BeginPopupModal(popup,nullptr,ImGuiWindowFlags_AlwaysAutoResize))return;
     const bool focus=ui_.IsFocused();
     auto state=driving::StockWiiSetup(WiiSetupAction::Refresh,wii_setup_device_,focus);
     if(!focus){
       wii_options_.clear();wii_setup_device_=0;
       wii_setup_status_="Focus the game and refresh devices. Calibration was cancelled.";
     }
-    ImGui::TextWrapped("Hold the Wii Remote sideways. Wii tilt steering is for solo offline races. A remote with a stable device ID can remember calibration on this Windows account.");
+    gl::TextWrapped("Hold the Wii Remote sideways. Wii tilt steering is for solo offline races. A remote with a stable device ID can remember calibration on this Windows account.");
     ImGui::BeginDisabled(!focus);
-    if(ImGui::Button("Refresh Wii Remotes")){ScanWiiSetupDevices();wii_setup_status_.clear();}
-    if(wii_options_.empty())ImGui::TextDisabled("No compatible bare Wii Remote detected.");
+    if(gl::Button("Refresh Wii Remotes")){ScanWiiSetupDevices();wii_setup_status_.clear();}
+    if(wii_options_.empty())gl::TextDisabled("No compatible bare Wii Remote detected.");
     if(!wii_options_.empty()){
       std::string shown="Choose Wii Remote";
       if(wii_setup_device_){
         const auto it=std::ranges::find(wii_options_,wii_setup_device_);
         if(it!=wii_options_.end())shown="Wii Remote "+std::to_string(1+std::distance(wii_options_.begin(),it));
       }
-      if(ImGui::BeginCombo("Controller",shown.c_str())){
+      if(gl::BeginCombo("Controller",shown.c_str())){
         for(std::size_t i=0;i<wii_options_.size();++i){
           const std::string label="Wii Remote "+std::to_string(i+1);
-          if(ImGui::Selectable(label.c_str(),wii_options_[i]==wii_setup_device_)){
+          if(gl::Selectable(label.c_str(),wii_options_[i]==wii_setup_device_)){
             (void)driving::StockWiiSetup(WiiSetupAction::Cancel,0,false);
             wii_setup_device_=wii_options_[i];
             wii_setup_status_.clear();state={};
@@ -2936,25 +3191,25 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     if(!state.step){
       ImGui::BeginDisabled(!wii_setup_device_);
-      if(ImGui::Button("Start calibration")){
+      if(gl::Button("Start calibration")){
         const auto result=driving::StockWiiSetup(WiiSetupAction::Begin,wii_setup_device_,focus);
         wii_setup_status_=result.ok?"":"Could not start. Confirm the remote is still connected without an extension, then refresh.";
       }
       ImGui::EndDisabled();
     }else if(state.step<4){
       const char* cue=state.step==1?"Hold the remote at center.":state.step==2?"Tilt left and hold.":"Tilt right and hold.";
-      ImGui::TextWrapped("%s",cue);
-      if(ImGui::Button("Capture position")){
+      gl::TextWrapped("%s",cue);
+      if(gl::Button("Capture position")){
         const auto result=driving::StockWiiSetup(WiiSetupAction::Capture,wii_setup_device_,focus);
         wii_setup_status_=result.ok?"":"Position not captured. Hold the requested pose, then try again.";
       }
-    }else if(ImGui::Button("Use this calibration")){
+    }else if(gl::Button("Use this calibration")){
       const auto result=driving::StockWiiSetup(WiiSetupAction::Use,wii_setup_device_,focus);
       wii_setup_status_=!result.ok?"Could not confirm this calibration.":result.persisted?"Calibration saved on this PC. Enable Wii tilt steering in Controls.":"Calibrated for this session. Enable Wii tilt steering in Controls.";
     }
     ImGui::EndDisabled();
-    if(!wii_setup_status_.empty())ImGui::TextWrapped("%s",wii_setup_status_.c_str());
-    if(ImGui::Button("Close Wii setup")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
+    if(!wii_setup_status_.empty())gl::TextWrapped("%s",wii_setup_status_.c_str());
+    if(gl::Button("Close Wii setup")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
       (void)driving::StockWiiSetup(WiiSetupAction::Cancel,0,false);
       wii_setup_device_=0;wii_options_.clear();ImGui::CloseCurrentPopup();
     }
@@ -2963,48 +3218,47 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawConfigGroup() {
     settings_profile::Changes defaults;
-    const bool bindings_page = std::string_view(config_group_label_) == "Keyboard bindings";
     if(std::string_view(config_group_label_)=="Controls"){
       if(driving::StockWheelShiftAvailable()){
         constexpr char key[]="full_auto.manual_wheel_transmission";
-        defaults.insert_or_assign(key,"false");
+        defaults.insert_or_assign(key,"true");
         const bool on=hud_settings.manual_wheel_transmission.Get();
         if(DrawSignInRow("manual-wheel-transmission",on?"Manual wheel and shifter: On":"Manual wheel and shifter: Off"))
           ChangeGuideSettings({{key,on?"false":"true"}});
-        ImGui::TextWrapped("Turn on manual shifting to use a mapped shifter or the wheel paddles. Separate pedals also work in automatic.");
+        gl::TextWrapped("Turn on manual shifting to use a mapped shifter or the wheel paddles. Separate pedals also work in automatic.");
       }
       if(driving::StockWheelShiftAvailable()){
         constexpr char wii_key[]="full_auto.wii_tilt_steering";
-        defaults.insert_or_assign(wii_key,"false");
+        defaults.insert_or_assign(wii_key,"true");
         const bool enabled=hud_settings.wii_tilt_steering.Get();
         if(DrawSignInRow("wii-tilt-steering",enabled?"Wii Remote tilt steering: On":"Wii Remote tilt steering: Off"))
           ChangeGuideSettings({{wii_key,enabled?"false":"true"}});
         DrawWiiSetup();
         constexpr char ir_key[]="full_auto.wii_ir_pointing";
-        defaults.insert_or_assign(ir_key,"false");
+        defaults.insert_or_assign(ir_key,"true");
         const bool ir_on=hud_settings.wii_ir_pointing.Get();
         if(DrawSignInRow("wii-ir-pointing",ir_on?"Wii Remote Guide pointing: On":"Wii Remote Guide pointing: Off"))
           ChangeGuideSettings({{ir_key,ir_on?"false":"true"}});
         DrawWiiIrSetup();
       }
       if(DrawSignInRow("wheel-setup","Separate Wheel Pedals and Shifter"))
-        ImGui::OpenPopup("Separate Wheel Pedals and Shifter");
+        gl::OpenPopup("Separate Wheel Pedals and Shifter");
       ImGui::SetNextWindowSize(ImVec2(510,0),ImGuiCond_Appearing);
-      if(ImGui::BeginPopupModal("Separate Wheel Pedals and Shifter",nullptr,ImGuiWindowFlags_AlwaysAutoResize)){
+      if(gl::BeginPopupModal("Separate Wheel Pedals and Shifter",nullptr,ImGuiWindowFlags_AlwaysAutoResize)){
         if(!wheel_setup_&&ui_.IsFocused()){
           const auto data=local_media::DataRoot(REX_PATHS().config_file.Get(),REX_PATHS().user_root.Get());
           if(data)wheel_setup_=std::make_unique<wheel::WheelSetupView>(*data);
         }
         if(wheel_setup_)wheel_setup_->Draw(ui_.IsFocused());
-        else ImGui::TextWrapped("Wheel setup needs a focused window and a supported local settings folder.");
-        if(ImGui::Button("Done")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
+        else gl::TextWrapped("Wheel setup needs a focused window and a supported local settings folder.");
+        if(gl::Button("Done")||guide_shell.BackPressed()||ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
           wheel_setup_.reset();ImGui::CloseCurrentPopup();
         }
         ImGui::EndPopup();
-      }else if(!ImGui::IsPopupOpen("Separate Wheel Pedals and Shifter"))wheel_setup_.reset();
+      }else if(!ImGui::IsPopupOpen(gl::Label("Separate Wheel Pedals and Shifter").c_str()))wheel_setup_.reset();
     }else wheel_setup_.reset();
     for (const auto& entry : GuideSettings()) {
-      if (bindings_page ? entry["id"] != "keyboard_bindings" : entry["group"] != config_group_label_) continue;
+      if (entry["group"] != config_group_label_) continue;
       const auto id = entry["id"].get<std::string>();
       // Live HDR calibration is provided by the active DirectX 12 renderer.
       // On other renderers, don't let the Guide queue an ineffective change.
@@ -3015,14 +3269,6 @@ class GuideDialog final : public rex::ui::DialogBase {
       const auto values = ChangeMap(entry["defaults"]);
       defaults.insert(values.begin(), values.end());
       if (entry.contains("bindings")) {
-        if (!bindings_page) {
-          if (DrawSignInRow(id.c_str(), label.c_str())) {
-            config_group_label_ = "Keyboard bindings";
-            PushPage(GuidePage::kConfigBindings);
-            return;
-          }
-          continue;
-        }
         const auto& bindings = entry["bindings"];
         const size_t max = bindings.at("max").get<size_t>();
         for (const auto& action : bindings["actions"]) {
@@ -3030,11 +3276,12 @@ class GuideDialog final : public rex::ui::DialogBase {
           std::string current = SettingCurrent(key);
           if (current.empty()) current = SettingText(values.at(key));
           const auto name = action["label"].get<std::string>();
-          const auto shown = name + ": " + RacerKeyLabel(current, "Unbound");
+          const auto shown = guide_lang::Trs(name) + ": " + guide_lang::Trs(RacerKeyLabel(current, "Unbound"));
           if (DrawSignInRow(key.c_str(), shown.c_str())) {
-            keyboard_.Open({name, "Enter up to two key names, separated by a comma.", current, false, 48,
+            keyboard_.Open({name, "Enter up to two key names, separated by a comma.", uno::keys::ToLayout(current), false, 48,
                 [this, key, max](std::optional<std::string> value) {
                   if (!value) return;
+                  *value = uno::keys::FromLayout(*value);
                   if (!ValidBindings(*value, max)) {
                     config_status_ = "Enter valid key names, separated by commas.";
                     return;
@@ -3054,8 +3301,8 @@ class GuideDialog final : public rex::ui::DialogBase {
                 return SameSetting(v, SettingText(pair.second));
               })) { selected = i; break; }
         }
-        const std::string shown = label + ": " +
-            (selected == choices.size() ? "Custom" : choices[selected]["label"].get<std::string>());
+        const std::string shown = guide_lang::Trs(label) + ": " +
+            guide_lang::Trs(selected == choices.size() ? std::string("Custom") : choices[selected]["label"].get<std::string>());
         if (DrawSignInRow(id.c_str(), shown.c_str()))
           ChangeGuideSettings(ChangeMap(choices[selected == choices.size() ? 0 :
                                                (selected + 1) % choices.size()]["set"]),
@@ -3077,31 +3324,31 @@ class GuideDialog final : public rex::ui::DialogBase {
         const auto shown = std::to_string(std::min(hi, lo + tick * step));
         ImGui::PushID(id.c_str());
         ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.57f);
-        if (ImGui::SliderInt(label.c_str(), &tick, 0, ticks, shown.c_str(), ImGuiSliderFlags_AlwaysClamp))
+        if (ImGui::SliderInt(gl::Label(label.c_str()).c_str(), &tick, 0, ticks, shown.c_str(), ImGuiSliderFlags_AlwaysClamp))
           ChangeGuideSettings({{key, std::to_string(std::min(hi, lo + tick * step))}});
         ImGui::PopID();
       }
     }
-    if (!defaults.empty() && DrawSignInRow("reset-config", "Reset to Defaults")) ImGui::OpenPopup("Reset this page?");
-    if (ImGui::BeginPopupModal("Reset this page?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-      ImGui::TextWrapped("Put every setting on this page back to its default?");
-      if (ImGui::Button("Reset")) {
+    if (!defaults.empty() && DrawSignInRow("reset-config", "Reset to Defaults")) gl::OpenPopup("Reset this page?");
+    if (gl::BeginPopupModal("Reset this page?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+      gl::TextWrapped("Put every setting on this page back to its default?");
+      if (gl::Button("Reset")) {
         ChangeGuideSettings(defaults);
         ImGui::CloseCurrentPopup();
       }
       ImGui::SameLine();
-      if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+      if (gl::Button("Cancel")) ImGui::CloseCurrentPopup();
       ImGui::EndPopup();
     }
-    if (!config_status_.empty()) ImGui::TextWrapped("%s", config_status_.c_str());
+    if (!config_status_.empty()) gl::TextWrapped("%s", config_status_.c_str());
   }
 
 
   void DrawMatchCount() {
     if (const auto count = online_.MatchCount()) {
-      ImGui::Text("Active Matches: %zu", *count);
+      gl::Text("Active Matches: %zu", *count);
     } else {
-      ImGui::TextUnformatted(!backend_->signed_in() ? "Active Matches: Not Signed In" :
+      gl::TextUnformatted(!backend_->signed_in() ? "Active Matches: Not Signed In" :
           mock_ ? "Active Matches: Offline preview" :
           backend_->connected() ? "Active Matches: Unavailable" : "Active Matches: Not online");
     }
@@ -3109,27 +3356,27 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawLobbyBrowser() {
     DrawMatchCount();
-    if (ImGui::Button("Refresh lobbies")) {
+    if (gl::Button("Refresh lobbies")) {
       online_.RefreshLobbies();
     }
     if (const auto count = online_.MatchCount(); count && *count == 0) {
-      ImGui::TextUnformatted("No Full Auto sessions are currently listed.");
+      gl::TextUnformatted("No Full Auto sessions are currently listed.");
     }
     for (const auto& lobby : online_.Lobbies()) {
       ImGui::PushID(lobby.id.c_str());
-      ImGui::TextUnformatted(lobby.host.empty() ? "Host unknown" : lobby.host.c_str());
+      gl::TextUnformatted(lobby.host.empty() ? "Host unknown" : lobby.host.c_str());
       ImGui::SameLine();
-      ImGui::TextDisabled("%s%s", lobby.ranked ? "Ranked" : "Player match",
+      gl::TextDisabled("%s%s", lobby.ranked ? "Ranked" : "Player match",
                           lobby.in_progress ? " · In progress" : "");
       if (lobby.players) {
         ImGui::SameLine();
-        ImGui::TextDisabled("%u players", *lobby.players);
+        gl::TextDisabled("%u players", *lobby.players);
       }
       if (lobby.host_xuid && lobby.host_xuid == backend_->me().xuid) {
-        if (ImGui::BeginCombo("Invite a friend", "Choose an online friend")) {
+        if (gl::BeginCombo("Invite a friend", "Choose an online friend")) {
           for (const auto& entry : backend_->friends()) {
             if (entry.online && !social_->pending &&
-                ImGui::Selectable(entry.profile.gamertag.c_str())) {
+                gl::Selectable(entry.profile.gamertag.c_str())) {
               backend_->SendInvite(entry.profile.gamertag, lobby.id, Track(social_));
             }
           }
@@ -3139,83 +3386,8 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::PopID();
     }
     if (!social_->message.empty()) {
-      ImGui::TextWrapped("%s", social_->message.c_str());
+      gl::TextWrapped("%s", social_->message.c_str());
     }
-  }
-
-  void DrawLeaderboards() {
-    if(DrawSignInRow("leaderboards-active-lobbies","Active Lobbies")){
-      PushPage(GuidePage::kLobbies);return;
-    }
-    if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to view RexLiveless leaderboards.");
-      return;
-    }
-    const auto* title = backend_->title(kFullAutoTitleId);
-    auto* runtime = rex::kernel::GetProcessRuntime();
-    auto boards = runtime && runtime->IsRunning() ? rexglue_guide::stats::Leaderboards()
-                                                  : std::vector<rexglue_guide::stats::Leaderboard>{};
-    if (title) {
-      for (const auto& [id, name] : title->boards) {
-        const auto board = std::ranges::find(boards, id, &rexglue_guide::stats::Leaderboard::id);
-        if (board == boards.end()) {
-          boards.push_back({id, name});
-        } else {
-          board->name = name;
-        }
-      }
-      std::erase_if(boards, [&](const auto& board) {
-        return std::ranges::find(title->hidden_boards, board.id) != title->hidden_boards.end();
-      });
-    }
-    if (boards.empty()) {
-      ImGui::TextUnformatted("No Full Auto leaderboards are listed.");
-      return;
-    }
-    if (ImGui::BeginCombo("Leaderboard", selected_board_name_.c_str())) {
-      for (const auto& [id, name] : boards) {
-        ImGui::PushID(static_cast<int>(id));
-        if (ImGui::Selectable(name.c_str(), selected_board_ == id)) {
-          selected_board_ = id;
-          selected_board_name_ = name;
-          online_.RequestScores(id, friends_only_scores_);
-        }
-        ImGui::PopID();
-      }
-      ImGui::EndCombo();
-    }
-    const bool scope_changed = ImGui::Checkbox("Friends and my score", &friends_only_scores_);
-    if (selected_board_ && (ImGui::Button("Refresh scores") || scope_changed)) {
-      online_.RequestScores(*selected_board_, friends_only_scores_);
-    }
-    if (online_.LoadingScores()) {
-      ImGui::TextUnformatted("Loading scores...");
-    } else if (!online_.ScoreError().empty()) {
-      ImGui::TextWrapped("%s", online_.ScoreError().c_str());
-    } else if (selected_board_ && online_.Scores().empty()) {
-      ImGui::TextUnformatted("No scores have been returned.");
-    }
-    if (ImGui::BeginChild("leaderboard rows")) {
-      auto rows = online_.Scores();
-      const std::string mine = backend_->me().gamertag;
-      if (friends_only_scores_)
-        std::stable_partition(rows.begin(), rows.end(), [&](const auto& row) { return row.gamertag == mine; });
-      const float size = ImGui::GetTextLineHeight() * 1.6f;
-      for (const auto& row : rows) {
-        const bool blocked = rexglue_guide::names::IsBlockedPlayer(row.gamertag);
-        std::optional<rexglue_guide::Profile> profile;
-        if (row.gamertag == mine) profile = backend_->me();
-        else if (!blocked) profile = rexglue_guide::PublicProfile(row.gamertag);
-        UnoToast picture{};
-        picture.gamerpic = profile ? profile->gamerpic : 0;
-        if (auto* icon = profile ? ToastIcon(picture) : nullptr) ImGui::Image(icon->GetTexRef(), {size, size});
-        else ImGui::Dummy({size, size});
-        ImGui::SameLine();
-        ImGui::Text("%u. %s  %.10g", row.rank,
-                    blocked ? rexglue_guide::names::kBlockedName : row.gamertag.c_str(), row.rating);
-      }
-    }
-    ImGui::EndChild();
   }
 
   nlohmann::json ThemeData() const {
@@ -3371,11 +3543,11 @@ class GuideDialog final : public rex::ui::DialogBase {
         DrawSignInRow("update", "Update and Restart") && full_auto::version_gate::StartUpdateAndRestart())
       rex::app::RequestShutdown(0);
     DrawSignInRow("voice", "Voice Chat: Disabled");
-    ImGui::TextWrapped("RexLiveless does not currently support voice chat capabilities at this time.");
+    gl::TextWrapped("RexLiveless does not currently support voice chat capabilities at this time.");
     if (backend_->signed_in() &&
         DrawSignInRow("sync", sync_achievements_ ? "Sync Achievement Unlocks: On" : "Sync Achievement Unlocks: Off"))
       sync_achievements_ = !sync_achievements_;
-    if (!guide_audio::HasClips()) ImGui::TextDisabled("No optional Guide sound clips are bundled.");
+    if (!guide_audio::HasClips()) gl::TextDisabled("No optional Guide sound clips are bundled.");
   }
 
   bool DrawThemeCard(const uno_themes::Theme& theme, bool in_use, float w, float h) {
@@ -3387,7 +3559,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0,0,0,0));
     ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0,0,0,0));
     ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0,0,0,0));
-    const bool choose = ImGui::Selectable("##theme-card", false, ImGuiSelectableFlags_None, {w,h});
+    const bool choose = gl::Selectable("##theme-card", false, ImGuiSelectableFlags_None, {w,h});
     const bool highlight = ImGui::IsItemFocused() || ImGui::IsItemHovered();
     ImGui::PopStyleColor(3);
     ImGui::PopID();
@@ -3447,14 +3619,14 @@ class GuideDialog final : public rex::ui::DialogBase {
   void DrawThemeGallery() {
     constexpr const char* names[] = {"Most Liked", "Most Used", "Newest", "Name"};
     const std::string sort_label = std::string("Sort: ") + names[gallery_sort_] + "###gallery-sort";
-    if (ImGui::Button(sort_label.c_str()) || (!ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
+    if (gl::Button(sort_label.c_str()) || (!ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
         (footer_sort_ || guide_shell.WestPressed() || ImGui::IsKeyPressed(ImGuiKey_X, false)))) {
       gallery_sort_ = (gallery_sort_ + 1) % 4;
       SaveThemeToDisk();
     }
     if (!show_nsfw_themes_) {
       ImGui::SameLine();
-      ImGui::TextDisabled("NSFW hidden");
+      gl::TextDisabled("NSFW hidden");
     }
     const auto& server_themes = backend_->themes();
     std::vector<const rexglue_guide::ServerTheme*> community;
@@ -3527,22 +3699,22 @@ class GuideDialog final : public rex::ui::DialogBase {
       const auto& themes = backend_->themes();
       const auto selected = std::ranges::find(themes, theme_id_, &rexglue_guide::ServerTheme::id);
       if (selected != themes.end() && (!selected->nsfw || show_nsfw_themes_)) {
-        ImGui::Text("%d likes", selected->likes);
+        gl::Text("%d likes", selected->likes);
         ImGui::BeginDisabled(social_->pending);
-        if (ImGui::Button(selected->liked ? "Unlike Theme" : "Like Theme") ||
+        if (gl::Button(selected->liked ? "Unlike Theme" : "Like Theme") ||
             (!social_->pending && !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
              (footer_like_ || ImGui::IsKeyPressed(ImGuiKey_Y, false) ||
               ImGui::IsKeyPressed(ImGuiKey_GamepadFaceUp, false))))
           backend_->LikeTheme(selected->id, !selected->liked, Track(social_));
         if (my_xuid && selected->author_xuid == my_xuid) {
           ImGui::SameLine();
-          if (ImGui::Button("Delete Theme")) ImGui::OpenPopup("Delete community theme?");
+          if (gl::Button("Delete Theme")) gl::OpenPopup("Delete community theme?");
         }
         ImGui::EndDisabled();
         if (my_xuid && selected->author_xuid == my_xuid &&
-            ImGui::BeginPopupModal("Delete community theme?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-          ImGui::TextWrapped("Delete %s from RexLiveless?", selected->name.c_str());
-          if (ImGui::Button("Delete##theme_confirm")) {
+            gl::BeginPopupModal("Delete community theme?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+          gl::TextWrapped("Delete %s from RexLiveless?", selected->name.c_str());
+          if (gl::Button("Delete##theme_confirm")) {
             backend_->DeleteTheme(selected->id, Track(social_));
             theme_id_ = 0;
             theme_has_image_ = false;
@@ -3551,13 +3723,13 @@ class GuideDialog final : public rex::ui::DialogBase {
             ImGui::CloseCurrentPopup();
           }
           ImGui::SameLine();
-          if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+          if (gl::Button("Cancel")) ImGui::CloseCurrentPopup();
           ImGui::EndPopup();
         }
       }
-      ImGui::InputText("Theme name", theme_name_.data(), theme_name_.size());
+      gl::InputText("Theme name", theme_name_.data(), theme_name_.size());
       ImGui::BeginDisabled(social_->pending || theme_name_[0] == 0 || backend_->theme_quota() == 0);
-      if (ImGui::Button("Share theme with RexLiveless")) {
+      if (gl::Button("Share theme with RexLiveless")) {
         auto done = Track(social_);
         backend_->SaveTheme(0, theme_name_.data(), ThemeData().dump(), false,
             [backend = backend_.get(), done = std::move(done), image = background_bytes_](
@@ -3573,17 +3745,17 @@ class GuideDialog final : public rex::ui::DialogBase {
 
     }
     if (!appearance_status_.empty()) {
-      ImGui::TextWrapped("%s", appearance_status_.c_str());
+      gl::TextWrapped("%s", appearance_status_.c_str());
     }
     if (!social_->message.empty()) {
-      ImGui::TextWrapped("%s", social_->message.c_str());
+      gl::TextWrapped("%s", social_->message.c_str());
     }
   }
 
   void DrawThemeDesigner() {
-    ImGui::Text("Editing: %s", dark_theme_ ? "Dark Mode" : "Light Mode");
+    gl::Text("Editing: %s", dark_theme_ ? "Dark Mode" : "Light Mode");
     auto& palette = dark_theme_ ? uno_theme_.dark : uno_theme_.light;
-    if (ImGui::Button(dark_theme_ ? "Copy Light Mode Colours" : "Copy Dark Mode Colours")) {
+    if (gl::Button(dark_theme_ ? "Copy Light Mode Colours" : "Copy Dark Mode Colours")) {
       palette = dark_theme_ ? uno_theme_.light : uno_theme_.dark;
       ReadThemeColors();
     }
@@ -3599,10 +3771,10 @@ class GuideDialog final : public rex::ui::DialogBase {
       }
     }
     ImGui::Separator();
-    ImGui::SliderFloat("Background opacity", &background_alpha_, 0, 1, "%.2f");
-    ImGui::SliderFloat("Background image blur", &uno_theme_.image_blur, 0, 1, "%.2f");
-    ImGui::InputText("Background PNG or JPEG path", background_path_.data(), background_path_.size());
-    if (ImGui::Button("Load background")) {
+    gl::SliderFloat("Background opacity", &background_alpha_, 0, 1, "%.2f");
+    gl::SliderFloat("Background image blur", &uno_theme_.image_blur, 0, 1, "%.2f");
+    gl::InputText("Background PNG or JPEG path", background_path_.data(), background_path_.size());
+    if (gl::Button("Load background")) {
       auto image = ReadThemeImageFile(background_path_.data());
       auto texture = DecodeGuideTexture(image);
       if (texture) {
@@ -3614,14 +3786,14 @@ class GuideDialog final : public rex::ui::DialogBase {
       }
     }
     ImGui::SameLine();
-    if (ImGui::Button("Clear background")) {
+    if (gl::Button("Clear background")) {
       background_bytes_.clear();
       theme_has_image_ = false;
     }
-    if (ImGui::Button("Save theme")) {
+    if (gl::Button("Save theme")) {
       SaveThemeToDisk();
     }
-    if (!appearance_status_.empty()) ImGui::TextWrapped("%s", appearance_status_.c_str());
+    if (!appearance_status_.empty()) gl::TextWrapped("%s", appearance_status_.c_str());
   }
 
   void ApplyCommunityTheme(const rexglue_guide::ServerTheme& theme) {
@@ -3676,26 +3848,26 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawGamerpics() {
     if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to change your gamerpic.");
+      gl::TextUnformatted("Sign in to change your gamerpic.");
       return;
     }
-    ImGui::SeparatorText("RexLiveless Gamerpics");
+    gl::SeparatorText("RexLiveless Gamerpics");
     ImGui::BeginDisabled(!backend_->connected());
     for (const auto picture : backend_->gamerpic_choices()) {
       ImGui::PushID(picture);
       const auto caption = "Gamerpic " + std::to_string(picture);
-      if (ImGui::Selectable(caption.c_str(), picture == backend_->me().gamerpic))
+      if (gl::Selectable(caption.c_str(), picture == backend_->me().gamerpic))
         backend_->SetGamerpic(picture);
       ImGui::PopID();
     }
-    if (ImGui::Button("Gamerpic Database")) {
+    if (gl::Button("Gamerpic Database")) {
       picture_catalog_ = std::make_shared<GamerpicCatalog>();
       picture_search_.fill(0);
       PushPage(GuidePage::kGamerpicArchive);
     }
     ImGui::EndDisabled();
-    if (!appearance_status_.empty()) ImGui::TextWrapped("%s", appearance_status_.c_str());
-    if (!social_->message.empty()) ImGui::TextWrapped("%s", social_->message.c_str());
+    if (!appearance_status_.empty()) gl::TextWrapped("%s", appearance_status_.c_str());
+    if (!social_->message.empty()) gl::TextWrapped("%s", social_->message.c_str());
   }
 
   static bool SafePictureKey(std::string_view key, size_t limit) {
@@ -3706,12 +3878,12 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawGamerpicArchive() {
     if (!backend_->signed_in() || !backend_->connected()) {
-      ImGui::TextUnformatted("Connect to RexLiveless to browse gamerpics.");
+      gl::TextUnformatted("Connect to RexLiveless to browse gamerpics.");
       return;
     }
     const auto state = picture_catalog_;
     if (state->title.empty()) {
-      ImGui::InputText("Search games", picture_search_.data(), picture_search_.size());
+      gl::InputText("Search games", picture_search_.data(), picture_search_.size());
       std::string filter(picture_search_.data());
       std::ranges::transform(filter, filter.begin(), [](unsigned char ch) {
         return static_cast<char>(std::tolower(ch));
@@ -3719,7 +3891,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       std::string error;
       const auto* games = backend_->gamerpic_games(&error);
       if (!games) {
-        ImGui::TextWrapped("%s", error.empty() ? "Loading..." : error.c_str());
+        gl::TextWrapped("%s", error.empty() ? "Loading..." : error.c_str());
         return;
       }
       for (const auto& game : *games) {
@@ -3730,7 +3902,7 @@ class GuideDialog final : public rex::ui::DialogBase {
         });
         if (!filter.empty() && lowered.find(filter) == std::string::npos) continue;
         ImGui::PushID(game.title_id.c_str());
-        const bool selected = ImGui::Selectable(game.name.c_str());
+        const bool selected = gl::Selectable(game.name.c_str());
         ImGui::PopID();
         if (!selected) continue;
         state->name = game.name;
@@ -3752,16 +3924,16 @@ class GuideDialog final : public rex::ui::DialogBase {
       }
       return;
     }
-    if (ImGui::Button("Back to Gamerpic Database")) {
+    if (gl::Button("Back to Gamerpic Database")) {
       state->title.clear();
       return;
     }
-    ImGui::SeparatorText(state->name.c_str());
-    if (state->pending) ImGui::TextUnformatted("Loading...");
-    if (!state->error.empty()) ImGui::TextWrapped("%s", state->error.c_str());
+    gl::SeparatorText(state->name.c_str());
+    if (state->pending) gl::TextUnformatted("Loading...");
+    if (!state->error.empty()) gl::TextWrapped("%s", state->error.c_str());
     constexpr size_t kPicturesPerPage = 16;
-    if (state->page && ImGui::Button("Previous")) --state->page;
-    if ((state->page + 1) * kPicturesPerPage < state->ids.size() && ImGui::Button("Next")) ++state->page;
+    if (state->page && gl::Button("Previous")) --state->page;
+    if ((state->page + 1) * kPicturesPerPage < state->ids.size() && gl::Button("Next")) ++state->page;
     const auto start = state->page * kPicturesPerPage;
     for (size_t i = start; i < std::min(start + kPicturesPerPage, state->ids.size()); ++i) {
       const auto& id = state->ids[i];
@@ -3776,14 +3948,14 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::BeginDisabled(missing || social_->pending);
       const bool choose = found != archive_pictures_.end() && found->second
           ? ImGui::ImageButton("##archive_picture", found->second->GetTexRef(), ImVec2(58, 58))
-          : ImGui::Button(id.c_str(), ImVec2(74, 74));
+          : gl::Button(id.c_str(), ImVec2(74, 74));
       if (choose) backend_->SetGameGamerpic(state->title, id, Track(social_));
       ImGui::EndDisabled();
       ImGui::PopID();
       if ((i - start + 1) % 4) ImGui::SameLine();
     }
     ImGui::NewLine();
-    if (!social_->message.empty()) ImGui::TextWrapped("%s", social_->message.c_str());
+    if (!social_->message.empty()) gl::TextWrapped("%s", social_->message.c_str());
   }
 
   bool DrawSignInRow(const char* id, const char* label, float height = 56.0f,
@@ -3798,7 +3970,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0, 0, 0, 0));
     ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0, 0, 0, 0));
     ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0, 0, 0, 0));
-    const bool pressed = ImGui::Selectable("##signinrow", false, ImGuiSelectableFlags_None,
+    const bool pressed = gl::Selectable("##signinrow", false, ImGuiSelectableFlags_None,
                                           ImVec2(hi.x - lo.x, hi.y - lo.y));
     frame.DrawMenuRow(ImGui::GetWindowDrawList(), lo, hi,
                       available && (ImGui::IsItemFocused() || ImGui::IsItemHovered() || pressed), label);
@@ -3813,14 +3985,14 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
   template <size_t N>
-  void DrawGuideEdit(const char* label, std::array<char, N>& target, bool masked = false) {
+  void DrawGuideEdit(const char* label, std::array<char, N>& target, bool masked = false, bool latin = false) {
     std::string text = label;
     text += ": ";
     if (target[0] == 0) text += "(empty)";
     else if (masked) text += "********";
     else text += target.data();
     ImGui::PushID(label);
-    const bool activate = ImGui::Button(text.c_str(), ImVec2(-1, 0));
+    const bool activate = gl::Button(text.c_str(), ImVec2(-1, 0));
     ImGui::PopID();
     if (!activate) return;
     keyboard_.Open({label, "", masked ? "" : target.data(), masked, N - 1,
@@ -3834,7 +4006,39 @@ class GuideDialog final : public rex::ui::DialogBase {
                       std::copy_n(result->begin(), bytes, ptr->begin());
                       std::fill(result->begin(), result->end(), '\0');
                       focus_nav_ = true;
-                    }});
+                    }, latin});
+  }
+
+  // As in UNO: choosing Sign In or Create Profile opens the keyboard popup at once, for the
+  // gamertag and then the password.
+  void AskCredentials(bool creating) {
+    const std::string title = creating ? "Create Profile" : "Sign In";
+    keyboard_.Open({title, "Enter your gamertag (up to 15 letters, numbers or spaces).", "", false, 15,
+        [this, creating, title](std::optional<std::string> tag) {
+          if (!tag || tag->empty()) return;
+          if (creating && rexglue_guide::names::IsProhibitedGamertag(*tag)) {
+            account_->message = "Prohibited text. Choose a different gamertag.";
+            return;
+          }
+          const std::string hint = creating ? "At least 6 characters. You'll use it to sign in on other PCs."
+                                            : "Enter the password for " + *tag + ".";
+          keyboard_.Open({"Password", hint, "", true, 64,
+              [this, creating, tag = *tag](std::optional<std::string> password) {
+                if (!password || password->empty() || backend_->signed_in()) return;
+                if (creating && password->size() < 6) {
+                  account_->message = "Passwords need at least 6 characters.";
+                  return;
+                }
+                if (creating) {
+                  const auto pictures = backend_->gamerpic_choices();
+                  if (std::ranges::find(pictures, new_profile_picture_) == pictures.end() && !pictures.empty())
+                    new_profile_picture_ = pictures.front();
+                  backend_->CreateAccount(tag.c_str(), password->c_str(), new_profile_picture_, AccountResult());
+                } else {
+                  backend_->SignIn(tag.c_str(), password->c_str(), AccountResult());
+                }
+              }});
+        }, /*latin=*/true});
   }
 
   void DrawAccount() {
@@ -3865,81 +4069,38 @@ class GuideDialog final : public rex::ui::DialogBase {
         const auto remembered = backend_->remembered_gamertag();
         if (!remembered.empty() && DrawSignInRow("remembered", remembered.c_str()))
           backend_->SignInRemembered(AccountResult());
-        if (DrawSignInRow("create", "Create New Profile")) {
-          account_form_ = AccountForm::kCreate;
-          focus_nav_ = true;
-        }
-        if (DrawSignInRow("existing", "Sign In With Existing Profile")) {
-          account_form_ = AccountForm::kSignIn;
-          focus_nav_ = true;
-        }
+        if (DrawSignInRow("create", "Create New Profile")) AskCredentials(true);
+        if (DrawSignInRow("existing", "Sign In With Existing Profile")) AskCredentials(false);
         if (DrawSignInRow("offline", "Play Offline")) close_guide_requested_ = true;
         if (DrawSignInRow("offline-game-settings", "Game Settings")) {
           OpenGameSettings();
           ImGui::EndDisabled();
           return;
         }
-      } else {
-        const bool creating = account_form_ == AccountForm::kCreate;
-        DrawGuideEdit("Gamertag", gamertag_);
-        DrawGuideEdit("Password", password_, true);
-        if (creating) {
-          DrawGuideEdit("Confirm password", password_confirmation_, true);
-          const auto pictures = backend_->gamerpic_choices();
-          if (std::ranges::find(pictures, new_profile_picture_) == pictures.end() && !pictures.empty())
-            new_profile_picture_ = pictures.front();
-          if (ImGui::BeginCombo("Gamerpic", std::to_string(new_profile_picture_).c_str())) {
-            for (const auto picture : pictures) {
-              if (ImGui::Selectable(std::to_string(picture).c_str(), new_profile_picture_ == picture))
-                new_profile_picture_ = picture;
-            }
-            ImGui::EndCombo();
-          }
-        }
-        const bool matching = !creating || std::strcmp(password_.data(), password_confirmation_.data()) == 0;
-        if (!matching) ImGui::TextUnformatted("Passwords don't match.");
-        const bool prohibited = creating && rexglue_guide::names::IsProhibitedGamertag(gamertag_.data());
-        if (prohibited) ImGui::TextUnformatted("Prohibited text. Choose a different gamertag.");
-        ImGui::BeginDisabled(gamertag_[0] == 0 || password_[0] == 0 || !matching || prohibited);
-        if (ImGui::Button(creating ? "Create Profile" : "Sign In")) {
-          if (creating)
-            backend_->CreateAccount(gamertag_.data(), password_.data(),
-                                    new_profile_picture_, AccountResult());
-          else
-            backend_->SignIn(gamertag_.data(), password_.data(), AccountResult());
-          password_.fill(0);
-          password_confirmation_.fill(0);
-        }
-        ImGui::EndDisabled();
-        if (ImGui::Button("Back to Sign In")) {
-          account_form_ = AccountForm::kChooser;
-          password_.fill(0);
-          password_confirmation_.fill(0);
-        }
       }
       ImGui::EndDisabled();
     }
     if (const auto server = backend_->unofficial_server(); !backend_->signed_in() && !server.empty()) {
-      ImGui::TextUnformatted("Custom server:");
+      gl::TextUnformatted("Custom server:");
       ImGui::SameLine();
-      ImGui::TextUnformatted(server.c_str());
+      gl::TextUnformatted(server.c_str());
     }
     if (account_->pending) {
-      ImGui::TextUnformatted("Signing in...");
+      gl::TextUnformatted("Signing in...");
     }
     if (!account_->message.empty()) {
-      ImGui::TextWrapped("%s", account_->message.c_str());
+      gl::TextWrapped("%s", account_->message.c_str());
     }
   }
 
   void DrawAddFriend() {
     if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to add a friend.");
+      gl::TextUnformatted("Sign in to add a friend.");
       return;
     }
-    DrawGuideEdit("Add a friend", friend_tag_);
+    DrawGuideEdit("Add a friend", friend_tag_, false, true);
     ImGui::BeginDisabled(social_->pending || friend_tag_[0] == 0 || !backend_->connected());
-    if (ImGui::Button("Send friend request")) {
+    if (gl::Button("Send friend request")) {
       backend_->SendFriendRequest(friend_tag_.data(),
           [done = Track(social_), dir = directory_, me = backend_->me().xuid,
            to = std::string(friend_tag_.data())](const auto& result) {
@@ -3950,20 +4111,20 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     ImGui::EndDisabled();
     if (!social_->message.empty()) {
-      ImGui::TextWrapped("%s", social_->message.c_str());
+      gl::TextWrapped("%s", social_->message.c_str());
     }
   }
 
   void DrawFriendRequests() {
     if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to view friend requests.");
+      gl::TextUnformatted("Sign in to view friend requests.");
       return;
     }
     // The local mock can remove an accepted item immediately.
     const auto requests = backend_->friend_requests();
     const auto me = backend_->me().xuid;
     const auto sent = rexglue_guide::sent_requests::List(directory_, me);
-    if (requests.empty() && sent.empty()) ImGui::TextUnformatted("No pending friend requests.");
+    if (requests.empty() && sent.empty()) gl::TextUnformatted("No pending friend requests.");
     for (const auto& name : sent) {
       const auto& friends = backend_->friends();
       if (std::ranges::any_of(friends, [&](const auto& f) { return f.profile.gamertag == name; })) {
@@ -3971,10 +4132,10 @@ class GuideDialog final : public rex::ui::DialogBase {
         continue;
       }
       ImGui::PushID(("sent-" + name).c_str());
-      ImGui::Text("%s  (request you sent)", name.c_str());
+      gl::Text("%s  (request you sent)", name.c_str());
       ImGui::SameLine();
       ImGui::BeginDisabled(!backend_->connected());
-      if (ImGui::SmallButton("Cancel Request")) {
+      if (gl::SmallButton("Cancel Request")) {
         backend_->RemoveFriend(name);
         rexglue_guide::sent_requests::Set(directory_, me, name, false);
       }
@@ -3984,13 +4145,13 @@ class GuideDialog final : public rex::ui::DialogBase {
     for (const auto& request : requests) {
       const auto& name = request.from.gamertag;
       ImGui::PushID(name.c_str());
-      ImGui::TextUnformatted(name.c_str());
+      gl::TextUnformatted(name.c_str());
       ImGui::SameLine();
-      if (ImGui::SmallButton("Accept")) {
+      if (gl::SmallButton("Accept")) {
         backend_->AnswerFriendRequest(name, true);
       }
       ImGui::SameLine();
-      if (ImGui::SmallButton("Decline")) {
+      if (gl::SmallButton("Decline")) {
         backend_->AnswerFriendRequest(name, false);
       }
       ImGui::PopID();
@@ -4014,11 +4175,11 @@ class GuideDialog final : public rex::ui::DialogBase {
     const ImVec2 lo(pos.x + px(14), pos.y);
     const ImVec2 hi(pos.x + ImGui::GetContentRegionAvail().x - px(4), pos.y + px(132));
     if (hi.x - lo.x < px(175)) {
-      ImGui::TextUnformatted(profile.gamertag.c_str());
-      ImGui::Text("%u G", profile.gamerscore);
-      ImGui::TextUnformatted(presence.c_str());
-      if (age) ImGui::TextColored({1.0f, 0.84f, 0.4f, 1.0f}, "%d", *age);
-      if (!profile.motto.empty()) ImGui::TextWrapped("%s", profile.motto.c_str());
+      gl::TextUnformatted(profile.gamertag.c_str());
+      gl::Text("%u G", profile.gamerscore);
+      gl::TextUnformatted(presence.c_str());
+      if (age) gl::TextColored({1.0f, 0.84f, 0.4f, 1.0f}, "%d", *age);
+      if (!profile.motto.empty()) gl::TextWrapped("%s", profile.motto.c_str());
       return;
     }
     auto* dl = ImGui::GetWindowDrawList();
@@ -4047,13 +4208,14 @@ class GuideDialog final : public rex::ui::DialogBase {
     line(uno_frame::Semibold(),px(32),tx,icon.y+px(2),text,profile.gamertag);
     line(uno_frame::Regular(),px(20),tx,icon.y+px(44),dim,std::to_string(profile.gamerscore)+" G");
     line(uno_frame::Regular(),px(20),tx,icon.y+px(70),dim,presence);
-    // The original uses platform artwork. This port can show server-provided tags as text
-    // until equivalent platform icon textures are available. Never invent platform history.
-    std::string platforms;
+    // UNO's platform marks: white on a dark see-through tile. Only what the server reports.
+    float platform_x = tx;
+    const float platform_y = icon.y + px(92), mark = px(22);
     for (const auto& label : profile.platforms) {
-      if (label.empty()) continue;
-      if (!platforms.empty()) platforms += " / ";
-      platforms += label;
+      std::string name = label;
+      for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+      if (platform_x + mark > right) break;
+      if (PlatformMark(dl, name, {platform_x, platform_y}, mark)) platform_x += mark + px(5);
     }
     if (age) {
       const auto value = std::to_string(*age);
@@ -4065,14 +4227,6 @@ class GuideDialog final : public rex::ui::DialogBase {
       dl->AddRect(start, end, IM_COL32(220,177,70,240), px(6));
       uno_frame::Text(dl, uno_frame::Semibold(), size, {start.x + px(12), start.y + px(2)},
                       IM_COL32(255,213,102,255), value);
-      // Keep any long platform history clear of the right-aligned badge.
-      if (!platforms.empty()) {
-        dl->PushClipRect({tx, icon.y + px(96)}, {std::max(tx, start.x - px(8)), icon.y + px(113)}, true);
-        line(uno_frame::Regular(),px(14),tx,icon.y+px(96),dim,platforms);
-        dl->PopClipRect();
-      }
-    } else if (!platforms.empty()) {
-      line(uno_frame::Regular(),px(14),tx,icon.y+px(96),dim,platforms);
     }
     if (!profile.motto.empty() && right - tx > px(320)) {
       const std::string motto = "\"" + profile.motto + "\"";
@@ -4081,20 +4235,49 @@ class GuideDialog final : public rex::ui::DialogBase {
       line(uno_frame::Regular(),px(18),x,lo.y+px(14),dim,motto);
     }
     ImGui::Dummy({0,std::max(0.0f, px(144) - ImGui::GetStyle().ItemSpacing.y)});
-    if (!profile.motto.empty() && right - tx <= px(320)) ImGui::TextWrapped("%s", profile.motto.c_str());
+    if (backend_->signed_in() && profile.gamertag == backend_->me().gamertag) DrawEquippedCosmetics();
+    if (!profile.motto.empty() && right - tx <= px(320)) gl::TextWrapped("%s", profile.motto.c_str());
+  }
+
+  bool PlatformMark(ImDrawList* dl, const std::string& platform, ImVec2 min, float size) {
+    const float u = size / 24.0f;
+    const auto at = [&](float x, float y) { return ImVec2(min.x + x * u, min.y + y * u); };
+    const bool windows = platform.starts_with("windows");
+    const unsigned char* png = nullptr;
+    size_t length = 0;
+    if (platform == "linux") png = kPlatform_linux, length = sizeof(kPlatform_linux);
+    else if (platform == "android") png = kPlatform_android, length = sizeof(kPlatform_android);
+    else if (platform == "macos") png = kPlatform_apple, length = sizeof(kPlatform_apple);
+    else if (!windows) return false;
+    dl->AddRectFilled(min, at(24, 24), IM_COL32(0, 0, 0, 110), size * 0.22f);
+    if (windows) {
+      for (const float x : {5.0f, 12.7f})
+        for (const float y : {5.0f, 12.7f})
+          dl->AddRectFilled(at(x, y), at(x + 6.3f, y + 6.3f), IM_COL32_WHITE);
+      return true;
+    }
+    auto& texture = platform_marks_[platform];
+    if (!texture)
+      texture = DecodeGuideTexture(std::string_view(reinterpret_cast<const char*>(png), length));
+    if (texture) dl->AddImage(texture->GetTexRef(), at(4.5f, 4.5f), at(19.5f, 19.5f));
+    return true;
   }
 
   void DrawGamercard() {
     if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to view profiles.");
+      gl::TextUnformatted("Sign in to view profiles.");
       return;
     }
     const auto friends = backend_->friends();
     const auto found = std::ranges::find_if(friends, [&](const auto& entry) {
       return card_xuid_ ? entry.profile.xuid == card_xuid_ : entry.profile.gamertag == card_subject_;
     });
+    if (card_xuid_ && card_xuid_ == backend_->me().xuid) {
+      DrawFriendGamercardHeader(backend_->me(), "Online");
+      return;
+    }
     if (found == friends.end()) {
-      ImGui::TextUnformatted("This friend is no longer in your list.");
+      gl::TextUnformatted("This player's card isn't available. Add them as a friend to see it.");
       return;
     }
     const auto& profile = found->profile;
@@ -4117,21 +4300,21 @@ class GuideDialog final : public rex::ui::DialogBase {
     if (DrawSignInRow("gamercard-invite", "Invite to Game", 44.0f, can_invite && !social_->pending))
       backend_->SendInvite(profile.gamertag, hosted->id, Track(social_));
     ImGui::EndDisabled();
-    if (!social_->message.empty()) ImGui::TextWrapped("%s", social_->message.c_str());
+    if (!social_->message.empty()) gl::TextWrapped("%s", social_->message.c_str());
     ImGui::BeginDisabled(!backend_->connected());
-    if (DrawSignInRow("gamercard-remove", "Remove Friend", 44.0f, backend_->connected())) ImGui::OpenPopup("Remove Friend?");
+    if (DrawSignInRow("gamercard-remove", "Remove Friend", 44.0f, backend_->connected())) gl::OpenPopup("Remove Friend?");
     ImGui::EndDisabled();
-    if (ImGui::BeginPopupModal("Remove Friend?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-      ImGui::TextWrapped("Remove %s from your friends?", profile.gamertag.c_str());
+    if (gl::BeginPopupModal("Remove Friend?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+      gl::TextWrapped("Remove %s from your friends?", profile.gamertag.c_str());
       ImGui::BeginDisabled(!backend_->connected());
-      if (ImGui::Button("Remove##confirm")) {
+      if (gl::Button("Remove##confirm")) {
         backend_->RemoveFriend(profile.gamertag);
         ImGui::CloseCurrentPopup();
         BackPage();
       }
       ImGui::EndDisabled();
       ImGui::SameLine();
-      if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+      if (gl::Button("Cancel")) ImGui::CloseCurrentPopup();
       ImGui::EndPopup();
     }
   }
@@ -4140,7 +4323,7 @@ class GuideDialog final : public rex::ui::DialogBase {
   void DrawRecentPlayers() {
     const auto scope = mock_ ? recent_players::Scope{} : recent_players::ScopeOf(backend_->Snapshot());
     if (!scope) {
-      ImGui::TextUnformatted("Sign in to see Recent Players.");
+      gl::TextUnformatted("Sign in to see Recent Players.");
       return;
     }
     auto recent = recent_players::Store().List(scope);
@@ -4178,22 +4361,22 @@ class GuideDialog final : public rex::ui::DialogBase {
     const auto scope = recent_players::ScopeOf(backend_->Snapshot());
     if (!scope || scope != recent_card_scope_) return;
     const auto& peer = recent_card_;
-    ImGui::TextUnformatted(peer.gamertag.empty() ? "RexLiveless player" : peer.gamertag.c_str());
-    ImGui::Text("Played %s", NotificationAge(peer.seen).c_str());
+    gl::TextUnformatted(peer.gamertag.empty() ? "RexLiveless player" : peer.gamertag.c_str());
+    gl::Text("Played %s", NotificationAge(peer.seen).c_str());
     const auto profile = peer.gamertag.empty() ? std::nullopt : rexglue_guide::PublicProfile(peer.gamertag);
     if (profile) {
       UnoToast picture{};
       picture.gamerpic = profile->gamerpic;
       if (auto* icon = ToastIcon(picture)) ImGui::Image(icon->GetTexRef(), {96, 96});
-      ImGui::Text("%u G", static_cast<unsigned>(profile->gamerscore));
+      gl::Text("%u G", static_cast<unsigned>(profile->gamerscore));
     } else {
-      ImGui::TextDisabled("Loading this player's profile...");
+      gl::TextDisabled("Loading this player's profile...");
     }
   }
 
   void DrawFriends() {
     if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to view friends.");
+      gl::TextUnformatted("Sign in to view friends.");
       return;
     }
     const auto me = backend_->me().xuid;
@@ -4207,30 +4390,30 @@ class GuideDialog final : public rex::ui::DialogBase {
       return a.online > b.online;
     });
     if (ordered_friends.empty()) {
-      ImGui::TextDisabled("No friends yet");
-      ImGui::TextDisabled("Add some from the Social blade.");
+      gl::TextDisabled("No friends yet");
+      gl::TextDisabled("Add some from the Social blade.");
       return;
     }
     for (const auto& entry : ordered_friends) {
       ImGui::PushID(entry.profile.gamertag.c_str());
-      if (ImGui::Selectable(entry.profile.gamertag.c_str(), false, ImGuiSelectableFlags_None,
-                            ImVec2(0, 28))) {
+      // UNO's friend row: gamerpic, name and presence; offline friends have a dimmed picture.
+      const auto presence = FriendPresenceLabel(entry);
+      if (DrawMessageRow("friend", entry.profile.gamertag, presence, {}, entry.profile.gamerpic,
+                         false, false, true, !entry.online)) {
         card_subject_ = entry.profile.gamertag;
         card_xuid_ = entry.profile.xuid;
         PushPage(GuidePage::kGamercard);
       }
       if (can_invite && entry.online) {
-        ImGui::SameLine();
         ImGui::BeginDisabled(social_->pending);
-        if (ImGui::SmallButton("Invite to race")) {
+        if (gl::SmallButton("Invite to race")) {
           backend_->SendInvite(entry.profile.gamertag, hosted->id, Track(social_));
         }
         ImGui::EndDisabled();
       }
-      const auto presence = FriendPresenceLabel(entry);
-      ImGui::TextDisabled("%s", presence.c_str());
       ImGui::PopID();
     }
+    LoopMenu();
   }
 
 
@@ -4248,7 +4431,8 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   bool DrawMessageRow(const char* id, std::string_view title, std::string_view preview,
                       std::string_view age = {}, int gamerpic = -1,
-                      bool unread = false, bool dim = false, bool enabled = true) {
+                      bool unread = false, bool dim = false, bool enabled = true,
+                      bool icon_dim = false) {
     using namespace uno_frame;
     const auto lo = ImGui::GetCursorScreenPos();
     const float s = guide_row_scale_;
@@ -4260,7 +4444,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0,0,0,0));
     ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0,0,0,0));
     ImGui::BeginDisabled(!enabled);
-    const bool pressed=ImGui::Selectable("##message-row",false,ImGuiSelectableFlags_None,{w,height});
+    const bool pressed=gl::Selectable("##message-row",false,ImGuiSelectableFlags_None,{w,height});
     const bool focus=enabled && (ImGui::IsItemFocused() || ImGui::IsItemHovered());
     const bool visible=ImGui::IsItemVisible();
     ImGui::EndDisabled();
@@ -4278,7 +4462,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       spec.gamerpic=gamerpic;
       if (auto* i=ToastIcon(spec)) {
         draw->AddImageRounded(i->GetTexRef(),icon,limit,{0,0},{1,1},
-            dim ? IM_COL32(170,170,170,205) : IM_COL32_WHITE,4*s);
+            dim || icon_dim ? IM_COL32(170,170,170,205) : IM_COL32_WHITE,4*s);
       } else {
         draw->AddRectFilled(icon,limit,IM_COL32(96,105,117,140),4*s);
       }
@@ -4307,7 +4491,7 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawMessages() {
     if (!backend_->signed_in()) {
-      ImGui::TextUnformatted("Sign in to view messages.");
+      gl::TextUnformatted("Sign in to view messages.");
       return;
     }
     if (DrawMessageRow("compose-new","New Message","")) {
@@ -4316,10 +4500,11 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     std::unordered_set<std::string> seen;
     const auto& messages=backend_->messages();
+    const auto& hidden=HiddenMessages();
     for (const auto& m : messages) {
-      if (!seen.insert(m.with).second) continue;
+      if (hidden.contains(MessageKey(m.id)) || !seen.insert(m.with).second) continue;
       const bool unread=std::ranges::any_of(messages,[&](const auto& row) {
-        return row.with==m.with && row.unread;
+        return row.with==m.with && row.unread && !hidden.contains(MessageKey(row.id));
       });
       if (DrawMessageRow(m.with.c_str(),m.with,(m.sent?"You: ":"")+m.text,
                          NotificationAge(m.time),m.with_gamerpic,unread)) {
@@ -4328,7 +4513,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       }
     }
     if (seen.empty()) DrawMessageRow("no-messages","No messages yet","Send one to a friend.",{},-1,false,true,false);
-    if (!social_->message.empty()) ImGui::TextWrapped("%s",social_->message.c_str());
+    if (!social_->message.empty()) gl::TextWrapped("%s",social_->message.c_str());
   }
 
   void DrawMessageRecipients() {
@@ -4342,7 +4527,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     if (backend_->friends().empty())
       DrawMessageRow("no-recipients","No friends yet","Add some from the Social blade.",{},-1,false,true,false);
-    if (!social_->message.empty()) ImGui::TextWrapped("%s",social_->message.c_str());
+    if (!social_->message.empty()) gl::TextWrapped("%s",social_->message.c_str());
   }
 
   void DrawConversation() {
@@ -4352,8 +4537,11 @@ class GuideDialog final : public rex::ui::DialogBase {
       ComposeMessage(message_friend_);
       return;
     }
+    const auto& hidden=HiddenMessages();
+    std::vector<std::string> shown;
     for (const auto& m:backend_->messages()) {
-      if (m.with!=message_friend_) continue;
+      if (m.with!=message_friend_ || hidden.contains(MessageKey(m.id))) continue;
+      shown.push_back(MessageKey(m.id));
       const auto id=std::to_string(m.id);
       if (DrawMessageRow(id.c_str(),m.sent?"You":m.with,m.text,NotificationAge(m.time),
                          m.sent?backend_->me().gamerpic:m.with_gamerpic)) {
@@ -4362,18 +4550,57 @@ class GuideDialog final : public rex::ui::DialogBase {
         return;
       }
     }
-    if (!social_->message.empty()) ImGui::TextWrapped("%s",social_->message.c_str());
+    // Two presses, so one slip doesn't clear a conversation.
+    const bool asking=delete_asked_==message_friend_;
+    if (!shown.empty() && DrawMessageRow("delete-conversation",
+            asking?"Press again to delete":"Delete Conversation","Removes it from this device")) {
+      if (asking) {
+        HideMessages(shown);
+        delete_asked_.clear();
+        BackPage();
+        return;
+      }
+      delete_asked_=message_friend_;
+    }
+    if (!social_->message.empty()) gl::TextWrapped("%s",social_->message.c_str());
+  }
+
+  // Deleting hides on this device (the server keeps its copy), remembered between runs.
+  static std::string MessageKey(uint64_t id) { return std::to_string(id); }
+
+  const std::set<std::string>& HiddenMessages() {
+    if (!hidden_loaded_) {
+      hidden_loaded_ = true;
+      std::ifstream in(directory_ / "hidden-messages.txt");
+      for (std::string line; std::getline(in, line);)
+        if (!line.empty()) hidden_messages_.insert(line);
+    }
+    return hidden_messages_;
+  }
+
+  void HideMessages(const std::vector<std::string>& keys) {
+    HiddenMessages();
+    std::error_code ignored;
+    std::filesystem::create_directories(directory_, ignored);
+    std::ofstream out(directory_ / "hidden-messages.txt", std::ios::app);
+    for (const auto& key : keys)
+      if (hidden_messages_.insert(key).second) out << key << '\n';
   }
 
   void DrawConversationMessage() {
     if (!opened_message_ || !backend_->signed_in()) return;
     const auto& m=*opened_message_;
     const auto from=m.sent?backend_->me().gamertag:m.with;
-    ImGui::TextUnformatted(from.c_str());
-    ImGui::TextDisabled("%s",NotificationAge(m.time).c_str());
-    ImGui::TextWrapped("%s",m.text.c_str());
+    gl::TextUnformatted(from.c_str());
+    gl::TextDisabled("%s",NotificationAge(m.time).c_str());
+    gl::TextWrapped("%s",m.text.c_str());
     const bool ready=backend_->connected() && !social_->pending;
     if (DrawMessageRow("reply-selected-message","Reply","",{},-1,false,!ready,ready)) ComposeMessage(m.with);
+    if (DrawMessageRow("delete-selected-message","Delete Message","Removes it from this device")) {
+      HideMessages({MessageKey(m.id)});
+      BackPage();
+      return;
+    }
     if (DrawMessageRow("close-selected-message","Close","")) BackPage();
   }
 
@@ -4397,7 +4624,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     using namespace uno_frame;
     const auto& notices = backend_->notifications();
     if (notices.empty()) {
-      ImGui::TextDisabled("You're all caught up");
+      gl::TextDisabled("You're all caught up");
       return;
     }
     if (DrawSignInRow("clear-all-notifications", "Clear All Notifications")) {
@@ -4421,7 +4648,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0,0,0,0));
       ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0,0,0,0));
       ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0,0,0,0));
-      const bool pressed = ImGui::Selectable("##notice", false, ImGuiSelectableFlags_None, {w,hi.y-lo.y});
+      const bool pressed = gl::Selectable("##notice", false, ImGuiSelectableFlags_None, {w,hi.y-lo.y});
       const bool focus = ImGui::IsItemFocused() || ImGui::IsItemHovered();
       ImGui::PopStyleColor(3);
       ImGui::PopID();
@@ -4452,8 +4679,8 @@ class GuideDialog final : public rex::ui::DialogBase {
   void DrawNotificationDetail() {
     if (!opened_notice_) return;
     const auto& notice = *opened_notice_;
-    ImGui::TextUnformatted(notice.from.empty() ? "RexLiveless" : notice.from.c_str());
-    ImGui::TextWrapped("%s", notice.text.c_str());
+    gl::TextUnformatted(notice.from.empty() ? "RexLiveless" : notice.from.c_str());
+    gl::TextWrapped("%s", notice.text.c_str());
     if (notice.kind == rexglue_guide::NotificationKind::kFriendRequest) {
       if (DrawSignInRow("requests", "Friend Requests")) PushPage(GuidePage::kFriendRequests);
       return;
@@ -4482,7 +4709,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       BackPage();
     }
     ImGui::EndDisabled();
-    if (!invite_status_.empty()) ImGui::TextWrapped("%s", invite_status_.c_str());
+    if (!invite_status_.empty()) gl::TextWrapped("%s", invite_status_.c_str());
   }
 
   static std::string_view AchievementDescription(const rex::Achievement& achievement,
@@ -4526,12 +4753,12 @@ class GuideDialog final : public rex::ui::DialogBase {
     std::string title(recomp::season::Name(cards->seasonal.period.season));
     title+=" Challenge: Win 100 races";
     const auto& set=cards->weekend.event;
-    std::string weekend(set.live?"Weekend Live: ":"Upcoming Weekend: ");
+    std::string weekend("Weekend Live: ");
     weekend+=set.challenge->text;
     entry("retail-season-preview",title,cards->seasonal.preview.name);
-    entry("retail-weekend-preview",weekend,cards->weekend.art.name);
-    if(preview.empty())ImGui::TextDisabled("Focus a challenge to preview its reward.");
-    else ImGui::TextDisabled("Reward preview: %.*s",int(preview.size()),preview.data());
+    if(set.live)entry("retail-weekend-preview",weekend,cards->weekend.art.name);
+    if(preview.empty())gl::TextDisabled("Focus a challenge to preview its reward.");
+    else gl::TextDisabled("Reward preview: %.*s",int(preview.size()),preview.data());
   }
 
   void DrawProgressionPlaytimeSummary() {
@@ -4541,23 +4768,23 @@ class GuideDialog final : public rex::ui::DialogBase {
       const auto label = std::format("Total Time Played: {}", value);
       const bool scope_fits_inline = ImGui::GetContentRegionAvail().x >=
           ImGui::CalcTextSize(label.c_str()).x + ImGui::GetStyle().ItemSpacing.x + ImGui::CalcTextSize("This device").x;
-      ImGui::TextUnformatted(label.c_str());
+      gl::TextUnformatted(label.c_str());
       if (scope_fits_inline) ImGui::SameLine();
-      ImGui::TextDisabled("This device");
+      gl::TextDisabled("This device");
     } else {
-      ImGui::TextDisabled("Total Time Played: Unavailable");
+      gl::TextDisabled("Total Time Played: Unavailable");
     }
     ImGui::Spacing();
   }
 
   void DrawProgressionRaceRecordSummary() {
     const auto record=full_auto::progression_qa::ReadLocalRaceCard();
-    ImGui::TextDisabled("Race record on this device");
+    gl::TextDisabled("Race record on this device");
     if(record) {
       const auto summary = std::format("Races finished: {}    Races won: {}", record->completed_races, record->wins);
-      ImGui::TextWrapped("%s", summary.c_str());
+      gl::TextWrapped("%s", summary.c_str());
     } else {
-      ImGui::TextWrapped("No verified local race record is available yet.");
+      gl::TextWrapped("No verified local race record is available yet.");
     }
     ImGui::Spacing();
   }
@@ -4578,14 +4805,14 @@ class GuideDialog final : public rex::ui::DialogBase {
   void DrawAchievements() {
     auto* runtime = rex::kernel::GetProcessRuntime();
     if (!runtime) {
-      ImGui::TextDisabled("Achievements load with the game.");
+      gl::TextDisabled("Achievements load with the game.");
       restore_achievement_focus_ = false;
       return;
     }
     auto& manager = runtime->GetAchievementManager();
     auto achievements = manager.ListAchievements();
     if (!native_achievements::Complete(achievements)) {
-      ImGui::TextDisabled("Full Auto achievement metadata is not ready. Verify or repair the game setup.");
+      gl::TextDisabled("Full Auto achievement metadata is not ready. Verify or repair the game setup.");
       restore_achievement_focus_ = false;
       return;
     }
@@ -4600,7 +4827,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
     std::stable_partition(achievements.begin(), achievements.end(),
                           [&](const auto& a) { return unlocked_ids.contains(a.id); });
-    ImGui::TextDisabled("%zu / %zu unlocked  |  %u / %u G",
+    gl::TextDisabled("%zu / %zu unlocked  |  %u / %u G",
                         unlocked_ids.size(), achievements.size(), earned_score, total_score);
     const auto& c = uno_theme_.palette(dark_theme_).colors;
     const float s = guide_row_scale_;
@@ -4615,7 +4842,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0,0,0,0));
       const bool restore = restore_achievement_focus_ && selected_achievement_id_ == achievement.id;
       if (restore) ImGui::SetKeyboardFocusHere();
-      const bool pressed = ImGui::Selectable("##achievement", false, ImGuiSelectableFlags_None, {w,hi.y-lo.y});
+      const bool pressed = gl::Selectable("##achievement", false, ImGuiSelectableFlags_None, {w,hi.y-lo.y});
       if (restore) ImGui::SetScrollHereY(0.5f);
       const bool focus = ImGui::IsItemFocused() || ImGui::IsItemHovered();
       ImGui::PopStyleColor(3);
@@ -4653,7 +4880,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     const auto achievements = manager.ListAchievements();
     const auto found = std::ranges::find(achievements, selected_achievement_id_, &rex::Achievement::id);
     if (!native_achievements::Complete(achievements) || found == achievements.end()) {
-      ImGui::TextDisabled("Achievement unavailable.");
+      gl::TextDisabled("Achievement unavailable.");
       return;
     }
     const bool unlocked = manager.IsUnlocked(found->id);
@@ -4664,12 +4891,12 @@ class GuideDialog final : public rex::ui::DialogBase {
     DrawAchievementArtwork(dl, {lo.x+12*s,lo.y+8*s}, 64*s, c[uno_themes::kTextDim],
                            ListAchievementIcon(*runtime, *found), unlocked);
     ImGui::SetCursorScreenPos({lo.x+90*s,lo.y+8*s});
-    ImGui::TextWrapped("%s", found->label.c_str());
+    gl::TextWrapped("%s", found->label.c_str());
     ImGui::SetCursorScreenPos({lo.x+90*s,ImGui::GetCursorScreenPos().y});
-    ImGui::TextDisabled("%u G  |  %s", found->gamerscore, unlocked ? "Unlocked" : "Locked");
+    gl::TextDisabled("%u G  |  %s", found->gamerscore, unlocked ? "Unlocked" : "Locked");
     ImGui::SetCursorScreenPos({lo.x+12*s,std::max(lo.y+87*s,ImGui::GetCursorScreenPos().y)});
     const auto description = AchievementDescription(*found, unlocked);
-    if (!description.empty()) ImGui::TextWrapped("%.*s", static_cast<int>(description.size()), description.data());
+    if (!description.empty()) gl::TextWrapped("%.*s", static_cast<int>(description.size()), description.data());
     if (DrawSignInRow("achievement-back", "Back", 44.0f)) BackPage();
   }
 
@@ -4841,7 +5068,7 @@ class GuideDialog final : public rex::ui::DialogBase {
   std::time_t motd_footer_checked_at_{};
   bool mock_ = false;
   bool active_ = false;
-  bool sync_achievements_ = false;
+  bool sync_achievements_ = true;
   double next_sync_ = 0.0;
   std::unique_ptr<recomp::playtime::LocalTotals> local_playtime_;
   std::filesystem::path playtime_root_;
@@ -5050,7 +5277,7 @@ class GuideService final : public rex::ui::DialogBase {
             steam_pos_=ImGui::IsMousePosValid(&io.MousePos)?io.MousePos:
                 ImVec2(view->Pos.x+view->Size.x*.5f,view->Pos.y+view->Size.y*.5f);
           }
-          const float scale=std::clamp(view->Size.y/720.f,.5f,4.f);
+          const float scale=std::clamp(view->Size.y/720.f,.3f,4.f);
           steam_pos_.x=std::clamp(steam_pos_.x+event.x*scale,view->Pos.x,view->Pos.x+view->Size.x-1);
           steam_pos_.y=std::clamp(steam_pos_.y+event.y*scale,view->Pos.y,view->Pos.y+view->Size.y-1);
           guide_shell.MarkSteamPointer();
@@ -5151,6 +5378,10 @@ std::unique_ptr<rex::ui::IDialog> CreateGuide(rex::ui::IUISystem& ui) {
 
 std::unique_ptr<rex::ui::IDialog> CreateClock(rex::ui::IUISystem& ui) {
   return std::make_unique<ClockDialog>(ui);
+}
+
+std::unique_ptr<rex::ui::IDialog> CreatePreparing(rex::ui::IUISystem& ui) {
+  return std::make_unique<PreparingDialog>(ui);
 }
 
 std::unique_ptr<rex::ui::IDialog> CreateService(rex::ui::IUISystem& ui) {
@@ -5257,11 +5488,13 @@ rex::Result<void> RegisterGuide(rex::ui::IUISystem& ui, rex::hid::IInputSystem& 
       {kOverlayName, {}, CreateGuide},
       {kClockName, {}, CreateClock},
       {kServiceName, {}, CreateService},
+      {"full-auto-preparing", {}, CreatePreparing},
   };
   REX_TRY_VOID(ui.AddOverlays(overlays));
   InstallNativeMouse(ui);
   ui.ShowOverlay(kServiceName, true);
   ui.ShowOverlay(kClockName, true);
+  ui.ShowOverlay("full-auto-preparing", true);
   if (MockEnabled() && rex::platform::GetEnvironmentValue("FULL_AUTO_GUIDE_PREVIEW") == "1") {
     ui.ShowOverlay(kOverlayName, true);
   }

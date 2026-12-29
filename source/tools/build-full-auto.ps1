@@ -98,6 +98,8 @@ try {
     Copy-Item -LiteralPath (Join-Path $build 'full_auto.exe') -Destination $bin
     Get-ChildItem -LiteralPath $build -Filter '*.dll' -File | Copy-Item -Destination $bin
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'vr') -Destination $bin -Recurse -Force
+    # Pipeline descriptions compiled ahead of the first race (hashes and states only).
+    Copy-Item -LiteralPath (Join-Path $source 'prewarm') -Destination $bin -Recurse -Force
     . (Join-Path $PSScriptRoot 'Install-FullAutoDiscordRuntime.ps1')
     [void](Install-FullAutoDiscordRuntime -RuntimeRoot (Join-Path $PSScriptRoot 'discord-runtime') -DestinationBin $bin)
     Write-Output 'progress 0.95 The local Full Auto build is ready'

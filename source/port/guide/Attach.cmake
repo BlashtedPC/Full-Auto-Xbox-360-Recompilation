@@ -43,6 +43,7 @@ function(full_auto_attach_guide target)
     "${here}/r130_host/guide/guide.cpp"
     "${here}/full_auto_version_gate.cpp"
     "${here}/guide_shell.cpp"
+    "${here}/lang/guide_shaper.cpp"
     "${here}/r130_host/native_mouse/native_mouse.cpp"
     "${here}/full_auto_crash.cpp"
     "${here}/uno_keyboard.cpp"

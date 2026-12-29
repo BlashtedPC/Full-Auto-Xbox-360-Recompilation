@@ -1,0 +1,333 @@
+1	Gunakan pedal stereng lumba yang disokong untuk transmisi manual asal
+2	Menyediakan shader
+3	Ini hanya berlaku sekali dan boleh mengambil masa beberapa minit. Ia mengelakkan tersekat semasa perlumbaan.
+4	Cabaran hujung minggu aktif
+5	Menangi 100 perlumbaan
+6	Jum-Ahd, 6 petang hingga tengah malam
+7	Tetingkap
+8	Teks malap
+9	Butang
+10	Lobi aktif
+11	Plat nombor
+12	Dekal
+13	Cat
+14	Jemputan diterima. Full Auto akan cuba menyertai.
+15	Tidak dalam talian
+16	Log masuk ke RexLiveless
+17	Full Auto dalam talian
+18	Log keluar?
+19	Pencapaian
+20	Mesej
+21	Pemberitahuan
+22	Kredit
+23	Ikatan kekunci
+24	Butiran kemajuan
+25	Avatar Xbox 360
+26	Permainan ini tidak menyokong avatar.
+27	Permainan ini tidak menyokong avatar Xbox 360.
+28	Mod Penstrim dihidupkan
+29	Panduan RexLiveless, mesej, jemputan dan butiran lobi disembunyikan di sini.
+30	Apl lain dan tindihan sistem tidak disembunyikan.
+31	Matikan tindihan OBS
+32	Hidupkan tindihan OBS
+33	Tindihan OBS setempat tidak sedang mendengar.
+34	Discord Rich Presence: tidak tersedia (pustaka desktop pilihan tidak dipasang).
+35	Tutup Panduan
+36	Matikan Mod Penstrim
+37	Hidupkan Mod Penstrim
+38	Log masuk untuk melihat permainan yang dimainkan.
+39	Kembali ke permainan yang dimainkan
+40	Belum ada pencapaian dibuka.
+41	Memuatkan permainan…
+42	Belum ada permainan dimainkan.
+43	Status rangkaian: {}
+44	Segerakkan pencapaian yang diperoleh secara setempat
+45	Versi Panduan: 1.0
+46	Log masuk untuk mengurus akaun anda.
+47	Keluar dari Full Auto?
+48	Anda tidak lagi log masuk ke RexLiveless. Kembali ke Full Auto dan pilih Xbox Live untuk log masuk.
+49	Profil RexLiveless anda telah log masuk tetapi perkhidmatan tidak disambungkan. Semak sambungan anda dan cuba Xbox Live lagi.
+50	Disambungkan ke RexLiveless. Kembali ke Full Auto dan pilih Xbox Live untuk meneruskan.
+51	Kembali ke Full Auto
+52	DLC rasmi
+53	Tiada DLC permainan rasmi dikeluarkan untuk Full Auto.
+54	Mod setempat tidak rasmi
+55	Mod setempat
+56	Folder kandungan setempat tidak tersedia.
+57	Muat semula mod
+58	Folder mod setempat ini tidak tersedia.
+59	Menyemak folder mod setempat…
+60	Tiada manifes mod yang disokong ditemui.
+61	Pratonton setempat tidak tersedia.
+62	Menyemak pratonton…
+63	Cat
+64	Dekal
+65	Papan nama
+66	Plat nombor
+67	Hanya set pertama yang ditandakan dipaparkan.
+68	Pratonton sahaja. Fail ini tidak digunakan pada kereta atau dikongsi dalam talian.
+69	Pratonton sahaja
+70	Pratonton kosmetik dimatikan. Hidupkan Tunjukkan kosmetik dalam Tetapan permainan.
+71	Tiada kosmetik dipilih
+72	Dibuka. Pilih sekali lagi untuk memakainya.
+73	Pratonton imej tidak tersedia.
+74	Pilihan ganjaran
+75	Tiada plat nombor
+76	Tiada dekal
+77	Tiada papan nama
+78	Cat asal
+79	Rentetan main: 7 hari
+80	Rentetan main: 30 hari
+81	Pratonton ganjaran disemat
+82	Pratonton lencana negara. Melayari tidak menetapkan bendera lobi.
+83	Pratonton lencana negara
+84	Tiada bendera
+85	Muzik tersuai tidak tersedia untuk profil setempat yang aktif.
+86	Laluan audio tidak tersedia.
+87	Runut bunyi asal
+88	Menyediakan lagu…
+89	Menunggu penyerahan runut bunyi…
+90	Memainkan: {}
+91	Memulihkan runut bunyi asal…
+92	Muzik tersuai tidak dapat mengesahkan laluan audio yang selamat.
+93	Mati (runut bunyi asal)
+94	Kocok lagu
+95	Tiada lagu WAV ditemui.
+96	Lagu
+97	Kehadiran Discord: hidup
+98	Kehadiran Discord: mati
+99	Grafik
+100	Paparan skrin
+101	Kebolehcapaian
+102	F6 membuka tetapan permainan secara terus. Perubahan disimpan secara setempat.
+103	Disimpan. Mulakan semula Full Auto untuk menggunakan perubahan.
+104	Tidak dapat menyimpan tetapan Full Auto. Fail sedia ada tidak diubah.
+105	Tetapan ini dikunci oleh pelancaran semasa.
+106	Mulakan semula Full Auto untuk menggunakan tetapan ini.
+107	Menyimpan…
+108	Penentukuran inframerah Wii Remote
+109	Tentukur sasaran Wii Remote
+110	Letakkan bar penderia berkuasa berhampiran skrin. Pilih Wii Remote dan mulakan penentukuran. Pegang dengan pegun pada setiap penanda dan pilih Tangkap.
+111	Cari Wii Remote
+112	Tiada Wii Remote yang serasi ditemui.
+113	Pilih Wii Remote.
+114	Pilih Wii Remote
+115	Wii Remote {}
+116	Alat kawalan jauh
+117	Muatkan penentukuran tersimpan
+118	Penentukuran tersimpan dimuatkan untuk alat kawalan ini.
+119	Tiada penentukuran tersimpan untuk profil dan Wii Remote ini.
+120	Mulakan penentukuran
+121	Menunggu isyarat bar penderia yang baharu.
+122	Pilih Wii Remote yang disambungkan dan cuba lagi.
+123	Tangkap
+124	Sasaran stabil. Pilih Tangkap.
+125	Penentukuran disimpan. Muatkannya selepas menyambung semula.
+126	Penentukuran ditangkap untuk sambungan ini. Penentukuran boleh guna semula tidak dapat disimpan untuk alat kawalan ini.
+127	Penentukuran gagal. Semak bar penderia dan cuba lagi.
+128	Penentukuran dibatalkan. Sambung semula dan pilih alat kawalan sekali lagi.
+129	Pastikan alat kawalan pegun sehingga penandanya sedia.
+130	Profil pemain setempat diperlukan.
+131	Penentukuran Wii Remote
+132	Tentukur Wii Remote
+133	Fokus pada tetingkap permainan dan muat semula peranti. Penentukuran dibatalkan.
+134	Pegang Wii Remote secara mendatar. Stereng condong digunakan untuk perlumbaan luar talian seorang. Alat kawalan dengan ID peranti tetap boleh mengingati penentukuran pada akaun Windows ini.
+135	Muat semula Wii Remote
+136	Tiada Wii Remote serasi tanpa aksesori ditemui.
+137	Alat kawalan
+138	Mulakan penentukuran
+139	Tidak dapat bermula. Pastikan alat kawalan disambungkan tanpa aksesori, kemudian muat semula.
+140	Pegang alat kawalan di tengah.
+141	Condongkan ke kiri dan tahan.
+142	Condongkan ke kanan dan tahan.
+143	Tangkap kedudukan
+144	Kedudukan tidak ditangkap. Kekalkan postur yang diminta dan cuba lagi.
+145	Gunakan penentukuran ini
+146	Tidak dapat mengesahkan penentukuran ini.
+147	Penentukuran disimpan pada PC ini. Hidupkan stereng condong Wii dalam Kawalan.
+148	Ditentukur untuk sesi ini. Hidupkan stereng condong Wii dalam Kawalan.
+149	Tutup persediaan Wii
+150	Transmisi manual stereng/penukar gear: hidup
+151	Transmisi manual stereng/penukar gear: mati
+152	Hidupkan transmisi manual untuk menggunakan penukar gear atau pedal stereng yang diikat. Pedal berasingan juga berfungsi dalam automatik.
+153	Stereng condong Wii Remote: hidup
+154	Stereng condong Wii Remote: mati
+155	Penunjuk Panduan Wii: hidup
+156	Penunjuk Panduan Wii: mati
+157	Pedal dan penukar gear berasingan
+158	Persediaan stereng memerlukan tetingkap aktif dan folder tetapan setempat yang disokong.
+159	Masukkan paling banyak dua nama kekunci, dipisahkan dengan koma.
+160	Masukkan nama kekunci yang sah dipisahkan dengan koma.
+161	Tersuai
+162	Tetapkan semula halaman ini?
+163	Muat semula lobi
+164	Tiada sesi Full Auto disenaraikan sekarang.
+165	Hos tidak diketahui
+166	Kompetitif
+167	Jemput rakan
+168	Pilih rakan dalam talian
+169	Tidak dapat membaca tema Panduan yang disimpan.
+170	Tidak dapat menyimpan imej latar.
+171	Tema Panduan disimpan pada PC ini.
+172	Tidak dapat menyimpan tema.
+173	Mod: gelap
+174	Mod: cerah
+175	Tema: {}
+176	Tunjukkan tema sensitif: hidup
+177	Tunjukkan tema sensitif: mati
+178	Bunyi Panduan: hidup
+179	Bunyi Panduan: mati
+180	Mesej daripada: rakan sahaja
+181	Mesej daripada: semua orang
+182	Pemberitahuan timbul: hidup
+183	Pemberitahuan timbul: mati
+184	Sembang suara: dilumpuhkan
+185	Segerakkan pencapaian: hidup
+186	Segerakkan pencapaian: mati
+187	Tiada bunyi Panduan pilihan disertakan.
+188	Batal suka tema
+189	Nama tema
+190	Kongsi tema ke RexLiveless
+191	Menyunting: {}
+192	Kelegapan latar
+193	Kabur imej latar
+194	Laluan latar PNG atau JPEG
+195	Muatkan latar
+196	Pilih PNG atau JPEG di bawah 8 MiB dan sehingga 4096 piksel setiap sisi.
+197	Kosongkan latar
+198	Simpan tema
+199	Tema komuniti digunakan. Simpan tema untuk mengekalkannya pada PC ini.
+200	Tidak dapat membaca tema komuniti ini.
+201	Pilih PNG yang boleh dibaca di bawah 1 MiB.
+202	Pilih PNG 256 × 256.
+203	Log masuk untuk menukar gamerpic anda.
+204	Gamerpic {}
+205	Sambung ke RexLiveless untuk melayari gamerpic.
+206	Cari permainan
+207	Kembali ke pangkalan data gamerpic
+208	Sebelumnya
+209	Seterusnya
+210	Terputus
+211	Pelayan tersuai:
+212	Log masuk untuk menambah rakan.
+213	Tambah rakan
+214	Hantar permintaan rakan
+215	Log masuk untuk melihat permintaan rakan.
+216	Tiada permintaan rakan belum selesai.
+217	{}  (anda hantar)
+218	Sebentar tadi
+219	Log masuk untuk melihat profil.
+220	Kad pemain ini tidak tersedia. Tambah sebagai rakan untuk melihatnya.
+221	Log masuk untuk melihat pemain terkini.
+222	Mainkan perlawanan dalam talian untuk melihat pemain di sini.
+223	Pemain RexLiveless
+224	Memuatkan profil pemain ini…
+225	Log masuk untuk melihat rakan.
+226	Jemput ke perlumbaan
+227	Log masuk untuk melihat mesej.
+228	Tekan lagi untuk memadam
+229	Memadam daripada peranti ini
+230	Mencari sesi yang dijemput.
+231	Tidak dapat menyertai sesi Full Auto itu.
+232	Serlahkan cabaran untuk melihat ganjarannya.
+233	Jumlah masa bermain: {}
+234	Peranti ini
+235	Jumlah masa bermain: tidak tersedia
+236	Rekod perlumbaan peranti ini
+237	Perlumbaan selesai: {#}    Perlumbaan dimenangi: {#}
+238	Belum ada rekod setempat yang disahkan.
+239	Pencapaian dimuatkan bersama permainan.
+240	Data pencapaian Full Auto belum sedia. Semak atau baiki pemasangan permainan.
+241	Pencapaian tidak tersedia.
+242	Dibuka
+243	Pilih papan pendahulu
+244	Log masuk ke RexLiveless atau main luar talian.
+245	Mod paparan
+246	Bertetingkap
+247	VSync
+248	Sejauh mana tajamnya permainan dilukis. Automatik mengikut resolusi desktop. Turunkan jika kad grafik tidak mampu 60 FPS. Full Auto dibuat untuk 720p dan diskalakan mengikut gandaan bulat, jadi 1080p dilukis pada 1440p lalu dikecilkan. Mulakan semula Full Auto untuk menggunakannya.
+249	Automatik (resolusi desktop)
+250	720p (asal)
+251	Menetapkan bahasa Panduan dalam permainan dan teks Full Auto sendiri jika permainan mempunyai bahasa itu. Mulakan semula untuk menggunakannya.
+252	Kunci kadar bingkai
+253	Mengekalkan permainan pada 60 atau 30 bingkai sesaat. 60 lebih lancar. 30 lebih mudah dikekalkan dalam perlumbaan sibuk pada PC perlahan. Berkuat kuasa serta-merta daripada Panduan dalam permainan.
+254	Penapisan anisotropik
+255	Seperti permainan asal
+256	Perender
+257	DirectX 12 ialah lalai dan kekal pada 60 FPS. Vulkan lebih perlahan: perlumbaan boleh jatuh jauh di bawah 60, terutamanya pada 4K dan semasa shader mula dikompil. Mulakan semula Full Auto selepas menukar perender.
+258	Tunjukkan pembilang FPS
+259	Tunjukkan pembilang bingkai kecil di sebelah jam dalam menu dan perlumbaan.
+260	Tunjukkan jam di penjuru atas kanan.
+261	Tunjukkan bilangan perlawanan aktif pada menu utama.
+262	Tunjukkan mesej hari ini
+263	Tunjukkan mesej hari ini pada menu utama.
+264	Tunjukkan baris pencipta dan penghargaan pada menu utama.
+265	Tunjukkan teks berjalan
+266	Tunjukkan teks berjalan di sebelah jam.
+267	Tunjukkan cabaran hujung minggu dan bermusim
+268	Tunjukkan kad cabaran pada menu utama.
+269	Tunjukkan tetingkap timbul pencapaian dan pembukaan.
+270	Tunjukkan pratonton imej pilihan dalam Panduan RexLiveless. Pratonton tidak memakai atau berkongsi kosmetik.
+271	Sembunyikan kandungan dan tetingkap timbul Panduan RexLiveless semasa penstriman. Apl atau tindihan lain tidak disembunyikan.
+272	Sumber pelayar OBS
+273	Label aktiviti awam pilihan daripada sumber pelayar setempat. Memerlukan Mod Penstrim; tiada data akaun atau perlawanan dikongsi.
+274	Pad permainan papan kekunci dan tetikus
+275	Maklum balas alat kawalan dipertingkat (perlu mula semula)
+276	Menambah getaran picu pada alat kawalan SDL yang serasi. Getaran biasa permainan tetap berfungsi apabila ini dimatikan.
+277	Zon mati kayu kiri (%) (perlu mula semula)
+278	Abaikan pergerakan kecil kayu kiri pada pad SDL. Tidak mengubah kayu kanan atau stereng lumba. Mulakan semula Full Auto untuk menggunakannya.
+279	Lalai: kekunci ` / ~ di bawah Esc (tanpa Shift).
+280	Buka Panduan RexLiveless
+281	Pendikit / picu kanan
+282	Brek / picu kiri
+283	Stereng ke kiri
+284	Stereng ke kanan
+285	Butang A
+286	Butang B
+287	Butang X
+288	Butang Y
+289	Bumper kiri
+290	Bumper kanan
+291	Audio mono
+292	Campurkan audio permainan ke saluran depan kiri dan kanan yang sama.
+293	Output HDR
+294	Menggunakan Direct3D 12 scRGB apabila HDR Windows aktif pada paparan.
+295	Putih kertas HDR (nit)
+296	Kecerahan putih dalam HDR. Boleh dilaraskan tanpa memulakan semula sesi HDR.
+297	Aras hitam HDR (langkah 0.001 nit)
+298	Naikkan hitam HDR hanya jika butiran gelap hilang. 0 mengekalkan hitam mutlak; 1000 ialah 1 nit.
+299	Penglihatan warna
+300	Melaraskan warna permainan dalam perender Direct3D 12.
+301	Kontras tinggi
+302	Meningkatkan kontras imej permainan dalam perender Direct3D 12.
+303	Gesaan butang asal dalam menu (perlu mula semula)
+304	Menukar imej butang asal yang dimuatkan pada pelancaran seterusnya. Tidak memetakan semula butang. Panduan RexLiveless menggunakan peranti input aktif secara berasingan.
+305	Automatik (peranti input terakhir)
+306	Steam Controller asal
+307	Pad jejak Steam Controller
+308	Gunakan mana-mana pad jejak pada perkakasan generasi kedua yang disokong. Jika Steam Input memberikan tetikus, pilih Steam Input dan ikat pad sebagai tetikus serta tekanan pad sebagai klik kiri. Mati hanya melumpuhkan penunjuk terbina dalam.
+309	Pad jejak kanan (automatik)
+310	Pad jejak kiri
+311	Tetikus Steam Input dan gesaan butang
+312	Mati (penunjuk biasa)
+313	Skrin maya VR (perlu mula semula)
+314	Memaparkan permainan pada skrin maya dalam alat dengar Windows OpenXR. Mulakan Meta Horizon Link, Air Link atau SteamVR dahulu, dan pastikan tetingkap permainan kelihatan dan dipilih pada PC.
+315	Penunjuk VR (perlu mula semula)
+316	Cara menunjuk menu dalam VR. Tangan dan pandangan mata memerlukan alat dengar serta perisian PC yang menyokongnya; jika tidak, alat kawalan digunakan.
+317	Alat kawalan
+318	Tangan (tuding dan cubit)
+319	Pandangan mata (tahan untuk memilih)
+320	Masa renungan VR (ms) (perlu mula semula)
+321	Berapa lama anda memandang item untuk memilihnya. Penunjuk pandangan mata sahaja.
+322	Tunjukkan aktiviti menu, lobi atau perlumbaan awam di Discord apabila boleh. Mod Penstrim mematikannya.
+323	Buka Panduan dan pilih Keutamaan > Kemas kini dan mula semula.
+324	Pratonton luar talian
+325	Tidak dalam talian
+326	Cabaran {}: menangi 100 perlumbaan
+327	Cabaran hujung minggu: {}
+328	{#} / {#} dibuka  |  {#} / {#} G
+329	DIKUNCI
+330	DIBUKA
+331	DIPAKAI
+332	Log keluar dari RexLiveless?
+333	Pratonton ganjaran: {}

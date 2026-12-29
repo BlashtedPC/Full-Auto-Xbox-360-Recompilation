@@ -56,18 +56,20 @@ void DrawClock(const ImGuiViewport& viewport, const char* fps, bool ticker_clear
 
   const float scale = std::clamp(viewport.Size.y / 540.0f, 0.6f, 4.0f);
   const float inset = 16.0f * scale;
-  const float pad_x = 9.0f * scale;
-  const float pad_y = 4.0f * scale;
-  const float font_size = 13.0f * scale;
+  // The clock/FPS box and the ticker are drawn 15% smaller; their margins stay.
+  const float box = 0.85f * scale;
+  const float pad_x = 9.0f * box;
+  const float pad_y = 4.0f * box;
+  const float font_size = 13.0f * box;
   auto* font = GuideShell::SemiboldFont();
   auto* draw = ImGui::GetBackgroundDrawList();
   const ImVec2 edge{viewport.Pos.x + viewport.Size.x - inset, viewport.Pos.y + 10.0f * scale};
-  const auto size = font->CalcTextSizeA(font_size, FLT_MAX, 0, label);
+  const auto size = font->CalcTextSizeA(font_size, FLT_MAX, 0, guide_lang::Trs(label).c_str());
   const ImVec2 start{edge.x - size.x - 2 * pad_x, edge.y};
   const float height = font_size + 2 * pad_y;
-  DrawFullAutoTicker(viewport, start, height, scale, ticker_clear);
-  DrawUnoPanel(*draw, start, {edge.x, edge.y + height}, 5 * scale);
-  draw->AddText(font, font_size, {start.x + pad_x, start.y + pad_y}, kPanelGold, label);
+  DrawFullAutoTicker(viewport, start, height, box, ticker_clear);
+  DrawUnoPanel(*draw, start, {edge.x, edge.y + height}, 5 * box);
+  guide_lang::AddText(*draw, font, font_size, {start.x + pad_x, start.y + pad_y}, kPanelGold, guide_lang::Trs(label).c_str());
 }
 
 std::optional<ImVec2> DrawUnoHud(const ImGuiIO& io, const ImGuiViewport* viewport, const char* match_count,
@@ -93,8 +95,10 @@ std::optional<ImVec2> DrawUnoHud(const ImGuiIO& io, const ImGuiViewport* viewpor
     ImU32 color;
     bool divider = false;
   };
+  // Only the match count is translated; the welcome, message of the day and credits stay English.
+  const std::string matches = guide_lang::Trs(match_count);
   const std::array<MenuText, 4> lines{{
-      {match_count, semibold, kPanelGold},
+      {matches.c_str(), semibold, kPanelGold},
       {message, regular, kPanelCream},
       {creator, semibold, kPanelGold, true},
       {thanks, regular, kPanelMuted},
@@ -116,7 +120,7 @@ std::optional<ImVec2> DrawUnoHud(const ImGuiIO& io, const ImGuiViewport* viewpor
     if (line.divider) {
       draw->AddLine({x, y - gap / 2}, {end.x - pad, y - gap / 2}, IM_COL32(167, 112, 65, 130));
     }
-    draw->AddText(line.font, size, {x, y}, line.color, line.text, nullptr, wrap);
+    guide_lang::AddText(*draw, line.font, size, {x, y}, line.color, line.text, nullptr, wrap);
     y += height(line.font, line.text) + gap;
   }
   return ImVec2{end.x,start.y};

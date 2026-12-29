@@ -28,6 +28,8 @@
 #include "sdk_profile_root.h"
 #include "manual_wheel_title.h"
 #include "vr_screen.h"
+#include "lang/guide_lang.h"
+#include <rex/platform/locale.h>
 
 #ifdef FULL_AUTO_RECOMP_ACHIEVEMENTS
 #include <rex/xam/achievement_manager.h>
@@ -58,6 +60,9 @@ class FullAutoDisplaySettings final : public rex::SettingOwner {
   FullAutoDisplaySettings() : SettingOwner("full_auto") {}
   REX_SETTING(std::string, render_resolution, "auto",
               "Render resolution: auto (desktop), 720p, 1080p, 1440p, 4k, 5k or 8k", rex::kRequiresRestart);
+  REX_SETTING(std::string, frame_rate, "60", "Frame rate lock: 30 or 60 FPS");
+  REX_SETTING(std::string, language, "system", "Language: system, en, ja, de, fr, es, it, ko or pt",
+              rex::kRequiresRestart);
   REX_SETTING(bool, vr_enabled, false, "Show the game on a virtual screen in an OpenXR headset",
               rex::kRequiresRestart);
   REX_SETTING(std::string, vr_input_mode, "controller", "VR pointer: controller, hands or gaze",
@@ -91,10 +96,34 @@ class FullAutoApp : public rex::app::TitleApp {
     follow_resolution_ = display_settings.render_resolution.OnChange(apply);
     // Queue the title default before renderer settings are bound/frozen; user
     // cfg/env/CLI layers still take precedence when the driver registers it.
+    // Choices Full Auto no longer offers. Older config files may still hold them, so these
+    // sit above the config file: the window follows Windowed/Fullscreen alone, variable
+    // refresh is used wherever the display has it, and the mouse never drives the right stick.
+    for (const auto& [key, value] : {std::pair{"ui.resolution", ""}, std::pair{"ui.window_width", "0"},
+                                     std::pair{"ui.window_height", "0"}, std::pair{"hid.mnk_mouse", "false"},
+                                     std::pair{"gpu.d3d12.allow_tearing", "true"},
+                                     std::pair{"gpu.d3d12.hdr", "false"}})
+      if (auto set = settings.SetText(rex::SettingLayer::kRuntime, key, value); !set)
+        REXSYS_WARN("{}", set.error().GetDescription());
     return settings.SetText(rex::SettingLayer::kTitle, "gpu.xenos.swap_post_effect", "none");
   }
 
   rex::Result<void> OnInit() override {
+    // The saved Language decides the Guide's language and the one the game is told to use.
+    // "system" is the first language the system prefers; anything unsupported is English.
+    {
+      std::string code = display_settings.language.Get();
+      if (code == "system") {
+        const auto locales = rex::platform::GetPreferredLocales();
+        code = locales.empty() ? std::string("en")
+                               : guide_lang::SystemCode(locales.front().language, locales.front().country);
+      }
+      guide_lang::SetLanguage(code);
+      // Languages no Xbox 360 game has are given to the game as English.
+      const int xlanguage = guide_lang::XboxLanguage();
+      REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kLock, "kernel.user_language",
+                                          std::to_string(xlanguage)));
+    }
     REX_TRY_VOID(TitleApp::OnInit());
     const auto use_title_default = [](std::string_view key, std::string_view value)
         -> rex::Result<void> {
@@ -115,9 +144,15 @@ class FullAutoApp : public rex::app::TitleApp {
     for (const auto& [key, value] : full_auto::kRacerDefaults)
       REX_TRY_VOID(use_title_default(key, value));
     // Presentation policy only. Do not alter guest clocks, vblank or physics.
-    auto& frame_limit = GetGraphics().GetSettings().frame_limit;
-    REX_TRY_VOID(frame_limit.Lock(60.0));
-    REXSYS_INFO("Full Auto host presentation cap: {} FPS", frame_limit.Get());
+    // Not Lock(): the player can switch between 30 and 60 while the game runs.
+    const auto pace = [this](const std::string& choice) {
+      auto& limit = GetGraphics().GetSettings().frame_limit;
+      if (auto set = limit.SetText(rex::SettingLayer::kRuntime, choice == "30" ? "30" : "60"); !set)
+        REXSYS_WARN("{}", set.error().GetDescription());
+      REXSYS_INFO("Full Auto host presentation cap: {} FPS", limit.Get());
+    };
+    pace(display_settings.frame_rate.Get());
+    follow_frame_rate_ = display_settings.frame_rate.OnChange(pace);
     full_auto::version_gate::CheckAtBoot();
     if (display_settings.vr_enabled.Get())
       full_auto::vr::Launch(display_settings.vr_input_mode.Get(), display_settings.vr_gaze_dwell_ms.Get());
@@ -190,6 +225,7 @@ class FullAutoApp : public rex::app::TitleApp {
   }
  private:
   rex::ScopeGuard follow_resolution_;
+  rex::ScopeGuard follow_frame_rate_;
   bool title_adapters_active_{};
   void WithdrawLocalStockRecord() {
     auto old=std::exchange(local_stock_record_,{});

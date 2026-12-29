@@ -49,6 +49,7 @@ struct KeyboardRequest {
   size_t max_length = 32;  // characters
   // Once, on the Guide's drawing thread: the text, or nullopt if cancelled.
   std::function<void(std::optional<std::string>)> done;
+  bool latin = false;  // English characters only (gamertags; passwords always are)
 };
 
 class Keyboard {
@@ -101,6 +102,13 @@ class Keyboard {
   void Backspace();
   void MoveCaret(int delta);
   char16_t KeyChar(int row, int col) const;
+  bool LatinOnly() const { return request_.latin || request_.masked; }
+  // The page `step` places on; English-only fields have no Accents page.
+  Page Turn(int step) const {
+    int next = (int(page_) + step) % 3;
+    if (LatinOnly() && Page(next) == Page::kAccents) next = (next + step) % 3;
+    return Page(next);
+  }
   bool CapsEnabled() const { return page_ != Page::kSymbols; }
   // The text as drawn: one * per character when masked.
   std::u16string Shown() const { return request_.masked ? std::u16string(text_.size(), u'*') : text_; }

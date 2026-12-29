@@ -245,6 +245,7 @@ class D3D12CommandProcessor : public CommandProcessor {
   void OnGammaRamp256EntryTableValueWritten() override;
   void OnGammaRampPWLValueWritten() override;
 
+  void OnIdle() override;
   void IssueSwap(u32 frontbuffer_ptr, u32 frontbuffer_width, u32 frontbuffer_height) override;
 
   void OnPrimaryBufferEnd() override;
@@ -480,8 +481,8 @@ class D3D12CommandProcessor : public CommandProcessor {
   ID3D12GraphicsCommandList* command_list_ = nullptr;
   ID3D12GraphicsCommandList1* command_list_1_ = nullptr;
   DeferredCommandList deferred_command_list_;
-  /** Commands being submitted by submitter_. */
-  DeferredCommandList submitting_command_list_;
+  /** Commands being submitted by submitter_, one list per slot it can hold. */
+  std::array<DeferredCommandList, full_auto_workers::Submitter::kDepth> submitting_command_lists_;
   full_auto_workers::UploadCopier upload_copier_;
   full_auto_workers::Submitter submitter_;
 

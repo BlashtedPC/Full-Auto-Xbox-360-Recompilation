@@ -14,6 +14,8 @@
 #include <bit>
 #include <immintrin.h>
 #include "short_pipeline_wait.h"
+#include <chrono>
+#include <cstdlib>
 #include <algorithm>
 #include <cstdarg>
 #include <cstring>
@@ -48,6 +50,30 @@
 namespace rex::gpu::d3d12 {
 namespace {
 thread_local full_auto::pipeline_qa::ShortWaitBudget short_pipeline_wait;
+
+// TEMP hitch probe (FA_HITCH=1): what each slow guest frame spent its time on.
+struct HitchProbe {
+  bool on = false;
+  double draw = 0, copy = 0, wait = 0, swap = 0;
+  u32 draws = 0, missing = 0;
+  double part[9]{};
+  std::chrono::steady_clock::time_point last{};
+} hitch;
+struct HitchLap {
+  std::chrono::steady_clock::time_point last = std::chrono::steady_clock::now();
+  void operator()(int k) {
+    const auto now = std::chrono::steady_clock::now();
+    hitch.part[k] += std::chrono::duration<double, std::milli>(now - last).count();
+    last = now;
+  }
+};
+struct HitchTimer {
+  double& out;
+  std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+  ~HitchTimer() {
+    out += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+  }
+};
 constexpr size_t kEarlySubmissionBytes = 96 * 1024;
 }  // namespace
 
@@ -67,7 +93,8 @@ D3D12CommandProcessor::D3D12CommandProcessor(D3D12XenosGraphicsDriver* graphics_
                                              IGuestInterrupts& interrupts)
     : CommandProcessor(graphics_system, info, memory, watch, interrupts),
       deferred_command_list_(*this),
-      submitting_command_list_(*this) {
+      submitting_command_lists_{DeferredCommandList(*this), DeferredCommandList(*this),
+                                DeferredCommandList(*this)} {
   driver_readback_memexport_ = &GetD3D12Settings().readback_memexport;
 }
 D3D12CommandProcessor::~D3D12CommandProcessor() = default;
@@ -1640,7 +1667,7 @@ void D3D12CommandProcessor::ShutdownContext() {
   deferred_command_list_.Reset();
   submitter_.Stop();
   upload_copier_.Stop();
-  submitting_command_list_.Reset();
+  for (auto& list : submitting_command_lists_) list.Reset();
   gpu::d3d12::objects::ReleaseAndNull(command_list_1_);
   gpu::d3d12::objects::ReleaseAndNull(command_list_);
   ClearCommandAllocatorCache();
@@ -1811,7 +1838,32 @@ void D3D12CommandProcessor::OnGammaRampPWLValueWritten() {
 
 void D3D12CommandProcessor::IssueSwap([[maybe_unused]] u32 frontbuffer_ptr, u32 frontbuffer_width,
                                       u32 frontbuffer_height) {
+  pipeline_cache_->PumpPrewarm();
   short_pipeline_wait.Reset(this);
+  if (hitch.on) {
+    const auto now = std::chrono::steady_clock::now();
+    const double ms = std::chrono::duration<double, std::milli>(now - hitch.last).count();
+    if (ms > 25.0 || frame_missing_async_draw_) {
+      REXGPU_INFO("FAHITCH ms {:.1f} held {} draw {:.1f} copy {:.1f} fence {:.1f} swap {:.1f} draws {} missing {} parts analyze {:.0f} begin {:.0f} prim {:.0f} rt {:.0f} pipe {:.0f} tex {:.0f} bind {:.0f} mem {:.0f} draw/readback {:.0f}",
+                  ms, int(frame_missing_async_draw_), hitch.draw, hitch.copy, hitch.wait, hitch.swap,
+                  hitch.draws, hitch.missing, hitch.part[0], hitch.part[1], hitch.part[2], hitch.part[3],
+                  hitch.part[4], hitch.part[5], hitch.part[6], hitch.part[7], hitch.part[8]);
+    }
+    // TEMP: frames that follow each other faster than 60 a second mean the game is catching up.
+    if (ms < 12.0) REXGPU_INFO("FAFAST ms {:.1f}", ms);
+    static const bool stall_test = false;
+    static auto next_stall = now + std::chrono::seconds(10);
+    if (stall_test && now >= next_stall) {
+      next_stall = now + std::chrono::seconds(10);
+      REXGPU_INFO("FASTALL 500");
+      Sleep(500);
+    }
+    hitch.last = now;
+    hitch.draw = hitch.copy = hitch.wait = hitch.swap = 0;
+    std::fill(std::begin(hitch.part), std::end(hitch.part), 0.0);
+    hitch.draws = hitch.missing = 0;
+  }
+  HitchTimer hitch_swap{hitch.swap};
   REX_PROFILE_SCOPE("Swap");
   REX_PROFILE_PLOT_F64("GPU busy time (ms)", gpu_profile_zones_->TakeBusyMilliseconds());
   vertex_buffers_in_sync_[0] = 0;
@@ -2168,6 +2220,11 @@ void D3D12CommandProcessor::IssueSwap([[maybe_unused]] u32 frontbuffer_ptr, u32 
   EndSubmission(true);
 }
 
+// The preparing screen holds the game still, so compiling ahead cannot rely on swaps to move on.
+void D3D12CommandProcessor::OnIdle() {
+  if (pipeline_cache_->PrewarmWatched()) pipeline_cache_->PumpPrewarm();
+}
+
 void D3D12CommandProcessor::OnPrimaryBufferEnd() {
   if (GetD3D12Settings().submit_on_primary_buffer_end.Get() && submission_open_ &&
       CanEndSubmissionImmediately()) {
@@ -2176,8 +2233,9 @@ void D3D12CommandProcessor::OnPrimaryBufferEnd() {
 }
 
 Shader* D3D12CommandProcessor::LoadShader(xenos::ShaderType shader_type,
-                                          [[maybe_unused]] u32 guest_address,
+                                          u32 guest_address,
                                           const u32* host_address, u32 dword_count) {
+  pipeline_cache_->StartPrewarm(reinterpret_cast<const u8*>(host_address) - (guest_address & 0x1FFFFFFF));
   return pipeline_cache_->LoadShader(shader_type, host_address, dword_count);
 }
 
@@ -2185,6 +2243,9 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
                                       [[maybe_unused]] u32 index_count,
                                       IndexBuffer* index_buffer_info,
                                       [[maybe_unused]] bool major_mode_explicit) {
+  HitchTimer hitch_draw{hitch.draw};
+  HitchLap lap;
+  ++hitch.draws;
   const xenos::RegisterFile& regs = *register_file_;
 
   xenos::EDRAMMode edram_mode = regs.Get<xenos::reg::RB_MODECONTROL>().edram_mode;
@@ -2243,11 +2304,13 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
   }
   bool memexport_used = memexport_used_vertex || memexport_used_pixel;
 
+  lap(0);
   if (!BeginSubmission(true)) {
     return false;
   }
 
   PrimitiveProcessor::ProcessingResult primitive_processing_result;
+  lap(1);
   if (!primitive_processor_->Process(
           primitive_processing_result,
           index_buffer_info ? index_buffer_info->immediate_indices : std::span<const u32>{})) {
@@ -2284,6 +2347,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
     // Dual-source blending allows RT0 alone, not the targets kept bound from earlier draws.
     render_target_cache_->UnbindRenderTargetsAfterRT0();
   }
+  lap(2);
   if (!render_target_cache_->Update(is_rasterization_done, normalized_depth_control,
                                     normalized_color_mask, *vertex_shader, pixel_shader)) {
     return false;
@@ -2312,6 +2376,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
   }
   void* pipeline_handle;
   ID3D12RootSignature* root_signature;
+  lap(3);
   if (!pipeline_cache_->ConfigurePipeline(
           vertex_shader_translation, pixel_shader_translation, primitive_processing_result,
           normalized_depth_control, normalized_color_mask, bound_depth_and_color_render_target_bits,
@@ -2321,14 +2386,16 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
   }
   // Full Auto: let a nearly ready pipeline finish within one 250 us budget per
   // emulated frame. A skipped draw is still never published.
-  if (!pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle) && !frame_missing_async_draw_ &&
-      GetXenosSettings().async_shader_compilation.Get()) {
+  const bool required = pipeline_cache_->IsRequiredPipelinePending(pipeline_handle);
+  if (!required && !pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle) &&
+      !frame_missing_async_draw_ && GetXenosSettings().async_shader_compilation.Get()) {
     short_pipeline_wait.Poll(
         this, [&] { return pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle); },
         [] { return std::chrono::steady_clock::now(); }, [] { _mm_pause(); });
   }
-  if (pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle) == nullptr) {
-    if (GetXenosSettings().async_shader_compilation.Get()) {
+  if (!required && pipeline_cache_->GetD3D12PipelineByHandle(pipeline_handle) == nullptr) {
+    ++hitch.missing;
+    if (GetXenosSettings().async_shader_compilation.Get() && !pipeline_cache_->IsLastDrawTransient()) {
       frame_missing_async_draw_ = true;
     }
     return true;
@@ -2343,6 +2410,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
   u32 forced_filtering_texture_mask =
       vertex_shader->GetForcedFilteringTextureMaskAfterTranslation() |
       (pixel_shader != nullptr ? pixel_shader->GetForcedFilteringTextureMaskAfterTranslation() : 0);
+  lap(4);
   texture_cache_->RequestTextures(used_texture_mask, forced_filtering_texture_mask);
   texture_cache_->LogDimensionMismatches(used_texture_mask,
                                          vertex_shader->GetTextureMasksByDimension());
@@ -2359,6 +2427,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
     ff_depth_bias_update_needed_ = true;
   }
 
+  lap(5);
   u32 draw_resolution_scale_x = texture_cache_->GetDrawResolutionScaleX();
   u32 draw_resolution_scale_y = texture_cache_->GetDrawResolutionScaleY();
 
@@ -2378,6 +2447,20 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
         draw_state::GetFloat24ViewportPolygonOffset(regs, primitive_polygonal,
                                                     normalized_depth_control, ps_writes_depth),
         convert_z_to_float24, viewport_info);
+  }
+
+  // Full Auto puts depth's 40-pixel column halves back in order with 32 strips,
+  // each nudged 0.195 guest pixels right. From 3x up, the first host column of a
+  // strip then falls in its neighbor, which shows as a line every 40 pixels.
+  // Move the strips left so their edges stay within that first pixel center.
+  if (draw_resolution_scale_x > 2 && primitive_type == xenos::PrimitiveType::kRectangleList &&
+      index_count == 96 &&
+      (vertex_shader->GetUcodeDataHash() == 0xD6BCAAA6B763B372ull ||
+       vertex_shader->GetUcodeDataHash() == 0x9D5D9AC16EA9B95Aull)) {
+    constexpr float kStripNudge = 0.195f;
+    float excess = kStripNudge * float(draw_resolution_scale_x) - 0.45f;  // host pixels
+    viewport_info.ndc_offset[0] -=
+        2.0f * excess / float(std::max(viewport_info.xy_extent[0], uint32_t(1)));
   }
 
   draw_state::Scissor scissor;
@@ -2418,6 +2501,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
   const Shader::ConstantRegisterMap& constant_map_vertex = vertex_shader->GetConstantRegisterMap();
   RevalidateVertexBufferResidency(shared_memory_->GetInvalidationGeneration());
   draw_request_ranges_.clear();
+  lap(6);
   u64 vfetch_gathered[2] = {};
   // Pixel shaders fetch vertices too, at indices they compute.
   constexpr u32 kNoPixelFetches[3] = {};
@@ -2461,6 +2545,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
     }
   }
 
+  lap(7);
   D3D_PRIMITIVE_TOPOLOGY primitive_topology;
   if (primitive_processing_result.IsTessellated()) {
     primitive_topology =
@@ -2619,6 +2704,7 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
     }
   }
 
+  lap(8);
   return true;
 }
 
@@ -2774,6 +2860,7 @@ void D3D12CommandProcessor::OnFetchCacheInvalidate() {
 }
 
 bool D3D12CommandProcessor::IssueCopy() {
+  HitchTimer hitch_copy{hitch.copy};
   REX_PROFILE_SCOPE("Resolve");
   shared_memory_->ApplyCommandProcessorWrites();
   if (!BeginSubmission(true)) {
@@ -3034,6 +3121,7 @@ bool D3D12CommandProcessor::IssueCopyReadbackResolvePath() {
 }
 
 void D3D12CommandProcessor::CheckSubmissionFence(u64 await_submission) {
+  HitchTimer hitch_wait{hitch.wait};
   auto wait_for_fence_event = [this]() {
     REX_PROFILE_SCOPE("Wait for the GPU");
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
@@ -3335,7 +3423,10 @@ bool D3D12CommandProcessor::EndSubmission(bool is_swap) {
       active_occlusion_query_ = {};
     }
 
-    pipeline_cache_->EndSubmission();
+    {
+      HitchTimer hitch_wait{hitch.wait};
+      pipeline_cache_->EndSubmission();
+    }
 
     // Resources with queued barriers may be destroyed between frames, so submit barriers now.
     SubmitBarriers();
@@ -3370,19 +3461,19 @@ bool D3D12CommandProcessor::EndSubmission(bool is_swap) {
 #if defined(REXGLUE_ENABLE_PERF_COUNTERS) || defined(REXGLUE_ENABLE_PROFILING)
     deferred_command_list_.Execute(command_list_, command_list_1_);
 #else
-    submitter_.Flush();
-    submitting_command_list_.SwapCommands(deferred_command_list_);
-    submitter_.Post([this, direct_queue, command_allocator, submission = submission_current_,
+    DeferredCommandList& submitting = submitting_command_lists_[submitter_.WaitForSlot()];
+    submitting.SwapCommands(deferred_command_list_);
+    submitter_.Post([this, &submitting, direct_queue, command_allocator, submission = submission_current_,
                      copies = upload_copier_.GetPosted()] {
       command_allocator->Reset();
       command_list_->Reset(command_allocator, nullptr);
-      submitting_command_list_.Execute(command_list_, command_list_1_);
+      submitting.Execute(command_list_, command_list_1_);
       command_list_->Close();
       upload_copier_.WaitFor(copies);
       ID3D12CommandList* execute_command_lists[] = {command_list_};
       direct_queue->ExecuteCommandLists(1, execute_command_lists);
       direct_queue->Signal(submission_fence_, submission);
-      submitting_command_list_.Reset();
+      submitting.Reset();
     });
 #endif
 #ifdef REXGLUE_ENABLE_PROFILING
@@ -3475,8 +3566,9 @@ bool D3D12CommandProcessor::EndSubmission(bool is_swap) {
 }
 
 bool D3D12CommandProcessor::CanEndSubmissionImmediately() const {
-  return !submission_open_ || GetXenosSettings().async_shader_compilation.Get() ||
-         !pipeline_cache_->IsCreatingPipelines();
+  return !submission_open_ ||
+         (!pipeline_cache_->HasRequiredPipelines() &&
+          (GetXenosSettings().async_shader_compilation.Get() || !pipeline_cache_->IsCreatingPipelines()));
 }
 
 void D3D12CommandProcessor::ClearCommandAllocatorCache() {

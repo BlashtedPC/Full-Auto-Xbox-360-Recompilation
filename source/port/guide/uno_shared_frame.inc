@@ -24,7 +24,7 @@ ImVec2 Measure(ImFont* f, float size, std::string_view text) {
   return f->CalcTextSizeA(size, FLT_MAX, 0, text.data(), text.data() + text.size());
 }
 void Text(ImDrawList* dl, ImFont* f, float size, ImVec2 p, ImU32 ink, std::string_view text) {
-  dl->AddText(f, size, ImVec2(std::floor(p.x), std::floor(p.y)), ink, text.data(), text.data()+text.size());
+  guide_lang::AddText(*dl, f, size, ImVec2(std::floor(p.x), std::floor(p.y)), ink, text.data(), text.data()+text.size());
 }
 ImU32 WithAlpha(ImU32 col, float alpha) {
   const float a = float((col >> IM_COL32_A_SHIFT) & 0xFF) * std::clamp(alpha, 0.0f, 1.0f);

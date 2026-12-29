@@ -64,7 +64,7 @@
       "--update={input:update}",
       "--out={data}/full-auto-local"
     ],
-    "label": "Verifying Full Auto and Title Update 1, then compiling locally",
+    "label": "Verifying your game and building Full Auto (may take several minutes to complete)",
     "options": [
       {
         "id": "vs_build_tools",
@@ -175,59 +175,6 @@
       }
     },
     {
-      "id": "display_resolution",
-      "label": "Display resolution",
-      "group": "Display",
-      "help": "Select the video output/window resolution independently of internal render scale. In borderless fullscreen the display stays at the desktop resolution. Restart Full Auto to apply.",
-      "choices": [
-        {
-          "label": "Automatic (game video mode)",
-          "set": {
-            "ui/resolution": "\"\"",
-            "ui/window_width": "0",
-            "ui/window_height": "0"
-          }
-        },
-        {
-          "label": "1280 x 720 (720p)",
-          "set": {
-            "ui/resolution": "\"1280x720\"",
-            "ui/window_width": "0",
-            "ui/window_height": "0"
-          }
-        },
-        {
-          "label": "1920 x 1080 (1080p)",
-          "set": {
-            "ui/resolution": "\"1920x1080\"",
-            "ui/window_width": "0",
-            "ui/window_height": "0"
-          }
-        },
-        {
-          "label": "2560 x 1440 (1440p)",
-          "set": {
-            "ui/resolution": "\"2560x1440\"",
-            "ui/window_width": "0",
-            "ui/window_height": "0"
-          }
-        },
-        {
-          "label": "3840 x 2160 (4K)",
-          "set": {
-            "ui/resolution": "\"3840x2160\"",
-            "ui/window_width": "0",
-            "ui/window_height": "0"
-          }
-        }
-      ],
-      "defaults": {
-        "ui/resolution": "\"\"",
-        "ui/window_width": "0",
-        "ui/window_height": "0"
-      }
-    },
-    {
       "id": "vsync",
       "label": "VSync",
       "group": "Display",
@@ -248,29 +195,6 @@
       "defaults": {
         "gpu/vsync": "true"
       }
-    },
-    {
-      "id": "vrr",
-      "label": "Allow variable refresh rate",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "gpu.d3d12/allow_tearing": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "gpu.d3d12/allow_tearing": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "gpu.d3d12/allow_tearing": "true"
-      },
-      "help": "Allows tearing and variable refresh on compatible Direct3D 12 displays."
     },
     {
       "id": "resolution",
@@ -323,6 +247,406 @@
       ],
       "defaults": {
         "full_auto/render_resolution": "\"auto\""
+      }
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "group": "Display",
+      "help": "Sets the language of the in-game Guide, and of Full Auto's own text where the game has that language. Restart to apply.",
+      "choices": [
+        {
+          "label": "System language",
+          "set": {
+            "full_auto/language": "\"system\""
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "full_auto/language": "\"en\""
+          }
+        },
+        {
+          "label": "日本語 (Japanese)",
+          "set": {
+            "full_auto/language": "\"ja\""
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "full_auto/language": "\"de\""
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "full_auto/language": "\"fr\""
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "full_auto/language": "\"es\""
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "full_auto/language": "\"it\""
+          }
+        },
+        {
+          "label": "한국어 (Korean)",
+          "set": {
+            "full_auto/language": "\"ko\""
+          }
+        },
+        {
+          "label": "Português (Brasil)",
+          "set": {
+            "full_auto/language": "\"pt\""
+          }
+        },
+        {
+          "label": "Chinese",
+          "set": {
+            "full_auto/language": "\"zh\""
+          }
+        },
+        {
+          "label": "Turkish",
+          "set": {
+            "full_auto/language": "\"tr\""
+          }
+        },
+        {
+          "label": "Vietnamese",
+          "set": {
+            "full_auto/language": "\"vi\""
+          }
+        },
+        {
+          "label": "Russian",
+          "set": {
+            "full_auto/language": "\"ru\""
+          }
+        },
+        {
+          "label": "Arabic",
+          "set": {
+            "full_auto/language": "\"ar\""
+          }
+        },
+        {
+          "label": "Thai",
+          "set": {
+            "full_auto/language": "\"th\""
+          }
+        },
+        {
+          "label": "Polish",
+          "set": {
+            "full_auto/language": "\"pl\""
+          }
+        },
+        {
+          "label": "Traditional Chinese",
+          "set": {
+            "full_auto/language": "\"zht\""
+          }
+        },
+        {
+          "label": "Indonesian",
+          "set": {
+            "full_auto/language": "\"id\""
+          }
+        },
+        {
+          "label": "Dutch",
+          "set": {
+            "full_auto/language": "\"nl\""
+          }
+        },
+        {
+          "label": "mr",
+          "set": {
+            "full_auto/language": "\"hi\""
+          }
+        },
+        {
+          "label": "Swedish",
+          "set": {
+            "full_auto/language": "\"sv\""
+          }
+        },
+        {
+          "label": "Czech",
+          "set": {
+            "full_auto/language": "\"cs\""
+          }
+        },
+        {
+          "label": "Ukrainian",
+          "set": {
+            "full_auto/language": "\"uk\""
+          }
+        },
+        {
+          "label": "Danish",
+          "set": {
+            "full_auto/language": "\"da\""
+          }
+        },
+        {
+          "label": "Norwegian",
+          "set": {
+            "full_auto/language": "\"nb\""
+          }
+        },
+        {
+          "label": "Finnish",
+          "set": {
+            "full_auto/language": "\"fi\""
+          }
+        },
+        {
+          "label": "Hungarian",
+          "set": {
+            "full_auto/language": "\"hu\""
+          }
+        },
+        {
+          "label": "Romanian",
+          "set": {
+            "full_auto/language": "\"ro\""
+          }
+        },
+        {
+          "label": "Greek",
+          "set": {
+            "full_auto/language": "\"el\""
+          }
+        },
+        {
+          "label": "Hebrew",
+          "set": {
+            "full_auto/language": "\"he\""
+          }
+        },
+        {
+          "label": "Persian",
+          "set": {
+            "full_auto/language": "\"fa\""
+          }
+        },
+        {
+          "label": "Bengali",
+          "set": {
+            "full_auto/language": "\"bn\""
+          }
+        },
+        {
+          "label": "Malay",
+          "set": {
+            "full_auto/language": "\"ms\""
+          }
+        },
+        {
+          "label": "Filipino",
+          "set": {
+            "full_auto/language": "\"fil\""
+          }
+        },
+        {
+          "label": "Slovak",
+          "set": {
+            "full_auto/language": "\"sk\""
+          }
+        },
+        {
+          "label": "Bulgarian",
+          "set": {
+            "full_auto/language": "\"bg\""
+          }
+        },
+        {
+          "label": "Croatian",
+          "set": {
+            "full_auto/language": "\"hr\""
+          }
+        },
+        {
+          "label": "Serbian",
+          "set": {
+            "full_auto/language": "\"sr\""
+          }
+        },
+        {
+          "label": "Urdu",
+          "set": {
+            "full_auto/language": "\"ur\""
+          }
+        },
+        {
+          "label": "Tamil",
+          "set": {
+            "full_auto/language": "\"ta\""
+          }
+        },
+        {
+          "label": "Lithuanian",
+          "set": {
+            "full_auto/language": "\"lt\""
+          }
+        },
+        {
+          "label": "Latvian",
+          "set": {
+            "full_auto/language": "\"lv\""
+          }
+        },
+        {
+          "label": "Estonian",
+          "set": {
+            "full_auto/language": "\"et\""
+          }
+        },
+        {
+          "label": "Slovenian",
+          "set": {
+            "full_auto/language": "\"sl\""
+          }
+        },
+        {
+          "label": "Catalan",
+          "set": {
+            "full_auto/language": "\"ca\""
+          }
+        },
+        {
+          "label": "Icelandic",
+          "set": {
+            "full_auto/language": "\"is\""
+          }
+        },
+        {
+          "label": "Marathi",
+          "set": {
+            "full_auto/language": "\"mr\""
+          }
+        },
+        {
+          "label": "Afrikaans",
+          "set": {
+            "full_auto/language": "\"af\""
+          }
+        },
+        {
+          "label": "Telugu",
+          "set": {
+            "full_auto/language": "\"te\""
+          }
+        },
+        {
+          "label": "Punjabi",
+          "set": {
+            "full_auto/language": "\"pa\""
+          }
+        },
+        {
+          "label": "Gujarati",
+          "set": {
+            "full_auto/language": "\"gu\""
+          }
+        },
+        {
+          "label": "Kannada",
+          "set": {
+            "full_auto/language": "\"kn\""
+          }
+        },
+        {
+          "label": "Malayalam",
+          "set": {
+            "full_auto/language": "\"ml\""
+          }
+        },
+        {
+          "label": "Swahili",
+          "set": {
+            "full_auto/language": "\"sw\""
+          }
+        },
+        {
+          "label": "Amharic",
+          "set": {
+            "full_auto/language": "\"am\""
+          }
+        },
+        {
+          "label": "Hausa",
+          "set": {
+            "full_auto/language": "\"ha\""
+          }
+        },
+        {
+          "label": "Burmese",
+          "set": {
+            "full_auto/language": "\"my\""
+          }
+        },
+        {
+          "label": "Khmer",
+          "set": {
+            "full_auto/language": "\"km\""
+          }
+        },
+        {
+          "label": "Javanese",
+          "set": {
+            "full_auto/language": "\"jv\""
+          }
+        },
+        {
+          "label": "Pashto",
+          "set": {
+            "full_auto/language": "\"ps\""
+          }
+        },
+        {
+          "label": "Uzbek",
+          "set": {
+            "full_auto/language": "\"uz\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/language": "\"system\""
+      }
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame rate lock",
+      "group": "Graphics",
+      "help": "Holds the game at 60 or 30 frames a second. 60 is smoother. 30 is easier to hold in busy races on slower computers. Applies right away from the in-game Guide.",
+      "choices": [
+        {
+          "label": "60 FPS",
+          "set": {
+            "full_auto/frame_rate": "\"60\""
+          }
+        },
+        {
+          "label": "30 FPS",
+          "set": {
+            "full_auto/frame_rate": "\"30\""
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/frame_rate": "\"60\""
       }
     },
     {
@@ -419,7 +743,7 @@
     {
       "id": "show_fps",
       "label": "Show FPS Counter",
-      "group": "Graphics",
+      "group": "On-Screen Display",
       "help": "Show a small frame-rate counter next to the clock in menus and races.",
       "choices": [
         {
@@ -437,6 +761,167 @@
       ],
       "defaults": {
         "full_auto/show_fps": "true"
+      }
+    },
+    {
+      "id": "show_clock",
+      "label": "Show Clock",
+      "group": "On-Screen Display",
+      "help": "Show the clock in the top-right corner.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_clock": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_clock": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_clock": "true"
+      }
+    },
+    {
+      "id": "show_active_matches",
+      "label": "Show Active Matches",
+      "group": "On-Screen Display",
+      "help": "Show the active match count at the main menu.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_active_matches": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_active_matches": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_active_matches": "true"
+      }
+    },
+    {
+      "id": "show_news",
+      "label": "Show News Message",
+      "group": "On-Screen Display",
+      "help": "Show the message of the day at the main menu.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_news": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_news": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_news": "true"
+      }
+    },
+    {
+      "id": "show_credits",
+      "label": "Show Credits",
+      "group": "On-Screen Display",
+      "help": "Show the creator and thanks lines at the main menu.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_credits": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_credits": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_credits": "true"
+      }
+    },
+    {
+      "id": "show_ticker",
+      "label": "Show Ticker",
+      "group": "On-Screen Display",
+      "help": "Show the scrolling ticker beside the clock.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_ticker": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_ticker": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_ticker": "true"
+      }
+    },
+    {
+      "id": "show_challenges",
+      "label": "Show Weekend and Seasonal Challenges",
+      "group": "On-Screen Display",
+      "help": "Show the challenge cards at the main menu.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_challenges": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_challenges": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_challenges": "true"
+      }
+    },
+    {
+      "id": "show_unlock_notifications",
+      "label": "Show Unlock Notifications",
+      "group": "On-Screen Display",
+      "help": "Show achievement and unlock pop-ups.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/show_unlock_notifications": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/show_unlock_notifications": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/show_unlock_notifications": "true"
       }
     },
     {
@@ -511,7 +996,7 @@
     {
       "id": "keyboard",
       "label": "Keyboard and mouse gamepad",
-      "group": "Controls",
+      "group": "Keyboard & Mouse",
       "choices": [
         {
           "label": "Off",
@@ -528,28 +1013,6 @@
       ],
       "defaults": {
         "hid/mnk_mode": "true"
-      }
-    },
-    {
-      "id": "mouse_look",
-      "label": "Mouse as right stick",
-      "group": "Controls",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "hid/mnk_mouse": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "hid/mnk_mouse": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "hid/mnk_mouse": "false"
       }
     },
     {
@@ -616,7 +1079,7 @@
     {
       "id": "keyboard_bindings",
       "label": "Keyboard bindings",
-      "group": "Controls",
+      "group": "Keyboard & Mouse",
       "bindings": {
         "separator": ",",
         "max": 2,

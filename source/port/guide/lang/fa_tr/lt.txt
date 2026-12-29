@@ -1,0 +1,333 @@
+1	Naudoti palaikomo vairo svirteles originaliai mechaninei pavarų dėžei
+2	Ruošiami šešėliavimo algoritmai
+3	Tai daroma tik vieną kartą ir gali užtrukti kelias minutes. Taip lenktynės nestringa.
+4	Vyksta savaitgalio iššūkis
+5	Laimėkite 100 lenktynių
+6	Pen–sek, nuo 18:00 iki vidurnakčio
+7	Langas
+8	Blankus tekstas
+9	Mygtukai
+10	Aktyvūs vestibiuliai
+11	Valstybiniai numeriai
+12	Lipdukai
+13	Dažymai
+14	Kvietimas priimtas. Full Auto bandys prisijungti.
+15	Neprisijungta
+16	Prisijungta prie RexLiveless
+17	Full Auto internete
+18	Atsijungti?
+19	Pasiekimas
+20	Žinutė
+21	Pranešimas
+22	Kūrėjai
+23	Klavišų priskyrimai
+24	Išsami pažanga
+25	„Xbox 360“ avatarai
+26	Šis žaidimas nepalaiko avatarų.
+27	Šis žaidimas nepalaiko „Xbox 360“ avatarų.
+28	Transliuotojo režimas įjungtas
+29	„RexLiveless“ vadovas, žinutės, kvietimai ir vestibiulio duomenys čia paslėpti.
+30	Kitos programos ir sistemos perdangos neslepiamos.
+31	Išjungti OBS perdangą
+32	Įjungti OBS perdangą
+33	Vietinė OBS perdanga nesiklauso.
+34	„Discord Rich Presence“: nepasiekiama (neįdiegta papildoma kompiuterio biblioteka).
+35	Uždaryti vadovą
+36	Išjungti transliuotojo režimą
+37	Įjungti transliuotojo režimą
+38	Prisijunkite, kad matytumėte žaistus žaidimus.
+39	Atgal į žaistus žaidimus
+40	Dar neatrakinta jokių pasiekimų.
+41	Įkeliami žaidimai…
+42	Žaistų žaidimų dar nėra.
+43	Tinklo būsena: {}
+44	Sinchronizuoti vietoje gautus pasiekimus
+45	Vadovo versija: 1.0
+46	Prisijunkite, kad tvarkytumėte paskyrą.
+47	Išeiti iš Full Auto?
+48	Jūs nebeprisijungę prie RexLiveless. Grįžkite į Full Auto ir pasirinkite Xbox Live, kad prisijungtumėte.
+49	Jūsų RexLiveless profilis prisijungęs, bet paslauga nepasiekiama. Patikrinkite ryšį ir bandykite Xbox Live dar kartą.
+50	Prisijungta prie RexLiveless. Grįžkite į Full Auto ir pasirinkite Xbox Live, kad tęstumėte.
+51	Atgal į Full Auto
+52	Oficialus DLC
+53	Oficialaus Full Auto žaidimo turinio DLC nebuvo išleista.
+54	Neoficialūs vietiniai modai
+55	Vietiniai modai
+56	Vietinis turinio aplankas nepasiekiamas.
+57	Atnaujinti modus
+58	Šis vietinis modų aplankas nepasiekiamas.
+59	Tikrinami vietiniai modų aplankai…
+60	Palaikomų modų aprašų nerasta.
+61	Vietinė peržiūra nepasiekiama.
+62	Tikrinama peržiūra…
+63	Dažymas
+64	Lipdukas
+65	Vardo lentelė
+66	Valstybinis numeris
+67	Rodomas tik pirmas pažymėtas rinkinys.
+68	Tik peržiūra. Šie failai netaikomi automobiliams ir nebendrinami internete.
+69	Tik peržiūra
+70	Puošmenų peržiūra išjungta. Žaidimo nustatymuose įjunkite „Rodyti puošmenas“.
+71	Puošmena nepasirinkta
+72	Atrakinta. Pasirinkite dar kartą, kad uždėtumėte.
+73	Paveikslėlio peržiūra nepasiekiama.
+74	Apdovanojimų pasirinkimas
+75	Be valstybinio numerio
+76	Be lipduko
+77	Be vardo lentelės
+78	Originalūs dažai
+79	Žaidimas iš eilės: 7 d.
+80	Žaidimas iš eilės: 30 d.
+81	Prisegta apdovanojimo peržiūra
+82	Šalies ženklelio peržiūra. Naršymas nenustato vėliavos vestibiulyje.
+83	Šalių ženklelių peržiūros
+84	Be vėliavos
+85	Sava muzika nepasiekiama aktyviam vietiniam profiliui.
+86	Garso kelias nepasiekiamas.
+87	Originalus garso takelis
+88	Ruošiamas kūrinys…
+89	Laukiama garso takelio perdavimo…
+90	Groja: {}
+91	Atkuriamas originalus garso takelis…
+92	Sava muzika negalėjo patvirtinti saugaus garso kelio.
+93	Išjungta (originalus garso takelis)
+94	Maišyti kūrinius
+95	WAV kūrinių nerasta.
+96	Kūriniai
+97	Būsena „Discord“: įjungta
+98	Būsena „Discord“: išjungta
+99	Grafika
+100	Ekrano elementai
+101	Pritaikymas neįgaliesiems
+102	F6 iškart atveria žaidimo nustatymus. Pakeitimai įrašomi vietoje.
+103	Įrašyta. Kad pakeitimai būtų pritaikyti, paleiskite Full Auto iš naujo.
+104	Nepavyko įrašyti Full Auto nustatymų. Esamas failas nepakeistas.
+105	Šį nustatymą užrakino dabartinis paleidimas.
+106	Kad šis nustatymas būtų pritaikytas, paleiskite Full Auto iš naujo.
+107	Įrašoma…
+108	Wii Remote infraraudonųjų kalibravimas
+109	Kalibruoti taikymą su Wii Remote
+110	Prie ekrano padėkite maitinamą jutiklių juostą. Pasirinkite Wii Remote ir pradėkite kalibravimą. Ties kiekvienu žymekliu laikykite nejudindami ir pasirinkite „Fiksuoti“.
+111	Ieškoti Wii Remote pultelių
+112	Suderinamo Wii Remote nerasta.
+113	Pasirinkite Wii Remote.
+114	Pasirinkite Wii Remote
+115	Wii Remote {}
+116	Pultelis
+117	Įkelti įrašytą kalibravimą
+118	Įrašytas šio pultelio kalibravimas įkeltas.
+119	Šiam profiliui ir Wii Remote įrašyto kalibravimo nėra.
+120	Pradėti kalibravimą
+121	Laukiama naujo jutiklių juostos signalo.
+122	Pasirinkite prijungtą Wii Remote ir bandykite dar kartą.
+123	Fiksuoti
+124	Taikiklis stabilus. Pasirinkite „Fiksuoti“.
+125	Kalibravimas įrašytas. Prisijungę iš naujo jį įkelkite.
+126	Kalibravimas užfiksuotas šiam ryšiui. Šiam pulteliui nepavyko įrašyti pakartotinai naudojamo kalibravimo.
+127	Kalibruoti nepavyko. Patikrinkite jutiklių juostą ir bandykite dar kartą.
+128	Kalibravimas atšauktas. Prisijunkite iš naujo ir vėl pasirinkite pultelį.
+129	Laikykite pultelį nejudindami, kol žymeklis bus paruoštas.
+130	Reikalingas vietinis žaidėjo profilis.
+131	Wii Remote kalibravimas
+132	Kalibruoti Wii Remote
+133	Pereikite į žaidimo langą ir atnaujinkite įrenginius. Kalibravimas atšauktas.
+134	Laikykite Wii Remote horizontaliai. Vairavimas pakreipiant veikia vieno žaidėjo lenktynėse neprisijungus. Pultelis su pastoviu ID gali atsiminti kalibravimą šioje „Windows“ paskyroje.
+135	Atnaujinti Wii Remote pultelius
+136	Suderinamo Wii Remote be priedų nerasta.
+137	Valdiklis
+138	Pradėti kalibravimą
+139	Negalima pradėti. Patikrinkite, ar pultelis prijungtas be priedų, ir atnaujinkite.
+140	Laikykite pultelį viduryje.
+141	Pakreipkite į kairę ir laikykite.
+142	Pakreipkite į dešinę ir laikykite.
+143	Fiksuoti padėtį
+144	Padėtis neužfiksuota. Išlaikykite prašomą pozą ir bandykite dar kartą.
+145	Naudoti šį kalibravimą
+146	Kalibravimo patvirtinti nepavyko.
+147	Kalibravimas įrašytas šiame kompiuteryje. Skiltyje „Valdymas“ įjunkite Wii vairavimą pakreipiant.
+148	Sukalibruota šiam seansui. Skiltyje „Valdymas“ įjunkite Wii vairavimą pakreipiant.
+149	Uždaryti Wii sąranką
+150	Mechaninė dėžė su vairu ir svirtimi: įjungta
+151	Mechaninė dėžė su vairu ir svirtimi: išjungta
+152	Įjunkite mechaninę dėžę, kad galėtumėte naudoti priskirtą svirtį ar vairo svirteles. Atskiri pedalai veikia ir su automatine.
+153	Wii Remote vairavimas pakreipiant: įjungtas
+154	Wii Remote vairavimas pakreipiant: išjungtas
+155	Rodymas vadove su Wii: įjungtas
+156	Rodymas vadove su Wii: išjungtas
+157	Atskiri pedalai ir pavarų svirtis
+158	Vairui nustatyti reikia aktyvaus lango ir palaikomo vietinio nustatymų aplanko.
+159	Įveskite ne daugiau kaip du klavišų pavadinimus, atskirtus kableliu.
+160	Įveskite tinkamus klavišų pavadinimus, atskirtus kableliais.
+161	Pasirinktinis
+162	Atkurti šį puslapį?
+163	Atnaujinti vestibiulius
+164	Šiuo metu Full Auto seansų nėra.
+165	Nežinomas šeimininkas
+166	Varžybinis
+167	Pakviesti draugą
+168	Pasirinkite prisijungusį draugą
+169	Nepavyko nuskaityti įrašytos vadovo temos.
+170	Nepavyko įrašyti fono paveikslėlio.
+171	Vadovo tema įrašyta šiame kompiuteryje.
+172	Nepavyko įrašyti temos.
+173	Režimas: tamsus
+174	Režimas: šviesus
+175	Tema: {}
+176	Rodyti jautrias temas: taip
+177	Rodyti jautrias temas: ne
+178	Vadovo garsai: įjungti
+179	Vadovo garsai: išjungti
+180	Žinutės: tik nuo draugų
+181	Žinutės: nuo visų
+182	Iššokantys pranešimai: įjungti
+183	Iššokantys pranešimai: išjungti
+184	Balso pokalbiai: išjungti
+185	Pasiekimų sinchronizavimas: įjungtas
+186	Pasiekimų sinchronizavimas: išjungtas
+187	Papildomi vadovo garsai nepridėti.
+188	Atšaukti temos „Patinka“
+189	Temos pavadinimas
+190	Bendrinti temą „RexLiveless“
+191	Redaguojama: {}
+192	Fono nepermatomumas
+193	Fono paveikslėlio suliejimas
+194	PNG arba JPEG fono kelias
+195	Įkelti foną
+196	Pasirinkite PNG arba JPEG iki 8 MiB ir ne daugiau kaip 4096 pikselių kraštinėje.
+197	Pašalinti foną
+198	Įrašyti temą
+199	Bendruomenės tema pritaikyta. Įrašykite, kad liktų šiame kompiuteryje.
+200	Nepavyko nuskaityti šios bendruomenės temos.
+201	Pasirinkite nuskaitomą PNG, mažesnį nei 1 MiB.
+202	Pasirinkite 256 × 256 PNG.
+203	Prisijunkite, kad pakeistumėte žaidėjo paveikslėlį.
+204	Žaidėjo paveikslėlis {}
+205	Prisijunkite prie RexLiveless, kad naršytumėte žaidėjų paveikslėlius.
+206	Ieškoti žaidimų
+207	Atgal į paveikslėlių bazę
+208	Ankstesnis
+209	Kitas
+210	Atsijungta
+211	Savas serveris:
+212	Prisijunkite, kad pridėtumėte draugą.
+213	Pridėti draugą
+214	Siųsti draugystės prašymą
+215	Prisijunkite, kad matytumėte draugystės prašymus.
+216	Laukiančių draugystės prašymų nėra.
+217	{}  (išsiųsta jūsų)
+218	Ką tik
+219	Prisijunkite, kad peržiūrėtumėte profilius.
+220	Šio žaidėjo kortelė nepasiekiama. Pridėkite į draugus, kad ją matytumėte.
+221	Prisijunkite, kad matytumėte neseniai sutiktus žaidėjus.
+222	Sužaiskite mačą internetu, kad čia matytumėte žaidėjus.
+223	RexLiveless žaidėjas
+224	Įkeliamas žaidėjo profilis…
+225	Prisijunkite, kad matytumėte draugus.
+226	Pakviesti į lenktynes
+227	Prisijunkite, kad matytumėte žinutes.
+228	Paspauskite dar kartą, kad ištrintumėte
+229	Ištrina iš šio įrenginio
+230	Ieškoma kvietimo seanso.
+231	Nepavyko prisijungti prie to Full Auto seanso.
+232	Pažymėkite iššūkį, kad pamatytumėte apdovanojimą.
+233	Bendras žaidimo laikas: {}
+234	Šis įrenginys
+235	Bendras žaidimo laikas: nežinomas
+236	Šio įrenginio lenktynių statistika
+237	Baigtos lenktynės: {#}    Laimėtos: {#}
+238	Patvirtintos vietinės statistikos dar nėra.
+239	Pasiekimai įkeliami kartu su žaidimu.
+240	Full Auto pasiekimų duomenys neparuošti. Patikrinkite arba pataisykite žaidimo diegimą.
+241	Pasiekimas nepasiekiamas.
+242	Atrakinta
+243	Pasirinkite lyderių lentelę
+244	Prisijunkite prie RexLiveless arba žaiskite neprisijungę.
+245	Ekrano režimas
+246	Lange
+247	VSync
+248	Kaip ryškiai piešiamas žaidimas. „Automatiškai“ atitinka darbalaukio raišką. Sumažinkite, jei vaizdo plokštė neišlaiko 60 FPS. Full Auto sukurtas 720p raiškai ir mastelis keičiamas sveikais žingsniais, todėl 1080p piešiama 1440p raiška ir sumažinama. Pritaikoma paleidus Full Auto iš naujo.
+249	Automatiškai (darbalaukio raiška)
+250	720p (originali)
+251	Nustato vadovo žaidime ir pačių Full Auto tekstų kalbą, jei žaidimas ją turi. Pritaikoma paleidus iš naujo.
+252	Fiksuoti kadrų dažnį
+253	Išlaiko 60 arba 30 kadrų per sekundę. 60 sklandžiau. 30 lengviau išlaikyti sausakimšose lenktynėse lėtesniuose kompiuteriuose. Iš vadovo žaidime pritaikoma iškart.
+254	Anizotropinis filtravimas
+255	Kaip originaliame žaidime
+256	Atvaizdavimo variklis
+257	Numatytasis – DirectX 12, jis išlaiko 60 FPS. Vulkan lėtesnis: lenktynės gali nukristi gerokai žemiau 60, ypač 4K raiška ir pirmą kartą kompiliuojant šešėliavimo algoritmus. Pakeitę variklį paleiskite Full Auto iš naujo.
+258	Rodyti FPS skaitiklį
+259	Mažas kadrų skaitiklis šalia laikrodžio meniu ir lenktynėse.
+260	Rodyti laikrodį viršuje dešinėje.
+261	Rodyti vykstančių mačų skaičių pagrindiniame meniu.
+262	Rodyti dienos žinutę
+263	Rodyti dienos žinutę pagrindiniame meniu.
+264	Pagrindiniame meniu rodyti kūrėjo ir padėkų eilutes.
+265	Rodyti bėgančią eilutę
+266	Rodyti bėgantį tekstą šalia laikrodžio.
+267	Rodyti savaitgalio ir sezono iššūkius
+268	Rodyti iššūkių korteles pagrindiniame meniu.
+269	Rodyti iššokančius pasiekimų ir atrakinimų langus.
+270	Rodyti papildomas paveikslėlių peržiūras „RexLiveless“ vadove. Peržiūra puošmenų neuždeda ir nebendrina.
+271	Transliuojant slėpti „RexLiveless“ vadovo turinį ir iššokančius langus. Kitų programų ir perdangų neslepia.
+272	OBS naršyklės šaltinis
+273	Papildoma vieša veiklos etiketė iš vietinio naršyklės šaltinio. Reikia transliuotojo režimo; paskyros ir mačų duomenys nebendrinami.
+274	Žaidimų pultas klaviatūra ir pele
+275	Patobulintas pulto atsakas (reikia paleisti iš naujo)
+276	Prideda gaidukų vibraciją suderinamuose SDL pultuose. Įprasta žaidimo vibracija veikia ir tai išjungus.
+277	Kairės svirtelės neveikos zona (%) (reikia paleisti iš naujo)
+278	Nepaisoma mažų kairės svirtelės judesių SDL pultuose. Dešinė svirtelė ir vairas nekeičiami. Pritaikoma paleidus Full Auto iš naujo.
+279	Numatytasis: klavišas ` / ~ po Esc (be Shift).
+280	Atverti „RexLiveless“ vadovą
+281	Akceleratorius / dešinysis gaidukas
+282	Stabdys / kairysis gaidukas
+283	Sukti į kairę
+284	Sukti į dešinę
+285	A mygtukas
+286	B mygtukas
+287	X mygtukas
+288	Y mygtukas
+289	Kairysis peties mygtukas
+290	Dešinysis peties mygtukas
+291	Mono garsas
+292	Sumaišo žaidimo garsą į vienodus priekinius kairį ir dešinį kanalus.
+293	HDR išvestis
+294	Naudoja Direct3D 12 scRGB, kai ekrane įjungtas „Windows“ HDR.
+295	HDR popieriaus baltumas (nitai)
+296	Baltos spalvos ryškis HDR režimu. Keičiama nepaleidžiant HDR seanso iš naujo.
+297	HDR juodos lygis (0,001 nito žingsniai)
+298	HDR juodą kelkite tik jei dingsta tamsios detalės. 0 išlaiko visišką juodą; 1000 yra 1 nitas.
+299	Spalvų matymas
+300	Koreguoja žaidimo spalvas Direct3D 12 variklyje.
+301	Didelis kontrastas
+302	Padidina žaidimo vaizdo kontrastą Direct3D 12 variklyje.
+303	Originalios mygtukų nuorodos meniu (reikia paleisti iš naujo)
+304	Pakeičia originalius mygtukų paveikslėlius, įkeliamus kitą kartą paleidus. Mygtukų nepriskiria iš naujo. „RexLiveless“ vadovas aktyvų įrenginį seka atskirai.
+305	Automatiškai (paskutinis įrenginys)
+306	Originalus „Steam Controller“
+307	„Steam Controller“ jutiklinis kilimėlis
+308	Naudokite bet kurį jutiklinį kilimėlį palaikomoje antros kartos įrangoje. Jei pelę teikia „Steam Input“, pasirinkite „Steam Input“ ir priskirkite kilimėlį kaip pelę, o jo paspaudimą kaip kairįjį spustelėjimą. „Išjungta“ išjungia tik įmontuotą žymeklį.
+309	Dešinysis kilimėlis (automatiškai)
+310	Kairysis kilimėlis
+311	„Steam Input“ pelė ir mygtukų nuorodos
+312	Išjungta (įprastas žymeklis)
+313	VR virtualus ekranas (reikia paleisti iš naujo)
+314	Rodo žaidimą virtualiame ekrane „Windows OpenXR“ akiniuose. Pirma paleiskite „Meta Horizon Link“, „Air Link“ arba „SteamVR“ ir kompiuteryje laikykite žaidimo langą matomą ir pasirinktą.
+315	VR žymeklis (reikia paleisti iš naujo)
+316	Kaip rodyti į meniu VR. Rankoms ir žvilgsniui reikia juos palaikančių akinių ir programinės įrangos; kitaip naudojami valdikliai.
+317	Valdikliai
+318	Rankos (rodyti ir sužnybti)
+319	Žvilgsnis (palaikyti, kad pasirinktumėte)
+320	VR žvilgsnio trukmė (ms) (reikia paleisti iš naujo)
+321	Kiek laiko žiūrėti į elementą, kad jis būtų pasirinktas. Tik žvilgsnio žymekliui.
+322	Kai įmanoma, „Discord“ rodyti viešą veiklą meniu, vestibiulyje ar lenktynėse. Transliuotojo režimas tai išjungia.
+323	Atverkite vadovą ir pasirinkite „Nuostatos“ > „Atnaujinti ir paleisti iš naujo“.
+324	Peržiūra neprisijungus
+325	Neprisijungta
+326	Iššūkis ({}): laimėkite 100 lenktynių
+327	Savaitgalio iššūkis: {}
+328	Atrakinta: {#} / {#}  |  {#} / {#} G
+329	UŽRAKINTA
+330	ATRAKINTA
+331	UŽDĖTA
+332	Atsijungti nuo RexLiveless?
+333	Apdovanojimo peržiūra: {}

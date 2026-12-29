@@ -176,7 +176,7 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequestEx) {
     endif()
     file(CONFIGURE OUTPUT "${output}/${name}" CONTENT "${source}" @ONLY)
   endforeach()
-  target_sources(${target} PRIVATE "${here}/guest_bridge.cpp" "${here}/guest_enumerator.cpp" "${here}/one_pass_race.cpp"
+  target_sources(${target} PRIVATE "${here}/guest_bridge.cpp" "${here}/guest_enumerator.cpp" "${here}/one_pass_race.cpp" "${here}/smooth_slowmo.cpp"
     "${output}/net.cpp" "${output}/live_sessions.cpp" "${output}/live_stats.cpp")
   target_include_directories(${target} BEFORE PRIVATE "${output}")
 endfunction()

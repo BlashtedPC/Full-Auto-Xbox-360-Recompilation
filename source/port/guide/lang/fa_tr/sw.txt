@@ -1,0 +1,333 @@
+1	Tumia vibao vya usukani unaotumika kwa gia za mkono za awali
+2	Inaandaa shader
+3	Hii hufanyika mara moja tu na inaweza kuchukua dakika kadhaa. Huzuia kukwama wakati wa mbio.
+4	Changamoto ya wikendi inaendelea
+5	Shinda mbio 100
+6	Ijumaa–Jumapili, saa 12 jioni hadi saa sita usiku
+7	Dirisha
+8	Maandishi hafifu
+9	Vitufe
+10	Vyumba vya kusubiri vinavyotumika
+11	Nambari za gari
+12	Stika
+13	Rangi za gari
+14	Mwaliko umekubaliwa. Full Auto itajaribu kujiunga.
+15	Hauko mtandaoni
+16	Umeingia kwenye RexLiveless
+17	Full Auto mtandaoni
+18	Ondoka kwenye akaunti?
+19	Mafanikio
+20	Ujumbe
+21	Arifa
+22	Watayarishaji
+23	Mpangilio wa vitufe
+24	Maelezo ya maendeleo
+25	Avatar za Xbox 360
+26	Mchezo huu hauauni avatar.
+27	Mchezo huu hauauni avatar za Xbox 360.
+28	Hali ya mtiririshaji imewashwa
+29	Mwongozo wa RexLiveless, ujumbe, mialiko na maelezo ya chumba vimefichwa hapa.
+30	Programu nyingine na tabaka za mfumo hazifichwi.
+31	Zima tabaka la OBS
+32	Washa tabaka la OBS
+33	Tabaka la OBS la kifaa halisikilizi.
+34	Discord Rich Presence: haipatikani (maktaba ya hiari ya kompyuta haijasakinishwa).
+35	Funga Mwongozo
+36	Zima hali ya mtiririshaji
+37	Washa hali ya mtiririshaji
+38	Ingia ili uone michezo uliyocheza.
+39	Rudi kwenye michezo uliyocheza
+40	Bado hakuna mafanikio yaliyofunguliwa.
+41	Inapakia michezo…
+42	Bado hakuna michezo iliyochezwa.
+43	Hali ya mtandao: {}
+44	Sawazisha mafanikio yaliyopatikana kwenye kifaa
+45	Toleo la Mwongozo: 1.0
+46	Ingia ili udhibiti akaunti yako.
+47	Ondoka kwenye Full Auto?
+48	Hujaingia tena kwenye RexLiveless. Rudi kwenye Full Auto na uchague Xbox Live ili uingie.
+49	Wasifu wako wa RexLiveless umeingia, lakini huduma haijaunganishwa. Angalia muunganisho kisha ujaribu Xbox Live tena.
+50	Umeunganishwa na RexLiveless. Rudi kwenye Full Auto na uchague Xbox Live ili uendelee.
+51	Rudi kwenye Full Auto
+52	DLC rasmi
+53	Hakuna DLC rasmi ya maudhui ya mchezo iliyotolewa kwa Full Auto.
+54	Mod zisizo rasmi za kifaa
+55	Mod za kifaa
+56	Folda ya maudhui kwenye kifaa haipatikani.
+57	Onyesha upya mod
+58	Folda hii ya mod haipatikani.
+59	Inakagua folda za mod…
+60	Hakuna maelezo ya mod yanayotumika yaliyopatikana.
+61	Onyesho la awali la kifaa halipatikani.
+62	Inakagua onyesho la awali…
+63	Rangi
+64	Stika
+65	Kibao cha jina
+66	Nambari ya gari
+67	Seti ya kwanza iliyotiwa alama pekee ndiyo inayoonyeshwa.
+68	Onyesho tu. Faili hizi hazitumiki kwenye magari wala kushirikiwa mtandaoni.
+69	Onyesho tu
+70	Maonyesho ya mapambo yamezimwa. Washa Onyesha mapambo kwenye mipangilio ya mchezo.
+71	Hakuna pambo lililochaguliwa
+72	Imefunguliwa. Chagua tena ili uivae.
+73	Onyesho la picha halipatikani.
+74	Chaguo za zawadi
+75	Bila nambari ya gari
+76	Bila stika
+77	Bila kibao cha jina
+78	Rangi ya awali
+79	Kucheza mfululizo: siku 7
+80	Kucheza mfululizo: siku 30
+81	Onyesho la zawadi lililobandikwa
+82	Onyesho la beji ya nchi. Kuvinjari hakuweki bendera kwenye chumba.
+83	Maonyesho ya beji za nchi
+84	Bila bendera
+85	Muziki wako haupatikani kwa wasifu unaotumika kwenye kifaa.
+86	Njia ya sauti haipatikani.
+87	Muziki wa awali
+88	Inaandaa wimbo…
+89	Inasubiri makabidhiano ya muziki…
+90	Inacheza: {}
+91	Inarejesha muziki wa awali…
+92	Muziki wako haukuweza kuthibitisha njia salama ya sauti.
+93	Umezimwa (muziki wa awali)
+94	Changanya nyimbo
+95	Hakuna nyimbo za WAV zilizopatikana.
+96	Nyimbo
+97	Hali kwenye Discord: imewashwa
+98	Hali kwenye Discord: imezimwa
+99	Michoro
+100	Vitu vya kwenye skrini
+101	Ufikivu
+102	F6 hufungua mipangilio ya mchezo moja kwa moja. Mabadiliko huhifadhiwa kwenye kifaa.
+103	Imehifadhiwa. Washa upya Full Auto ili mabadiliko yatumike.
+104	Imeshindwa kuhifadhi mipangilio ya Full Auto. Faili iliyopo haijabadilishwa.
+105	Mpangilio huu umefungwa na uzinduzi wa sasa.
+106	Washa upya Full Auto ili mpangilio huu utumike.
+107	Inahifadhi…
+108	Urekebishaji wa infrared wa Wii Remote
+109	Rekebisha ulengaji wa Wii Remote
+110	Weka upau wa vihisi wenye umeme karibu na skrini. Chagua Wii Remote na uanze urekebishaji. Ishike bila kutikisika kwenye kila alama kisha uchague Nasa.
+111	Tafuta Wii Remote
+112	Hakuna Wii Remote inayofaa iliyopatikana.
+113	Chagua Wii Remote.
+114	Chagua Wii Remote
+115	Wii Remote {}
+116	Rimoti
+117	Pakia urekebishaji uliohifadhiwa
+118	Urekebishaji uliohifadhiwa wa rimoti hii umepakiwa.
+119	Hakuna urekebishaji uliohifadhiwa kwa wasifu huu na Wii Remote hii.
+120	Anza urekebishaji
+121	Inasubiri ishara mpya ya upau wa vihisi.
+122	Chagua Wii Remote iliyounganishwa ujaribu tena.
+123	Nasa
+124	Ulengaji ni thabiti. Chagua Nasa.
+125	Urekebishaji umehifadhiwa. Upakie baada ya kuunganisha tena.
+126	Urekebishaji umenaswa kwa muunganisho huu. Imeshindwa kuhifadhi urekebishaji wa kutumia tena kwa rimoti hii.
+127	Urekebishaji umeshindikana. Angalia upau wa vihisi ujaribu tena.
+128	Urekebishaji umeghairiwa. Unganisha tena na uchague rimoti upya.
+129	Shika rimoti bila kutikisika hadi alama iwe tayari.
+130	Wasifu wa mchezaji wa kifaa unahitajika.
+131	Urekebishaji wa Wii Remote
+132	Rekebisha Wii Remote
+133	Nenda kwenye dirisha la mchezo na uonyeshe upya vifaa. Urekebishaji umeghairiwa.
+134	Shika Wii Remote kwa mlalo. Uendeshaji kwa kuinamisha ni wa mbio za mtu mmoja nje ya mtandao. Rimoti yenye kitambulisho thabiti inaweza kukumbuka urekebishaji kwenye akaunti hii ya Windows.
+135	Onyesha upya Wii Remote
+136	Hakuna Wii Remote inayofaa bila kiambatisho iliyopatikana.
+137	Kidhibiti
+138	Anza urekebishaji
+139	Haiwezi kuanza. Hakikisha rimoti imeunganishwa bila kiambatisho kisha uonyeshe upya.
+140	Shika rimoti katikati.
+141	Inamisha kushoto na ushikilie.
+142	Inamisha kulia na ushikilie.
+143	Nasa mkao
+144	Mkao haukunaswa. Shikilia mkao ulioombwa ujaribu tena.
+145	Tumia urekebishaji huu
+146	Imeshindwa kuthibitisha urekebishaji.
+147	Urekebishaji umehifadhiwa kwenye kompyuta hii. Washa uendeshaji wa Wii kwa kuinamisha kwenye Vidhibiti.
+148	Imerekebishwa kwa kipindi hiki. Washa uendeshaji wa Wii kwa kuinamisha kwenye Vidhibiti.
+149	Funga usanidi wa Wii
+150	Gia za mkono kwa usukani na kishikio: imewashwa
+151	Gia za mkono kwa usukani na kishikio: imezimwa
+152	Washa gia za mkono ili utumie kishikio cha gia au vibao vya usukani. Pedali tofauti zinafanya kazi pia na gia otomatiki.
+153	Uendeshaji wa kuinamisha Wii Remote: umewashwa
+154	Uendeshaji wa kuinamisha Wii Remote: umezimwa
+155	Kuelekeza kwa Wii kwenye Mwongozo: imewashwa
+156	Kuelekeza kwa Wii kwenye Mwongozo: imezimwa
+157	Pedali tofauti na kishikio cha gia
+158	Kusanidi usukani kunahitaji dirisha linalotumika na folda ya mipangilio inayotumika kwenye kifaa.
+159	Weka majina ya vitufe yasiyozidi mawili, yakitenganishwa na koma.
+160	Weka majina halali ya vitufe yakitenganishwa na koma.
+161	Maalum
+162	Weka upya ukurasa huu?
+163	Onyesha upya vyumba
+164	Hakuna vipindi vya Full Auto vilivyoorodheshwa kwa sasa.
+165	Mwenyeji asiyejulikana
+166	Ya ushindani
+167	Alika rafiki
+168	Chagua rafiki aliye mtandaoni
+169	Imeshindwa kusoma mandhari ya Mwongozo iliyohifadhiwa.
+170	Imeshindwa kuhifadhi picha ya mandharinyuma.
+171	Mandhari ya Mwongozo imehifadhiwa kwenye kompyuta hii.
+172	Imeshindwa kuhifadhi mandhari.
+173	Hali: giza
+174	Hali: mwanga
+175	Mandhari: {}
+176	Onyesha mandhari nyeti: ndiyo
+177	Onyesha mandhari nyeti: hapana
+178	Sauti za Mwongozo: zimewashwa
+179	Sauti za Mwongozo: zimezimwa
+180	Ujumbe kutoka: marafiki pekee
+181	Ujumbe kutoka: kila mtu
+182	Arifa ibukizi: zimewashwa
+183	Arifa ibukizi: zimezimwa
+184	Gumzo la sauti: limezimwa
+185	Usawazishaji wa mafanikio: umewashwa
+186	Usawazishaji wa mafanikio: umezimwa
+187	Sauti za hiari za Mwongozo hazijajumuishwa.
+188	Ondoa kupenda mandhari
+189	Jina la mandhari
+190	Shiriki mandhari kwenye RexLiveless
+191	Inahariri: {}
+192	Uzito wa mandharinyuma
+193	Ukungu wa picha ya mandharinyuma
+194	Njia ya mandharinyuma ya PNG au JPEG
+195	Pakia mandharinyuma
+196	Chagua PNG au JPEG iliyo chini ya MiB 8 na isiyozidi pikseli 4096 kila upande.
+197	Ondoa mandharinyuma
+198	Hifadhi mandhari
+199	Mandhari ya jumuiya imetumika. Ihifadhi ili ibaki kwenye kompyuta hii.
+200	Imeshindwa kusoma mandhari hii ya jumuiya.
+201	Chagua PNG inayosomeka iliyo chini ya MiB 1.
+202	Chagua PNG ya 256 × 256.
+203	Ingia ili ubadilishe picha yako ya mchezaji.
+204	Picha ya mchezaji {}
+205	Unganisha na RexLiveless ili uvinjari picha za wachezaji.
+206	Tafuta michezo
+207	Rudi kwenye hifadhidata ya picha
+208	Iliyotangulia
+209	Inayofuata
+210	Imekatika
+211	Seva maalum:
+212	Ingia ili uongeze rafiki.
+213	Ongeza rafiki
+214	Tuma ombi la urafiki
+215	Ingia ili uone maombi ya urafiki.
+216	Hakuna maombi ya urafiki yanayosubiri.
+217	{}  (umetuma wewe)
+218	Sasa hivi
+219	Ingia ili utazame wasifu.
+220	Kadi ya mchezaji huyu haipatikani. Mwongeze kuwa rafiki ili uione.
+221	Ingia ili uone wachezaji wa hivi karibuni.
+222	Cheza mechi mtandaoni ili uone wachezaji hapa.
+223	Mchezaji wa RexLiveless
+224	Inapakia wasifu wa mchezaji…
+225	Ingia ili uone marafiki.
+226	Alika kwenye mbio
+227	Ingia ili uone ujumbe.
+228	Bonyeza tena ili ufute
+229	Hufuta kwenye kifaa hiki
+230	Inatafuta kipindi ulichoalikwa.
+231	Imeshindwa kujiunga na kipindi hicho cha Full Auto.
+232	Weka alama kwenye changamoto ili uone zawadi yake.
+233	Jumla ya muda wa kucheza: {}
+234	Kifaa hiki
+235	Jumla ya muda wa kucheza: haipatikani
+236	Rekodi ya mbio kwenye kifaa hiki
+237	Mbio zilizokamilishwa: {#}    Ulizoshinda: {#}
+238	Bado hakuna rekodi zilizothibitishwa kwenye kifaa.
+239	Mafanikio hupakiwa pamoja na mchezo.
+240	Data ya mafanikio ya Full Auto haiko tayari. Kagua au rekebisha usakinishaji wa mchezo.
+241	Mafanikio hayapatikani.
+242	Imefunguliwa
+243	Chagua jedwali la viongozi
+244	Ingia kwenye RexLiveless au cheza nje ya mtandao.
+245	Hali ya onyesho
+246	Kwenye dirisha
+247	VSync
+248	Ukali wa michoro ya mchezo. Otomatiki hufuata ubora wa eneo-kazi. Punguza ikiwa kadi ya michoro haiwezi kushikilia FPS 60. Full Auto ilitengenezwa kwa 720p na hukuzwa kwa hatua kamili, kwa hivyo 1080p huchorwa kwa 1440p kisha kupunguzwa. Washa upya Full Auto ili itumike.
+249	Otomatiki (ubora wa eneo-kazi)
+250	720p (ya awali)
+251	Huweka lugha ya Mwongozo ndani ya mchezo na maandishi ya Full Auto yenyewe, ikiwa mchezo una lugha hiyo. Washa upya ili itumike.
+252	Funga kasi ya fremu
+253	Huweka mchezo kwenye fremu 60 au 30 kwa sekunde. 60 ni laini zaidi. 30 ni rahisi kudumisha katika mbio zenye msongamano kwenye kompyuta za polepole. Ukibadilisha kwenye Mwongozo ndani ya mchezo, inatumika mara moja.
+254	Uchujaji wa anisotropiki
+255	Kama mchezo wa awali
+256	Kichoraji
+257	DirectX 12 ndiyo chaguo-msingi na hushikilia FPS 60. Vulkan ni polepole: mbio zinaweza kushuka chini sana ya 60, hasa kwenye 4K na wakati wa kwanza wa kuandaa shader. Washa upya Full Auto baada ya kubadilisha.
+258	Onyesha kihesabu cha FPS
+259	Kihesabu kidogo cha fremu kando ya saa kwenye menyu na mbio.
+260	Onyesha saa juu kulia.
+261	Onyesha idadi ya mechi zinazoendelea kwenye menyu kuu.
+262	Onyesha ujumbe wa siku
+263	Onyesha ujumbe wa siku kwenye menyu kuu.
+264	Onyesha mistari ya mtayarishaji na shukrani kwenye menyu kuu.
+265	Onyesha utepe wa habari
+266	Onyesha maandishi yanayotembea kando ya saa.
+267	Onyesha changamoto za wikendi na za msimu
+268	Onyesha kadi za changamoto kwenye menyu kuu.
+269	Onyesha madirisha ibukizi ya mafanikio na kufungua.
+270	Onyesha maonyesho ya hiari ya picha kwenye Mwongozo wa RexLiveless. Onyesho halivalishi wala kushiriki mapambo.
+271	Ficha maudhui na madirisha ibukizi ya Mwongozo wa RexLiveless unapotiririsha. Haifichi programu au tabaka nyingine.
+272	Chanzo cha kivinjari cha OBS
+273	Lebo ya hiari ya shughuli ya umma kutoka chanzo cha kivinjari cha kifaa. Inahitaji hali ya mtiririshaji; data ya akaunti au mechi haishirikiwi.
+274	Kidhibiti kwa kibodi na kipanya
+275	Mtetemo ulioboreshwa wa kidhibiti (inahitaji kuwasha upya)
+276	Huongeza mtetemo wa triga kwenye vidhibiti vya SDL vinavyofaa. Mtetemo wa kawaida wa mchezo hufanya kazi hata ikiwa imezimwa.
+277	Eneo lisilohisi la kijiti cha kushoto (%) (inahitaji kuwasha upya)
+278	Hupuuza mienendo midogo ya kijiti cha kushoto kwenye vidhibiti vya SDL. Haibadilishi kijiti cha kulia wala usukani. Washa upya Full Auto ili itumike.
+279	Chaguo-msingi: kitufe cha ` / ~ chini ya Esc (bila Shift).
+280	Fungua Mwongozo wa RexLiveless
+281	Mafuta / triga ya kulia
+282	Breki / triga ya kushoto
+283	Kata kushoto
+284	Kata kulia
+285	Kitufe A
+286	Kitufe B
+287	Kitufe X
+288	Kitufe Y
+289	Kitufe cha bega la kushoto
+290	Kitufe cha bega la kulia
+291	Sauti ya mono
+292	Huchanganya sauti ya mchezo kuwa njia za mbele za kushoto na kulia zinazofanana.
+293	Utoaji wa HDR
+294	Hutumia Direct3D 12 scRGB wakati HDR ya Windows imewashwa kwenye skrini.
+295	Weupe wa karatasi wa HDR (nit)
+296	Mwangaza wa nyeupe katika HDR. Inaweza kurekebishwa bila kuanzisha upya kipindi cha HDR.
+297	Kiwango cha weusi cha HDR (hatua za nit 0.001)
+298	Inua weusi wa HDR tu ikiwa maelezo ya giza yanapotea. 0 hubakiza weusi kamili; 1000 ni nit 1.
+299	Uwezo wa kuona rangi
+300	Hurekebisha rangi za mchezo kwenye kichoraji cha Direct3D 12.
+301	Utofautishaji wa juu
+302	Huongeza utofautishaji wa picha kwenye kichoraji cha Direct3D 12.
+303	Vidokezo vya awali vya vitufe kwenye menyu (inahitaji kuwasha upya)
+304	Hubadilisha picha za awali za vitufe zitakazopakiwa wakati ujao wa kuwasha. Haibadilishi mpangilio wa vitufe. Mwongozo wa RexLiveless hufuata kifaa kinachotumika kando.
+305	Otomatiki (kifaa cha mwisho)
+306	Steam Controller ya awali
+307	Padi ya kugusa ya Steam Controller
+308	Tumia padi yoyote kwenye maunzi yanayotumika ya kizazi cha pili. Ikiwa Steam Input ndiyo inayotoa kipanya, chagua Steam Input na uweke padi kuwa kipanya na kuibonyeza kuwa mbofyo wa kushoto. Zima huzima kiashiria kilichojengewa ndani pekee.
+309	Padi ya kulia (otomatiki)
+310	Padi ya kushoto
+311	Kipanya cha Steam Input na vidokezo vya vitufe
+312	Zima (kiashiria cha kawaida)
+313	Skrini pepe ya VR (inahitaji kuwasha upya)
+314	Huonyesha mchezo kwenye skrini pepe ndani ya kifaa cha kichwani cha Windows OpenXR. Anzisha kwanza Meta Horizon Link, Air Link au SteamVR na uache dirisha la mchezo likionekana na limechaguliwa kwenye kompyuta.
+315	Kiashiria cha VR (inahitaji kuwasha upya)
+316	Jinsi ya kuelekeza kwenye menyu katika VR. Mikono na macho vinahitaji kifaa na programu zinazoziauni; vinginevyo vidhibiti vinatumika.
+317	Vidhibiti
+318	Mikono (elekeza na ubane vidole)
+319	Macho (tazama kwa muda ili uchague)
+320	Muda wa kutazama katika VR (ms) (inahitaji kuwasha upya)
+321	Muda wa kutazama kitu ili kukichagua. Kwa kiashiria cha macho pekee.
+322	Onyesha shughuli ya umma ya menyu, chumba au mbio kwenye Discord inapowezekana. Hali ya mtiririshaji huizima.
+323	Fungua Mwongozo na uchague Mapendeleo > Sasisha na Uwashe Upya.
+324	Onyesho la nje ya mtandao
+325	Hauko mtandaoni
+326	Changamoto ({}): shinda mbio 100
+327	Changamoto ya wikendi: {}
+328	{#} / {#} zimefunguliwa  |  {#} / {#} G
+329	IMEFUNGWA
+330	IMEFUNGULIWA
+331	IMEVALIWA
+332	Ondoka kwenye RexLiveless?
+333	Onyesho la zawadi: {}

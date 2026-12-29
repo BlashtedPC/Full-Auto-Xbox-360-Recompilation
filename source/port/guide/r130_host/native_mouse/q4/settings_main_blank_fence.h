@@ -82,6 +82,15 @@ struct SettingsMainBlankFence {
     }
     return focus_seen;
   }
+  // The whole Back prompt, from its glyph to the end of its label.
+  constexpr bool BackPrompt(Point p,std::uint64_t v,std::uint64_t now)const {
+    if(!Complete(v,now))return false;
+    Bounds all=buttons[6].draw[0].bounds;
+    const auto& label=buttons[6].draw[1].bounds;
+    all={all.left<label.left?all.left:label.left,all.top<label.top?all.top:label.top,
+         all.right>label.right?all.right:label.right,all.bottom>label.bottom?all.bottom:label.bottom};
+    return all.Covers(p);
+  }
   constexpr bool Edge(bool down,bool eligible,Point point,std::uint64_t v,std::uint64_t now) {
     if(!down){const bool release=held;held=false;return release;}
     if(held)return true;

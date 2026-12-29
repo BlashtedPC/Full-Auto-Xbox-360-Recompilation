@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <chrono>
 #include "full_auto_prompt_renderer_bridge.h"
 #include "../xenos_graphics_driver_base.h"
 #include <string_view>
@@ -46,6 +47,7 @@
 #include "native_footer_wire_policy.h"
 #include "full_auto_pretyped_publication.h"
 #include "full_auto_home_staging.h"
+#include "full_auto_texture_pool.h"
 #include "full_auto_pretyped_phase.h"
 namespace rex::gpu::d3d12 {
 namespace {
@@ -454,7 +456,23 @@ void D3D12TextureCache::EndFrame() {
   }
 }
 
+// TEMP texture stall probe (FA_HITCH=1); remove before release.
+namespace {
+struct FaTex { int made=0,loaded=0; double make=0,load=0; } fatex;
+struct FaTexTimer {
+  double& out; int& n;
+  std::chrono::steady_clock::time_point start=std::chrono::steady_clock::now();
+  ~FaTexTimer(){ ++n; out+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count(); }
+};
+}
 void D3D12TextureCache::RequestTextures(u32 used_texture_mask, u32 forced_filtering_texture_mask) {
+  fatex={};
+  const auto fatex_start=std::chrono::steady_clock::now();
+  struct FaTexReport { std::chrono::steady_clock::time_point start; ~FaTexReport(){
+    const double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+    static const bool on=false;
+    if(on&&ms>8)REXGPU_INFO("FATEX ms {:.1f} made {} {:.1f} loaded {} {:.1f}",ms,fatex.made,fatex.make,fatex.loaded,fatex.load);
+  } } fatex_report{fatex_start};
   TextureCache::RequestTextures(used_texture_mask, forced_filtering_texture_mask);
 
   // Loading 3D as 2D textures may bind compute pipelines, so they are created here.
@@ -861,19 +879,18 @@ void D3D12TextureCache::FullAutoUpdateRbPilot(u32 drawn_fetch_mask){
   for(unsigned r=0;r<full_auto_pilot_car_roles_.size();++r) {
     auto& role=full_auto_pilot_car_roles_[r];
     if(!role.original||role.typed_scope!=full_auto_car_draw_scope_)continue;
-    const auto picked=FullAutoExactCarBadge(r);
-    if(!picked)continue;
-    const auto& ready=role.assets[family];
-    if(ready.descriptor!=UINT32_MAX&&CarVariantCurrent(*picked,ready.binding_revision,ready.authored_id,ready.caption,
-                                                        full_auto_car_v2_->base.bindings))continue;
     for(u32 i=0;i<xenos::kTextureFetchConstantCount;++i) {
       if(!(drawn_fetch_mask&(1u<<i)))continue;
       const auto* b=GetValidTextureBinding(i);
-      if(b&&b->texture&&b->key.base_page==role.page&&b->host_swizzle==role.swizzle&&
-        static_cast<D3D12Texture*>(b->texture)->GetResource()==role.original.Get()){
+      if(!(b&&b->texture&&b->key.base_page==role.page&&b->host_swizzle==role.swizzle&&
+        static_cast<D3D12Texture*>(b->texture)->GetResource()==role.original.Get()))continue;
+      const auto picked=FullAutoExactCarBadge(r);
+      if(!picked)break;
+      const auto& ready=role.assets[family];
+      if(ready.descriptor==UINT32_MAX||!CarVariantCurrent(*picked,ready.binding_revision,ready.authored_id,ready.caption,
+                                                          full_auto_car_v2_->base.bindings))
         (void)FullAutoCreatePilotAsset(r,static_cast<unsigned>(family),*picked);
-        break;
-      }
+      break;
     }
   }
 }
@@ -1773,6 +1790,7 @@ u32 D3D12TextureCache::GetMaxHostTextureDepthOrArraySize(xenos::DataDimension di
 
 std::unique_ptr<TextureCache::Texture> D3D12TextureCache::CreateTexture(TextureKey key) {
   REX_PROFILE_SCOPE("Texture creation");
+  FaTexTimer fatex_make{fatex.make,fatex.made};
   D3D12_RESOURCE_DESC desc;
   desc.Format = GetDXGIResourceFormat(key);
   if (desc.Format == DXGI_FORMAT_UNKNOWN) {
@@ -1801,8 +1819,12 @@ std::unique_ptr<TextureCache::Texture> D3D12TextureCache::CreateTexture(TextureK
   const gpu::d3d12::D3D12Provider& provider = command_processor_.GetD3D12Provider();
   ID3D12Device* device = provider.GetDevice();
   D3D12_RESOURCE_STATES resource_state = D3D12_RESOURCE_STATE_COPY_DEST;
-  Microsoft::WRL::ComPtr<ID3D12Resource> resource;
-  if (FAILED(device->CreateCommittedResource(&gpu::d3d12::objects::kHeapPropertiesDefault,
+  // Never destroyed: releasing D3D12 heaps while the DLL unloads is not safe.
+  static const auto& pool = *new std::shared_ptr<FullAutoTexturePool>(std::make_shared<FullAutoTexturePool>());
+  Microsoft::WRL::ComPtr<ID3D12Resource> resource =
+      pool->Create(device, desc, provider.GetHeapFlagCreateNotZeroed(), resource_state);
+  if (!resource &&
+      FAILED(device->CreateCommittedResource(&gpu::d3d12::objects::kHeapPropertiesDefault,
                                              provider.GetHeapFlagCreateNotZeroed(), &desc,
                                              resource_state, nullptr, IID_PPV_ARGS(&resource)))) {
     return nullptr;
@@ -1813,6 +1835,7 @@ std::unique_ptr<TextureCache::Texture> D3D12TextureCache::CreateTexture(TextureK
 bool D3D12TextureCache::LoadHostTextureDataFromResidentMemory(Texture& texture, bool load_base,
                                                               bool load_mips) {
   REX_PROFILE_SCOPE("Texture load");
+  FaTexTimer fatex_load{fatex.load,fatex.loaded};
   D3D12Texture& d3d12_texture = static_cast<D3D12Texture&>(texture);
   TextureKey texture_key = d3d12_texture.GetKey();
   FaForgetHostResource(d3d12_texture.GetResource(),&d3d12_texture);

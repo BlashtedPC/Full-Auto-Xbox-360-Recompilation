@@ -95,11 +95,20 @@ class Submitter {
 
   bool IsIdle() const { return done_.load(std::memory_order_acquire) == next_; }
 
-  /** Waits for the previous job. */
+  /** Jobs that may be outstanding at once, so the caller doesn't stall on the one before. */
+  static constexpr uint64_t kDepth = 3;
+
+  /** Waits until fewer than kDepth jobs are outstanding, and returns the slot the next Post uses:
+   *  whatever the caller keeps per slot is free to overwrite. Producer thread only. */
+  size_t WaitForSlot() {
+    SpinThenWait(done_, [this](uint64_t done) { return next_ - done < kDepth; });
+    return size_t(next_ % kDepth);
+  }
+
+  /** Jobs run one at a time, in the order posted. */
   void Post(std::function<void()> job) {
-    Flush();
     if (!thread_.joinable()) thread_ = std::thread([this] { Run(); });
-    job_ = std::move(job);
+    jobs_[WaitForSlot()] = std::move(job);
     posted_.store(++next_, std::memory_order_release);
     posted_.notify_one();
   }
@@ -119,15 +128,16 @@ class Submitter {
     uint64_t index = done_.load(std::memory_order_relaxed);
     for (;;) {
       SpinThenWait(posted_, [index](uint64_t posted) { return posted > index; });
-      const bool stop = !job_;
-      if (!stop) job_();
+      std::function<void()>& job = jobs_[index % kDepth];
+      const bool stop = !job;
+      if (!stop) job();
       done_.store(++index, std::memory_order_release);
       done_.notify_all();
       if (stop) return;
     }
   }
 
-  std::function<void()> job_;
+  std::array<std::function<void()>, kDepth> jobs_;
   uint64_t next_ = 0;
   alignas(64) std::atomic<uint64_t> posted_{0};
   alignas(64) std::atomic<uint64_t> done_{0};

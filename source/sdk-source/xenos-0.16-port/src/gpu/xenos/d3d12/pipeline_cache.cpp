@@ -38,6 +38,7 @@
 #include "gpu/xenos/d3d12/pipeline_cache.h"
 #include "gpu/xenos/d3d12/render_target_cache.h"
 #include "gpu/xenos/d3d12/tessellation.h"
+#include "thirdparty/dxbc/DXBCChecksum.h"
 #include "gpu/xenos/pipeline_priority.h"
 #include "gpu/xenos/pipeline_storage.h"
 #include "gpu/xenos/pipeline/shader/dxbc_translator.h"
@@ -212,7 +213,49 @@ PipelineCache::~PipelineCache() {
   log::NoThrow(log::gpu, [this] { Shutdown(); });
 }
 
+static void SaltShader(D3D12_SHADER_BYTECODE& code, std::vector<u8>& out) {
+  static const u32 salt = [] {
+    char text[8]{};
+    return 0u;
+  }();
+  if (!salt || !code.pShaderBytecode || code.BytecodeLength < 32) return;
+  const u8* in = static_cast<const u8*>(code.pShaderBytecode);
+  out.assign(in, in + code.BytecodeLength);
+  u32* words = reinterpret_cast<u32*>(out.data());
+  if (words[0] != 0x43425844) return;  // "DXBC"
+  for (u32 chunk = 0; chunk < words[7]; ++chunk) {
+    u32* header = reinterpret_cast<u32*>(out.data() + words[8 + chunk]);
+    if (header[0] != 0x58454853 && header[0] != 0x52444853) continue;  // SHEX, SHDR
+    u32* token = header + 4;  // past the chunk header, version and length
+    u32* end = header + 2 + header[1] / 4;
+    while (token < end) {
+      const u32 opcode = token[0] & 0x7FF;
+      const u32 length = opcode == 53 ? token[1] : (token[0] >> 24) & 0x7F;  // 53: custom data
+      if (opcode == 104) {  // dcl_temps
+        token[1] += salt;
+        CalculateDXBCChecksum(out.data(), static_cast<unsigned>(out.size()),
+                              reinterpret_cast<unsigned*>(out.data() + 4));
+        code.pShaderBytecode = out.data();
+        return;
+      }
+      if (!length) return;
+      token += length;
+    }
+  }
+}
+
 bool PipelineCache::Initialize() {
+  // TEMP test switch: FA_NOCACHE=1 turns off the driver's own shader cache, so every run
+  // compiles as a first run does.
+  if (false) {
+    Microsoft::WRL::ComPtr<ID3D12Device9> device9;
+    HRESULT hr = command_processor_.GetD3D12Provider().GetDevice()->QueryInterface(IID_PPV_ARGS(&device9));
+    if (SUCCEEDED(hr)) {
+      hr = device9->ShaderCacheControl(D3D12_SHADER_CACHE_KIND_FLAG_IMPLICIT_DRIVER_MANAGED,
+                                       D3D12_SHADER_CACHE_CONTROL_FLAG_DISABLE);
+    }
+    REXGPU_WARN("FA_NOCACHE driver shader cache disable: {:08X}", static_cast<u32>(hr));
+  }
   const gpu::d3d12::D3D12Provider& provider = command_processor_.GetD3D12Provider();
 
   dxbc_converter_ = nullptr;
@@ -308,6 +351,179 @@ void PipelineCache::Shutdown() {
   gpu::d3d12::objects::ReleaseAndNull(dxbc_converter_);
 }
 
+// Progress of compiling ahead, read by the title to hold the player on a preparing screen. While it
+// is being read, compiling ahead may use every compile thread, as nothing else is waiting for them.
+namespace {
+std::atomic<u32> prewarm_total{0};
+std::atomic<u32> prewarm_left{0};
+std::atomic<u64> prewarm_watched_until{0};
+bool prewarm_was_watched = false;  // GPU thread only
+}  // namespace
+
+extern "C" __declspec(dllexport) void FullAutoPrewarmProgress(u32* done, u32* total) {
+  prewarm_watched_until.store(GetTickCount64() + 500, std::memory_order_relaxed);
+  *total = prewarm_total.load(std::memory_order_relaxed);
+  *done = *total - std::min(*total, prewarm_left.load(std::memory_order_relaxed));
+}
+
+void PipelineCache::LoadPrewarmList(u32 title_id, u32 magic, u32 magic_api, u32 version) {
+  prewarm_.Stop();
+  prewarm_pending_.clear();
+  prewarm_later_.clear();
+  prewarm_was_watched = false;
+  prewarm_in_background_ = false;
+  wchar_t executable[1024];
+  const DWORD length = GetModuleFileNameW(nullptr, executable, 1024);
+  if (!length || length >= 1024) return;
+  const auto folder = std::filesystem::path(executable).parent_path() / "prewarm";
+  // The .xpso list is what the preparing screen waits for. The optional .more.xpso list holds
+  // variants that are compiled after it, behind the intro and the menus.
+  const auto read = [&](const char* suffix, auto& into) {
+    FILE* file = nullptr;
+    if (_wfopen_s(&file, (folder / std::format("{:08X}{}", title_id, suffix)).c_str(), L"rb")) return;
+    struct {
+      u32 magic;
+      u32 magic_api;
+      be_u32 version;
+    } header;
+    if (std::fread(&header, sizeof(header), 1, file) == 1 && header.magic == magic &&
+        header.magic_api == magic_api && header.version == version) {
+      PipelineStoredDescription stored;
+      while (std::fread(&stored, sizeof(stored), 1, file) == 1) {
+        if (XXH3_64bits(&stored.description, sizeof(stored.description)) == stored.description_hash) {
+          into.push_back(stored);
+        }
+      }
+    }
+    std::fclose(file);
+  };
+  read(".xpso", prewarm_pending_);
+  read(".more.xpso", prewarm_later_);
+  if (prewarm_pending_.empty() || !prewarm_.Load(folder / std::format("{:08X}.idx", title_id))) {
+    prewarm_pending_.clear();
+    return;
+  }
+  prewarm_total.store(u32(prewarm_pending_.size()), std::memory_order_relaxed);
+  prewarm_left.store(u32(prewarm_pending_.size()), std::memory_order_relaxed);
+  REXGPU_INFO("Compiling ahead: {} known pipelines, {} variants after them", prewarm_pending_.size(),
+              prewarm_later_.size());
+}
+
+bool PipelineCache::PrewarmWatched() const {
+  return GetTickCount64() < prewarm_watched_until.load(std::memory_order_relaxed);
+}
+
+void PipelineCache::PumpPrewarm() {
+  if (creation_threads_.empty()) return;
+  const bool watched = PrewarmWatched();
+  prewarm_was_watched |= watched;
+  // Once the preparing screen is gone, or has nothing left to wait for, move on to the variants.
+  if (!prewarm_later_.empty() && !watched && (prewarm_was_watched || prewarm_pending_.empty())) {
+    prewarm_pending_.insert(prewarm_pending_.end(), prewarm_later_.begin(), prewarm_later_.end());
+    prewarm_later_.clear();
+    prewarm_in_background_ = true;
+    REXGPU_INFO("Compiling ahead: preparing screen done, variants continue");
+  }
+  {
+    std::lock_guard<std::mutex> lock(creation_request_lock_);
+    prewarm_left.store(prewarm_in_background_
+                           ? 0
+                           : u32(prewarm_pending_.size() + creation_queue_.size() + creation_threads_busy_),
+                       std::memory_order_relaxed);
+  }
+  if (prewarm_pending_.empty()) return;
+  const auto start = std::chrono::steady_clock::now();
+  const auto spent = [start, watched] { return std::chrono::steady_clock::now() - start > std::chrono::milliseconds(watched ? 25 : 3); };
+  for (ShaderPrewarm::Found& found : prewarm_.Take()) {
+    if (D3D12Shader* shader = LoadShader(found.type, found.ucode.data(), u32(found.ucode.size()))) {
+      AnalyzeShaderUCode(*shader);
+    }
+  }
+  // Leave most compile threads and cores to the draws that are on screen now.
+  const size_t queue_limit = watched ? creation_threads_.size() * 32
+                                     : std::max<size_t>(2, creation_threads_.size() * 2 / 3);
+  const bool normalize_depth_bias =
+      render_target_cache_.GetPath() != RenderTargetCache::Path::kPixelShaderInterlock &&
+      command_processor_.GetD3D12Provider().IsDynamicDepthBiasSupported();
+  auto translate = [this](D3D12Shader& shader, u64 modification) -> D3D12Shader::D3D12Translation* {
+    auto* translation = static_cast<D3D12Shader::D3D12Translation*>(shader.GetOrCreateTranslation(modification));
+    if (!translation->IsTranslated()) {
+      std::lock_guard<std::mutex> lock(translation_request_lock_);
+      if (!translation->IsTranslated() &&
+          !TranslateAnalyzedShader(*shader_translator_, *translation, dxbc_converter_, dxc_utils_, dxc_compiler_)) {
+        return nullptr;
+      }
+    }
+    return translation->IsValid() ? translation : nullptr;
+  };
+  for (size_t i = 0; i < prewarm_pending_.size() && !spent();) {
+    {
+      std::lock_guard<std::mutex> lock(creation_request_lock_);
+      if (creation_queue_.size() >= queue_limit) break;
+    }
+    PipelineDescription description = prewarm_pending_[i].description;
+    const auto vertex_it = shaders_.find(description.vertex_shader_hash);
+    const auto pixel_it =
+        description.pixel_shader_hash ? shaders_.find(description.pixel_shader_hash) : shaders_.end();
+    if (vertex_it == shaders_.end() || (description.pixel_shader_hash && pixel_it == shaders_.end())) {
+      ++i;
+      continue;
+    }
+    prewarm_pending_[i] = prewarm_pending_.back();
+    prewarm_pending_.pop_back();
+    if (normalize_depth_bias) {
+      description.depth_bias = 0;
+      description.depth_bias_slope_scaled = 0.0f;
+    }
+    const u64 hash = XXH3_64bits(&description, sizeof(description));
+    bool exists = false;
+    for (auto [it, last] = pipelines_.equal_range(hash); it != last; ++it) {
+      exists |= it->second->description.description == description;
+    }
+    if (exists) continue;
+
+    PipelineRuntimeDescription runtime;
+    D3D12Shader* vertex_shader = vertex_it->second.get();
+    D3D12Shader* pixel_shader = description.pixel_shader_hash ? pixel_it->second.get() : nullptr;
+    runtime.vertex_shader = translate(*vertex_shader, description.vertex_shader_modification);
+    runtime.pixel_shader =
+        pixel_shader ? translate(*pixel_shader, description.pixel_shader_modification) : nullptr;
+    if (!runtime.vertex_shader || (pixel_shader && !runtime.pixel_shader)) continue;
+    GeometryShaderKey geometry_key;
+    runtime.geometry_shader =
+        GetGeometryShaderKey(description.geometry_shader, description.provoking_vertex_last != 0,
+                             DXBCShaderTranslator::Modification(description.vertex_shader_modification),
+                             DXBCShaderTranslator::Modification(description.pixel_shader_modification),
+                             geometry_key)
+            ? &GetGeometryShader(geometry_key)
+            : nullptr;
+    runtime.root_signature = command_processor_.GetRootSignature(
+        vertex_shader, pixel_shader,
+        Shader::IsHostVertexShaderTypeDomain(
+            DXBCShaderTranslator::Modification(description.vertex_shader_modification)
+                .vertex.host_vertex_shader_type));
+    if (!runtime.root_signature) continue;
+    std::memcpy(&runtime.description, &description, sizeof(description));
+
+    auto owner = std::make_unique<Pipeline>();
+    Pipeline* pipeline = owner.get();
+    std::memcpy(&pipeline->description, &runtime, sizeof(runtime));
+    pipeline->root_signature.store(runtime.root_signature, std::memory_order_release);
+    pipeline->priority = 0;  // behind anything a draw asks for
+    pipeline->failure.MarkFromStorage();
+    pipelines_.emplace(hash, std::move(owner));
+    pipeline->creation.MarkQueued();
+    {
+      std::lock_guard<std::mutex> lock(creation_request_lock_);
+      creation_queue_.push(pipeline);
+    }
+    creation_request_cond_.notify_one();
+    if (++prewarm_compiled_ % 50 == 0) {
+      REXGPU_INFO("Compiling ahead: {} queued, {} waiting for their shaders", prewarm_compiled_, prewarm_pending_.size());
+    }
+  }
+}
+
 void PipelineCache::InitializeShaderStorage(const std::filesystem::path& cache_root, u32 title_id,
                                             bool blocking) {
   ShutdownShaderStorage();
@@ -355,6 +571,7 @@ void PipelineCache::InitializeShaderStorage(const std::filesystem::path& cache_r
       PipelineDescription::kVersion, DXBCShaderTranslator::Modification::kVersion,
       ParseMathAccuracy(command_processor_.GetXenosSettings().vertex_math.Get()),
       ParseMathAccuracy(command_processor_.GetXenosSettings().texture_fetch.Get()));
+  LoadPrewarmList(title_id, pipeline_storage_magic, pipeline_storage_magic_api, pipeline_storage_version);
   struct {
     u32 magic;
     u32 magic_api;
@@ -794,7 +1011,36 @@ void PipelineCache::ShutdownShaderStorage() {
   storage_.Shutdown();
 }
 
+void PipelineCache::RequirePipeline(Pipeline& pipeline) {
+  if (!pipeline.required && pipeline.creation.IsPending()) {
+    pipeline.required = true;
+    required_pipelines_.push_back(&pipeline);
+  }
+}
+
 void PipelineCache::EndSubmission() {
+  // The pool has been creating these side by side; this thread takes any not started yet.
+  const auto wait_start = std::chrono::steady_clock::now();  // TEMP
+  u32 here = 0, pooled = 0;
+  for (Pipeline* pipeline : required_pipelines_) {
+    const auto state = pipeline->creation.GetState();
+    here += state == AsyncPipelineCreation::State::kQueued;
+    pooled += state == AsyncPipelineCreation::State::kWorker;
+    AwaitPendingPipeline(pipeline);
+    pipeline->required = false;
+  }
+  if (const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - wait_start).count();
+      ms > 25.0) {
+    size_t queued, busy;
+    {
+      std::lock_guard<std::mutex> lock(creation_request_lock_);
+      queued = creation_queue_.size();
+      busy = creation_threads_busy_;
+    }
+    REXGPU_DEBUG("Required pipeline wait ms {:.1f} required {} compiled here {} in pool {} queue {} busy {}", ms,
+                required_pipelines_.size(), here, pooled, queued, busy);
+  }
+  required_pipelines_.clear();
   if (storage_.shader_file_flush_needed || storage_.pipeline_file_flush_needed) {
     {
       std::lock_guard<std::mutex> lock(storage_.write_request_lock);
@@ -1000,10 +1246,18 @@ bool PipelineCache::ConfigurePipeline(
 
   const XenosSettings& xenos_settings = command_processor_.GetXenosSettings();
   // The command processor analyzed the ucode of both shaders for their memexport use.
+  // A see-through draw that leaves depth alone - fire, smoke, sparks - is redrawn every frame and
+  // nothing is built on top of it, so it may arrive late rather than hold the game up.
+  const auto blend = register_file_.Get<xenos::reg::RB_BLENDCONTROL>(xenos::reg::RB_BLENDCONTROL::kRTRegisterIndices[0]);
+  last_draw_transient_ =
+      pixel_shader != nullptr && !(normalized_depth_control.z_enable && normalized_depth_control.z_write_enable) &&
+      !(blend.color_srcblend == xenos::BlendFactor::kOne && blend.color_destblend == xenos::BlendFactor::kZero &&
+        blend.color_comb_fcn == xenos::BlendOp::kAdd);
   bool async_allowed = draw_state::IsAsyncPipelineCreationAllowed(
       vertex_shader->GetShader(), pixel_shader ? &pixel_shader->GetShader() : nullptr,
       transfer_skipped ||
-          draw_state::IsOffscreenSurface(register_file_.Get<xenos::reg::RB_SURFACE_INFO>()));
+          (!last_draw_transient_ &&
+           draw_state::IsOffscreenSurface(register_file_.Get<xenos::reg::RB_SURFACE_INFO>())));
   // A draw that cannot be skipped translates its shaders and creates its pipeline now.
   bool use_async = xenos_settings.async_shader_compilation.Get() && !creation_threads_.empty() &&
                    pixel_shader != nullptr && async_allowed;
@@ -1082,9 +1336,17 @@ bool PipelineCache::ConfigurePipeline(
   // created once more from the current state.
   Pipeline* rebuild_pipeline = nullptr;
   // A pipeline queued before must not skip a draw that needs it now.
+  // Creating pipelines one at a time here stalls the game for as long as all of them take.
+  static const bool no_defer = false;  // TEMP
+  const bool defer_required =
+      !no_defer && xenos_settings.async_shader_compilation.Get() && !creation_threads_.empty();
   auto await_if_queued = [&](Pipeline& queued) {
     if (!async_allowed) {
-      AwaitPendingPipeline(&queued);
+      if (defer_required) {
+        RequirePipeline(queued);
+      } else {
+        AwaitPendingPipeline(&queued);
+      }
     }
   };
   if (current_pipeline_ != nullptr && current_pipeline_->description.description == description) {
@@ -1148,6 +1410,18 @@ bool PipelineCache::ConfigurePipeline(
       creation_queue_.push(new_pipeline);
     }
     creation_request_cond_.notify_one();
+  } else if (defer_required) {
+    // Shaders are translated and the root signature is final: only the driver's work is left.
+    new_pipeline->priority = UINT8_MAX;
+    new_pipeline->pending_vertex_shader = nullptr;
+    new_pipeline->pending_pixel_shader = nullptr;
+    new_pipeline->creation.MarkQueued();
+    {
+      std::lock_guard<std::mutex> lock(creation_request_lock_);
+      creation_queue_.push(new_pipeline);
+    }
+    creation_request_cond_.notify_one();
+    RequirePipeline(*new_pipeline);
   } else {
     ID3D12PipelineState* state = CreateD3D12Pipeline(runtime_description);
     if (state) {
@@ -2001,17 +2275,31 @@ ID3D12PipelineState* PipelineCache::CreateD3D12Pipeline(
     state_desc.DepthStencilState.StencilEnable = FALSE;
   }
 
+  // TEMP test switch: FA_SALT=n declares n more temporary registers in every shader, so the
+  // driver has never seen it and compiles it as on a first run.
+  std::vector<u8> salted_vs, salted_ps;
+  SaltShader(state_desc.VS, salted_vs);
+  SaltShader(state_desc.PS, salted_ps);
+
   ID3D12Device* device = command_processor_.GetD3D12Provider().GetDevice();
   ID3D12PipelineState* state;
   const bool separate_stencil_masks =
       state_desc.DepthStencilState.StencilEnable &&
       (description.stencil_back_read_mask != description.stencil_read_mask ||
        description.stencil_back_write_mask != description.stencil_write_mask);
-  if (FAILED(separate_stencil_masks
-                 ? CreatePipelineWithBackStencilMasks(
-                       device, state_desc, static_cast<UINT8>(description.stencil_back_read_mask),
-                       static_cast<UINT8>(description.stencil_back_write_mask), &state)
-                 : device->CreateGraphicsPipelineState(&state_desc, IID_PPV_ARGS(&state)))) {
+  const auto create_start = std::chrono::steady_clock::now();  // TEMP
+  const HRESULT create_result =
+      separate_stencil_masks
+          ? CreatePipelineWithBackStencilMasks(
+                device, state_desc, static_cast<UINT8>(description.stencil_back_read_mask),
+                static_cast<UINT8>(description.stencil_back_write_mask), &state)
+          : device->CreateGraphicsPipelineState(&state_desc, IID_PPV_ARGS(&state));
+  if (const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - create_start).count();
+      ms > 25.0) {
+    REXGPU_DEBUG("Pipeline created ms {:.1f} vs {} ps {} prio {}", ms, state_desc.VS.BytecodeLength + state_desc.DS.BytecodeLength,
+                state_desc.PS.BytecodeLength, GetThreadPriority(GetCurrentThread()));
+  }
+  if (FAILED(create_result)) {
     if (runtime_description.pixel_shader != nullptr) {
       REXGPU_ERROR("Failed to create graphics pipeline with VS {:016X}, PS {:016X}",
                    runtime_description.vertex_shader->GetShader().GetUcodeDataHash(),

@@ -3468,6 +3468,16 @@ bool VulkanCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type, u32 index
           pixel_shader_writes_depth, viewport_info)) {
     REX_PERF_INC("host_viewport_recomputed");
   }
+  // Full Auto's 32 column-unswapping strips, see the same code in the D3D12 backend.
+  if (draw_resolution_scale_x > 2 && prim_type == xenos::PrimitiveType::kRectangleList &&
+      index_count == 96 &&
+      (vertex_shader->GetUcodeDataHash() == 0xD6BCAAA6B763B372ull ||
+       vertex_shader->GetUcodeDataHash() == 0x9D5D9AC16EA9B95Aull)) {
+    constexpr float kStripNudge = 0.195f;
+    float excess = kStripNudge * float(draw_resolution_scale_x) - 0.45f;  // host pixels
+    viewport_info.ndc_offset[0] -=
+        2.0f * excess / float(std::max(viewport_info.xy_extent[0], uint32_t(1)));
+  }
   // The exact force UNORM bias gives the offset at every depth without the viewport.
   f32 viewport_polygon_offset = 0.0f;
   if (host_render_targets_used && !device_properties.SupportsExactForceUnormDepthBias()) {

@@ -1,0 +1,333 @@
+1	Gebruik ondersteunde schakelflippers van het racestuur voor de originele handbak
+2	Shaders worden voorbereid
+3	Dit gebeurt eenmalig en kan enkele minuten duren. Het voorkomt haperingen tijdens races.
+4	Weekenduitdaging actief
+5	Win 100 races
+6	Vr-zo, 18:00 tot middernacht
+7	Venster
+8	Gedempte tekst
+9	Knoppen
+10	Actieve lobby's
+11	Kentekenplaten
+12	Stickers
+13	Lakken
+14	Uitnodiging geaccepteerd. Full Auto probeert deel te nemen.
+15	Niet online
+16	Aangemeld bij RexLiveless
+17	Full Auto online
+18	Afmelden?
+19	Prestatie
+20	Bericht
+21	Melding
+22	Aftiteling
+23	Toetsindeling
+24	Voortgangsdetails
+25	Xbox 360-avatars
+26	Deze game ondersteunt geen avatars.
+27	Deze game ondersteunt geen Xbox 360-avatars.
+28	Streamermodus staat aan
+29	De RexLiveless-gids, berichten, uitnodigingen en lobbygegevens zijn hier verborgen.
+30	Andere apps en systeemoverlays worden niet verborgen.
+31	OBS-overlay uitzetten
+32	OBS-overlay aanzetten
+33	De lokale OBS-overlay luistert niet.
+34	Discord Rich Presence: niet beschikbaar (optionele desktopbibliotheek niet geïnstalleerd).
+35	Gids sluiten
+36	Streamermodus uitzetten
+37	Streamermodus aanzetten
+38	Meld je aan om gespeelde games te bekijken.
+39	Terug naar gespeelde games
+40	Nog geen prestaties ontgrendeld.
+41	Games laden…
+42	Nog geen games gespeeld.
+43	Netwerkstatus: {}
+44	Lokaal behaalde prestaties synchroniseren
+45	Gidsversie: 1.0
+46	Meld je aan om je account te beheren.
+47	Full Auto afsluiten?
+48	Je bent niet meer aangemeld bij RexLiveless. Ga terug naar Full Auto en kies Xbox Live om je aan te melden.
+49	Je RexLiveless-profiel is aangemeld, maar er is geen verbinding met de dienst. Controleer je verbinding en probeer Xbox Live opnieuw.
+50	Verbonden met RexLiveless. Ga terug naar Full Auto en kies Xbox Live om door te gaan.
+51	Terug naar Full Auto
+52	Officiële DLC
+53	Voor Full Auto is geen officiële gameplay-DLC uitgebracht.
+54	Onofficiële lokale mods
+55	Lokale mods
+56	De lokale inhoudsmap is niet beschikbaar.
+57	Mods vernieuwen
+58	Deze lokale modmap is niet beschikbaar.
+59	Lokale modmappen controleren…
+60	Geen ondersteunde modmanifesten gevonden.
+61	Lokaal voorbeeld niet beschikbaar.
+62	Voorbeeld controleren…
+63	Lak
+64	Sticker
+65	Naamplaatje
+66	Kentekenplaat
+67	Alleen de eerste aangevinkte set wordt getoond.
+68	Alleen voorbeeld. Deze bestanden worden niet op auto's toegepast of online gedeeld.
+69	Alleen voorbeeld
+70	Voorbeelden van cosmetica staan uit. Zet Cosmetica tonen aan bij Game-instellingen.
+71	Geen cosmetisch item gekozen
+72	Ontgrendeld. Kies opnieuw om uit te rusten.
+73	Voorbeeld van de afbeelding is niet beschikbaar.
+74	Beloningskeuzes
+75	Geen kentekenplaat
+76	Geen sticker
+77	Geen naamplaatje
+78	Originele lak
+79	Op rij gespeeld: 7 dagen
+80	Op rij gespeeld: 30 dagen
+81	Vastgezet beloningsvoorbeeld
+82	Voorbeeld van landenbadge. Bladeren stelt geen lobbyvlag in.
+83	Voorbeelden van landenbadges
+84	Geen vlag
+85	Eigen muziek is niet beschikbaar voor het actieve lokale profiel.
+86	Audioroute niet beschikbaar.
+87	Originele soundtrack
+88	Nummer voorbereiden…
+89	Wachten op overdracht van de soundtrack…
+90	Speelt: {}
+91	Originele soundtrack herstellen…
+92	Eigen muziek kon geen veilige audioroute bevestigen.
+93	Uit (originele soundtrack)
+94	Nummers shuffelen
+95	Geen WAV-nummers gevonden.
+96	Nummers
+97	Discord-status: aan
+98	Discord-status: uit
+99	Grafisch
+100	Schermweergave
+101	Toegankelijkheid
+102	F6 opent de game-instellingen direct. Wijzigingen worden lokaal opgeslagen.
+103	Opgeslagen. Start Full Auto opnieuw om de wijzigingen toe te passen.
+104	Kan de instellingen van Full Auto niet opslaan. Het bestaande bestand is niet gewijzigd.
+105	Deze instelling is vergrendeld door de huidige start.
+106	Start Full Auto opnieuw om deze instelling toe te passen.
+107	Opslaan…
+108	Infraroodkalibratie van de Wii-afstandsbediening
+109	Richten met de Wii-afstandsbediening kalibreren
+110	Plaats een sensorbalk met stroom bij het scherm. Kies een Wii-afstandsbediening en start de kalibratie. Houd hem stil bij elke markering en kies Vastleggen.
+111	Wii-afstandsbedieningen zoeken
+112	Geen compatibele Wii-afstandsbediening gevonden.
+113	Kies een Wii-afstandsbediening.
+114	Wii-afstandsbediening kiezen
+115	Wii-afstandsbediening {}
+116	Afstandsbediening
+117	Opgeslagen kalibratie laden
+118	Opgeslagen kalibratie geladen voor deze afstandsbediening.
+119	Geen opgeslagen kalibratie voor dit profiel en deze Wii-afstandsbediening.
+120	Kalibratie starten
+121	Wachten op een nieuw signaal van de sensorbalk.
+122	Kies een verbonden Wii-afstandsbediening en probeer het opnieuw.
+123	Vastleggen
+124	Richting stabiel. Kies Vastleggen.
+125	Kalibratie opgeslagen. Laad deze na opnieuw verbinden.
+126	Kalibratie vastgelegd voor deze verbinding. Voor deze afstandsbediening kon geen herbruikbare kalibratie worden opgeslagen.
+127	Kalibratie mislukt. Controleer de sensorbalk en probeer het opnieuw.
+128	Kalibratie geannuleerd. Verbind opnieuw en kies de afstandsbediening weer.
+129	Houd de afstandsbediening stil tot de markering klaar is.
+130	Een lokaal spelersprofiel is vereist.
+131	Kalibratie Wii-afstandsbediening
+132	Een Wii-afstandsbediening kalibreren
+133	Ga naar het gamevenster en vernieuw de apparaten. De kalibratie is geannuleerd.
+134	Houd de Wii-afstandsbediening horizontaal. Kantelsturen is voor solo offline races. Een afstandsbediening met een vaste apparaat-ID kan de kalibratie op dit Windows-account onthouden.
+135	Wii-afstandsbedieningen vernieuwen
+136	Geen compatibele Wii-afstandsbediening zonder accessoire gevonden.
+137	Controller
+138	Kalibratie starten
+139	Kan niet starten. Controleer of de afstandsbediening zonder accessoire verbonden is en vernieuw.
+140	Houd de afstandsbediening in het midden.
+141	Kantel naar links en houd vast.
+142	Kantel naar rechts en houd vast.
+143	Positie vastleggen
+144	Positie niet vastgelegd. Houd de gevraagde houding aan en probeer het opnieuw.
+145	Deze kalibratie gebruiken
+146	Kan deze kalibratie niet bevestigen.
+147	Kalibratie op deze pc opgeslagen. Zet Wii-kantelsturen aan bij Besturing.
+148	Gekalibreerd voor deze sessie. Zet Wii-kantelsturen aan bij Besturing.
+149	Wii-instelling sluiten
+150	Handbak met stuur en pook: aan
+151	Handbak met stuur en pook: uit
+152	Zet handmatig schakelen aan om een toegewezen pook of de stuurflippers te gebruiken. Losse pedalen werken ook in automaat.
+153	Kantelsturen met Wii-afstandsbediening: aan
+154	Kantelsturen met Wii-afstandsbediening: uit
+155	Aanwijzen in de gids met Wii: aan
+156	Aanwijzen in de gids met Wii: uit
+157	Losse pedalen en pook
+158	Voor stuurinstellingen zijn een actief venster en een ondersteunde lokale instellingenmap nodig.
+159	Voer maximaal twee toetsnamen in, gescheiden door een komma.
+160	Voer geldige toetsnamen in, gescheiden door komma's.
+161	Aangepast
+162	Deze pagina herstellen?
+163	Lobby's vernieuwen
+164	Er staan nu geen Full Auto-sessies in de lijst.
+165	Host onbekend
+166	Competitief
+167	Een vriend uitnodigen
+168	Kies een online vriend
+169	Kan het opgeslagen gidsthema niet lezen.
+170	Kan de achtergrondafbeelding niet opslaan.
+171	Gidsthema op deze pc opgeslagen.
+172	Kan het thema niet opslaan.
+173	Modus: donker
+174	Modus: licht
+175	Thema: {}
+176	Gevoelige thema's tonen: aan
+177	Gevoelige thema's tonen: uit
+178	Gidsgeluiden: aan
+179	Gidsgeluiden: uit
+180	Berichten van: alleen vrienden
+181	Berichten van: iedereen
+182	Pop-upmeldingen: aan
+183	Pop-upmeldingen: uit
+184	Spraakchat: uitgeschakeld
+185	Prestaties synchroniseren: aan
+186	Prestaties synchroniseren: uit
+187	Er zijn geen optionele gidsgeluiden meegeleverd.
+188	Thema niet meer leuk vinden
+189	Themanaam
+190	Thema delen met RexLiveless
+191	Bewerken: {}
+192	Dekking van achtergrond
+193	Vervaging van achtergrondafbeelding
+194	Pad naar PNG- of JPEG-achtergrond
+195	Achtergrond laden
+196	Kies een PNG of JPEG kleiner dan 8 MiB en maximaal 4096 pixels per zijde.
+197	Achtergrond wissen
+198	Thema opslaan
+199	Communitythema toegepast. Sla het thema op om het op deze pc te houden.
+200	Kan dit communitythema niet lezen.
+201	Kies een leesbare PNG kleiner dan 1 MiB.
+202	Kies een PNG van 256 × 256.
+203	Meld je aan om je gamerpic te wijzigen.
+204	Gamerpic {}
+205	Verbind met RexLiveless om gamerpics te bekijken.
+206	Games zoeken
+207	Terug naar de gamerpic-database
+208	Vorige
+209	Volgende
+210	Verbinding verbroken
+211	Eigen server:
+212	Meld je aan om een vriend toe te voegen.
+213	Vriend toevoegen
+214	Vriendschapsverzoek sturen
+215	Meld je aan om vriendschapsverzoeken te bekijken.
+216	Geen openstaande vriendschapsverzoeken.
+217	{}  (door jou verzonden)
+218	Zojuist
+219	Meld je aan om profielen te bekijken.
+220	De kaart van deze speler is niet beschikbaar. Voeg als vriend toe om hem te zien.
+221	Meld je aan om recente spelers te zien.
+222	Speel een online wedstrijd om hier spelers te zien.
+223	RexLiveless-speler
+224	Profiel van deze speler laden…
+225	Meld je aan om vrienden te zien.
+226	Uitnodigen voor een race
+227	Meld je aan om berichten te bekijken.
+228	Druk nogmaals om te verwijderen
+229	Verwijdert het van dit apparaat
+230	De uitgenodigde sessie zoeken.
+231	Kan niet deelnemen aan die Full Auto-sessie.
+232	Selecteer een uitdaging om de beloning te bekijken.
+233	Totale speeltijd: {}
+234	Dit apparaat
+235	Totale speeltijd: niet beschikbaar
+236	Racegeschiedenis op dit apparaat
+237	Races voltooid: {#}    Races gewonnen: {#}
+238	Nog geen geverifieerde lokale racegegevens.
+239	Prestaties worden met de game geladen.
+240	De prestatiegegevens van Full Auto zijn niet klaar. Controleer of herstel de installatie.
+241	Prestatie niet beschikbaar.
+242	Ontgrendeld
+243	Kies een ranglijst
+244	Meld je aan bij RexLiveless of speel offline.
+245	Venstermodus
+246	In venster
+247	VSync
+248	Hoe scherp de game wordt getekend. Automatisch volgt je bureaubladresolutie. Verlaag dit als je videokaart geen 60 FPS haalt. Full Auto is voor 720p gemaakt en schaalt in hele stappen, dus 1080p wordt op 1440p getekend en verkleind. Start Full Auto opnieuw om toe te passen.
+249	Automatisch (bureaubladresolutie)
+250	720p (origineel)
+251	Stelt de taal in van de gids in de game en van Full Auto's eigen tekst waar de game die taal heeft. Start opnieuw om toe te passen.
+252	Framerate vastzetten
+253	Houdt de game op 60 of 30 beelden per seconde. 60 is vloeiender. 30 is makkelijker vol te houden in drukke races op tragere computers. Geldt direct vanuit de gids in de game.
+254	Anisotrope filtering
+255	Zoals in de originele game
+256	Renderer
+257	DirectX 12 is standaard en haalt 60 FPS. Vulkan is trager: races kunnen ver onder de 60 zakken, vooral op 4K en tijdens het eerste compileren van shaders. Start Full Auto opnieuw na het wisselen van renderer.
+258	FPS-teller tonen
+259	Toon een kleine beeldsnelheidsteller naast de klok in menu's en races.
+260	Toon de klok rechtsboven.
+261	Toon het aantal actieve potjes in het hoofdmenu.
+262	Nieuwsbericht tonen
+263	Toon het bericht van de dag in het hoofdmenu.
+264	Toon de maker- en bedankregels in het hoofdmenu.
+265	Ticker tonen
+266	Toon de lopende ticker naast de klok.
+267	Weekend- en seizoensuitdagingen tonen
+268	Toon de uitdagingskaarten in het hoofdmenu.
+269	Toon pop-ups voor prestaties en ontgrendelingen.
+270	Toon optionele voorbeelden van afbeeldingen in de RexLiveless-gids. Een voorbeeld rust niets uit en deelt niets.
+271	Verberg inhoud en pop-ups van de RexLiveless-gids tijdens het streamen. Andere apps of overlays worden niet verborgen.
+272	OBS-browserbron
+273	Optioneel openbaar activiteitslabel uit een lokale browserbron. Vereist de streamermodus; er worden geen account- of wedstrijdgegevens gedeeld.
+274	Gamepad met toetsenbord en muis
+275	Verbeterde controllerfeedback (opnieuw starten vereist)
+276	Voegt triggerfeedback toe op compatibele SDL-controllers. De gewone trilling van de game blijft werken als dit uit staat.
+277	Dode zone linkerstick (%) (opnieuw starten vereist)
+278	Negeer kleine bewegingen van de linkerstick op SDL-gamepads. Verandert niets aan de rechterstick of het racestuur. Start Full Auto opnieuw om toe te passen.
+279	Standaard: de toets ` / ~ onder Esc (zonder Shift).
+280	RexLiveless-gids openen
+281	Gas / rechtertrigger
+282	Rem / linkertrigger
+283	Naar links sturen
+284	Naar rechts sturen
+285	A-knop
+286	B-knop
+287	X-knop
+288	Y-knop
+289	Linkerbumper
+290	Rechterbumper
+291	Monogeluid
+292	Meng het gamegeluid naar identieke linker en rechter voorkanalen.
+293	HDR-uitvoer
+294	Gebruikt Direct3D 12 scRGB wanneer Windows HDR actief is op het scherm.
+295	HDR-papierwit (nits)
+296	Witte helderheid in HDR. Aan te passen zonder de HDR-sessie opnieuw te starten.
+297	HDR-zwartniveau (stappen van 0,001 nit)
+298	Verhoog het HDR-zwart alleen als donkere details wegvallen. 0 houdt absoluut zwart; 1000 is 1 nit.
+299	Kleurenzicht
+300	Past de gamekleuren aan in de Direct3D 12-renderer.
+301	Hoog contrast
+302	Verhoogt het beeldcontrast in de Direct3D 12-renderer.
+303	Originele knopaanduidingen in menu's (opnieuw starten vereist)
+304	Wijzigt de originele knopafbeeldingen die bij de volgende start worden geladen. Knoppen worden niet opnieuw toegewezen. De RexLiveless-gids gebruikt apart het actieve invoerapparaat.
+305	Automatisch (laatste invoerapparaat)
+306	Originele Steam Controller
+307	Trackpad van Steam Controller
+308	Gebruik een van beide trackpads op ondersteunde hardware van de tweede generatie. Levert Steam Input de muis, kies dan Steam Input en wijs een pad toe als muis en de druk als linkermuisklik. Uit schakelt alleen de ingebouwde aanwijzer uit.
+309	Rechtertrackpad (automatisch)
+310	Linkertrackpad
+311	Steam Input-muis en knopaanduidingen
+312	Uit (gewone aanwijzer)
+313	Virtueel VR-scherm (opnieuw starten vereist)
+314	Toont de game op een virtueel scherm in een Windows OpenXR-headset. Start eerst Meta Horizon Link, Air Link of SteamVR en houd het gamevenster zichtbaar en geselecteerd op de pc.
+315	VR-aanwijzer (opnieuw starten vereist)
+316	Hoe je in VR menu's aanwijst. Handen en oogbesturing vragen om een headset en pc-software die ze ondersteunen; anders worden de controllers gebruikt.
+317	Controllers
+318	Handen (wijzen en knijpen)
+319	Oogbesturing (vasthouden om te kiezen)
+320	Kijktijd in VR (ms) (opnieuw starten vereist)
+321	Hoelang je naar iets kijkt om het te kiezen. Alleen voor de oogaanwijzer.
+322	Toon openbare menu-, lobby- of raceactiviteit in Discord als dat kan. De streamermodus zet dit uit.
+323	Open de gids en kies Voorkeuren > Bijwerken en opnieuw starten.
+324	Offline voorbeeld
+325	Niet online
+326	{}-uitdaging: win 100 races
+327	Weekenduitdaging: {}
+328	{#} / {#} ontgrendeld  |  {#} / {#} G
+329	VERGRENDELD
+330	ONTGRENDELD
+331	UITGERUST
+332	Afmelden bij RexLiveless?
+333	Beloningsvoorbeeld: {}

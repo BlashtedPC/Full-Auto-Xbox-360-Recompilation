@@ -49,8 +49,10 @@ class HoverRoute{
   if(!scope||!now||!(p[0]>=0&&p[0]<=1&&p[1]>=0&&p[1]<=1)){Reset();return;}
   if(scope==last_input_scope_&&std::abs(p[0]-last_point_[0])<=.001f&&
       std::abs(p[1]-last_point_[1])<=.001f)return;
-  // Finish the step in flight first: the cards are moving under the pointer.
-  if(goal_&&scope==scope_){last_point_=p;moved_=now;return;}
+  // As on the main menu: a moving pointer keeps the hover it has, so the row
+  // follows without waiting for the mouse to stop. Once a step is in flight the
+  // cards are moving under the pointer, so finish it first.
+  if(Pending()&&scope==scope_){last_point_=p;moved_=now;return;}
   if(scope==last_input_scope_&&rest_.Holds(p,scope.root,scope.view))return;
   Cancel();scope_=last_input_scope_=scope;last_point_=p;moved_=now;
  }

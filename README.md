@@ -18,13 +18,13 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open **Friends** and **Achievements** directly from Full Auto’s menus or via the Guide. Press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**.
 - Race against AI in solo mode or take on up to 8 players total in an online race. Find a match, host your own lobby, or join a ranked lobby through RexLiveless.
-- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration.
+- Compare scores with friends and see where you rank on the game's online leaderboards, with RexLiveless and RecompLauncher integration.
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your online level, ranked placement when available, race record, and achievement progress.
 - Unlock the original Full Auto achievements through RexLiveless and RecompLauncher.
 - **Cross-platform play and cross-saves:** Race with friends across compatible platforms and pick up your save on another supported device.
 - **Streamer Mode** hides private messages, invites, and lobby details. The **OBS overlay** shows public race information only. 
 - **Discord Rich Presence** lets you show when you’re in the menus, in an online lobby, or racing Solo or Online, with lap progress where available.
-- Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the right side of the main menu to see what’s live or coming up next. Finish online races, place on the podium, or wreck rival cars to earn custom license plates, decals, and occasional nameplates.
+- Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the right side of the main menu to see what’s live. Finish online races, place on the podium, or wreck rival cars to earn custom license plates, decals, and occasional nameplates.
 - Progress from level 1 to 100 and show off your level next to your name in lobbies.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique decal and license plate. Reach level 100 at Prestige 10 to earn **Master Prestige**, with a diamond nameplate and an exclusive paint job.
 - Keep a daily play streak to unlock more cosmetics: race on 7 consecutive days for a decal or 30 consecutive days for a paint job. Seasonal challenges run all week, with bigger goals like winning 100 races and exclusive paint jobs to earn. Holiday cosmetics rotate throughout the year, and you can optionally display a country flag next to your name in lobbies. Play before **January 1, 2027** to earn a special **Founder’s license plate and nameplate**. Rewards are cosmetic and never equip automatically.
@@ -47,13 +47,18 @@
 - **GameCube and WaveBird:** Race with a wired GameCube controller or a wireless WaveBird through a compatible USB adapter. Menus and the **RexLiveless Guide** show GameCube button prompts.
 - **Adaptive controllers:** Play with the **Xbox Adaptive Controller** or **PlayStation Access controller**, with controller-specific prompts and support for custom mappings.
 - **VR virtual screen:** Play Full Auto on an optional virtual screen on Windows, with Linux/Steam Deck and compatible Android headsets covered as those ports become available. Supported Meta Quest, SteamVR, and other headset/runtime combinations use controller pointing and matching button prompts. Hand pinch and opt-in gaze selection are available for the menus where the headset and runtime support them.
-- Fine-tune the picture with full-screen or windowed mode, DirectX 12 (recommended) or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, variable refresh rate, 60 FPS gameplay on DirectX 12, and render resolutions up to 8K. 
-- Enable **HDR output** in **Graphics** on a compatible display, with adjustable HDR reference white and SDR fallback.
+- Fine-tune the picture with full-screen or windowed mode, DirectX 12 (recommended) or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, 60 FPS gameplay on DirectX 12 (slow motion included) with an optional 30 FPS lock, and render resolutions up to 8K. 
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
+
+<h2 align="center">Languages</h2>
+
+- **RexLiveless Guide (60):** English, Japanese, German, French, Spanish, Italian, Korean, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Turkish, Vietnamese, Russian, Arabic, Thai, Polish, Indonesian, Dutch, Hindi, Swedish, Czech, Ukrainian, Danish, Norwegian, Finnish, Hungarian, Romanian, Greek, Hebrew, Persian, Bengali, Malay, Filipino, Slovak, Bulgarian, Croatian, Serbian, Urdu, Tamil, Lithuanian, Latvian, Estonian, Slovenian, Catalan, Icelandic, Marathi, Afrikaans, Telugu, Punjabi, Gujarati, Kannada, Malayalam, Swahili, Amharic, Hausa, Burmese, Khmer, Javanese, Pashto and Uzbek. Translations are machine-written and not yet checked by native speakers.
+- **Game text:** English, German, French, Spanish and Italian. With any other language the game stays in English.
+- Choose **System language** (the default) or pick one in settings; a restart applies it.
 
 <h2 align="center">Miscellaneous Additions</h2>
 
-- See the live or upcoming weekend challenge, the message of the day, and project credits on the main menu.
+- See the running weekend challenge, the message of the day, and project credits on the main menu.
 - Check the **Active Matches** count above the message of the day. It includes waiting lobbies and races in progress.
 - Catch **Full Auto Daily**, the scrolling ticker at the top of the main menu, for facts about Full Auto and SEGA’s racing history.
 - Track your progress in the current seasonal challenge and any active weekend challenge right from the main menu.
@@ -161,4 +166,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 
 <p align="center">Building from source</p>
 
-<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. The source is in <code>source/</code>; see <code>source/BUILDING.md</code> for the preparation and Windows build steps. It corresponds to the v1.0.1 Windows release; use your own compatible Full Auto game and title update. See <code>docs/THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>
+<p align="center">This repository contains the Full Auto port source, build scripts, source-side SDK modifications, and pinned public dependencies. No original game or update is distributed. The source is in <code>source/</code>; see <code>source/BUILDING.md</code> for the preparation and Windows build steps. It corresponds to the v1.1.0 Windows release; use your own compatible Full Auto game and title update. See <code>docs/THIRD_PARTY_NOTICES.md</code> for dependency and artwork notices.</p>

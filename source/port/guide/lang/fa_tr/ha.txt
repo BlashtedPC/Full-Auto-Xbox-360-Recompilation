@@ -1,0 +1,333 @@
+1	Yi amfani da filafilan sitiyari da ake goyon baya don giyar hannu ta asali
+2	Ana shirya shader
+3	Wannan yana faruwa sau ɗaya kawai kuma yana iya ɗaukar mintuna da yawa. Yana hana tsayawa-tsayawa yayin tsere.
+4	Ƙalubalen ƙarshen mako yana gudana
+5	Lashe tsere 100
+6	Jum–Lah, 6 na yamma zuwa tsakar dare
+7	Taga
+8	Rubutu mai dushewa
+9	Maɓallai
+10	Ɗakunan jira masu aiki
+11	Lambobin mota
+12	Sitika
+13	Fentin mota
+14	An karɓi gayyata. Full Auto zai yi ƙoƙarin shiga.
+15	Ba a kan layi ba
+16	An shiga RexLiveless
+17	Full Auto a kan layi
+18	A fita daga asusu?
+19	Nasara
+20	Saƙo
+21	Sanarwa
+22	Waɗanda suka yi
+23	Tsarin maɓallai
+24	Bayanan ci gaba
+25	Avatar na Xbox 360
+26	Wannan wasan ba ya goyon bayan avatar.
+27	Wannan wasan ba ya goyon bayan avatar na Xbox 360.
+28	An kunna yanayin mai watsa shirye-shirye
+29	An ɓoye Jagorar RexLiveless, saƙonni, gayyata da bayanan ɗakin jira a nan.
+30	Ba a ɓoye sauran manhajoji da rufin tsarin ba.
+31	Kashe rufin OBS
+32	Kunna rufin OBS
+33	Rufin OBS na na'urar ba ya sauraro.
+34	Discord Rich Presence: babu (ba a shigar da laburaren kwamfuta na zaɓi ba).
+35	Rufe Jagora
+36	Kashe yanayin mai watsa shirye-shirye
+37	Kunna yanayin mai watsa shirye-shirye
+38	Shiga don ganin wasannin da ka buga.
+39	Koma wasannin da aka buga
+40	Babu nasarorin da aka buɗe tukuna.
+41	Ana loda wasanni…
+42	Babu wasannin da aka buga tukuna.
+43	Yanayin hanyar sadarwa: {}
+44	Daidaita nasarorin da aka samu a na'urar
+45	Sigar Jagora: 1.0
+46	Shiga don sarrafa asusunka.
+47	A fita daga Full Auto?
+48	Ba ka cikin RexLiveless yanzu. Koma Full Auto ka zaɓi Xbox Live don shiga.
+49	Bayanan RexLiveless ɗinka sun shiga, amma ba a haɗu da sabis ɗin ba. Duba haɗin ka sake gwada Xbox Live.
+50	An haɗu da RexLiveless. Koma Full Auto ka zaɓi Xbox Live don ci gaba.
+51	Koma Full Auto
+52	DLC na hukuma
+53	Ba a fitar da DLC na abun wasa na hukuma don Full Auto ba.
+54	Mod na na'ura marasa izini
+55	Mod na na'ura
+56	Babu damar shiga babban fayil ɗin abubuwa na na'urar.
+57	Sabunta mod
+58	Babu damar shiga wannan fayil ɗin mod.
+59	Ana duba fayilolin mod…
+60	Ba a sami bayanan mod da ake goyon baya ba.
+61	Babu duban farko na na'urar.
+62	Ana duba duban farko…
+63	Fenti
+64	Sitika
+65	Allon suna
+66	Lambar mota
+67	Saitin farko da aka zaɓa kawai ake nunawa.
+68	Duba kawai. Ba a sa waɗannan fayilolin a motoci ko raba su a kan layi.
+69	Duba kawai
+70	An kashe duban kayan ado. Kunna Nuna kayan ado a saitunan wasan.
+71	Ba a zaɓi kayan ado ba
+72	An buɗe. Sake zaɓa don sakawa.
+73	Babu duban hoton.
+74	Zaɓin lada
+75	Babu lambar mota
+76	Babu sitika
+77	Babu allon suna
+78	Fentin asali
+79	Wasa a jere: kwanaki 7
+80	Wasa a jere: kwanaki 30
+81	Duban ladan da aka maƙala
+82	Duban lambar ƙasa. Bincike ba ya saka tuta a ɗakin jira.
+83	Duban lambobin ƙasashe
+84	Babu tuta
+85	Babu waƙar da ka zaɓa ga bayanan na'urar da ake amfani da su.
+86	Babu hanyar sauti.
+87	Waƙoƙin asali
+88	Ana shirya waƙa…
+89	Ana jiran miƙa waƙoƙin…
+90	Ana kunna: {}
+91	Ana maido da waƙoƙin asali…
+92	Waƙar da ka zaɓa ta kasa tabbatar da amintacciyar hanyar sauti.
+93	A kashe (waƙoƙin asali)
+94	Gauraya waƙoƙi
+95	Ba a sami waƙoƙin WAV ba.
+96	Waƙoƙi
+97	Matsayi a Discord: a kunne
+98	Matsayi a Discord: a kashe
+99	Zane
+100	Abubuwan allo
+101	Sauƙin amfani
+102	F6 yana buɗe saitunan wasan kai tsaye. Ana adana canje-canje a na'urar.
+103	An adana. Sake kunna Full Auto don canje-canjen su fara aiki.
+104	An kasa adana saitunan Full Auto. Ba a canza fayil ɗin da yake akwai ba.
+105	Ƙaddamarwar yanzu ta kulle wannan saitin.
+106	Sake kunna Full Auto don wannan saitin ya fara aiki.
+107	Ana adanawa…
+108	Daidaita infrared na Wii Remote
+109	Daidaita auna da Wii Remote
+110	Sa sandar na'urar ji mai wuta kusa da allo. Zaɓi Wii Remote ka fara daidaitawa. Riƙe shi ba tare da motsi ba a kowace alama sannan ka zaɓi Ɗauka.
+111	Nemi Wii Remote
+112	Ba a sami Wii Remote mai dacewa ba.
+113	Zaɓi Wii Remote.
+114	Zaɓi Wii Remote
+115	Wii Remote {}
+116	Rimot
+117	Loda daidaitawar da aka adana
+118	An loda daidaitawar da aka adana ta wannan rimot.
+119	Babu daidaitawar da aka adana ga wannan bayanin da Wii Remote.
+120	Fara daidaitawa
+121	Ana jiran sabon siginar sandar na'urar ji.
+122	Zaɓi Wii Remote da aka haɗa ka sake gwadawa.
+123	Ɗauka
+124	Aunar ta tsaya daidai. Zaɓi Ɗauka.
+125	An adana daidaitawar. Loda ta bayan sake haɗawa.
+126	An ɗauki daidaitawa don wannan haɗin. An kasa adana wadda za a sake amfani da ita ga wannan rimot.
+127	Daidaitawa ta gaza. Duba sandar na'urar ji ka sake gwadawa.
+128	An soke daidaitawa. Sake haɗawa ka zaɓi rimot ɗin kuma.
+129	Riƙe rimot ba tare da motsi ba har alamar ta shirya.
+130	Ana buƙatar bayanin ɗan wasa na na'urar.
+131	Daidaita Wii Remote
+132	Daidaita wani Wii Remote
+133	Koma tagar wasan ka sabunta na'urori. An soke daidaitawa.
+134	Riƙe Wii Remote a kwance. Tuƙi ta karkatarwa na tseren mutum ɗaya ne ba tare da intanet ba. Rimot mai lambar shaida tsayayya zai iya tunawa da daidaitawa a wannan asusun Windows.
+135	Sabunta Wii Remote
+136	Ba a sami Wii Remote mai dacewa marar ƙarin kayan haɗi ba.
+137	Na'urar sarrafawa
+138	Fara daidaitawa
+139	Ba za a iya farawa ba. Tabbatar an haɗa rimot ba tare da ƙarin kayan haɗi ba sannan ka sabunta.
+140	Riƙe rimot a tsakiya.
+141	Karkata hagu ka riƙe.
+142	Karkata dama ka riƙe.
+143	Ɗauki matsayi
+144	Ba a ɗauki matsayin ba. Riƙe yadda aka buƙata ka sake gwadawa.
+145	Yi amfani da wannan daidaitawar
+146	An kasa tabbatar da daidaitawar.
+147	An adana daidaitawar a wannan kwamfutar. Kunna tuƙin karkatarwa na Wii a ƙarƙashin Sarrafawa.
+148	An daidaita don wannan zaman. Kunna tuƙin karkatarwa na Wii a ƙarƙashin Sarrafawa.
+149	Rufe saitin Wii
+150	Giyar hannu da sitiyari da sandar giya: a kunne
+151	Giyar hannu da sitiyari da sandar giya: a kashe
+152	Kunna giyar hannu don amfani da sandar giya ko filafilan sitiyari. Takalman ƙafa na daban suna aiki da giya ta atomatik ma.
+153	Tuƙin karkatar Wii Remote: a kunne
+154	Tuƙin karkatar Wii Remote: a kashe
+155	Nuni da Wii a Jagora: a kunne
+156	Nuni da Wii a Jagora: a kashe
+157	Takalman ƙafa da sandar giya na daban
+158	Saita sitiyari yana buƙatar taga mai aiki da fayil ɗin saituna da ake goyon baya.
+159	Shigar da sunayen maɓalli ba fiye da biyu ba, a raba da waƙafi.
+160	Shigar da sunayen maɓalli masu inganci, a raba da waƙafi.
+161	Na musamman
+162	A maido da wannan shafin?
+163	Sabunta ɗakunan jira
+164	Babu zaman Full Auto a jerin yanzu.
+165	Mai masauki da ba a sani ba
+166	Na gasa
+167	Gayyaci aboki
+168	Zaɓi aboki da ke kan layi
+169	An kasa karanta jigon Jagora da aka adana.
+170	An kasa adana hoton bango.
+171	An adana jigon Jagora a wannan kwamfutar.
+172	An kasa adana jigon.
+173	Yanayi: duhu
+174	Yanayi: haske
+175	Jigo: {}
+176	Nuna jigogi masu taɓa hankali: eh
+177	Nuna jigogi masu taɓa hankali: a'a
+178	Sautin Jagora: a kunne
+179	Sautin Jagora: a kashe
+180	Saƙonni daga: abokai kawai
+181	Saƙonni daga: kowa
+182	Sanarwar da ke fitowa: a kunne
+183	Sanarwar da ke fitowa: a kashe
+184	Hirar murya: an kashe
+185	Daidaita nasarori: a kunne
+186	Daidaita nasarori: a kashe
+187	Ba a haɗa sautin Jagora na zaɓi ba.
+188	Janye son jigo
+189	Sunan jigo
+190	Raba jigo a RexLiveless
+191	Ana gyara: {}
+192	Kaurin bango
+193	Dusashewar hoton bango
+194	Hanyar hoton bango na PNG ko JPEG
+195	Loda bango
+196	Zaɓi PNG ko JPEG ƙasa da MiB 8 kuma bai wuce pixel 4096 a kowane gefe ba.
+197	Cire bango
+198	Adana jigo
+199	An sa jigon al'umma. Adana shi don ya zauna a wannan kwamfutar.
+200	An kasa karanta wannan jigon al'umma.
+201	Zaɓi PNG mai karantuwa ƙasa da MiB 1.
+202	Zaɓi PNG 256 × 256.
+203	Shiga don canza hotonka na ɗan wasa.
+204	Hoton ɗan wasa {}
+205	Haɗu da RexLiveless don bincika hotunan 'yan wasa.
+206	Nemi wasanni
+207	Koma rumbun hotuna
+208	Na baya
+209	Na gaba
+210	An yanke haɗi
+211	Sabar da ka zaɓa:
+212	Shiga don ƙara aboki.
+213	Ƙara aboki
+214	Aika buƙatar abota
+215	Shiga don ganin buƙatun abota.
+216	Babu buƙatun abota da ke jira.
+217	{}  (kai ka aika)
+218	Yanzu-yanzu
+219	Shiga don duba bayanan mutane.
+220	Ba a iya ganin katin wannan ɗan wasan ba. Ƙara shi a abokai don ganinsa.
+221	Shiga don ganin 'yan wasan kwanan nan.
+222	Buga wasa a kan layi don ganin 'yan wasa a nan.
+223	Ɗan wasan RexLiveless
+224	Ana loda bayanan ɗan wasa…
+225	Shiga don ganin abokai.
+226	Gayyata zuwa tsere
+227	Shiga don ganin saƙonni.
+228	Sake danna don gogewa
+229	Yana gogewa daga wannan na'urar
+230	Ana neman zaman da aka gayyace ka.
+231	An kasa shiga wannan zaman na Full Auto.
+232	Nuna ƙalubale don ganin ladansa.
+233	Jimlar lokacin wasa: {}
+234	Wannan na'urar
+235	Jimlar lokacin wasa: babu
+236	Tarihin tsere a wannan na'urar
+237	Tseren da aka kammala: {#}    Da aka lashe: {#}
+238	Babu tabbatattun bayanai a na'urar tukuna.
+239	Nasarori suna lodawa tare da wasan.
+240	Bayanan nasarorin Full Auto ba su shirya ba. Duba ko gyara shigarwar wasan.
+241	Babu wannan nasarar.
+242	A buɗe
+243	Zaɓi jadawalin gwanaye
+244	Shiga RexLiveless ko ka yi wasa ba tare da intanet ba.
+245	Yanayin nuni
+246	A cikin taga
+247	VSync
+248	Yadda ake zana wasan da kyau. Atomatik yana bin ƙudurin allon kwamfuta. Rage shi idan katin zane ba ya iya riƙe FPS 60. An yi Full Auto don 720p kuma yana ƙaruwa mataki-mataki cikakke, don haka ana zana 1080p a 1440p sannan a rage. Sake kunna Full Auto don ya fara aiki.
+249	Atomatik (ƙudurin allon kwamfuta)
+250	720p (na asali)
+251	Yana saita harshen Jagorar cikin wasa da rubutun Full Auto, idan wasan yana da harshen. Sake kunnawa don ya fara aiki.
+252	Kulle saurin firam
+253	Yana riƙe wasan a firam 60 ko 30 a daƙiƙa. 60 ya fi santsi. 30 ya fi sauƙin riƙewa a tsere mai cunkoso a kwamfutoci marasa sauri. Daga Jagorar cikin wasa yana aiki nan take.
+254	Tacewar anisotropic
+255	Kamar wasan asali
+256	Injin zane
+257	DirectX 12 ne na asali kuma yana riƙe FPS 60. Vulkan ya fi jinkiri: tsere na iya faɗuwa ƙasa da 60 sosai, musamman a 4K da lokacin farko na haɗa shader. Sake kunna Full Auto bayan canzawa.
+258	Nuna mai ƙirga FPS
+259	Ƙaramin mai ƙirga firam kusa da agogo a menu da tsere.
+260	Nuna agogo a sama dama.
+261	Nuna adadin wasannin da ke gudana a babban menu.
+262	Nuna saƙon rana
+263	Nuna saƙon rana a babban menu.
+264	Nuna layukan mai yin wasan da godiya a babban menu.
+265	Nuna layin labarai
+266	Nuna rubutu mai gudu kusa da agogo.
+267	Nuna ƙalubalen ƙarshen mako da na zango
+268	Nuna katunan ƙalubale a babban menu.
+269	Nuna tagogin nasarori da buɗewa.
+270	Nuna duban hotuna na zaɓi a Jagorar RexLiveless. Dubawa ba ya sakawa ko raba kayan ado.
+271	Ɓoye abun ciki da tagogin Jagorar RexLiveless yayin watsawa. Ba ya ɓoye sauran manhajoji ko rufi.
+272	Tushen burauzar OBS
+273	Alamar aiki ta jama'a ta zaɓi daga tushen burauza na na'urar. Yana buƙatar yanayin mai watsawa; ba a raba bayanan asusu ko wasa.
+274	Maballan rubutu da linzami a matsayin na'urar wasa
+275	Ingantaccen martanin na'urar sarrafawa (yana buƙatar sake kunnawa)
+276	Yana ƙara girgiza a maɓallin harbi a na'urorin SDL masu dacewa. Girgizar wasa ta yau da kullum tana aiki ko a kashe.
+277	Wurin mutuwa na sandar hagu (%) (yana buƙatar sake kunnawa)
+278	Yi watsi da ƙananan motsin sandar hagu a na'urorin SDL. Ba ya canza sandar dama ko sitiyari. Sake kunna Full Auto don ya fara aiki.
+279	Na asali: maɓallin ` / ~ a ƙarƙashin Esc (ba tare da Shift ba).
+280	Buɗe Jagorar RexLiveless
+281	Ƙara gudu / maɓallin harbi na dama
+282	Birki / maɓallin harbi na hagu
+283	Juya hagu
+284	Juya dama
+285	Maɓallin A
+286	Maɓallin B
+287	Maɓallin X
+288	Maɓallin Y
+289	Maɓallin kafaɗar hagu
+290	Maɓallin kafaɗar dama
+291	Sautin mono
+292	Yana haɗa sautin wasan zuwa hanyoyin gaba na hagu da dama iri ɗaya.
+293	Fitarwar HDR
+294	Yana amfani da Direct3D 12 scRGB idan HDR na Windows yana aiki a allo.
+295	Farin takarda na HDR (nit)
+296	Hasken fari a HDR. Ana iya daidaitawa ba tare da sake kunna zaman HDR ba.
+297	Matakin baƙi na HDR (matakai na nit 0.001)
+298	Ɗaga baƙin HDR kawai idan cikakkun abubuwan duhu suna ɓacewa. 0 yana riƙe cikakken baƙi; 1000 shi ne nit 1.
+299	Ganin launi
+300	Yana daidaita launukan wasan a injin zane na Direct3D 12.
+301	Bambanci mai ƙarfi
+302	Yana ƙara bambancin hoto a injin zane na Direct3D 12.
+303	Alamun maɓalli na asali a menu (yana buƙatar sake kunnawa)
+304	Yana canza hotunan maɓalli na asali da za a loda a kunnawa ta gaba. Ba ya canza tsarin maɓalli. Jagorar RexLiveless tana bin na'urar da ake amfani da ita daban.
+305	Atomatik (na'urar ƙarshe)
+306	Steam Controller na asali
+307	Faifan taɓawa na Steam Controller
+308	Yi amfani da kowane faifan taɓawa a kayan aiki na zamani na biyu da ake goyon baya. Idan Steam Input ne ke ba da linzami, zaɓi Steam Input ka sanya faifai a matsayin linzami, danna shi kuma a matsayin dannawar hagu. A kashe yana kashe mai nuni na ciki kawai.
+309	Faifan dama (atomatik)
+310	Faifan hagu
+311	Linzamin Steam Input da alamun maɓalli
+312	A kashe (mai nuni na yau da kullum)
+313	Allon VR na kama-da-wane (yana buƙatar sake kunnawa)
+314	Yana nuna wasan a allon kama-da-wane a cikin na'urar kai ta Windows OpenXR. Fara Meta Horizon Link, Air Link ko SteamVR, ka bar tagar wasan a bayyane kuma a zaɓe a kwamfuta.
+315	Mai nuni na VR (yana buƙatar sake kunnawa)
+316	Yadda ake nuni ga menu a VR. Hannaye da kallo suna buƙatar na'ura da manhajar da ke goyon bayansu; in ba haka ba ana amfani da na'urorin sarrafawa.
+317	Na'urorin sarrafawa
+318	Hannaye (nuna ka matse yatsu)
+319	Kallo (riƙe don zaɓa)
+320	Tsawon kallo a VR (ms) (yana buƙatar sake kunnawa)
+321	Tsawon lokacin kallon abu don zaɓarsa. Na mai nuni da kallo kawai.
+322	Nuna aikin menu, ɗakin jira ko tsere na jama'a a Discord idan zai yiwu. Yanayin mai watsawa yana kashe shi.
+323	Buɗe Jagora ka zaɓi Zaɓuɓɓuka > Sabunta ka Sake Kunnawa.
+324	Duba ba tare da intanet ba
+325	Ba a kan layi ba
+326	Ƙalubale ({}): lashe tsere 100
+327	Ƙalubalen ƙarshen mako: {}
+328	An buɗe {#} / {#}  |  {#} / {#} G
+329	A KULLE
+330	A BUƊE
+331	AN SAKA
+332	A fita daga RexLiveless?
+333	Duban lada: {}

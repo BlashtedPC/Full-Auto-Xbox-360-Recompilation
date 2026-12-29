@@ -1,0 +1,333 @@
+1	Använd vipporna på en ratt som stöds för originalets manuella växellåda
+2	Förbereder shaders
+3	Detta görs en gång och kan ta flera minuter. Det förhindrar hack under loppen.
+4	Helgutmaning pågår
+5	Vinn 100 lopp
+6	Fre–sön, kl. 18 till midnatt
+7	Fönster
+8	Dämpad text
+9	Knappar
+10	Aktiva lobbyer
+11	Registreringsskyltar
+12	Dekaler
+13	Lackeringar
+14	Inbjudan godtagen. Full Auto försöker ansluta.
+15	Inte online
+16	Inloggad på RexLiveless
+17	Full Auto online
+18	Logga ut?
+19	Prestation
+20	Meddelande
+21	Avisering
+22	Medverkande
+23	Tangentbindningar
+24	Förloppsdetaljer
+25	Xbox 360-avatarer
+26	Det här spelet stöder inte avatarer.
+27	Det här spelet stöder inte Xbox 360-avatarer.
+28	Streamerläget är på
+29	RexLiveless-guiden, meddelanden, inbjudningar och lobbyuppgifter döljs här.
+30	Andra appar och systemöverlägg döljs inte.
+31	Stäng av OBS-överlägget
+32	Slå på OBS-överlägget
+33	Det lokala OBS-överlägget lyssnar inte.
+34	Discord Rich Presence: inte tillgängligt (valfritt skrivbordsbibliotek är inte installerat).
+35	Stäng guiden
+36	Stäng av streamerläget
+37	Slå på streamerläget
+38	Logga in för att se spelade spel.
+39	Tillbaka till spelade spel
+40	Inga prestationer upplåsta än.
+41	Läser in spel…
+42	Inga spelade spel än.
+43	Nätverksstatus: {}
+44	Synkronisera lokalt upplåsta prestationer
+45	Guideversion: 1.0
+46	Logga in för att hantera ditt konto.
+47	Avsluta Full Auto?
+48	Du är inte längre inloggad på RexLiveless. Gå tillbaka till Full Auto och välj Xbox Live för att logga in.
+49	Din RexLiveless-profil är inloggad men tjänsten är inte ansluten. Kontrollera anslutningen och försök Xbox Live igen.
+50	Ansluten till RexLiveless. Gå tillbaka till Full Auto och välj Xbox Live för att fortsätta.
+51	Tillbaka till Full Auto
+52	Officiellt DLC
+53	Inget officiellt spel-DLC har släppts till Full Auto.
+54	Inofficiella lokala moddar
+55	Lokala moddar
+56	Den lokala innehållsmappen är inte tillgänglig.
+57	Uppdatera moddar
+58	Den här lokala moddmappen är inte tillgänglig.
+59	Kontrollerar lokala moddmappar…
+60	Inga moddmanifest som stöds hittades.
+61	Lokal förhandsvisning är inte tillgänglig.
+62	Kontrollerar förhandsvisning…
+63	Lackering
+64	Dekal
+65	Namnskylt
+66	Registreringsskylt
+67	Endast den första markerade uppsättningen visas.
+68	Endast förhandsvisning. Filerna används inte på bilar och delas inte online.
+69	Endast förhandsvisning
+70	Förhandsvisning av utsmyckningar är av. Slå på Visa utsmyckningar i spelinställningarna.
+71	Ingen utsmyckning vald
+72	Upplåst. Välj igen för att använda den.
+73	Bilden kan inte förhandsvisas.
+74	Belöningsval
+75	Ingen registreringsskylt
+76	Ingen dekal
+77	Ingen namnskylt
+78	Originallack
+79	Spelat i rad: 7 dagar
+80	Spelat i rad: 30 dagar
+81	Fäst belöningsförhandsvisning
+82	Förhandsvisning av landsmärke. Att bläddra ställer inte in någon lobbyflagga.
+83	Förhandsvisningar av landsmärken
+84	Ingen flagga
+85	Egen musik är inte tillgänglig för den aktiva lokala profilen.
+86	Ljudväg inte tillgänglig.
+87	Originalmusik
+88	Förbereder låten…
+89	Väntar på att musiken lämnas över…
+90	Spelar: {}
+91	Återställer originalmusiken…
+92	Egen musik kunde inte bekräfta en säker ljudväg.
+93	Av (originalmusik)
+94	Blanda låtar
+95	Inga WAV-låtar hittades.
+96	Låtar
+97	Discord-status: på
+98	Discord-status: av
+99	Grafik
+100	Skärmvisning
+101	Tillgänglighet
+102	F6 öppnar spelinställningarna direkt. Ändringar sparas lokalt.
+103	Sparat. Starta om Full Auto för att tillämpa ändringarna.
+104	Det gick inte att spara Full Autos inställningar. Den befintliga filen har inte ändrats.
+105	Inställningen är låst av den aktuella starten.
+106	Starta om Full Auto för att tillämpa inställningen.
+107	Sparar…
+108	Infraröd kalibrering av Wii-fjärrkontroll
+109	Kalibrera siktet för Wii-fjärrkontrollen
+110	Placera en strömsatt sensorstång vid skärmen. Välj en Wii-fjärrkontroll och starta kalibreringen. Håll den stilla vid varje markör och välj Fånga.
+111	Sök efter Wii-fjärrkontroller
+112	Ingen kompatibel Wii-fjärrkontroll hittades.
+113	Välj en Wii-fjärrkontroll.
+114	Välj Wii-fjärrkontroll
+115	Wii-fjärrkontroll {}
+116	Fjärrkontroll
+117	Läs in sparad kalibrering
+118	Sparad kalibrering inläst för den här fjärrkontrollen.
+119	Ingen sparad kalibrering för den här profilen och Wii-fjärrkontrollen.
+120	Starta kalibrering
+121	Väntar på en ny signal från sensorstången.
+122	Välj en ansluten Wii-fjärrkontroll och försök igen.
+123	Fånga
+124	Siktet är stabilt. Välj Fånga.
+125	Kalibreringen sparad. Läs in den efter återanslutning.
+126	Kalibrering fångad för den här anslutningen. Ingen återanvändbar kalibrering kunde sparas för fjärrkontrollen.
+127	Kalibreringen misslyckades. Kontrollera sensorstången och försök igen.
+128	Kalibreringen avbröts. Anslut igen och välj fjärrkontrollen på nytt.
+129	Håll fjärrkontrollen stilla tills markören är klar.
+130	En lokal spelarprofil krävs.
+131	Kalibrering av Wii-fjärrkontroll
+132	Kalibrera en Wii-fjärrkontroll
+133	Gå tillbaka till spelfönstret och uppdatera enheterna. Kalibreringen avbröts.
+134	Håll Wii-fjärrkontrollen vågrätt. Lutningsstyrning gäller offlinelopp för en spelare. En fjärrkontroll med stabilt enhets-ID kan komma ihåg kalibreringen på det här Windows-kontot.
+135	Uppdatera Wii-fjärrkontroller
+136	Ingen kompatibel Wii-fjärrkontroll utan tillbehör hittades.
+137	Handkontroll
+138	Starta kalibrering
+139	Det går inte att starta. Kontrollera att fjärrkontrollen är ansluten utan tillbehör och uppdatera.
+140	Håll fjärrkontrollen i mitten.
+141	Luta åt vänster och håll.
+142	Luta åt höger och håll.
+143	Fånga läget
+144	Läget fångades inte. Håll den begärda ställningen och försök igen.
+145	Använd den här kalibreringen
+146	Det gick inte att bekräfta kalibreringen.
+147	Kalibreringen sparad på den här datorn. Slå på Wii-lutningsstyrning under Styrning.
+148	Kalibrerad för den här sessionen. Slå på Wii-lutningsstyrning under Styrning.
+149	Stäng Wii-inställningen
+150	Manuell växling med ratt och spak: på
+151	Manuell växling med ratt och spak: av
+152	Slå på manuell växling för att använda en bunden spak eller rattens vippor. Separata pedaler fungerar även med automat.
+153	Lutningsstyrning med Wii-fjärrkontroll: på
+154	Lutningsstyrning med Wii-fjärrkontroll: av
+155	Wii-pekare i guiden: på
+156	Wii-pekare i guiden: av
+157	Separata pedaler och växelspak
+158	Rattinställning kräver ett aktivt fönster och en lokal inställningsmapp som stöds.
+159	Ange högst två tangentnamn, åtskilda med komma.
+160	Ange giltiga tangentnamn åtskilda med komman.
+161	Anpassat
+162	Återställa den här sidan?
+163	Uppdatera lobbyer
+164	Inga Full Auto-sessioner finns i listan just nu.
+165	Okänd värd
+166	Tävlingsinriktad
+167	Bjud in en vän
+168	Välj en vän som är online
+169	Det gick inte att läsa det sparade guidetemat.
+170	Det gick inte att spara bakgrundsbilden.
+171	Guidetemat sparat på den här datorn.
+172	Det gick inte att spara temat.
+173	Läge: mörkt
+174	Läge: ljust
+175	Tema: {}
+176	Visa känsliga teman: på
+177	Visa känsliga teman: av
+178	Guideljud: på
+179	Guideljud: av
+180	Meddelanden från: endast vänner
+181	Meddelanden från: alla
+182	Popupaviseringar: på
+183	Popupaviseringar: av
+184	Röstchatt: inaktiverad
+185	Synkronisera prestationer: på
+186	Synkronisera prestationer: av
+187	Inga valfria guideljud medföljer.
+188	Sluta gilla temat
+189	Temanamn
+190	Dela temat på RexLiveless
+191	Redigerar: {}
+192	Bakgrundens opacitet
+193	Oskärpa för bakgrundsbilden
+194	Sökväg till PNG- eller JPEG-bakgrund
+195	Läs in bakgrund
+196	Välj en PNG eller JPEG under 8 MiB och högst 4096 bildpunkter per sida.
+197	Rensa bakgrund
+198	Spara tema
+199	Communitytemat tillämpat. Spara temat för att behålla det på den här datorn.
+200	Det gick inte att läsa det här communitytemat.
+201	Välj en läsbar PNG under 1 MiB.
+202	Välj en PNG på 256 × 256.
+203	Logga in för att byta spelarbild.
+204	Spelarbild {}
+205	Anslut till RexLiveless för att bläddra bland spelarbilder.
+206	Sök spel
+207	Tillbaka till bilddatabasen
+208	Föregående
+209	Nästa
+210	Frånkopplad
+211	Egen server:
+212	Logga in för att lägga till en vän.
+213	Lägg till vän
+214	Skicka vänförfrågan
+215	Logga in för att se vänförfrågningar.
+216	Inga väntande vänförfrågningar.
+217	{}  (skickad av dig)
+218	Nyss
+219	Logga in för att visa profiler.
+220	Den här spelarens kort är inte tillgängligt. Lägg till som vän för att se det.
+221	Logga in för att se senaste spelare.
+222	Spela en onlinematch för att se spelare här.
+223	RexLiveless-spelare
+224	Läser in spelarens profil…
+225	Logga in för att se vänner.
+226	Bjud in till lopp
+227	Logga in för att se meddelanden.
+228	Tryck igen för att ta bort
+229	Tar bort från den här enheten
+230	Söker efter den inbjudna sessionen.
+231	Det gick inte att ansluta till den Full Auto-sessionen.
+232	Markera en utmaning för att se belöningen.
+233	Total speltid: {}
+234	Den här enheten
+235	Total speltid: inte tillgänglig
+236	Loppstatistik på den här enheten
+237	Avslutade lopp: {#}    Vunna lopp: {#}
+238	Ingen verifierad lokal statistik än.
+239	Prestationer läses in med spelet.
+240	Full Autos prestationsdata är inte klara. Kontrollera eller reparera installationen.
+241	Prestationen är inte tillgänglig.
+242	Upplåst
+243	Välj en topplista
+244	Logga in på RexLiveless eller spela offline.
+245	Visningsläge
+246	I fönster
+247	VSync
+248	Hur skarpt spelet ritas. Automatiskt följer skrivbordets upplösning. Sänk om grafikkortet inte klarar 60 FPS. Full Auto gjordes för 720p och skalas i hela steg, så 1080p ritas i 1440p och skalas ned. Starta om Full Auto för att tillämpa.
+249	Automatiskt (skrivbordets upplösning)
+250	720p (original)
+251	Ställer in språket för guiden i spelet och för Full Autos egen text där spelet har språket. Starta om för att tillämpa.
+252	Lås bildfrekvensen
+253	Håller spelet på 60 eller 30 bilder per sekund. 60 är mjukare. 30 är lättare att hålla i hektiska lopp på långsammare datorer. Gäller direkt från guiden i spelet.
+254	Anisotropisk filtrering
+255	Som i originalspelet
+256	Renderare
+257	DirectX 12 är standard och håller 60 FPS. Vulkan är långsammare: lopp kan sjunka långt under 60, särskilt i 4K och medan shaders kompileras första gången. Starta om Full Auto efter byte av renderare.
+258	Visa FPS-räknare
+259	Visa en liten bildräknare bredvid klockan i menyer och lopp.
+260	Visa klockan uppe till höger.
+261	Visa antalet aktiva matcher på huvudmenyn.
+262	Visa dagens meddelande
+263	Visa dagens meddelande på huvudmenyn.
+264	Visa raderna om skapare och tack på huvudmenyn.
+265	Visa rulltexten
+266	Visa den löpande texten bredvid klockan.
+267	Visa helg- och säsongsutmaningar
+268	Visa utmaningskorten på huvudmenyn.
+269	Visa popupfönster för prestationer och upplåsningar.
+270	Visa valfria bildförhandsvisningar i RexLiveless-guiden. En förhandsvisning utrustar eller delar inte utsmyckningar.
+271	Dölj innehåll och popupfönster i RexLiveless-guiden under streaming. Andra appar och överlägg döljs inte.
+272	OBS-webbläsarkälla
+273	Valfri offentlig aktivitetsetikett från en lokal webbläsarkälla. Kräver streamerläget; inga konto- eller matchuppgifter delas.
+274	Handkontroll via tangentbord och mus
+275	Förbättrad handkontrollåterkoppling (kräver omstart)
+276	Lägger till vibration i avtryckarna på kompatibla SDL-kontroller. Spelets vanliga vibration fungerar även när detta är av.
+277	Dödzon för vänster spak (%) (kräver omstart)
+278	Ignorera små rörelser på vänster spak på SDL-kontroller. Ändrar inte höger spak eller ratten. Starta om Full Auto för att tillämpa.
+279	Standard: tangenten ` / ~ under Esc (utan Skift).
+280	Öppna RexLiveless-guiden
+281	Gas / höger avtryckare
+282	Broms / vänster avtryckare
+283	Styr vänster
+284	Styr höger
+285	A-knapp
+286	B-knapp
+287	X-knapp
+288	Y-knapp
+289	Vänster bumper
+290	Höger bumper
+291	Monoljud
+292	Blanda spelljudet till identiska främre vänster och höger kanaler.
+293	HDR-utdata
+294	Använder Direct3D 12 scRGB när Windows HDR är aktivt på skärmen.
+295	HDR-pappersvitt (nit)
+296	Vit ljusstyrka i HDR. Kan ändras utan att starta om HDR-sessionen.
+297	HDR-svartnivå (steg om 0,001 nit)
+298	Höj HDR-svärtan bara om mörka detaljer försvinner. 0 behåller helt svart; 1000 är 1 nit.
+299	Färgseende
+300	Justerar spelets färger i Direct3D 12-renderaren.
+301	Hög kontrast
+302	Ökar kontrasten i spelbilden i Direct3D 12-renderaren.
+303	Originalets knapptips i menyer (kräver omstart)
+304	Byter originalets knappbilder som läses in vid nästa start. Binder inte om knappar. RexLiveless-guiden följer den aktiva enheten separat.
+305	Automatiskt (senaste enheten)
+306	Ursprungliga Steam Controller
+307	Styrplatta på Steam Controller
+308	Använd någon av styrplattorna på andra generationens maskinvara som stöds. Om Steam Input ger musen, välj Steam Input och bind en platta som mus och plattans tryck som vänsterklick. Av stänger bara av den inbyggda pekaren.
+309	Höger styrplatta (automatiskt)
+310	Vänster styrplatta
+311	Steam Input-mus och knapptips
+312	Av (vanlig pekare)
+313	Virtuell VR-skärm (kräver omstart)
+314	Visar spelet på en virtuell skärm i ett Windows OpenXR-headset. Starta först Meta Horizon Link, Air Link eller SteamVR och håll spelfönstret synligt och markerat på datorn.
+315	VR-pekare (kräver omstart)
+316	Hur du pekar på menyer i VR. Händer och ögonblick kräver headset och programvara som stöder dem; annars används handkontrollerna.
+317	Handkontroller
+318	Händer (peka och nyp)
+319	Ögonblick (håll för att välja)
+320	Fixeringstid i VR (ms) (kräver omstart)
+321	Hur länge du tittar på något för att välja det. Endast för ögonpekaren.
+322	Visa offentlig meny-, lobby- eller loppaktivitet i Discord när det går. Streamerläget stänger av det.
+323	Öppna guiden och välj Inställningar > Uppdatera och starta om.
+324	Förhandsvisning offline
+325	Inte online
+326	{}-utmaning: vinn 100 lopp
+327	Helgutmaning: {}
+328	{#} / {#} upplåsta  |  {#} / {#} G
+329	LÅST
+330	UPPLÅST
+331	UTRUSTAD
+332	Logga ut från RexLiveless?
+333	Förhandsvisning av belöning: {}

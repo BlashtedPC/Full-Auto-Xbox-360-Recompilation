@@ -1,0 +1,2 @@
+XexTool, Team Resurgent build: https://github.com/Team-Resurgent/XexTool (its README states GPL v3). Source at that link.
+Included so players do not have to find it. Full Auto setup does not need it.

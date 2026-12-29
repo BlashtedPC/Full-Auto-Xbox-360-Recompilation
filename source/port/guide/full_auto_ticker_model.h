@@ -10,7 +10,7 @@ inline bool Fits(float x1,float x2,float s) { return x2-x1>=240*s; }
 inline bool VerifiedViewport(float w,float h,float work_w,float work_h) {
  // ImGui is in logical pixels (640x360 at measured 1280x720 physical).
  // Native Home and focus remain verified by the caller; this gate only checks usable drawing bounds.
- return w>=640 && h>=360 && work_w>=640 && work_h>=360 &&
+ return w>=240 && h>=135 && work_w>=240 && work_h>=135 &&
         work_w<=w && work_h<=h && w-work_w<=1.f && h-work_h<=1.f &&
         work_w>=work_h*1.5f && work_w<=work_h*2.4f;
 }

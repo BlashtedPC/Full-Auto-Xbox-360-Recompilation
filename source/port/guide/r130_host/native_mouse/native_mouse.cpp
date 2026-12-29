@@ -589,6 +589,8 @@ struct BackSnapshot {
   std::optional<full_auto::arcade::ArcadeProjectionSet> extras;
 } arcade_menu;
 std::optional<Point> arcade_press,arcade_release;
+// A click on a mode card: the row is stepped to that card, then it gets Accept.
+struct ArcadeAccept { Clock::time_point start{},step{}; uint32_t card{}; } arcade_accept;
 full_auto::arcade::HoverRoute arcade_hover;
 full_auto::arcade::HoverScope ArcadeHoverScope(){
   return {arcade_menu.owner.scene,arcade_menu.owner.root,arcade_menu.thread,
@@ -665,6 +667,15 @@ std::array<char,32> CarStockId(uint32_t element) {
     id[j]=static_cast<char>(p[1]);
   }
   return id;
+}
+// The mode card's place in the row when stepping right, or 5 if it is not one.
+unsigned ArcadeCardPlace(uint32_t element){
+  const auto id=CarStockId(element);
+  for(const auto& rule:full_auto::arcade::rules)if(rule.name==id.data()){
+    const auto& order=full_auto::arcade::HoverRoute::kRightOrder;
+    return static_cast<unsigned>(std::ranges::find(order,static_cast<uint8_t>(rule.card))-order.begin());
+  }
+  return 5;
 }
 bool CarFooterOwned(CarFooterIntent intent,uint32_t art) {
   const auto j=static_cast<unsigned>(intent);
@@ -1784,6 +1795,35 @@ class MenuPointer final : public rex::ui::IUIEventListener {
       bool release;
       ~ClearNetworkMouseUp(){if(release)network_mouse_down.reset();}
     } clear_network_mouse_up{!button_down};
+    // Arcade mode select draws an "Accept" prompt that nothing hit-tests. Footer prompts
+    // are evenly spaced, so it is one prompt width to the left of the proven Back art.
+    static bool accept_prompt_press=false;
+    {
+      const auto now=Clock::now();
+      const auto& v=arcade_menu.visual;
+      const float left=std::min({v[0][0],v[1][0],v[2][0],v[3][0]}),right=std::max({v[0][0],v[1][0],v[2][0],v[3][0]});
+      const float top=std::min({v[0][1],v[1][1],v[2][1],v[3][1]}),bottom=std::max({v[0][1],v[1][1],v[2][1],v[3][1]});
+      const bool over=!event.handled&&enabled&&permitted&&point&&ui&&ui->IsFocused()&&!ui->IsExclusiveInputActive()&&
+          arcade_menu.stable>=2&&now-arcade_menu.back_stamp<=100ms&&arcade_menu.hover_active_element&&
+          (*point)[0]>=left-1.6f*(right-left)&&(*point)[0]<left&&(*point)[1]>=top&&(*point)[1]<=bottom;
+      if(button_down)accept_prompt_press=over;
+      if(accept_prompt_press){
+        if(!button_down){
+          accept_prompt_press=false;
+          if(over){arcade_accept={now,{},arcade_menu.hover_active_element};arcade_hover.Cancel();}
+        }
+        native_mouse_activity.store(true,std::memory_order_relaxed);
+        event.button=rex::MouseButton::kNone;event.handled=true;return;
+      }
+    }
+    // Settings main page: a left click on "Back" would otherwise count as Accept.
+    static bool back_prompt_press=false;
+    if(button_down)back_prompt_press=!event.handled&&enabled&&permitted&&point&&ui&&ui->IsFocused()&&
+        !ui->IsExclusiveInputActive()&&settings_main_blank.BackPrompt(*point,steam_native_epoch,TrackMs());
+    if(back_prompt_press){
+      if(!button_down)back_prompt_press=false;
+      event.button=rex::MouseButton::kRight;return;  // the game's own Back binding
+    }
     const bool pointer_block=event.handled||!point||!ui||!ui->IsFocused()||ui->IsExclusiveInputActive()||
         (button_down&&(swallowed||require_release||track_press||arcade_press||steam_press||steam_arcade_press));
     // An actual unconsumed pointer-down chooses KB/M even if the game
@@ -3558,6 +3598,15 @@ void DrainArcadeBack(const PPCContext& context) {
     sub_820EB1A8(check,base);
     if (check.r3.u32!=candidate) return;
   }
+  // A clicked mode card is pressed the same way as with Enter or A, so it
+  // flashes and slides away like every other menu. Calling its handler directly
+  // (below, still used for other controls) skips that animation.
+  if (work->sender!=current.sender && ArcadeCardPlace(work->resolved_sender)<5) {
+    std::lock_guard lock(mouse_mutex);
+    arcade_accept={Clock::now(),{},work->resolved_sender};
+    arcade_hover.Cancel();
+    return;
+  }
   auto call=context;
   if (call.r1.u32<32) return;
   const auto result=call.r1.u32-16;
@@ -3980,6 +4029,37 @@ void FullAutoTrackSetupPoll(PPCContext& c,uint32_t flags,uint32_t out) {
     }
   }
 
+
+  if(arcade_accept.card&&arcade_menu.thread==thread){
+    const auto now=Clock::now();
+    if(!enabled||!permitted||now-arcade_accept.start>1500ms)arcade_accept={};
+    else if(empty&&raw){
+      arcade_hover.Cancel();
+      const auto f=StockReceiverForSeat(true,0,[](uint32_t a)->std::optional<uint32_t>{
+        return full_auto::GuestAddress(a,4)?std::optional(Word(a)):std::nullopt;
+      },[](uint32_t h)->std::optional<uint32_t>{
+        const auto e=ResolveElement(h);return e?std::optional(e):std::nullopt;
+      });
+      const auto parent=[](uint32_t e){return Word(e,40);};
+      const auto active=arcade_menu.hover_active_element;
+      uint32_t send=0;
+      if(f&&WithinCarScene(f->element,arcade_accept.card,parent)){
+        send=0x5800u;arcade_accept={};  // Stock Accept.
+      }else if(f&&active&&WithinCarScene(f->element,active,parent)&&
+               now-arcade_accept.step>=std::chrono::milliseconds(full_auto::arcade::kMenuStepMs)){
+        const auto here=ArcadeCardPlace(active),there=ArcadeCardPlace(arcade_accept.card);
+        if(here<5&&there<5&&here!=there){
+          send=(there+5-here)%5<=2?0x5813u:0x5812u;  // Right or left.
+          arcade_accept.step=now;
+        }
+      }
+      if(send){
+        rex::xam::X_INPUT_KEYSTROKE key{};
+        key.virtual_key=static_cast<uint16_t>(send);key.flags=1u;
+        std::memcpy(raw,&key,sizeof(key));c.r3.u64=0;return;
+      }
+    }
+  }
 
   if(arcade_hover.Pending()&&arcade_menu.thread==thread){
     using full_auto::arcade::HoverStep;
