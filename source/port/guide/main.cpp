@@ -1,5 +1,7 @@
 #include <string>
 #include <windows.h>
+#include <chrono>
+#include <thread>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -219,6 +221,13 @@ class FullAutoApp : public rex::app::TitleApp {
   }
 
   void OnStop() override {
+    // A game thread can fail to end when the game is closed mid-race, leaving a frozen window
+    // until Windows kills it. Saves are written by then, so end the process if closing stalls.
+    std::thread([] {
+      std::this_thread::sleep_for(std::chrono::seconds(8));
+      REXSYS_WARN("Closing stalled; ending the process");
+      TerminateProcess(GetCurrentProcess(), 0);
+    }).detach();
     // The base unloads the title and invokes OnTitleUnload before release.
     TitleApp::OnStop();
     full_auto::RemoveNativeMouse();

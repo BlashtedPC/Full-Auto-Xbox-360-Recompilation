@@ -1,6 +1,6 @@
 1	Käytä tuetun ratin siivekkeitä alkuperäiseen käsivaihteistoon
 2	Valmistellaan varjostimia
-3	Tämä tehdään vain kerran ja voi kestää useita minuutteja. Se estää nykimisen kisoissa.
+3	Tämä tehdään vain kerran ja voi kestää pari minuuttia. Se estää nykimisen kisoissa.
 4	Viikonloppuhaaste käynnissä
 5	Voita 100 kisaa
 6	Pe–su klo 18–24

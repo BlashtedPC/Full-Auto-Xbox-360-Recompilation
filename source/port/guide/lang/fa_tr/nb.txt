@@ -1,6 +1,6 @@
 1	Bruk vippene på et støttet ratt til den originale manuelle girkassen
 2	Forbereder shadere
-3	Dette skjer bare én gang og kan ta flere minutter. Det hindrer hakking i løpene.
+3	Dette skjer bare én gang og kan ta et par minutter. Det hindrer hakking i løpene.
 4	Helgeutfordring pågår
 5	Vinn 100 løp
 6	Fre–søn, kl. 18 til midnatt

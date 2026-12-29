@@ -1,6 +1,6 @@
 1	Fes servir les lleves d'un volant compatible per al canvi manual original
 2	S'estan preparant els shaders
-3	Només es fa una vegada i pot trigar diversos minuts. Evita estrebades durant les curses.
+3	Només es fa una vegada i pot trigar un parell de minuts. Evita estrebades durant les curses.
 4	Repte de cap de setmana actiu
 5	Guanya 100 curses
 6	Dv–dg, de les 18:00 a mitjanit

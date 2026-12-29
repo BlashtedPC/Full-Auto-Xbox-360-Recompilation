@@ -394,8 +394,8 @@ std::string ReadMessageOfTheDay() {
   file.read(buffer.data(), buffer.size());
   std::string message = file.gcount() > 0
       ? std::string(buffer.data(), static_cast<size_t>(file.gcount()))
-      : "Welcome to Full Auto! Enjoy your time reliving the destructive mayhem of "
-        "Full Auto and be sure to leave feedback!";
+      : "Welcome to Full Auto! Enjoy your time reliving the destructive mayhem "
+        "and be sure to leave feedback!";
   return message;
 }
 
@@ -483,7 +483,7 @@ class PreparingDialog final : public rex::ui::DialogBase {
     };
     const float middle = vp.Pos.y + vp.Size.y * 0.5f;
     line("Preparing shaders", middle - size * 3.0f, 1.6f, IM_COL32(255, 255, 255, 255));
-    line("This happens once and may take several minutes. It stops stutter during races.", middle - size, 0.9f,
+    line("This happens once and may take a couple minutes. It stops stutter during races.", middle - size, 0.9f,
          IM_COL32(185, 185, 190, 255));
     const float half = vp.Size.x * 0.2f, center = vp.Pos.x + vp.Size.x * 0.5f, bar = size * 0.45f;
     const float amount = std::clamp(static_cast<float>(done) / total, 0.0f, 1.0f);

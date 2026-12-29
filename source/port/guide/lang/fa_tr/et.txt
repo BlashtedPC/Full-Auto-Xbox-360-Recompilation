@@ -1,6 +1,6 @@
 1	Kasuta toetatud rooli käigulabasid algse käsikasti jaoks
 2	Varjutajate ettevalmistamine
-3	Seda tehakse ainult üks kord ja see võib võtta mitu minutit. See hoiab ära hakkimise sõitudes.
+3	Seda tehakse ainult üks kord ja see võib võtta paar minutit. See hoiab ära hakkimise sõitudes.
 4	Nädalavahetuse väljakutse käib
 5	Võida 100 sõitu
 6	R–P, kell 18.00 kuni keskööni

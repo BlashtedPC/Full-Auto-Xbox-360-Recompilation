@@ -1,6 +1,6 @@
 1	Nggunakake pedal setir sing didhukung kanggo transmisi manual asli
 2	Nyiapake shader
-3	Iki mung kedadeyan sepisan lan bisa butuh pirang-pirang menit. Kanggo nyegah macet nalika balapan.
+3	Iki mung kedadeyan sepisan lan bisa butuh sawetara menit. Kanggo nyegah macet nalika balapan.
 4	Tantangan akhir minggu lagi aktif
 5	Menangna 100 balapan
 6	Jum–Ahad, jam 18.00 nganti tengah wengi

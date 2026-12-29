@@ -1,6 +1,6 @@
 1	Brug vipperne på et understøttet rat til den originale manuelle gearkasse
 2	Forbereder shadere
-3	Dette sker kun én gang og kan tage flere minutter. Det forhindrer hak under løbene.
+3	Dette sker kun én gang og kan tage et par minutter. Det forhindrer hak under løbene.
 4	Weekendudfordring i gang
 5	Vind 100 løb
 6	Fre–søn, kl. 18 til midnat

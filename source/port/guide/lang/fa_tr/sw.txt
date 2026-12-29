@@ -1,6 +1,6 @@
 1	Tumia vibao vya usukani unaotumika kwa gia za mkono za awali
 2	Inaandaa shader
-3	Hii hufanyika mara moja tu na inaweza kuchukua dakika kadhaa. Huzuia kukwama wakati wa mbio.
+3	Hii hufanyika mara moja tu na inaweza kuchukua dakika chache. Huzuia kukwama wakati wa mbio.
 4	Changamoto ya wikendi inaendelea
 5	Shinda mbio 100
 6	Ijumaa–Jumapili, saa 12 jioni hadi saa sita usiku

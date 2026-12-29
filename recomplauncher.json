@@ -64,13 +64,13 @@
       "--update={input:update}",
       "--out={data}/full-auto-local"
     ],
-    "label": "Verifying your game and building Full Auto (may take several minutes to complete)",
+    "label": "Verifying your game and building Full Auto (may take a couple minutes to complete)",
     "options": [
       {
         "id": "vs_build_tools",
         "required": true,
         "label": "Install missing Microsoft Visual Studio Build Tools",
-        "note": "Setup reuses compatible tools when installed. A first-time install may take several minutes and ask for administrator approval.",
+        "note": "Setup reuses compatible tools when installed. A first-time install may take a couple minutes and ask for administrator approval.",
         "os": [
           "windows"
         ],

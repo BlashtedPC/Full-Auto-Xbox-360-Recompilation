@@ -1,6 +1,6 @@
 1	Använd vipporna på en ratt som stöds för originalets manuella växellåda
 2	Förbereder shaders
-3	Detta görs en gång och kan ta flera minuter. Det förhindrar hack under loppen.
+3	Detta görs en gång och kan ta ett par minuter. Det förhindrar hack under loppen.
 4	Helgutmaning pågår
 5	Vinn 100 lopp
 6	Fre–sön, kl. 18 till midnatt

@@ -1,6 +1,6 @@
 1	Támogatott kormány váltófüleinek használata az eredeti kézi váltóhoz
 2	Shaderek előkészítése
-3	Ez csak egyszer történik meg, és több percig is tarthat. Megelőzi az akadozást a versenyek alatt.
+3	Ez csak egyszer történik meg, és pár percig tarthat. Megelőzi az akadozást a versenyek alatt.
 4	Hétvégi kihívás aktív
 5	Nyerj 100 versenyt
 6	P–V, 18:00-tól éjfélig

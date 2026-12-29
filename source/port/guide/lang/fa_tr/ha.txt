@@ -1,6 +1,6 @@
 1	Yi amfani da filafilan sitiyari da ake goyon baya don giyar hannu ta asali
 2	Ana shirya shader
-3	Wannan yana faruwa sau ɗaya kawai kuma yana iya ɗaukar mintuna da yawa. Yana hana tsayawa-tsayawa yayin tsere.
+3	Wannan yana faruwa sau ɗaya kawai kuma yana iya ɗaukar 'yan mintuna. Yana hana tsayawa-tsayawa yayin tsere.
 4	Ƙalubalen ƙarshen mako yana gudana
 5	Lashe tsere 100
 6	Jum–Lah, 6 na yamma zuwa tsakar dare

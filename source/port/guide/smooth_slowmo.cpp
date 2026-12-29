@@ -66,3 +66,23 @@ REX_HOOK_RAW(sub_8226F348) {
   __imp__sub_8226F348(ctx, base);
   last_count = REX_LOAD_U32(kClock + 8);
 }
+
+// The main thread waits here for the render thread to reach a frame. The console's loop paused
+// between looks; recompiled it runs flat out and takes speed from the other thread on its core,
+// which the graphics threads need during fights. Wait with real pauses, then let the original
+// return at once.
+REX_EXTERN(__imp__sub_821A4088);
+REX_HOOK_RAW(sub_821A4088) {
+  constexpr u32 kReached = 0x82717CF4, kState = 0x82717CF8;
+  const int32_t wanted = static_cast<int32_t>(ctx.r3.u32);
+  for (u32 look = 1; static_cast<int32_t>(REX_LOAD_U32(kReached)) < wanted && REX_LOAD_U32(kState) != 3; ++look) {
+    for (int i = 0; i < 32; ++i) _mm_pause();
+    if (!(look & 1023)) {
+      // The game's own yield: a closing game ends its threads there.
+      const u64 r3 = ctx.r3.u64;
+      __imp__NtYieldExecution(ctx, base);
+      ctx.r3.u64 = r3;
+    }
+  }
+  __imp__sub_821A4088(ctx, base);
+}

@@ -1,4 +1,4 @@
-# Building Full Auto v1.1.0 from source (Windows)
+# Building Full Auto v1.1.1 from source (Windows)
 
 This folder holds the port source, build scripts, the preparer's C# source and the SDK source changes. It contains no game files, updates, generated game code or compiled title. You need your own compatible original game and Title Update 1.
 
@@ -6,12 +6,12 @@ This folder holds the port source, build scripts, the preparer's C# source and t
 
 - Windows 64-bit with Python 3, Git and the Windows .NET Framework C# compiler.
 - Visual Studio Build Tools, Windows SDK, CMake, Ninja and Clang (setup checks these).
-- The exact [v1.1.0 Windows ZIP](https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/releases/tag/v1.1.0) (SHA-256 `93c2738272cef7fdeffced056432e5fe1bb6a0923d46b007dd0cf436afd14138`), used only for the pinned SDK, Discord runtime and VR helper binaries.
+- The exact [v1.1.1 Windows ZIP](https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation/releases/tag/v1.1.1) (SHA-256 `db7970f600e84b9165c96076c67fa17a253813eaea888624dcec87c5891c80cc`), used only for the pinned SDK, Discord runtime and VR helper binaries.
 
 From this folder in PowerShell (replace both paths):
 
 ```powershell
-py -3 .\source-tools\materialize.py --sdk-package "C:\Downloads\FullAuto-v1.1.0-Windows-x64.zip" --out "C:\FullAuto-source-build"
+py -3 .\source-tools\materialize.py --sdk-package "C:\Downloads\FullAuto-v1.1.1-Windows-x64.zip" --out "C:\FullAuto-source-build"
 ```
 
 The output folder must not exist. The script checks every source file, restores the pinned RexLiveless sources and applies the two patches in `patches/`, rebuilds the preparer from C#, and recalculates the build revision. Then run `Start Full Auto.cmd` in the new folder.

@@ -1,6 +1,6 @@
 1	Izmantot atbalstītas stūres lāpstiņas oriģinālajai manuālajai ātrumkārbai
 2	Sagatavo ēnotājus
-3	Tas notiek tikai vienreiz un var aizņemt vairākas minūtes. Tas novērš raustīšanos sacīkstēs.
+3	Tas notiek tikai vienreiz un var aizņemt pāris minūtes. Tas novērš raustīšanos sacīkstēs.
 4	Notiek nedēļas nogales izaicinājums
 5	Uzvari 100 sacīkstēs
 6	Pk–sv, no 18:00 līdz pusnaktij

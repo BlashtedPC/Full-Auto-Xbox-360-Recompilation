@@ -1,5 +1,5 @@
 {
- "release_sha256": "93c2738272cef7fdeffced056432e5fe1bb6a0923d46b007dd0cf436afd14138",
+ "release_sha256": "db7970f600e84b9165c96076c67fa17a253813eaea888624dcec87c5891c80cc",
  "entries": [
   {
    "path": "Full Auto Settings.cmd",
@@ -483,7 +483,7 @@
   },
   {
    "path": "port/guide/full_auto_version_gate.h",
-   "sha256": "0f2c5c980bfb94bff41ca512f4512461068ee8169fd72871ede046dba222b2b9",
+   "sha256": "a0cafbf4b2e679448687256397b311ed556a5ebc6306a5471f0f75a1b15f5b0b",
    "bytes": 8283,
    "mode": "repo_source"
   },
@@ -579,8 +579,8 @@
   },
   {
    "path": "port/guide/lang/fa_extra.tsv",
-   "sha256": "175515687bdb39a2270bc86e17173eb5e388929d20b9741677d09783e0eaf5a2",
-   "bytes": 120425,
+   "sha256": "65547a10a2735b94c96ca7027b3eb8ef01b93ed4b86d882df5fad31f79e2f34e",
+   "bytes": 120432,
    "mode": "repo_source"
   },
   {
@@ -597,7 +597,7 @@
   },
   {
    "path": "port/guide/lang/fa_tr/ar.txt",
-   "sha256": "02643b4f77f93315c66b60866e8d29ca00135b5f9642d2bc079cd15c0647537e",
+   "sha256": "61ad48673f1efc06e432d10bde01e4aa26f530e4183e4d350de57112e71722cf",
    "bytes": 20203,
    "mode": "repo_source"
   },
@@ -615,8 +615,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/ca.txt",
-   "sha256": "7fb72f6bd55c3c827df905e67f5f0667dc42159ab86e4866993c501439af582b",
-   "bytes": 15334,
+   "sha256": "1f630e8ea32ede64b2b3fc7fb66ef12e743101a36fb57dbaf7fe7bd379243856",
+   "bytes": 15338,
    "mode": "repo_source"
   },
   {
@@ -627,19 +627,19 @@
   },
   {
    "path": "port/guide/lang/fa_tr/da.txt",
-   "sha256": "918bf21bf8da06068758e72d272bf1b02fbd601f1b37169416739c33fe25d114",
-   "bytes": 13891,
+   "sha256": "a142a6ad65f7a987946efd85e75d245f587dcceabd2957524dca0ba5eaf247d7",
+   "bytes": 13892,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/lang/fa_tr/el.txt",
-   "sha256": "9aa5ee7659b7ad782ffa46b5ab7b73de757181bbb019b808850ab4ca01e48c4f",
+   "sha256": "77acb72704487cfc62882fb487a3bef422f0f71c748b3e0e5da3f96efbbd3d1a",
    "bytes": 25814,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/lang/fa_tr/et.txt",
-   "sha256": "f747ccb4ab4bc0c73d07794f6ddecb4c9b7af06611a39d7d56b315c0b4cb6d18",
+   "sha256": "2a5eeb246578b387ac752d102dedea3e857c31ee9c008e3ce0e89170bf8c0cb1",
    "bytes": 13749,
    "mode": "repo_source"
   },
@@ -651,8 +651,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/fi.txt",
-   "sha256": "78326205229ec665de76d8b388bee74377a1b821dfc080dca36f240500c655cd",
-   "bytes": 14854,
+   "sha256": "8b32cc533be3115a98bf0a26c1509e09d216d3b8069f82921f9cb456364294b6",
+   "bytes": 14851,
    "mode": "repo_source"
   },
   {
@@ -669,8 +669,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/ha.txt",
-   "sha256": "e58c338022c3421ba572d8ab75bebd01c024ddefd40a5e3b1014101ef00e63e6",
-   "bytes": 13955,
+   "sha256": "f1c5c697b1985db8273065e750b88a30d5c2ecf9afbd0c843481b3df8adddf40",
+   "bytes": 13952,
    "mode": "repo_source"
   },
   {
@@ -681,8 +681,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/hi.txt",
-   "sha256": "2728df872730c35621aac5c3f40de91f7e98e76bac0ddb436719f2fed8ca3cbe",
-   "bytes": 29704,
+   "sha256": "e5f05a1f963bcd289987e362431333c9273e28106e287a9b58fa1ba97f50f816",
+   "bytes": 29707,
    "mode": "repo_source"
   },
   {
@@ -693,8 +693,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/hu.txt",
-   "sha256": "1131a86ff83a0c27be33acaadf4a7e56a8a0ee922ddae58c35fe2afe1eda58ae",
-   "bytes": 16002,
+   "sha256": "df956106c24a4ae198029437056779410e16bdc28fdb0a8f082743012bce95e5",
+   "bytes": 15998,
    "mode": "repo_source"
   },
   {
@@ -711,8 +711,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/jv.txt",
-   "sha256": "381deda6573598e923e5ff9e3c7aaa0221121fa7d536e94cc6951437dc08449e",
-   "bytes": 13237,
+   "sha256": "3fcdd2cf8a374217a4b29665293c78781c166bd8070d36980880cf306a98ae54",
+   "bytes": 13232,
    "mode": "repo_source"
   },
   {
@@ -735,8 +735,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/lv.txt",
-   "sha256": "d0036ecf84e5c40b10d96c08d235bc1126fcf987fbe0d2d8d29c0293cf8db325",
-   "bytes": 15242,
+   "sha256": "b93a4d473d6ee22e85df80d568cf69553b6fb6bd197466258213cd2afe397bc1",
+   "bytes": 15239,
    "mode": "repo_source"
   },
   {
@@ -765,8 +765,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/nb.txt",
-   "sha256": "7afcdb387397adad63289ae2b96352a4811255960e419dd4e4c08a2ca48b2b93",
-   "bytes": 13683,
+   "sha256": "5ba12b8afba551e723c783b0a822f5a567767d8a5433db93ce9b1918d7a52f9c",
+   "bytes": 13684,
    "mode": "repo_source"
   },
   {
@@ -825,13 +825,13 @@
   },
   {
    "path": "port/guide/lang/fa_tr/sv.txt",
-   "sha256": "144493008d0c77104a930f5b18c9fa97b01464394ec4a5820f39bfdb7a5f5b98",
-   "bytes": 14326,
+   "sha256": "f48c6674689d0d26a29de23b56ecd67ebd8158c1358e3239b9049ba3a5bc0caf",
+   "bytes": 14328,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/lang/fa_tr/sw.txt",
-   "sha256": "4192683d6fcc7dea0cb09b2cdf00e1c85c4d375850c0537389b62b888ad17dc3",
+   "sha256": "9a5e6eade4b5557306c0a2f1b999ef76b839fb231dd1f4e2926c4873e867c193",
    "bytes": 14800,
    "mode": "repo_source"
   },
@@ -849,8 +849,8 @@
   },
   {
    "path": "port/guide/lang/fa_tr/th.txt",
-   "sha256": "1531f9e0c5a6c1b36e22b1c43eb91c125c781345c0a91da7ca4da2fea8ee3320",
-   "bytes": 29046,
+   "sha256": "9366cdbfae5c1235ed2c8f068f710854e5e261b180ddc6e718ded6894ad17262",
+   "bytes": 29052,
    "mode": "repo_source"
   },
   {
@@ -867,7 +867,7 @@
   },
   {
    "path": "port/guide/lang/fa_tr/ur.txt",
-   "sha256": "16bdf7806266453d7aa13ff8c79e29394eb5f8158e095e858c515748e83916fd",
+   "sha256": "ce332fd833a1e4a0ceb4ac4f6f4f99224821116195a63023f9d2e0a3b0f7da3f",
    "bytes": 20820,
    "mode": "repo_source"
   },
@@ -921,8 +921,8 @@
   },
   {
    "path": "port/guide/lang/guide_lang_table.inc",
-   "sha256": "e3a2267ee1b7a49d76ca4fbfbae82e9961f90a3abe89d4ec37c8a2849153b41e",
-   "bytes": 2914498,
+   "sha256": "b45a91db866858e1d7826ad4dbebaa12f890b32ebeeccc828d10f708746b1018",
+   "bytes": 2914504,
    "mode": "repo_source"
   },
   {
@@ -2955,8 +2955,8 @@
   },
   {
    "path": "port/guide/main.cpp",
-   "sha256": "d36c6a03af055b4d0817461988dda6d54b7c7e19da073672398a8673f1e6e1c8",
-   "bytes": 12548,
+   "sha256": "22f36f50018b0346d0021736056bb062ee7c8e5ab788e785de496445a9ff3d2a",
+   "bytes": 12979,
    "mode": "repo_source"
   },
   {
@@ -3783,8 +3783,8 @@
   },
   {
    "path": "port/guide/r130_host/guide/guide.cpp",
-   "sha256": "f393f0dde56733401bb7ed2490ecf51844f015fee6325755f9fbbeaa738330ec",
-   "bytes": 274836,
+   "sha256": "6809cca830a4c52fb715d0e8069492adfb6f503023c3f22669ca0062a56674a7",
+   "bytes": 274824,
    "mode": "repo_source"
   },
   {
@@ -3915,14 +3915,14 @@
   },
   {
    "path": "port/guide/r130_host/native_mouse/arcade-hover-route.h",
-   "sha256": "dc1dee27339881cb6adbe7a848c8609ad76df6be4e3c1b3eef620abf81bfe758",
-   "bytes": 4890,
+   "sha256": "a13e07911d47d26b06a2ab843fb0525c89a668c020a90f901aa573f5b99895e9",
+   "bytes": 5157,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/r130_host/native_mouse/native_mouse.cpp",
-   "sha256": "2263aae9897c5555d8dd82d0d8d0bdee9773b848a3996540e94aa1a5afc6becb",
-   "bytes": 250968,
+   "sha256": "fb2c2f63537c7b1e94de68bdbaf11e85152aea2f50f30f1793a22d4cb5f8721c",
+   "bytes": 253056,
    "mode": "repo_source"
   },
   {
@@ -4125,8 +4125,8 @@
   },
   {
    "path": "port/guide/smooth_slowmo.cpp",
-   "sha256": "17bb51a9f02b857ad18357e395adc18a510a9c17ba08a25e4ef052ce9aa67c0b",
-   "bytes": 2750,
+   "sha256": "b5cc83579d035a551a9cb32a6db89f7255356ad089b0780b4e6b8a36241f0873",
+   "bytes": 3572,
    "mode": "repo_source"
   },
   {
@@ -4569,20 +4569,20 @@
   },
   {
    "path": "port/prewarm/534507D5.idx",
-   "sha256": "57fac22dba7344bf1b9d23f677cc0e2043d99938b784ff3f0d70933ae562faca",
-   "bytes": 6432,
+   "sha256": "e5f156bfc92cbb7ba360da3e16eb1bf308b17cc58cd7044ce37f976d5e58a871",
+   "bytes": 6544,
    "mode": "repo_source"
   },
   {
    "path": "port/prewarm/534507D5.more.xpso",
-   "sha256": "0faa2f64cb5778b8b824dee24a9cb00be81b036606b41c58d6060088b0ebafdb",
-   "bytes": 926224,
+   "sha256": "aa7ad12f874de7c2104cb7b50d5911e1b85ee9ad27780d8f16afdf1b68e0e49f",
+   "bytes": 940816,
    "mode": "repo_source"
   },
   {
    "path": "port/prewarm/534507D5.xpso",
-   "sha256": "e8bacaf9b34a6c09a8c4d09656eae852b5ec6f97473cedecd74454bb7c72e7fc",
-   "bytes": 206960,
+   "sha256": "1909e6e37e9409ad9b9ec8b8bdd17fe94372134be0897942a19ab3059a9bd96b",
+   "bytes": 209240,
    "mode": "repo_source"
   },
   {
@@ -4593,8 +4593,8 @@
   },
   {
    "path": "port/recomplauncher.json",
-   "sha256": "7cfeed944845a5014c17898bd7d5bd46c3a1d91b448f82fc42218d892910ec8b",
-   "bytes": 35657,
+   "sha256": "20b72fea6febd9b549344443754efb01ec973ce68da446652d2d4061a821bd9c",
+   "bytes": 35659,
    "mode": "repo_source"
   },
   {
@@ -5577,14 +5577,14 @@
   },
   {
    "path": "recomplauncher.json",
-   "sha256": "7cfeed944845a5014c17898bd7d5bd46c3a1d91b448f82fc42218d892910ec8b",
-   "bytes": 35657,
+   "sha256": "20b72fea6febd9b549344443754efb01ec973ce68da446652d2d4061a821bd9c",
+   "bytes": 35659,
    "mode": "repo_source"
   },
   {
    "path": "standalone-build.ps1",
-   "sha256": "55d4aaecc06cee292df2203bd932c90c9ec92482ed3ae29336d349caa6a1ae0f",
-   "bytes": 11006,
+   "sha256": "4aa4d3d494ae3509fb031d556e4acd31809e278ff61387d8ace462abdd62995e",
+   "bytes": 11007,
    "mode": "repo_source"
   },
   {
@@ -5607,7 +5607,7 @@
   },
   {
    "path": "tools/build-revision.txt",
-   "sha256": "9c2dea4864c361cbe50d42056291bd87a6e33b8c8365d7a3c77c1d8a99f2f3a7",
+   "sha256": "9c9fee6b75a663b63a377cb3121fe49bf3162f9ee1ffd8c5a74d57bd51e86ae4",
    "bytes": 65,
    "mode": "stamp"
   },
@@ -5649,7 +5649,7 @@
   },
   {
    "path": "tools/host-abi.json",
-   "sha256": "ae6245480709d651840b6ff0756ccb0d0a83ebe47c400fa27aeaffa42760f87b",
+   "sha256": "86c84bf313442f04ab8f99f127123011ec858b43e1c8b4f568d0c4fe457aa0a2",
    "bytes": 277751,
    "mode": "repo_source"
   },

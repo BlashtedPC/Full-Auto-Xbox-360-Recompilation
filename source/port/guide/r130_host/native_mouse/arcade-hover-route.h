@@ -40,6 +40,10 @@ class HoverRoute{
  // Verified via live matrix: right runs PTP, Circuit, Lap, DownBack, Rampage.
  // Do not derive button direction from the animated screen positions.
  static constexpr std::array<uint8_t,5> kRightOrder{1,0,3,2,4};
+ // The row does not wrap: it starts at DownAndBack and ends at LapKnockout,
+ // so the direction comes from the place in the row, never the short way round.
+ static constexpr unsigned kRowStart=3;
+ static bool Rightward(unsigned here,unsigned there){return (there+5-kRowStart)%5>(here+5-kRowStart)%5;}
  bool Pending()const{return bool(scope_);}
  auto Point()const{return last_point_;}
  auto Goal()const{return goal_;}
@@ -84,8 +88,7 @@ class HoverRoute{
   const auto target=goal_?goal_:intent_;
   const auto here=Position(s.active.authored), there=Position(target.authored);
   if(here>=5||there>=5||here==there){Cancel();return {};}
-  const unsigned clockwise=(there+5-here)%5;
-  const bool right=clockwise<=2;
+  const bool right=Rightward(here,there);
   expected_=kRightOrder[(here+(right?1:4))%5];
   from_=s.active;goal_=target;last_step_=now;++steps_;
   return right?HoverStep::right:HoverStep::left;

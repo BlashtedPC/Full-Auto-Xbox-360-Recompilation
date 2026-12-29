@@ -170,6 +170,7 @@ full_auto::menu::AdjacentAudioClick adjacent_audio_click;
 std::optional<full_auto::menu::AdjacentAudioPick> adjacent_audio_snapshot;
 bool pause_settings_blank_captured=false;
 std::atomic<std::uint64_t> last_exact_in_race_menu_paint{0};
+std::atomic<std::uint64_t> last_pause_list_paint{0};
 struct DirtyChoicePaint {uint32_t child{},leaf{};full_auto::menu::PauseDraw draw;};
 struct DirtySettingsScope {
   uint32_t settings{},modal{},root{},tid{};
@@ -616,9 +617,12 @@ full_auto::submenu::BackSample ArcadeSample(std::optional<Point> point, Clock::t
   const auto extra=point&&arcade_menu.extras?arcade_menu.extras->Pick({(*point)[0],(*point)[1]},stamp):
                        full_auto::arcade::ArcadePickResult{};
   const bool over_extra=extra.state!=full_auto::arcade::ArcadePickState::missed;
-  const bool hit_extra=all_fresh&&extra.card&&!over_back&&!over_point;
+  // Each card here keeps its own draw time, so a hit on one does not wait for
+  // another card to be drawn. PointToPoint is in both captures.
+  const bool extra_is_point=extra.card&&extra.card->card==full_auto::arcade::Card::PointToPoint;
+  const bool hit_extra=fresh&&extra.card&&!over_back&&(!over_point||extra_is_point);
   if(hit_extra){owner.sender=extra.card->sender;owner.resolved_sender=extra.card->element;}
-  const bool conflict=(over_back&&over_point)||(over_extra&&(over_back||over_point))||
+  const bool conflict=(over_back&&over_point)||(over_extra&&(over_back||(over_point&&!extra_is_point)))||
                       extra.state==full_auto::arcade::ArcadePickState::ambiguous;
   return {owner,arcade_menu.frame,stamp,
       focused,fresh,false,permitted,hit_back||hit_point||hit_extra,conflict,
@@ -1474,7 +1478,10 @@ void ObserveResumeDraw(uint32_t leaf,uint32_t camera,uint32_t adjustment,double 
     visual.leaf=leaf;
     const auto bounds=PauseBounds(leaf,camera,adjustment);
     if(bounds&&full_auto::menu::PauseDraw::Valid(*bounds)&&std::isfinite(opacity)&&opacity>=.5&&opacity<=1)
+{
       last_exact_in_race_menu_paint.store(ResumeMs(),std::memory_order_relaxed);
+      last_pause_list_paint.store(ResumeMs(),std::memory_order_relaxed);
+    }
     visual.draw.Record({o.receiver,o.root,o.child,leaf,o.generation},now,
                        static_cast<float>(opacity),bounds);
     break;
@@ -1635,6 +1642,17 @@ void QueueHomeRelease(const Hit& hit) {
 #endif
 }
 
+// The first key bound to Start.
+rex::VirtualKey PauseKey() {
+  const auto item=REX_SETTINGS().Find("hid.keybind_start");
+  if(!item)return rex::VirtualKey::kNone;
+  std::string_view value=(*item)->GetText();
+  if(value.size()>=2&&value.front()=='"')value=value.substr(1,value.size()-2);
+  value=value.substr(0,value.find(','));
+  while(!value.empty()&&value.back()==' ')value.remove_suffix(1);
+  return rex::ParseVirtualKey(value);
+}
+
 class MenuPointer final : public rex::ui::IUIEventListener {
  public:
   void OnUIEvent(const rex::ui::UIEvent& event) override {
@@ -1661,6 +1679,16 @@ class MenuPointer final : public rex::ui::IUIEventListener {
     using Key=full_auto::intro::DeviceKey;
     auto intro_key=Key::other;
     const bool keyboard=event.type==Type::kKeyDown||event.type==Type::kKeyUp;
+    // Esc pauses a race and closes its pause menu. It is the Back key in menus, so in a race,
+    // and on the pause menu's main list, it is passed on as the player's Start key instead,
+    // down and up alike. The pause menu's own pages keep it as Back.
+    static rex::VirtualKey esc_sent=rex::VirtualKey::kNone;
+    if(keyboard&&event.key==rex::VirtualKey::kEscape){
+      if(event.type==Type::kKeyDown&&!event.repeat)
+        esc_sent=focused&&!event.handled&&full_auto::IsFullAutoRaceScene()&&(!full_auto::HasNativeInRaceMenuShownRecently()||ResumeMs()-last_pause_list_paint.load(std::memory_order_relaxed)<=160)
+            ?PauseKey():rex::VirtualKey::kNone;
+      if(esc_sent!=rex::VirtualKey::kNone)event.key=esc_sent;
+    }
     const bool mouse=event.type==Type::kButtonDown||event.type==Type::kButtonUp;
     // Any later input cancels a deferred Network gesture. Release below can
     // enqueue its own newly authenticated click; never resurrect an old one.
@@ -3110,6 +3138,12 @@ void ObserveArcadeProjection(uint32_t drawn, uint32_t camera, uint32_t adjust,fl
               ++arcade_menu.frame;
             }
           } else if (Float(drawn,12)==117.f && Float(drawn,16)==117.f) {
+            if(arcade_menu.extras){
+              const auto ms=static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count());
+              (void)arcade_menu.extras->Observe({{full_auto::arcade::Card::PointToPoint,binding.receiver,
+                binding.cards_root_handle,binding.point_handle,elements.point,arcade_menu.owner.generation},
+                ToArcadeCard(*owner),ToArcadeCard(*quad),ms},ms);
+            }
             // Two stock leaves have equal declared dimensions. Only the outer
             // card matches the exact control footprint. The animated inset
             // highlight is observed but must not displace the stable hitbox.
@@ -4049,7 +4083,7 @@ void FullAutoTrackSetupPoll(PPCContext& c,uint32_t flags,uint32_t out) {
                now-arcade_accept.step>=std::chrono::milliseconds(full_auto::arcade::kMenuStepMs)){
         const auto here=ArcadeCardPlace(active),there=ArcadeCardPlace(arcade_accept.card);
         if(here<5&&there<5&&here!=there){
-          send=(there+5-here)%5<=2?0x5813u:0x5812u;  // Right or left.
+          send=full_auto::arcade::HoverRoute::Rightward(here,there)?0x5813u:0x5812u;  // Right or left.
           arcade_accept.step=now;
         }
       }
