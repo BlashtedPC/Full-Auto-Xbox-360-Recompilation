@@ -63,6 +63,7 @@
 #include "uno_name_filter.h"
 #include "uno_public_profile.h"
 #include "uno_sent_requests.h"
+#include "voice_chat.h"
 #include <nlohmann/json.hpp>
 #include <rex/input_keys.h>
 #include <rex/hid/input_system.h>
@@ -861,6 +862,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       PublishGuestAccount({});
     }
     guide_audio::Shutdown();
+    voice_chat::Stop();
     current_guide = nullptr;
   }
 
@@ -985,6 +987,9 @@ class GuideDialog final : public rex::ui::DialogBase {
     focus_window_ = true;
     focus_nav_ = true;
     guide_shell.OnOpen();
+    // In a race the game's own pause menu goes up behind the Guide and stays when it closes. Online,
+    // the same menu comes up while the race carries on.
+    if (IsFullAutoRaceScene() && !HasNativeInRaceMenuShownRecently()) PressTitleStart();
     guide_audio::Play(guide_audio::Sound::kOpen);
     motd_ = ReadMessageOfTheDay();
     REXSYS_INFO("Opened Full Auto's RexLiveless Guide{}", mock_ ? " (offline mock)" : "");
@@ -4047,7 +4052,7 @@ default: gl::TextDisabled("Locked"); break;
             account_->message = "Prohibited text. Choose a different gamertag.";
             return;
           }
-          const std::string hint = creating ? "At least 6 characters. You'll use it to sign in on other PCs."
+          const std::string hint = creating ? "Strongly recommended: a complex password of at least 10 characters with at least 1 capital letter, 1 number and 1 special character. RexLiveless does not currently support Two-Factor Authentication, so a strong password is important to secure your account."
                                             : "Enter the password for " + *tag + ".";
           keyboard_.Open({"Password", hint, "", true, 64,
               [this, creating, tag = *tag](std::optional<std::string> password) {
@@ -4318,7 +4323,7 @@ default: gl::TextDisabled("Locked"); break;
     }
     if (found == friends.end()) {
       gl::TextUnformatted("This player's card isn't available. Add them as a friend to see it.");
-      PlayerReviewRows();
+      PlayerReviewRows(card_xuid_);
       return;
     }
     const auto& profile = found->profile;
@@ -4331,7 +4336,7 @@ default: gl::TextDisabled("Locked"); break;
     if (DrawSignInRow("gamercard-message", "Send Message", 44.0f)) {
       ComposeMessage(profile.gamertag);
     }
-    PlayerReviewRows();
+    PlayerReviewRows(profile.xuid);
     const auto me = backend_->me().xuid;
     const auto& lobbies = online_.Lobbies();
     const auto is_host = [me](const auto& lobby) { return me && lobby.host_xuid == me; };
@@ -4383,8 +4388,12 @@ default: gl::TextDisabled("Locked"); break;
           peer.gamertag.empty() ? "RexLiveless player" : peer.gamertag;
       const auto detail = "Played " + NotificationAge(peer.seen);
       const auto id = "recent-" + std::to_string(peer.xuid);
-      if (DrawMessageRow(id.c_str(), name, detail, {},
-                         item == friends.end() ? -1 : item->profile.gamerpic)) {
+      // Someone who isn't a friend: the picture on their public profile, once it has loaded.
+      int picture = item == friends.end() ? -1 : item->profile.gamerpic;
+      if (item == friends.end() && !peer.gamertag.empty()) {
+        if (const auto profile = rexglue_guide::PublicProfile(peer.gamertag)) picture = profile->gamerpic;
+      }
+      if (DrawMessageRow(id.c_str(), name, detail, {}, picture)) {
         if (item == friends.end()) {
           recent_card_ = peer;
           recent_card_scope_ = scope;
@@ -4414,7 +4423,7 @@ default: gl::TextDisabled("Locked"); break;
     } else {
       gl::TextDisabled("Loading this player's profile...");
     }
-    if (backend_->me().xuid != peer.xuid) PlayerReviewRows();
+    if (backend_->me().xuid != peer.xuid) PlayerReviewRows(peer.xuid);
   }
 
   // For menus kept in their 360 places before RexLiveless can do what they offer.
@@ -4436,7 +4445,9 @@ default: gl::TextDisabled("Locked"); break;
 
   // Another player's card: the 360's Send Feedback and Report. RexLiveless can't
   // take either yet, so each says so.
-  void PlayerReviewRows() {
+  void PlayerReviewRows(uint64_t xuid) {
+    if (xuid && DrawSignInRow("gamercard-mute", voice_chat::Muted(xuid) ? "Unmute Voice" : "Mute Voice", 44.0f))
+      voice_chat::SetMuted(xuid, !voice_chat::Muted(xuid));
     if (DrawSignInRow("send-feedback", "Send Feedback", 44.0f))
       NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
     if (DrawSignInRow("report-player", "Report Player", 44.0f))
@@ -5392,6 +5403,20 @@ class GuideService final : public rex::ui::DialogBase {
       draw->AddTriangleFilled(p,x,y,IM_COL32(249,251,255,255));
       draw->AddTriangle(p,x,y,IM_COL32(22,37,66,255),1.3f);
     }
+    // Voice chat's talk key (voice.h); the transport starts only if the player has turned voice chat on.
+    voice_chat::Start();
+    bool talk = false;
+    if (voice_chat::settings.voice_chat.Get() && !guide_visible && ui_.IsFocused() && !io.WantTextInput) {
+      const auto same = [](std::string_view a, std::string_view b) {
+        return std::equal(a.begin(), a.end(), b.begin(), b.end(), [](unsigned char x, unsigned char y) {
+          return std::tolower(x) == std::tolower(y);
+        });
+      };
+      const auto wanted = voice_chat::settings.push_to_talk_key.Get();
+      for (int k = ImGuiKey_Tab; k < ImGuiKey_GamepadStart && !talk; ++k)
+        talk = ImGui::IsKeyDown(static_cast<ImGuiKey>(k)) && same(ImGui::GetKeyName(static_cast<ImGuiKey>(k)), wanted);
+    }
+    voice_chat::SamplePtt(talk);
     const bool toast_pointer_open=!guide_visible&&current_guide&&current_guide->CaptureAchievementPointer();
     const bool controller_open = guide_shell.PollOpenRequest();
     const bool keyboard_open = ui_.IsFocused() &&
@@ -5563,6 +5588,7 @@ void ResumeGuideAchievementWatch() {
 rex::Result<void> RegisterGuide(rex::ui::IUISystem& ui, rex::hid::IInputSystem& input,
                                 rex::gpu::IGraphicsSystem& graphics) {
   REX_TRY_VOID(REX_SETTINGS().Register(hud_settings));
+  REX_TRY_VOID(REX_SETTINGS().Register(voice_chat::settings));
   // Grave belongs to the player's Guide shortcut. Keep explicitly configured
   // console shortcuts, but release the SDK's default so it cannot consume Grave.
   const auto console_bind = REX_SETTINGS().Find("ui.bind.console");

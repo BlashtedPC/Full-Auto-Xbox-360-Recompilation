@@ -787,8 +787,8 @@ void Keyboard::Draw(ImDrawList* dl, Textures& textures, ImVec2 display, bool dim
     switch (t.action) {
       case Action::kLeft: label = "Left"; break;
       case Action::kRight: label = "Right"; break;
-      case Action::kNextPage: label = kPageNames[(int(page_) + 1) % 3]; break;
-      case Action::kPrevPage: label = kPageNames[(int(page_) + 2) % 3]; break;
+      case Action::kNextPage: label = kPageNames[int(Turn(1))]; break;
+      case Action::kPrevPage: label = kPageNames[int(Turn(2))]; break;
       case Action::kCaps: label = "Caps"; break;
       case Action::kBackspace: label = "Backspace"; break;
       case Action::kSpace: label = "Space"; break;

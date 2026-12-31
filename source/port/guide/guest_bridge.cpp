@@ -610,6 +610,21 @@ extern "C" REX_FUNC(__imp__XamLoaderGetLaunchDataSize) {
   CallOriginal("__imp__XamLoaderGetLaunchDataSize", ctx, base);
 }
 
+namespace {
+// Milliseconds on the steady clock: when a requested Start press lapses, and when its first poll got it.
+std::atomic<std::int64_t> start_wanted_until{0};
+std::atomic<std::int64_t> start_first_poll{0};
+std::int64_t StartClockMs() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+}  // namespace
+namespace full_auto {
+void PressTitleStart() {
+  start_first_poll.store(0);
+  start_wanted_until.store(StartClockMs() + 1500);
+}
+}  // namespace full_auto
+
 extern "C" REX_FUNC(__imp__XamInputGetState) {
   const auto user=ctx.r3.u32,flags=ctx.r4.u32,dest=ctx.r5.u32;
   const auto return_site=ctx.lr;
@@ -617,6 +632,22 @@ extern "C" REX_FUNC(__imp__XamInputGetState) {
   if(return_site!=0x820E89DC||user!=0||flags!=0||!dest||ctx.r3.u32!=0)return;
   auto* rt=GetProcessRuntime();
   if(!rt||rt->GetTitleID()!=0x534507D5)return;
+  if(const auto until=start_wanted_until.load()){
+    const auto now=StartClockMs();
+    std::int64_t first=0;
+    if(start_first_poll.compare_exchange_strong(first,now))first=now;
+    // Held for a few frames, then let go.
+    if(now<until&&now-first<120){
+      const auto existing=rt->GetGuestMemory().Load<rex::xam::X_INPUT_STATE>(dest);
+      auto* out=full_auto::GuestOutput(dest,sizeof(rex::xam::X_INPUT_STATE));
+      if(existing&&out){
+        auto updated=*existing;
+        updated.packet_number=static_cast<std::uint32_t>(updated.packet_number)+1;
+        updated.gamepad.buttons=static_cast<std::uint16_t>(updated.gamepad.buttons)|rex::xam::kXInputGamepadStart;
+        std::memcpy(out,&updated,sizeof(updated));
+      }
+    } else start_wanted_until.store(0);
+  }
   std::lock_guard lock(intro_mutex);
   if(!intro_focused||!intro_role||reinterpret_cast<std::uintptr_t>(rt)!=intro_title)return;
   const auto now=IntroNow();

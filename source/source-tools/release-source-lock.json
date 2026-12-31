@@ -1,5 +1,5 @@
 {
- "release_sha256": "58f34c67d0144c1fe966d196bbeb2235a527345bed256e59ba6d5524e33d2ddc",
+ "release_sha256": "d7362500fa71c931dc32929837430d45f6b30e649840153f5e6151319d4bcd6f",
  "entries": [
   {
    "path": "Full Auto Settings.cmd",
@@ -39,8 +39,8 @@
   },
   {
    "path": "port/guide/GuestBridge.cmake",
-   "sha256": "2ee0b31c17818ef5a0740ddc69da92933c8ce2086bd0c30e7291a1667fdf8c8a",
-   "bytes": 18172,
+   "sha256": "9afd491a6d56cc6df88db47f915cc16a21b2470f6ac5d042ae606bd374b286c8",
+   "bytes": 21097,
    "mode": "repo_source"
   },
   {
@@ -483,20 +483,20 @@
   },
   {
    "path": "port/guide/full_auto_version_gate.h",
-   "sha256": "a0cafbf4b2e679448687256397b311ed556a5ebc6306a5471f0f75a1b15f5b0b",
+   "sha256": "e111d388b98c03477f4a85f5150ff7c15deff611d0c73292ef0bfaefedcb12c1",
    "bytes": 8283,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/guest_bridge.cpp",
-   "sha256": "8df7e6728d32da6b14642373e342828be7f8868bc734c0e8136d73315c8d7ade",
-   "bytes": 24788,
+   "sha256": "e6f79530ec8e7ed1e773af8dd79b71025355814cac9b92eb1286953a213fdf05",
+   "bytes": 26109,
    "mode": "repo_source"
   },
   {
    "path": "port/guide/guest_bridge.h",
-   "sha256": "c3457f75d0e7a7b0a7a404cfc9f1a1a0b2a90efde1eb27b4e52195472d37bf4e",
-   "bytes": 1432,
+   "sha256": "1519794dcd1c911c4f38beaa5b3dfa30781fe9d418b3b5b09e87fa8dab1ca276",
+   "bytes": 1542,
    "mode": "repo_source"
   },
   {
@@ -909,8 +909,8 @@
   },
   {
    "path": "port/guide/lang/guide_lang.tsv",
-   "sha256": "de850dff386e4b3aec6fcf4f3464ed6f5ca15d374f378c98e4bbd7ec06e162ba",
-   "bytes": 1657250,
+   "sha256": "b1f4c5a39a308b799ab374b1468e8446688df320544be21f1a4f74286b411c2c",
+   "bytes": 1678336,
    "mode": "repo_source"
   },
   {
@@ -921,8 +921,8 @@
   },
   {
    "path": "port/guide/lang/guide_lang_table.inc",
-   "sha256": "934e6a01b6a0d01111c10d22b69cb6d992d83b0616cdcafbeb5a3cd330767b3a",
-   "bytes": 2975989,
+   "sha256": "813801c076a6345610eb38a58c34cb64af81e99efdf2d04eb727ce9fb0c149c3",
+   "bytes": 2997261,
    "mode": "repo_source"
   },
   {
@@ -2966,6 +2966,12 @@
    "mode": "repo_source"
   },
   {
+   "path": "port/guide/matchmaking.inc",
+   "sha256": "4703d4ceccfac16da6de8e1a094463ca3f7728011f071c8ba1a8f8a3357b6905",
+   "bytes": 2160,
+   "mode": "repo_source"
+  },
+  {
    "path": "port/guide/mod_manifest_preview.h",
    "sha256": "667abf9ce57d107143fa9171e2ad9d79a3990b456ba1fc710fed59e0dcd91c62",
    "bytes": 3446,
@@ -3783,8 +3789,8 @@
   },
   {
    "path": "port/guide/r130_host/guide/guide.cpp",
-   "sha256": "67fb64f690926db861f43f6f943ad8c0dea4a643bd35b2dfff5198aa85889c63",
-   "bytes": 279648,
+   "sha256": "ed042f91e92f285f91c6c4685d6b8dd080ad4a6ded4922c89e133e8566675603",
+   "bytes": 281506,
    "mode": "repo_source"
   },
   {
@@ -4491,8 +4497,8 @@
   },
   {
    "path": "port/guide/uno_keyboard.cpp",
-   "sha256": "e8a2696a0c543a6f1728b2493d5c6c480f75ace2e3d84cae7b1e192e160db211",
-   "bytes": 36030,
+   "sha256": "aeff7225d11e7ff31ffe0b83177eafed37d901af93e1010b47bb00b5afc9c070",
+   "bytes": 36014,
    "mode": "repo_source"
   },
   {
@@ -4559,6 +4565,24 @@
    "path": "port/guide/uno_themes.h",
    "sha256": "2f02f69ce2fd4155dd3ec2e1ab1c48f1e2ffeae59ac4cd6eebbd11f2d971ee05",
    "bytes": 2760,
+   "mode": "repo_source"
+  },
+  {
+   "path": "port/guide/voice.h",
+   "sha256": "e417b0e0ff15c602586523a75ef2e8ccba01b0cb6de87f08f1bfe5a74bbc8d9f",
+   "bytes": 7719,
+   "mode": "repo_source"
+  },
+  {
+   "path": "port/guide/voice_chat.h",
+   "sha256": "139c15fb7a50dde5804aa7011540e58415b59a46b95c97543b3ba2a31b2c1c41",
+   "bytes": 1799,
+   "mode": "repo_source"
+  },
+  {
+   "path": "port/guide/voice_chat.inc",
+   "sha256": "5b5391d74ad5ec4ba1877a1accfa4d22c377d59d1597c345acf0b0b599c1e0cc",
+   "bytes": 6501,
    "mode": "repo_source"
   },
   {
@@ -5583,7 +5607,7 @@
   },
   {
    "path": "standalone-build.ps1",
-   "sha256": "4aa4d3d494ae3509fb031d556e4acd31809e278ff61387d8ace462abdd62995e",
+   "sha256": "0a4c22b002cfbea191cbed9c16fa7e862995a763f65e3afef923adbe5e7a8c67",
    "bytes": 11007,
    "mode": "repo_source"
   },
@@ -5607,7 +5631,7 @@
   },
   {
    "path": "tools/build-revision.txt",
-   "sha256": "436ac2df2f30e86e1fbb31d3a8c91a3c3036e9c74235086a454b03b073831279",
+   "sha256": "fb0aae41379d9d62537e1ace431fc0b7793e6d30ff78926e5ad45cb06679732c",
    "bytes": 65,
    "mode": "stamp"
   },
@@ -5649,8 +5673,8 @@
   },
   {
    "path": "tools/host-abi.json",
-   "sha256": "d6503a875c11ada896fd0d49d50ca4cbdb557db045b7553734efb2fac4db9156",
-   "bytes": 277751,
+   "sha256": "5d5338867598474953196ff6cc7b6dc7fee0c7be394040130e15074b5e4ca1ba",
+   "bytes": 278299,
    "mode": "repo_source"
   },
   {

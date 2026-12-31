@@ -53,6 +53,8 @@ bool IsFullAutoFrontEnd();
 bool IsFullAutoFrontEndPaintActive();
 
 bool IsFullAutoRaceScene();
+// Presses Start on the player's pad for the title, so it opens its own pause menu.
+void PressTitleStart();
 
 bool IsFullAutoCreditsIntro();
 

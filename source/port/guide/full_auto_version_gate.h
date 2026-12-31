@@ -9,7 +9,7 @@
 namespace full_auto::version_gate {
 using Json = nlohmann::json;
 using Version = std::array<unsigned,3>;
-inline constexpr std::string_view kBuild = "1.1.1";
+inline constexpr std::string_view kBuild = "1.1.2";
 inline constexpr uint32_t kWire = 1;
 inline constexpr uint32_t kContext = 0x7FF04641;
 enum class Decision { Allow, Update, Unavailable };

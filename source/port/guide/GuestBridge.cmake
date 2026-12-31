@@ -31,6 +31,17 @@ function(full_auto_attach_guest_bridge target backend here)
     if(name STREQUAL "live_sessions.cpp")
       # Match history is driven by validated title membership and explicit
       # XSessionStart/End, never the discovery list or raw packet senders.
+      # The three matchmaking flaws found in UNO (AGENTS.md). 1: with no OVERLAPPED the result also has to be the
+      # calling thread's last error, or a successful join reads as failed.
+      string(PREPEND source "#include <rex/kernel/thread_registry.h>\n#include <set>\n")
+      string(REPLACE "    return Return(ctx, kIoPending);\n  }\n  Return(ctx, result);" "    return Return(ctx, kIoPending);\n  }\n  if (auto* threads = REX_INTERFACE(rex::kernel::IThreadRegistry)) threads->GetCallingThread()->SetLastError(result);\n  Return(ctx, result);" source "${source}")
+      # 2: one lobby per host, and no leftovers of our own.
+      string(REPLACE "uint32_t SessionCreate(const uint8_t* buf) {" "#include \"matchmaking.inc\"\nuint32_t SessionCreate(const uint8_t* buf) {" source "${source}")
+      string(REPLACE "  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" "  sessions = OneLobbyPerHost(sessions, HostedIds());\n  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" source "${source}")
+      string(REPLACE "    PublishLocked(s);\n  }\n" "    PublishLocked(s);\n    std::set<std::string> hosting{g_hosted_id};\n    for (const auto& [other, session] : g_sessions)\n      if (session.host) hosting.insert(Hex(session.info, 8));\n    const auto listed = Api(\"GET\", \"/api/sessions?title_id=\" + TitleId());\n    const json body = json::parse(listed.body, nullptr, false);\n    if (listed.status == 200 && body.is_object()) OneLobbyPerHost(body.value(\"sessions\", json::array()), hosting);\n  }\n" source "${source}")
+      if(NOT source MATCHES "GetCallingThread\\(\\)->SetLastError" OR NOT source MATCHES "sessions = OneLobbyPerHost" OR NOT source MATCHES "hosting\\{g_hosted_id\\}" OR NOT source MATCHES "matchmaking.inc")
+        message(FATAL_ERROR "Could not apply Full Auto's matchmaking fixes")
+      endif()
       string(PREPEND source "#include \"recent_players.h\"\n")
       string(REPLACE "  g_sessions[handle] = s;" [=[  g_sessions[handle] = s;
   const auto owner = rexglue_guide::live::Snapshot();
@@ -126,7 +137,19 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequestEx) {
       string(REPLACE "  addr.sin_port = htons(port);\n  if (bind(s," "  addr.sin_port = htons(port);\n  addr.sin_addr.s_addr = BindAddress();\n  if (bind(s," source "${source}")
       string(REPLACE "  const sockaddr_in addr = Native(htonl(INADDR_ANY), port);" "  const sockaddr_in addr = Native(BindAddress(), port);" source "${source}")
       string(REPLACE "  const uint32_t lan = LanAddress();\n  a.ina = lan ? lan : htonl(INADDR_LOOPBACK);" "  const uint32_t lan = BindAddress() ? BindAddress() : LanAddress();\n  a.ina = lan ? lan : htonl(INADDR_LOOPBACK);" source "${source}")
+      # Voice chat (voice_chat.inc) talks to the players the title has heard from recently.
+      string(REPLACE "  std::array<ObservedPort, 4> observed_ports{};\n};" "  std::array<ObservedPort, 4> observed_ports{};\n  std::chrono::steady_clock::time_point voice_last_game_packet{};\n};" source "${source}")
+      string(REPLACE "        const uint32_t token = TokenForReceived(sender, kid);" [=[        const uint32_t token = TokenForReceived(sender, kid);
+        if (kid[0] && sender.Xuid()) {
+          std::lock_guard lock(g_peers_mutex);
+          const auto peer = g_peers.find(token);
+          if (peer != g_peers.end() && peer->second.kid == kid) peer->second.voice_last_game_packet = std::chrono::steady_clock::now();
+        }]=] source "${source}")
+      if(NOT source MATCHES "voice_last_game_packet{};" OR NOT source MATCHES "peer->second.voice_last_game_packet")
+        message(FATAL_ERROR "Could not apply Full Auto's voice chat hooks")
+      endif()
       string(APPEND source "\n#include \"net_tcp.inc\"\n")
+      string(APPEND source "#include \"voice_chat.inc\"\n")
     elseif(name STREQUAL "live_stats.cpp")
       # XPBM can contain contextual IDs as well as properties. Advance by the
       # bounded record length instead of assuming the property list comes first.

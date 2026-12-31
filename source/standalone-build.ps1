@@ -10,7 +10,7 @@ $faOtherModules=@($env:PSModulePath -split [IO.Path]::PathSeparator | Where-Obje
 $env:PSModulePath=(@($faSystemModules)+$faOtherModules) -join [IO.Path]::PathSeparator
 Import-Module (Join-Path $faSystemModules 'Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1') -ErrorAction Stop
 
-$baseVersion = [version]'1.1.1'
+$baseVersion = [version]'1.1.2'
 # Stable release: updates to newer stable releases only. Beta distributions set this to $true.
 $followBeta = $false
 $homeDir = Join-Path $env:LOCALAPPDATA 'FullAuto-Recomp'

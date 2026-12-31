@@ -17,7 +17,7 @@
     },
     {
       "path": "port/guide/GuestBridge.cmake",
-      "sha256": "2ee0b31c17818ef5a0740ddc69da92933c8ce2086bd0c30e7291a1667fdf8c8a"
+      "sha256": "9afd491a6d56cc6df88db47f915cc16a21b2470f6ac5d042ae606bd374b286c8"
     },
     {
       "path": "port/guide/LICENSE.kenney-input-prompts.txt",
@@ -313,15 +313,15 @@
     },
     {
       "path": "port/guide/full_auto_version_gate.h",
-      "sha256": "a0cafbf4b2e679448687256397b311ed556a5ebc6306a5471f0f75a1b15f5b0b"
+      "sha256": "e111d388b98c03477f4a85f5150ff7c15deff611d0c73292ef0bfaefedcb12c1"
     },
     {
       "path": "port/guide/guest_bridge.cpp",
-      "sha256": "8df7e6728d32da6b14642373e342828be7f8868bc734c0e8136d73315c8d7ade"
+      "sha256": "e6f79530ec8e7ed1e773af8dd79b71025355814cac9b92eb1286953a213fdf05"
     },
     {
       "path": "port/guide/guest_bridge.h",
-      "sha256": "c3457f75d0e7a7b0a7a404cfc9f1a1a0b2a90efde1eb27b4e52195472d37bf4e"
+      "sha256": "1519794dcd1c911c4f38beaa5b3dfa30781fe9d418b3b5b09e87fa8dab1ca276"
     },
     {
       "path": "port/guide/guest_enumerator.cpp",
@@ -597,7 +597,7 @@
     },
     {
       "path": "port/guide/lang/guide_lang.tsv",
-      "sha256": "de850dff386e4b3aec6fcf4f3464ed6f5ca15d374f378c98e4bbd7ec06e162ba"
+      "sha256": "b1f4c5a39a308b799ab374b1468e8446688df320544be21f1a4f74286b411c2c"
     },
     {
       "path": "port/guide/lang/guide_lang_codes.inc",
@@ -605,7 +605,7 @@
     },
     {
       "path": "port/guide/lang/guide_lang_table.inc",
-      "sha256": "934e6a01b6a0d01111c10d22b69cb6d992d83b0616cdcafbeb5a3cd330767b3a"
+      "sha256": "813801c076a6345610eb38a58c34cb64af81e99efdf2d04eb727ce9fb0c149c3"
     },
     {
       "path": "port/guide/lang/guide_lang_ui.h",
@@ -1968,6 +1968,10 @@
       "sha256": "d5d9524ffa74b7e42fd75b102b087925fb1f7d6c7f7abead333a58137ec38b05"
     },
     {
+      "path": "port/guide/matchmaking.inc",
+      "sha256": "4703d4ceccfac16da6de8e1a094463ca3f7728011f071c8ba1a8f8a3357b6905"
+    },
+    {
       "path": "port/guide/mod_manifest_preview.h",
       "sha256": "667abf9ce57d107143fa9171e2ad9d79a3990b456ba1fc710fed59e0dcd91c62"
     },
@@ -2513,7 +2517,7 @@
     },
     {
       "path": "port/guide/r130_host/guide/guide.cpp",
-      "sha256": "67fb64f690926db861f43f6f943ad8c0dea4a643bd35b2dfff5198aa85889c63"
+      "sha256": "ed042f91e92f285f91c6c4685d6b8dd080ad4a6ded4922c89e133e8566675603"
     },
     {
       "path": "port/guide/r130_host/guide/q0/full_auto_obs_post_countdown.h",
@@ -2985,7 +2989,7 @@
     },
     {
       "path": "port/guide/uno_keyboard.cpp",
-      "sha256": "e8a2696a0c543a6f1728b2493d5c6c480f75ace2e3d84cae7b1e192e160db211"
+      "sha256": "aeff7225d11e7ff31ffe0b83177eafed37d901af93e1010b47bb00b5afc9c070"
     },
     {
       "path": "port/guide/uno_keyboard.h",
@@ -3030,6 +3034,18 @@
     {
       "path": "port/guide/uno_themes.h",
       "sha256": "2f02f69ce2fd4155dd3ec2e1ab1c48f1e2ffeae59ac4cd6eebbd11f2d971ee05"
+    },
+    {
+      "path": "port/guide/voice.h",
+      "sha256": "e417b0e0ff15c602586523a75ef2e8ccba01b0cb6de87f08f1bfe5a74bbc8d9f"
+    },
+    {
+      "path": "port/guide/voice_chat.h",
+      "sha256": "139c15fb7a50dde5804aa7011540e58415b59a46b95c97543b3ba2a31b2c1c41"
+    },
+    {
+      "path": "port/guide/voice_chat.inc",
+      "sha256": "5b5391d74ad5ec4ba1877a1accfa4d22c377d59d1597c345acf0b0b599c1e0cc"
     },
     {
       "path": "port/guide/vr_screen.h",
