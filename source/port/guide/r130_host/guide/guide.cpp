@@ -815,6 +815,12 @@ inline void ApplyHdrTestSquares() {
     if (REX_SETTINGS().Find(key)) (void)REX_SETTINGS().SetText(key, std::to_string(value));
 }
 
+std::atomic<bool> focus_lost_{false};
+bool SDLCALL WatchFocusLoss(void*, SDL_Event* event) {
+  if (event->type == SDL_EVENT_WINDOW_FOCUS_LOST) focus_lost_.store(true);
+  return true;
+}
+
 class GuideDialog final : public rex::ui::DialogBase {
  public:
   explicit GuideDialog(rex::ui::IUISystem& ui) : ui_(ui), account_(std::make_shared<AccountState>()) {
@@ -5423,7 +5429,6 @@ class GuideService final : public rex::ui::DialogBase {
 #endif
  public:
 
-  bool had_focus_ = false;
   bool Draw(ImGuiIO& io) override {
     full_auto::soundtrack::Pump();
     const auto ui_epoch = GuideTitleEpoch();
@@ -5542,11 +5547,14 @@ class GuideService final : public rex::ui::DialogBase {
     // Voice chat's talk key (voice.h); the transport starts only if the player has turned voice chat on.
     voice_chat::Start();
     ApplyHdrTestSquares();
-    // Alt+Tab in a solo race: the game's own pause menu goes up. Online races carry on.
-    const bool focused = ui_.IsFocused();
-    if (had_focus_ && !focused && !guide_visible && IsFullAutoRaceScene() &&
-        !HasNativeInRaceMenuShownRecently() && !InOnlineSession()) PressTitleStart();
-    had_focus_ = focused;
+    // Alt+Tab or the Windows key in a solo race: the game's own pause menu goes up. Online carries on.
+    // The runtime never passes focus changes to the Guide, so they are watched at SDL.
+    static const bool watching = SDL_AddEventWatch(&WatchFocusLoss, nullptr);
+    if (watching && focus_lost_.exchange(false) && !guide_visible && IsFullAutoRaceScene() &&
+        !HasNativeInRaceMenuShownRecently() && !InOnlineSession()) {
+      REXSYS_INFO("Focus lost in a race: pausing");
+      PressTitleStart();
+    }
     bool talk = false;
     if (voice_chat::settings.voice_chat.Get() && !guide_visible && ui_.IsFocused() && !io.WantTextInput) {
       const auto same = [](std::string_view a, std::string_view b) {
