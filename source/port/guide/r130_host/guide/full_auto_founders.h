@@ -1,5 +1,5 @@
 // Founder cosmetics and the cosmetics a player has equipped, kept beside the other Guide files.
-// Anyone who plays before 1 February 2027 gets the founder items and keeps them.
+// Anyone who plays before 1 March 2027 gets the founder items and keeps them.
 #pragma once
 #include <chrono>
 #include <ctime>
@@ -20,7 +20,7 @@ inline bool BeforeCutoff(std::time_t now) {
   if (!localtime_r(&now, &local)) return false;
 #endif
   const int year = local.tm_year + 1900;
-  return year < 2027 || (year == 2027 && local.tm_mon < 1);
+  return year < 2027 || (year == 2027 && local.tm_mon < 2);
 }
 
 class Garage {

@@ -331,3 +331,14 @@
 331	ECHIPAT
 332	Te deconectezi de la RexLiveless?
 333	Previzualizare recompensă: {}
+334	Dacă nu știi luminozitatea HDR (niți) a ecranului, verifică site-ul producătorului.
+335	Ridică luminozitatea maximă până dispare sigla din pătratul de sus, apoi revino un pas.
+336	Ridică negrul doar până când sigla din pătratul de jos abia se vede. Lasă 0 dacă o vezi deja.
+337	Pătratele apar lângă Ghid când ieșirea HDR e pornită. Sunt necesare Windows HDR și DirectX 12.
+338	Albul de referință stabilește luminozitatea meniurilor și a albului. Îl arată pătratul din mijloc.
+339	Saturația schimbă intensitatea culorilor. 100 este culoarea jocului.
+340	Luminozitate maximă HDR (niți)
+341	Saturație HDR (%)
+342	Fără margini
+343	Monitor
+344	Omite videoclipurile de început

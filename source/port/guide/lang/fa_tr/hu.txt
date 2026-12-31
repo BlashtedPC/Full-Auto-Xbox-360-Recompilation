@@ -331,3 +331,14 @@
 331	FELSZERELVE
 332	Kijelentkezel a RexLivelessből?
 333	Jutalom előnézete: {}
+334	Ha nem ismeri a kijelző HDR-fényerejét (nit), nézze meg a gyártó weboldalát.
+335	Növelje a csúcsfényerőt, amíg a felső négyzet logója el nem tűnik, majd lépjen vissza egyet.
+336	Csak addig növelje a feketét, amíg az alsó négyzet logója éppen látszik. Ha már látja, maradjon 0.
+337	A négyzetek a Guide mellett jelennek meg bekapcsolt HDR-kimenetnél. Windows HDR és DirectX 12 szükséges.
+338	A papírfehér a menük és a fehér fényerejét adja meg. A középső négyzet mutatja.
+339	A telítettség a színek erejét módosítja. 100 a játék saját színe.
+340	HDR csúcsfényerő (nit)
+341	HDR telítettség (%)
+342	Keret nélküli
+343	Monitor
+344	Bevezető videók kihagyása

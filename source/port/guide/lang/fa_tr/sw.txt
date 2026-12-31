@@ -331,3 +331,14 @@
 331	IMEVALIWA
 332	Ondoka kwenye RexLiveless?
 333	Onyesho la zawadi: {}
+334	Ikiwa hujui kiwango cha HDR (nits) cha skrini yako, angalia tovuti ya mtengenezaji.
+335	Ongeza mwangaza wa juu hadi nembo katika mraba wa juu ipotee, kisha rudi hatua moja.
+336	Ongeza nyeusi hadi nembo katika mraba wa chini ionekane kwa shida tu. Acha 0 ikiwa tayari unaiona.
+337	Miraba huonekana kando ya Mwongozo pato la HDR likiwa limewashwa. Windows HDR na DirectX 12 zinahitajika.
+338	Nyeupe ya karatasi huweka mwangaza wa menyu na rangi nyeupe. Mraba wa kati unaionyesha.
+339	Ukolevu hubadilisha nguvu ya rangi. 100 ni rangi ya mchezo wenyewe.
+340	Mwangaza wa juu wa HDR (nits)
+341	Ukolevu wa HDR (%)
+342	Bila Mipaka
+343	Kichunguzi
+344	Ruka Video za Utangulizi

@@ -801,6 +801,20 @@ struct AchievementInbox {
   std::vector<AchievementInboxRow> pending;
 };
 
+// Where the menu wants the HDR calibration squares this frame; side 0 = none.
+struct HdrTest { int x{}, y{}, size{}; };
+inline HdrTest& HdrTestWanted() { static HdrTest wanted; return wanted; }
+inline void ApplyHdrTestSquares() {
+  static HdrTest shown;
+  const HdrTest wanted = std::exchange(HdrTestWanted(), HdrTest{});
+  if (wanted.x == shown.x && wanted.y == shown.y && wanted.size == shown.size) return;
+  shown = wanted;
+  for (const auto& [key, value] : {std::pair{"gpu.d3d12.hdr_test_x", wanted.x},
+                                   std::pair{"gpu.d3d12.hdr_test_y", wanted.y},
+                                   std::pair{"gpu.d3d12.hdr_test_size", wanted.size}})
+    if (REX_SETTINGS().Find(key)) (void)REX_SETTINGS().SetText(key, std::to_string(value));
+}
+
 class GuideDialog final : public rex::ui::DialogBase {
  public:
   explicit GuideDialog(rex::ui::IUISystem& ui) : ui_(ui), account_(std::make_shared<AccountState>()) {
@@ -1084,7 +1098,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     std::string count = "Active Matches: ";
     const auto matches = online_.MatchCount();
     count += matches ? std::to_string(*matches)
-                     : !backend_->signed_in() ? "Not Signed In" : backend_->connected() ? "Unavailable" : "Not Online";
+                     : !backend_->signed_in() || (!mock_ && !backend_->connected()) ? "Not Signed In" : backend_->connected() ? "Unavailable" : "Not Online";
     static std::string last_motd, last_footer, paragraph;
     const char* footer = MotdFooter();
     if (last_motd!=motd_ || last_footer!=footer) {
@@ -1144,6 +1158,70 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(prompt_style_)PublishNativeCarBadges(ui_,*prompt_style_,prompt_pad_instance_,0,false,false,!prompt_pad_,true,
       !prompt_retro_preset_.empty()||hud_settings.native_prompt_family.Get()!="auto");
 #endif
+  }
+
+  // The player's keys over the button pictures the game has no keyboard version of.
+  // Says how to move along a row of tiles: the A and D keys, or the scroll wheel.
+  void DrawTileHint() {
+    if (!TileRowShowing()) return;
+    const auto* view = ImGui::GetMainViewport();
+    auto* draw = ImGui::GetForegroundDrawList();
+    auto* font = ImGui::GetFont();
+    const float unit = view->Size.y / 720.f, side = 30.f * unit;
+    float x = view->Pos.x + view->Size.x * .628f;
+    const float y = view->Pos.y + view->Size.y * (631.f / 720.f) - side * .5f;
+    const ImU32 ink = IM_COL32(240, 240, 240, 255), back = IM_COL32(12, 12, 12, 255);
+    for (const char* setting : {"hid.keybind_lstick_left", "hid.keybind_lstick_right"}) {
+      const auto found = REX_SETTINGS().Find(setting);
+      std::string label = found ? RacerKeyLabel(std::string((*found)->GetText()), "-") : std::string("-");
+      if (const auto at = label.find(" / "); at != std::string::npos) label.resize(at);
+      draw->AddRectFilled(ImVec2(x, y), ImVec2(x + side, y + side), back, 4.f * unit);
+      draw->AddRect(ImVec2(x, y), ImVec2(x + side, y + side), ink, 4.f * unit, 0, 2.f * unit);
+      float size = side * .7f;
+      ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str());
+      if (extent.x > side * .9f) { size *= side * .9f / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str()); }
+      draw->AddText(font, size, ImVec2(x + (side - extent.x) * .5f, y + (side - extent.y) * .5f), ink, label.c_str());
+      x += side + 6.f * unit;
+    }
+    // A mouse with its wheel, and arrows above and below it.
+    const float cx = x + 16.f * unit, cy = y + side * .5f;
+    draw->AddRectFilled(ImVec2(cx - 10.f * unit, cy - 15.f * unit), ImVec2(cx + 10.f * unit, cy + 15.f * unit), back, 10.f * unit);
+    draw->AddRect(ImVec2(cx - 10.f * unit, cy - 15.f * unit), ImVec2(cx + 10.f * unit, cy + 15.f * unit), ink, 10.f * unit, 0, 2.f * unit);
+    draw->AddRectFilled(ImVec2(cx - 2.f * unit, cy - 10.f * unit), ImVec2(cx + 2.f * unit, cy - 1.f * unit), ink, 2.f * unit);
+    draw->AddTriangleFilled(ImVec2(cx + 14.f * unit, cy - 3.f * unit), ImVec2(cx + 22.f * unit, cy - 3.f * unit), ImVec2(cx + 18.f * unit, cy - 10.f * unit), ink);
+    draw->AddTriangleFilled(ImVec2(cx + 14.f * unit, cy + 3.f * unit), ImVec2(cx + 22.f * unit, cy + 3.f * unit), ImVec2(cx + 18.f * unit, cy + 10.f * unit), ink);
+  }
+
+  void DrawLegendKeys() {
+    if (prompt_pad_ || IsVisible()) return;
+    DrawTileHint();
+    LegendGlyph shown[16];
+    const auto count = RecentLegendGlyphs(shown, 16);
+    if (!count) return;
+    const auto* view = ImGui::GetMainViewport();
+    auto* draw = ImGui::GetForegroundDrawList();
+    for (std::size_t i = 0; i < count; ++i) {
+      const auto& g = shown[i];
+      if (g.code == 0x5800 || (g.code >= 0x5810 && g.code <= 0x5813)) continue;  // tiles and arrows: click only
+      const char* setting = g.code == 0x5806 ? "hid.keybind_left_trigger" : g.code == 0x5807 ? "hid.keybind_right_trigger" :
+                            g.code == 0x5803 ? "hid.keybind_y" : "hid.keybind_b";
+      const auto found = REX_SETTINGS().Find(setting);
+      std::string label = found ? RacerKeyLabel(std::string((*found)->GetText()), "-") : std::string("-");
+      for (std::size_t at; (at = label.find(" / ")) != std::string::npos;) label.replace(at, 3, "\n");
+      const float height = (g.y1 - g.y0) * view->Size.y;
+      const ImVec2 min(view->Pos.x + g.x0 * view->Size.x, view->Pos.y + g.y0 * view->Size.y);
+      // A little larger than the picture underneath, so none of it shows round the edge.
+      const float grow = height * .06f;
+      const ImVec2 a(min.x - grow, min.y - grow), b(min.x + height + grow, min.y + height + grow);
+      draw->AddRectFilled(a, b, IM_COL32(12, 12, 12, 255), height * .12f);
+      draw->AddRect(a, b, IM_COL32(240, 240, 240, 255), height * .12f, 0, height * .07f);
+      auto* font = ImGui::GetFont();
+      float size = height * (label.find('\n') != std::string::npos ? .40f : .70f);
+      ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str());
+      if (extent.x > height * .9f) { size *= height * .9f / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str()); }
+      draw->AddText(font, size, ImVec2((a.x + b.x - extent.x) * .5f, (a.y + b.y - extent.y) * .5f),
+                    IM_COL32(255, 255, 255, 255), label.c_str());
+    }
   }
 
   void UpdatePromptFamily() {
@@ -1217,11 +1295,16 @@ class GuideDialog final : public rex::ui::DialogBase {
     const bool first=!announced_social_login_;
     if(first){
       announced_social_login_=true;
+      // Greet an account once per sign-in: the signed-in state can drop for a moment as a
+      // race loads, which must not announce the same player again.
+      if(greeted_owner_!=owner){
+      greeted_owner_=owner;
       QueueToast({UnoToastKind::kInfo,backend_->me().gamertag,"Signed in to RexLiveless",
                   backend_->me().gamerpic,{},0,owner,social_generation_});
       const auto friends=std::ranges::count_if(backend_->friends(),[](const auto& f){return f.online;});
       if(friends>0)QueueToast({UnoToastKind::kFriend,"RexLiveless",
          std::to_string(friends)+(friends==1?" friend online":" friends online"),-1,{},0,owner,social_generation_});
+      }
     }
     if(!popups_)return;
     QueueUnreadToastBatch(backend_->messages(),seen_social_mail_,[&](const auto& m) {
@@ -2036,6 +2119,11 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
   void PushPage(GuidePage next) {
+    // Until RexLiveless has clubs the row just says so; the club page is kept for later.
+    if (next == GuidePage::kClubs) {
+      NotSupported("Clubs", "RexLiveless does not currently support clubs.");
+      return;
+    }
     guide_audio::Play(guide_audio::Sound::kSelect);
     if (subpage_open_) back_pages_.push_back(page_);
     page_ = next;
@@ -2371,7 +2459,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       recent_card_ = {};
       recent_card_scope_ = {};
       if (!mock_) recent_players::Store().ResetSessions();
-      ClearSocialInbox(0);
+      ClearSocialInbox(0);greeted_owner_=0;
       backend_->SignOut();
       ImGui::CloseCurrentPopup();
     }
@@ -3248,6 +3336,19 @@ default: gl::TextDisabled("Locked"); break;
     ImGui::EndPopup();
   }
 
+  // The renderer draws the HDR calibration squares in absolute nits, so they test the
+  // display itself; the menu only says where, small and just right of the Guide. Asked for
+  // each frame, so they go away as soon as the page does.
+  static void ShowHdrTestSquares() {
+    const auto* viewport = ImGui::GetMainViewport();
+    const float side = viewport->Size.y * 0.11f, right = ImGui::GetWindowPos().x + ImGui::GetWindowSize().x;
+    const float x = std::min(right + side * 0.66f, viewport->Pos.x + viewport->Size.x - side * 1.1f);
+    const float y = viewport->Pos.y + (viewport->Size.y - side * 3.4f) * 0.5f;
+    HdrTestWanted() = {int((x - viewport->Pos.x) / viewport->Size.x * 10000.0f),
+                       int((y - viewport->Pos.y) / viewport->Size.y * 10000.0f),
+                       int(side / viewport->Size.y * 10000.0f)};
+  }
+
   void DrawConfigGroup() {
     settings_profile::Changes defaults;
     if(std::string_view(config_group_label_)=="Controls"){
@@ -3294,9 +3395,9 @@ default: gl::TextDisabled("Locked"); break;
       const auto id = entry["id"].get<std::string>();
       // Live HDR calibration is provided by the active DirectX 12 renderer.
       // On other renderers, don't let the Guide queue an ineffective change.
-      if ((id == "hdr_brightness" || id == "hdr_black_level") &&
+      if ((id == "hdr_peak" || id == "hdr_brightness" || id == "hdr_black_level" || id == "hdr_saturation") &&
           (SettingCurrent("gpu.driver") != "d3d12" ||
-           !REX_SETTINGS().Find("gpu.d3d12.hdr_black_millinits"))) continue;
+           !REX_SETTINGS().Find("gpu.d3d12.hdr_peak_nits"))) continue;
       const auto label = entry["label"].get<std::string>();
       const auto values = ChangeMap(entry["defaults"]);
       defaults.insert(values.begin(), values.end());
@@ -3339,6 +3440,8 @@ default: gl::TextDisabled("Locked"); break;
           ChangeGuideSettings(ChangeMap(choices[selected == choices.size() ? 0 :
                                                (selected + 1) % choices.size()]["set"]),
                               id == "renderer");
+        if (id == "hdr")
+          gl::TextWrapped("If you don't know your display's HDR rating (nits), check the manufacturer's website.");
       } else if (entry.contains("slider")) {
         const auto& slider = entry["slider"];
         const auto key = NativeKey(slider["key"].get<std::string>());
@@ -3359,6 +3462,16 @@ default: gl::TextDisabled("Locked"); break;
         if (ImGui::SliderInt(gl::Label(label.c_str()).c_str(), &tick, 0, ticks, shown.c_str(), ImGuiSliderFlags_AlwaysClamp))
           ChangeGuideSettings({{key, std::to_string(std::min(hi, lo + tick * step))}});
         ImGui::PopID();
+        if (id == "hdr_peak") {
+          gl::TextWrapped("Raise peak brightness until the logo in the top square disappears, then go back one step.");
+        } else if (id == "hdr_brightness") {
+          gl::TextWrapped("Paper white sets how bright menus and whites look. The middle square shows it.");
+        } else if (id == "hdr_black_level") {
+          gl::TextWrapped("Raise black only until the logo in the bottom square is just visible. Keep 0 if you can already see it.");
+        } else if (id == "hdr_saturation") {
+          gl::TextWrapped("Saturation changes colour strength. 100 is the game's own colour.");
+          gl::TextWrapped("The squares show beside the Guide while HDR output is on. Windows HDR and DirectX 12 are needed.");
+        }
       }
     }
     if (!defaults.empty() && DrawSignInRow("reset-config", "Reset to Defaults")) gl::OpenPopup("Reset this page?");
@@ -3372,6 +3485,9 @@ default: gl::TextDisabled("Locked"); break;
       if (gl::Button("Cancel")) ImGui::CloseCurrentPopup();
       ImGui::EndPopup();
     }
+    if (std::string_view(config_group_label_) == "Display" && SettingCurrent("gpu.driver") == "d3d12" &&
+        REX_SETTINGS().Find("gpu.d3d12.hdr_test_size") && SettingCurrent("gpu.d3d12.hdr") == "true" &&
+        !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup)) ShowHdrTestSquares();
     if (!config_status_.empty()) gl::TextWrapped("%s", config_status_.c_str());
   }
 
@@ -3380,7 +3496,7 @@ default: gl::TextDisabled("Locked"); break;
     if (const auto count = online_.MatchCount()) {
       gl::Text("Active Matches: %zu", *count);
     } else {
-      gl::TextUnformatted(!backend_->signed_in() ? "Active Matches: Not Signed In" :
+      gl::TextUnformatted(!backend_->signed_in() || (!mock_ && !backend_->connected()) ? "Active Matches: Not Signed In" :
           mock_ ? "Active Matches: Offline preview" :
           backend_->connected() ? "Active Matches: Unavailable" : "Active Matches: Not online");
     }
@@ -4092,7 +4208,12 @@ default: gl::TextDisabled("Locked"); break;
         keyboard_.Open({"Edit Motto", "", profile.motto, false, 80,
             [this, viewer](std::optional<std::string> value) {
               if (value && backend_->signed_in() && backend_->me().xuid == viewer &&
-                  backend_->connected()) backend_->SetMotto(*value);
+                  backend_->connected()) {
+                if (rexglue_guide::names::IsProhibitedText(*value))
+                  NotSupported("Motto", "Prohibited text. Choose a different motto.");
+                else
+                  backend_->SetMotto(*value);
+              }
             }});
       }
     } else {
@@ -4322,7 +4443,20 @@ default: gl::TextDisabled("Locked"); break;
       return;
     }
     if (found == friends.end()) {
-      gl::TextUnformatted("This player's card isn't available. Add them as a friend to see it.");
+      // Someone off the game's leaderboards: their public profile, found by the name listed there.
+      if (const auto name = rexglue_guide::KnownGamertag(card_xuid_); !name.empty()) {
+        gl::TextUnformatted(name.c_str());
+        if (const auto profile = rexglue_guide::PublicProfile(name)) {
+          UnoToast picture{};
+          picture.gamerpic = profile->gamerpic;
+          if (auto* icon = ToastIcon(picture)) ImGui::Image(icon->GetTexRef(), {96, 96});
+          gl::Text("%u G", static_cast<unsigned>(profile->gamerscore));
+        } else {
+          gl::TextDisabled("Loading this player's profile...");
+        }
+      } else {
+        gl::TextUnformatted("This player's card isn't available. Add them as a friend to see it.");
+      }
       PlayerReviewRows(card_xuid_);
       return;
     }
@@ -5097,6 +5231,7 @@ default: gl::TextDisabled("Locked"); break;
   std::uint64_t social_owner_{},social_generation_{};
   double next_social_poll_{};
   bool announced_social_login_{};
+  std::uint64_t greeted_owner_{};
   std::unordered_set<std::uint64_t> seen_social_mail_;
   std::optional<UnoToast> visible_mail_,captured_mail_,visible_achievement_,captured_achievement_;
   uint64_t achievement_watch_owner_{},achievement_watch_epoch_{},pointer_published_instance_{},pointer_until_ms_{};
@@ -5288,6 +5423,7 @@ class GuideService final : public rex::ui::DialogBase {
 #endif
  public:
 
+  bool had_focus_ = false;
   bool Draw(ImGuiIO& io) override {
     full_auto::soundtrack::Pump();
     const auto ui_epoch = GuideTitleEpoch();
@@ -5405,6 +5541,12 @@ class GuideService final : public rex::ui::DialogBase {
     }
     // Voice chat's talk key (voice.h); the transport starts only if the player has turned voice chat on.
     voice_chat::Start();
+    ApplyHdrTestSquares();
+    // Alt+Tab in a solo race: the game's own pause menu goes up. Online races carry on.
+    const bool focused = ui_.IsFocused();
+    if (had_focus_ && !focused && !guide_visible && IsFullAutoRaceScene() &&
+        !HasNativeInRaceMenuShownRecently() && !InOnlineSession()) PressTitleStart();
+    had_focus_ = focused;
     bool talk = false;
     if (voice_chat::settings.voice_chat.Get() && !guide_visible && ui_.IsFocused() && !io.WantTextInput) {
       const auto same = [](std::string_view a, std::string_view b) {
@@ -5455,6 +5597,7 @@ class GuideService final : public rex::ui::DialogBase {
         const bool menu = IsFrontEndReady();
         if (menu) current_guide->DrawFrontEndStatus();
         else home_challenge_hud.Reset();
+        current_guide->DrawLegendKeys();
         if (ui_.IsFocused()) {
           current_guide->UpdatePromptFamily();
         }

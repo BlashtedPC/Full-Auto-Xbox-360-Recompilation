@@ -331,3 +331,14 @@
 331	ZAŁOŻONE
 332	Wylogować z RexLiveless?
 333	Podgląd nagrody: {}
+334	Jeśli nie znasz jasności HDR (nitów) swojego ekranu, sprawdź stronę producenta.
+335	Podnoś jasność szczytową, aż logo w górnym kwadracie zniknie, potem cofnij o krok.
+336	Podnoś czerń tylko do chwili, gdy logo w dolnym kwadracie będzie ledwo widoczne. Zostaw 0, jeśli już je widzisz.
+337	Kwadraty pojawiają się obok Przewodnika przy włączonym wyjściu HDR. Potrzebne są Windows HDR i DirectX 12.
+338	Biel papieru ustala jasność menu i bieli. Pokazuje ją środkowy kwadrat.
+339	Nasycenie zmienia siłę kolorów. 100 to kolory gry.
+340	Jasność szczytowa HDR (nity)
+341	Nasycenie HDR (%)
+342	Bez ramki
+343	Monitor
+344	Pomijaj filmy wprowadzające

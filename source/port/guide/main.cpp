@@ -63,6 +63,7 @@ class FullAutoDisplaySettings final : public rex::SettingOwner {
   REX_SETTING(std::string, render_resolution, "auto",
               "Render resolution: auto (desktop), 720p, 1080p, 1440p, 4k, 5k or 8k", rex::kRequiresRestart);
   REX_SETTING(std::string, frame_rate, "60", "Frame rate lock: 30 or 60 FPS");
+  REX_SETTING(bool, skip_intro, false, "Go past the opening videos");
   REX_SETTING(std::string, language, "system", "Language: system, en, ja, de, fr, es, it, ko or pt",
               rex::kRequiresRestart);
   REX_SETTING(bool, vr_enabled, false, "Show the game on a virtual screen in an OpenXR headset",
@@ -103,8 +104,7 @@ class FullAutoApp : public rex::app::TitleApp {
     // refresh is used wherever the display has it, and the mouse never drives the right stick.
     for (const auto& [key, value] : {std::pair{"ui.resolution", ""}, std::pair{"ui.window_width", "0"},
                                      std::pair{"ui.window_height", "0"}, std::pair{"hid.mnk_mouse", "false"},
-                                     std::pair{"gpu.d3d12.allow_tearing", "true"},
-                                     std::pair{"gpu.d3d12.hdr", "false"}})
+                                     std::pair{"gpu.d3d12.allow_tearing", "true"}})
       if (auto set = settings.SetText(rex::SettingLayer::kRuntime, key, value); !set)
         REXSYS_WARN("{}", set.error().GetDescription());
     return settings.SetText(rex::SettingLayer::kTitle, "gpu.xenos.swap_post_effect", "none");

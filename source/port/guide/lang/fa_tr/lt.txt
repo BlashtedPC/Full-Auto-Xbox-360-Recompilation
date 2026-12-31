@@ -331,3 +331,14 @@
 331	UŽDĖTA
 332	Atsijungti nuo RexLiveless?
 333	Apdovanojimo peržiūra: {}
+334	Jei nežinote ekrano HDR ryškumo (nitų), patikrinkite gamintojo svetainę.
+335	Didinkite didžiausią ryškumą, kol logotipas viršutiniame kvadrate išnyks, tada grįžkite žingsniu atgal.
+336	Didinkite juodą tik tol, kol logotipas apatiniame kvadrate vos matomas. Jei jau matote, palikite 0.
+337	Kvadratai rodomi šalia Vadovo, kai įjungta HDR išvestis. Reikia Windows HDR ir DirectX 12.
+338	Popieriaus balta nustato meniu ir baltos ryškumą. Tai rodo vidurinis kvadratas.
+339	Sodrumas keičia spalvų stiprumą. 100 yra paties žaidimo spalva.
+340	Didžiausias HDR ryškumas (nitai)
+341	HDR sodrumas (%)
+342	Be rėmelių
+343	Monitorius
+344	Praleisti įžanginius vaizdo įrašus

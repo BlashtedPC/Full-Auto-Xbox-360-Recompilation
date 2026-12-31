@@ -331,3 +331,14 @@
 331	NASADENÉ
 332	Odhlásiť sa z RexLiveless?
 333	Náhľad odmeny: {}
+334	Ak nepoznáte HDR jas (nity) svojej obrazovky, pozrite si web výrobcu.
+335	Zvyšujte špičkový jas, kým logo v hornom štvorci nezmizne, potom sa vráťte o krok.
+336	Zvyšujte čiernu len dovtedy, kým je logo v dolnom štvorci sotva viditeľné. Ak ho už vidíte, nechajte 0.
+337	Štvorce sa zobrazujú vedľa Sprievodcu pri zapnutom výstupe HDR. Treba Windows HDR a DirectX 12.
+338	Papierová biela určuje jas ponúk a bielej. Ukazuje ju prostredný štvorec.
+339	Sýtosť mení silu farieb. 100 sú farby hry.
+340	Špičkový jas HDR (nity)
+341	Sýtosť HDR (%)
+342	Bez okrajov
+343	Monitor
+344	Preskočiť úvodné videá

@@ -55,6 +55,10 @@ bool IsFullAutoFrontEndPaintActive();
 bool IsFullAutoRaceScene();
 // Presses Start on the player's pad for the title, so it opens its own pause menu.
 void PressTitleStart();
+// One menu step, given to the game as a stick flick: positive is up, or right when sideways.
+void StepTitleStick(int steps,bool sideways=false);
+// A lobby or online race is open. Defined with the sessions (GuestBridge.cmake).
+bool InOnlineSession();
 
 bool IsFullAutoCreditsIntro();
 

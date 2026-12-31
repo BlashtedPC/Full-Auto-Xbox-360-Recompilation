@@ -331,3 +331,14 @@
 331	SUOT
 332	Mag-sign out sa RexLiveless?
 333	Preview ng gantimpala: {}
+334	Kung hindi mo alam ang HDR rating (nits) ng display mo, tingnan ang website ng gumawa.
+335	Itaas ang peak brightness hanggang mawala ang logo sa itaas na parisukat, saka umatras ng isang hakbang.
+336	Itaas ang itim hanggang bahagya lang makita ang logo sa ibabang parisukat. Panatilihing 0 kung kita na.
+337	Lumalabas ang mga parisukat sa tabi ng Gabay kapag naka-on ang HDR output. Kailangan ang Windows HDR at DirectX 12.
+338	Ang paper white ang nagtatakda ng liwanag ng menu at puti. Ipinapakita ito ng gitnang parisukat.
+339	Binabago ng saturation ang tingkad ng kulay. 100 ang sariling kulay ng laro.
+340	HDR peak brightness (nits)
+341	HDR saturation (%)
+342	Walang Border
+343	Monitor
+344	Laktawan ang mga Intro Video

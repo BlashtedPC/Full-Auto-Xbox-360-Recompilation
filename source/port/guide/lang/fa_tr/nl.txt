@@ -331,3 +331,14 @@
 331	UITGERUST
 332	Afmelden bij RexLiveless?
 333	Beloningsvoorbeeld: {}
+334	Weet je de HDR-helderheid (nits) van je scherm niet, kijk dan op de website van de fabrikant.
+335	Verhoog de piekhelderheid tot het logo in het bovenste vierkant verdwijnt en ga dan een stap terug.
+336	Verhoog zwart alleen tot het logo in het onderste vierkant net zichtbaar is. Houd 0 als je het al ziet.
+337	De vierkanten staan naast de Gids als HDR-uitvoer aan staat. Windows HDR en DirectX 12 zijn nodig.
+338	Papierwit bepaalt hoe helder menu's en wit zijn. Het middelste vierkant toont dit.
+339	Verzadiging verandert de kleursterkte. 100 is de kleur van de game.
+340	HDR-piekhelderheid (nits)
+341	HDR-verzadiging (%)
+342	Randloos
+343	Monitor
+344	Introvideo's overslaan

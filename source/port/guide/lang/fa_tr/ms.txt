@@ -331,3 +331,14 @@
 331	DIPAKAI
 332	Log keluar dari RexLiveless?
 333	Pratonton ganjaran: {}
+334	Jika anda tidak tahu penarafan HDR (nit) paparan anda, semak laman web pengilang.
+335	Naikkan kecerahan puncak sehingga logo dalam petak atas hilang, kemudian undur satu langkah.
+336	Naikkan hitam hanya sehingga logo dalam petak bawah baru kelihatan. Kekalkan 0 jika sudah kelihatan.
+337	Petak dipaparkan di sebelah Panduan apabila output HDR dihidupkan. Windows HDR dan DirectX 12 diperlukan.
+338	Putih kertas menetapkan kecerahan menu dan warna putih. Petak tengah menunjukkannya.
+339	Ketepuan mengubah kekuatan warna. 100 ialah warna asal permainan.
+340	Kecerahan puncak HDR (nit)
+341	Ketepuan HDR (%)
+342	Tanpa Sempadan
+343	Monitor
+344	Langkau Video Pengenalan

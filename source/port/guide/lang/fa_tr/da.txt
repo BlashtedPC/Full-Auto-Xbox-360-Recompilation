@@ -331,3 +331,14 @@
 331	UDSTYRET
 332	Log ud af RexLiveless?
 333	Forhåndsvisning af belønning: {}
+334	Hvis du ikke kender din skærms HDR-lysstyrke (nits), så tjek producentens websted.
+335	Hæv spidslysstyrken, til logoet i den øverste firkant forsvinder, og gå så et trin tilbage.
+336	Hæv kun sort, til logoet i den nederste firkant lige kan ses. Behold 0, hvis du allerede kan se det.
+337	Firkanterne vises ved siden af Guiden, når HDR-output er slået til. Windows HDR og DirectX 12 kræves.
+338	Papirhvid bestemmer, hvor lyse menuer og hvidt er. Den midterste firkant viser det.
+339	Mætning ændrer farvestyrken. 100 er spillets egen farve.
+340	HDR-spidslysstyrke (nits)
+341	HDR-mætning (%)
+342	Uden kant
+343	Skærm
+344	Spring introvideoer over

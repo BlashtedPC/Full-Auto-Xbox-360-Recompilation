@@ -39,8 +39,15 @@ function(full_auto_attach_guest_bridge target backend here)
       string(REPLACE "uint32_t SessionCreate(const uint8_t* buf) {" "#include \"matchmaking.inc\"\nuint32_t SessionCreate(const uint8_t* buf) {" source "${source}")
       string(REPLACE "  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" "  sessions = OneLobbyPerHost(sessions, HostedIds());\n  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" source "${source}")
       string(REPLACE "    PublishLocked(s);\n  }\n" "    PublishLocked(s);\n    std::set<std::string> hosting{g_hosted_id};\n    for (const auto& [other, session] : g_sessions)\n      if (session.host) hosting.insert(Hex(session.info, 8));\n    const auto listed = Api(\"GET\", \"/api/sessions?title_id=\" + TitleId());\n    const json body = json::parse(listed.body, nullptr, false);\n    if (listed.status == 200 && body.is_object()) OneLobbyPerHost(body.value(\"sessions\", json::array()), hosting);\n  }\n" source "${source}")
+      string(APPEND source "\nnamespace full_auto {\nbool InOnlineSession() {\n  std::lock_guard lock(rexglue_guide::sessions::g_mutex);\n  return !rexglue_guide::sessions::g_sessions.empty();\n}\n}\n")
       if(NOT source MATCHES "GetCallingThread\\(\\)->SetLastError" OR NOT source MATCHES "sessions = OneLobbyPerHost" OR NOT source MATCHES "hosting\\{g_hosted_id\\}" OR NOT source MATCHES "matchmaking.inc")
         message(FATAL_ERROR "Could not apply Full Auto's matchmaking fixes")
+      endif()
+      # Host handover: the SDK source answered success and did nothing, so the lobby vanished.
+      string(REPLACE "uint32_t SessionDelete(const uint8_t* buf) {" "#include \"migrate_host.inc\"\nuint32_t SessionDelete(const uint8_t* buf) {" source "${source}")
+      string(REPLACE "      case 0x000B001E:  // migrate host\n        if (signed_in) return Complete(ctx, overlapped, 0);" "      case 0x000B001E:  // migrate host\n        if (signed_in) return Complete(ctx, overlapped, SessionMigrate(buf));" source "${source}")
+      if(NOT source MATCHES "SessionMigrate\\(buf\\)" OR NOT source MATCHES "migrate_host.inc")
+        message(FATAL_ERROR "Could not apply Full Auto's host handover")
       endif()
       string(PREPEND source "#include \"recent_players.h\"\n")
       string(REPLACE "  g_sessions[handle] = s;" [=[  g_sessions[handle] = s;
@@ -150,6 +157,8 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequestEx) {
       endif()
       string(APPEND source "\n#include \"net_tcp.inc\"\n")
       string(APPEND source "#include \"voice_chat.inc\"\n")
+      include("${here}/net_fixes.cmake")
+      set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${here}/net_fixes.cmake")
     elseif(name STREQUAL "live_stats.cpp")
       # XPBM can contain contextual IDs as well as properties. Advance by the
       # bounded record length instead of assuming the property list comes first.
@@ -165,7 +174,18 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequestEx) {
       if(NOT source MATCHES "const size_t xpbm_bytes")
         message(FATAL_ERROR "Could not apply Full Auto's XVC2 metadata handling")
       endif()
-      string(REPLACE "#include \"live_stats.h\"" "#include \"live_stats.h\"\n#include \"launcher_scores.h\"" source "${source}")
+      string(REPLACE "#include \"live_stats.h\"" "#include \"live_stats.h\"\n#include \"launcher_scores.h\"\n#include \"${here}/uno_public_profile.h\"" source "${source}")
+      # Keep the gamertag from every leaderboard read for the player's gamercard.
+      string(REPLACE "    return json::parse(r.body).value(\"views\", json::array());" [=[
+    const json views = json::parse(r.body).value("views", json::array());
+    for (const auto& view : views)
+      for (const auto& row : view.value("rows", json::array()))
+        rexglue_guide::RememberGamertag(std::strtoull(row.value("xuid", std::string("0")).c_str(), nullptr, 16),
+                                        row.value("gamertag", std::string()));
+    return views;]=] source "${source}")
+      if(NOT source MATCHES "RememberGamertag")
+        message(FATAL_ERROR "Could not keep leaderboard gamertags")
+      endif()
       string(REPLACE "  std::thread([body = std::move(body)] {\n    const auto r = Api(\"/api/leaderboards/write\", body);\n    if (r.status == 200) return;" [=[
   // Bind the request and its acknowledgement to the player who earned the score.
   if (!s.signed_in || !s.connected || !s.me.xuid || s.token.empty()) return kFunctionFailed;

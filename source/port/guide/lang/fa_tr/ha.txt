@@ -331,3 +331,14 @@
 331	AN SAKA
 332	A fita daga RexLiveless?
 333	Duban lada: {}
+334	Idan ba ku san ƙimar HDR (nits) ta allonku ba, duba shafin masana'anta.
+335	Ƙara mafi girman haske har alamar cikin murabba'in sama ta ɓace, sannan ka koma mataki ɗaya.
+336	Ƙara baƙi har alamar cikin murabba'in ƙasa ta fara bayyana kawai. Bar 0 idan kun riga kun gan ta.
+337	Murabba'ai suna bayyana gefen Jagora idan fitarwar HDR tana kunne. Ana buƙatar Windows HDR da DirectX 12.
+338	Farin takarda yana tsara hasken menu da fari. Murabba'in tsakiya yana nuna shi.
+339	Zurfin launi yana canza ƙarfin launuka. 100 shine launin wasan.
+340	Mafi girman hasken HDR (nits)
+341	Zurfin launin HDR (%)
+342	Ba Iyaka
+343	Allo
+344	Tsallake Bidiyoyin Gabatarwa

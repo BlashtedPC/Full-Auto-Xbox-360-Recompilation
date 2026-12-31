@@ -1,6 +1,7 @@
 #pragma once
 
 #include <rex/ppc/context.h>
+#include <cstddef>
 
 namespace rex::ui { class IUISystem; }
 
@@ -11,6 +12,17 @@ void ResetNativeMouse();
 void UpdateNativeMouseFocus(bool allowed);
 bool HasNativeInRaceMenuShownRecently();
 bool TakeNativeMouseActivity();
+// Shift is held in a race: the boost button.
+bool RaceBoostHeld();
+// Arrow keys held on car select, which turn the camera: 1 left, 2 right, 4 up, 8 down.
+unsigned CarCameraArrows();
+// A row of menu tiles is on screen.
+bool TileRowShowing();
+// Button pictures the game has just drawn that have no keyboard version of their own (LT, RT,
+// Y, and B in message boxes). code is the menu key event the button sends; the quad is the
+// whole picture, as a fraction of the game picture, and the button sits in its left square.
+struct LegendGlyph { unsigned short code; float x0, y0, x1, y1; };
+std::size_t RecentLegendGlyphs(LegendGlyph* out, std::size_t max);
 bool IsNativeHomeHudReady();
 unsigned long long SteamNativeHomeScope();
 void ApplySteamNativePointer(unsigned edge, float x, float y);

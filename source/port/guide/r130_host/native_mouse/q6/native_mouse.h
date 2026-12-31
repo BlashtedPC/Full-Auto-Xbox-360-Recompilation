@@ -1,4 +1,5 @@
 #pragma once
+#include <cstddef>
 
 #include <rex/ppc/context.h>
 
@@ -11,6 +12,14 @@ void ResetNativeMouse();
 void UpdateNativeMouseFocus(bool allowed);
 bool HasNativeInRaceMenuShownRecently();
 bool TakeNativeMouseActivity();
+// Shift is held in a race: the boost button.
+bool RaceBoostHeld();
+// Arrow keys held on car select, which turn the camera: 1 left, 2 right, 4 up, 8 down.
+unsigned CarCameraArrows();
+// A row of menu tiles is on screen.
+bool TileRowShowing();
+struct LegendGlyph { unsigned short code; float x0, y0, x1, y1; };
+std::size_t RecentLegendGlyphs(LegendGlyph* out, std::size_t max);
 bool IsNativeHomeHudReady();
 unsigned long long SteamNativeHomeScope();
 void ApplySteamNativePointer(unsigned edge, float x, float y);

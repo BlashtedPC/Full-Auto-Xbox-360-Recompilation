@@ -331,3 +331,14 @@
 331	KÄYTÖSSÄ
 332	Kirjaudutaanko ulos RexLivelessistä?
 333	Palkinnon esikatselu: {}
+334	Jos et tiedä näyttösi HDR-kirkkautta (nit), tarkista valmistajan verkkosivusto.
+335	Nosta huippukirkkautta, kunnes ylimmän neliön logo katoaa, ja palaa yksi askel.
+336	Nosta mustaa vain, kunnes alimman neliön logo juuri näkyy. Pidä 0, jos näet sen jo.
+337	Neliöt näkyvät Oppaan vieressä, kun HDR-lähtö on päällä. Windows HDR ja DirectX 12 vaaditaan.
+338	Paperinvalkoinen määrää valikoiden ja valkoisen kirkkauden. Keskimmäinen neliö näyttää sen.
+339	Kylläisyys muuttaa värien voimakkuutta. 100 on pelin oma väri.
+340	HDR-huippukirkkaus (nit)
+341	HDR-kylläisyys (%)
+342	Reunaton
+343	Näyttö
+344	Ohita alkuvideot

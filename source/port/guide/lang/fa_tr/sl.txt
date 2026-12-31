@@ -331,3 +331,14 @@
 331	NAMEŠČENO
 332	Se želiš odjaviti iz RexLiveless?
 333	Predogled nagrade: {}
+334	Če ne poznate HDR svetlosti (nitov) zaslona, preverite spletno mesto proizvajalca.
+335	Povečujte največjo svetlost, dokler logotip v zgornjem kvadratu ne izgine, nato pojdite korak nazaj.
+336	Črno povečujte le, dokler logotip v spodnjem kvadratu ni komaj viden. Če ga že vidite, pustite 0.
+337	Kvadrata sta prikazana ob Vodniku, ko je izhod HDR vklopljen. Potrebna sta Windows HDR in DirectX 12.
+338	Papirnato bela določa svetlost menijev in bele. Prikazuje jo srednji kvadrat.
+339	Nasičenost spreminja moč barv. 100 je barva igre.
+340	Največja svetlost HDR (niti)
+341	Nasičenost HDR (%)
+342	Brez obrob
+343	Monitor
+344	Preskoči uvodne videoposnetke

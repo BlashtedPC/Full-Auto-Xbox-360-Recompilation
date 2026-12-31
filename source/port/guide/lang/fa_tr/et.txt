@@ -331,3 +331,14 @@
 331	PAIGALDATUD
 332	Kas logid RexLivelessist välja?
 333	Auhinna eelvaade: {}
+334	Kui te ei tea oma ekraani HDR-heledust (nitid), vaadake tootja veebisaiti.
+335	Tõstke tippheledust, kuni logo ülemises ruudus kaob, siis minge sammu võrra tagasi.
+336	Tõstke musta ainult seni, kuni logo alumises ruudus on vaevu näha. Kui juba näete, jätke 0.
+337	Ruudud kuvatakse juhendi kõrval, kui HDR-väljund on sees. Vaja on Windows HDR-i ja DirectX 12.
+338	Paberivalge määrab menüüde ja valge heleduse. Seda näitab keskmine ruut.
+339	Küllastus muudab värvide tugevust. 100 on mängu enda värv.
+340	HDR tippheledus (nitid)
+341	HDR küllastus (%)
+342	Ääristeta
+343	Monitor
+344	Jäta sissejuhatavad videod vahele

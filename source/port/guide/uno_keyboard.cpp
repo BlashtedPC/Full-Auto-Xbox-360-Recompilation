@@ -354,7 +354,8 @@ char16_t Keyboard::KeyChar(int row, int col) const {
   const char16_t* keys = kPageRows[int(page_)][row - 1];
   if (!keys[0]) return 0;
   const char16_t c = keys[col - 1];
-  return caps_ && CapsEnabled() ? Upper(c) : c;
+  // Shift held gives the other case, as on a physical keyboard.
+  return (caps_ != ImGui::GetIO().KeyShift) && CapsEnabled() ? Upper(c) : c;
 }
 
 void Keyboard::BuildTargets() {
@@ -546,7 +547,8 @@ void Keyboard::PollKeys(ImGuiIO& io) {
     if (c < 0x20 || c == 0x7F || (c >= 0xD800 && c < 0xE000) || c > 0xFFFF) continue;
     const char32_t typed_char = LatinOnly() ? English(c) : char32_t(c);
     if (!typed_char) continue;
-    Insert(char16_t(typed_char));
+    // Some platforms send the unshifted letter while Shift is held.
+    Insert(char16_t(io.KeyShift && typed_char >= 'a' && typed_char <= 'z' ? typed_char - 'a' + 'A' : typed_char));
     typed = true;
   }
   auto key = [](ImGuiKey k, bool repeat) { return ImGui::IsKeyPressed(k, repeat); };

@@ -331,3 +331,14 @@
 331	UZLIKTS
 332	Izrakstīties no RexLiveless?
 333	Balvas priekšskatījums: {}
+334	Ja nezināt ekrāna HDR spilgtumu (nitus), pārbaudiet ražotāja vietni.
+335	Palieliniet maksimālo spilgtumu, līdz logotips augšējā kvadrātā pazūd, tad atkāpieties par soli.
+336	Palieliniet melno tikai līdz logotips apakšējā kvadrātā ir tikko redzams. Ja to jau redzat, atstājiet 0.
+337	Kvadrāti redzami blakus Ceļvedim, kad ieslēgta HDR izvade. Nepieciešams Windows HDR un DirectX 12.
+338	Papīra baltais nosaka izvēlņu un baltā spilgtumu. To rāda vidējais kvadrāts.
+339	Piesātinājums maina krāsu stiprumu. 100 ir spēles krāsa.
+340	HDR maksimālais spilgtums (niti)
+341	HDR piesātinājums (%)
+342	Bez apmalēm
+343	Monitors
+344	Izlaist ievada video

@@ -11,7 +11,7 @@ namespace full_auto::menu {
 enum class CarPromptRole { accept, back, inspect, settings, previous_tab, count };
 struct CarKeyboardBinding {std::string_view setting,fallback;};
 inline constexpr std::array<CarKeyboardBinding,static_cast<unsigned>(CarPromptRole::count)> kCarPromptKeyBindings{{
-  {"hid.keybind_a","Enter / LMB"}, {"hid.keybind_b","Esc / RMB"}, {"hid.keybind_x","Space"},
+  {"hid.keybind_a","Enter / LMB"}, {"hid.keybind_b","Esc / RMB"}, {"full_auto.car_skin_key","R"},
   {"hid.keybind_right_shoulder","E"}, {"hid.keybind_left_shoulder","Q"}
 }};
 class CarPromptBindingRevision {

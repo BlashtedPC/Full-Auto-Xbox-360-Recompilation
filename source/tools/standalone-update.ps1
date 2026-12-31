@@ -29,8 +29,8 @@ try {
 
   if (!$Now -and (Test-Path -LiteralPath $stamp -PathType Leaf)) {
     $last = (Get-Item -LiteralPath $stamp).LastWriteTimeUtc
-    $now = [DateTime]::UtcNow
-    if ($last -le $now -and ($now - $last).TotalHours -lt 24) { return }
+    $utcNow = [DateTime]::UtcNow  # not $now: PowerShell would write the -Now switch
+    if ($last -le $utcNow -and ($utcNow - $last).TotalHours -lt 24) { return }
   }
   Set-Content -LiteralPath $stamp -Value ([DateTime]::UtcNow.ToString('o'))
   Set-Content -LiteralPath $log -Value ('Checking for a standalone update at ' + [DateTime]::UtcNow.ToString('o'))

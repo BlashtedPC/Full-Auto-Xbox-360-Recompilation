@@ -28,6 +28,7 @@
 #include "car-footer-scope/car-footer-ownership.h"
 #include "track-setup-route-fence/track-setup-parent-route.h"
 #include "setup_stock_focus_reader.h"
+#include <unordered_map>
 #include <rex/xam/input.h>
 #include "mouse_gesture.h"
 #include "arcade-back-gesture.h"
@@ -1653,6 +1654,32 @@ rex::VirtualKey PauseKey() {
   return rex::ParseVirtualKey(value);
 }
 
+// The game's menus differ in what they read: card rows take menu key events, lists take the
+// stick. So a step goes out both ways. The wheel sends a sideways key and an up or down
+// flick; W and S are up and down both ways. A key event no screen takes within a quarter of
+// a second is dropped, so it cannot move a later screen.
+std::atomic<std::uint32_t> menu_key{0};
+std::atomic<std::int64_t> menu_key_until{0};
+std::int64_t MenuStepMs() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+void StepMenu(int way,bool wheel) {
+  menu_key.store(wheel?(way>0?0x5813u:0x5812u):(way>0?0x5810u:0x5811u));
+  menu_key_until.store(MenuStepMs()+250);
+  full_auto::StepTitleStick(way);
+}
+struct SeenLegend { full_auto::LegendGlyph glyph{}; std::int64_t at{}; };
+std::mutex legend_mutex;
+std::array<SeenLegend,16> legends;
+std::atomic<bool> shift_held{false};
+std::atomic<std::int64_t> car_select_painted{0};
+std::atomic<std::int64_t> track_menu_painted{0};
+std::atomic<unsigned> camera_arrows{0};
+std::atomic<std::int64_t> tiles_painted{0};
+std::atomic<std::int64_t> updown_painted{0};
+bool InRacePlay() {
+  return full_auto::IsFullAutoRaceScene()&&!full_auto::HasNativeInRaceMenuShownRecently();
+}
 class MenuPointer final : public rex::ui::IUIEventListener {
  public:
   void OnUIEvent(const rex::ui::UIEvent& event) override {
@@ -1674,6 +1701,69 @@ class MenuPointer final : public rex::ui::IUIEventListener {
 
   void OnInputEvent(rex::InputEvent& event) override {
     using Type = rex::InputEvent::Type;
+    const bool active=ui&&ui->IsFocused()&&!ui->IsExclusiveInputActive()&&!event.handled;
+    // In a race the mouse buttons are the player's weapons and camera: leave them alone.
+    if((event.type==Type::kButtonDown||event.type==Type::kButtonUp)&&active&&InRacePlay())return;
+    // A click on one of the button pictures (or its label) presses that button.
+    if((event.type==Type::kButtonDown||event.type==Type::kButtonUp)&&active&&event.button==rex::MouseButton::kLeft){
+      std::lock_guard lock(mouse_mutex);
+      const auto point=permitted?ClientPoint(event):std::nullopt;
+      full_auto::LegendGlyph shown[16];
+      const auto count=point?full_auto::RecentLegendGlyphs(shown,16):0;
+      // Stacked arrows' boxes overlap: take the one whose middle is nearest.
+      const full_auto::LegendGlyph* hit=nullptr;float nearest=0.f;
+      for(std::size_t i=0;i<count;++i){
+        const auto& g=shown[i];
+        if((*point)[0]<g.x0||(*point)[0]>g.x1||(*point)[1]<g.y0||(*point)[1]>g.y1)continue;
+        const float dx=(*point)[0]-(g.x0+g.x1)*.5f,dy=(*point)[1]-(g.y0+g.y1)*.5f,away=dx*dx+dy*dy;
+        if(!hit||away<nearest){hit=&g;nearest=away;}
+      }
+      if(hit){
+        const auto& g=*hit;
+        if(event.type==Type::kButtonDown){
+          menu_key.store(g.code);menu_key_until.store(MenuStepMs()+250);
+          // Lists and tile rows also read the stick.
+          if(g.code>=0x5810&&g.code<=0x5813)
+            full_auto::StepTitleStick(g.code==0x5810||g.code==0x5813?1:-1,g.code>=0x5812);
+        }
+        event.button=rex::MouseButton::kNone;event.handled=true;
+        return;
+      }
+    }
+    if(event.type==Type::kWheel){
+      std::lock_guard lock(mouse_mutex);
+      static float turned=0.f;
+      if(!active||!permitted||InRacePlay()){turned=0.f;return;}
+      turned+=event.scroll_y;
+      const int whole=static_cast<int>(turned);
+      if(whole){
+        turned-=static_cast<float>(whole);
+        // The pause menu only reads up and down.
+        // Sideways along a row of tiles; up and down where the screen shows up and down arrows.
+        StepMenu(whole>0?1:-1,!full_auto::HasNativeInRaceMenuShownRecently()&&MenuStepMs()-updown_painted.load()>150);
+      }
+      return;
+    }
+    // W and S move up and down lists and the pause menu. Not in an online lobby, where
+    // they are also the game's triggers and W removes the highlighted player.
+    if(event.type==Type::kKeyDown&&active&&!InRacePlay()&&!full_auto::InOnlineSession()&&
+       (event.key==rex::VirtualKey::kW||event.key==rex::VirtualKey::kS)){
+      std::lock_guard lock(mouse_mutex);
+      if(permitted)StepMenu(event.key==rex::VirtualKey::kW?1:-1,false);
+    }
+    MenuInputEvent(event);
+    // A click in an online lobby that hit nothing must not reach the game as A, which
+    // would start the match.
+    if((event.type==Type::kButtonDown||event.type==Type::kButtonUp)&&!event.handled&&
+       event.button==rex::MouseButton::kLeft&&active&&(full_auto::InOnlineSession()||
+       (full_auto::IsFullAutoRaceScene()&&full_auto::HasNativeInRaceMenuShownRecently()))){
+      std::lock_guard lock(mouse_mutex);
+      if(permitted){event.button=rex::MouseButton::kNone;event.handled=true;}
+    }
+  }
+
+  void MenuInputEvent(rex::InputEvent& event) {
+    using Type = rex::InputEvent::Type;
     const bool focused=ui&&ui->IsFocused()&&!ui->IsExclusiveInputActive()&&event.type!=Type::kFocusLost;
     full_auto::FullAutoIntroContext(focused);
     using Key=full_auto::intro::DeviceKey;
@@ -1688,6 +1778,29 @@ class MenuPointer final : public rex::ui::IUIEventListener {
         esc_sent=focused&&!event.handled&&full_auto::IsFullAutoRaceScene()&&(!full_auto::HasNativeInRaceMenuShownRecently()||ResumeMs()-last_pause_list_paint.load(std::memory_order_relaxed)<=160)
             ?PauseKey():rex::VirtualKey::kNone;
       if(esc_sent!=rex::VirtualKey::kNone)event.key=esc_sent;
+    }
+    if(event.type==Type::kFocusLost){shift_held.store(false);camera_arrows.store(0);}
+    // On car select the arrows only turn the camera: they are kept from the keyboard driver,
+    // which would also use them to change the car and its paint.
+    if(keyboard){
+      const unsigned arrow=event.key==rex::VirtualKey::kLeft?1u:event.key==rex::VirtualKey::kRight?2u:
+                           event.key==rex::VirtualKey::kUp?4u:event.key==rex::VirtualKey::kDown?8u:0u;
+      const bool car=focused&&MenuStepMs()-car_select_painted.load()<=150;
+      if(arrow&&event.type==Type::kKeyUp&&(camera_arrows.fetch_and(~arrow)&arrow)){event.key=rex::VirtualKey::kNone;event.handled=true;return;}
+      if(arrow&&event.type==Type::kKeyDown&&car){camera_arrows.fetch_or(arrow);event.key=rex::VirtualKey::kNone;event.handled=true;return;}
+    }
+    if(keyboard&&(event.key==rex::VirtualKey::kShift||event.key==rex::VirtualKey::kLShift||event.key==rex::VirtualKey::kRShift))
+      shift_held.store(event.type==Type::kKeyDown);
+    // R is the game's X button where the footer shows it: Change Skin on car select (where Space
+    // does nothing) and Track Setup on the track menu (where Space works too).
+    static bool r_sent=false;
+    if(keyboard&&(event.key==rex::VirtualKey::kR||event.key==rex::VirtualKey::kSpace)){
+      const bool car=focused&&MenuStepMs()-car_select_painted.load()<=150;
+      if(event.key==rex::VirtualKey::kR){
+        if(event.type==Type::kKeyDown&&!event.repeat)
+          r_sent=car||(focused&&MenuStepMs()-track_menu_painted.load()<=150);
+        if(r_sent)event.key=rex::VirtualKey::kSpace;
+      } else if(car&&event.type==Type::kKeyDown){event.key=rex::VirtualKey::kNone;event.handled=true;return;}
     }
     const bool mouse=event.type==Type::kButtonDown||event.type==Type::kButtonUp;
     // Any later input cancels a deferred Network gesture. Release below can
@@ -1729,16 +1842,8 @@ class MenuPointer final : public rex::ui::IUIEventListener {
         native_mouse_activity.store(true,std::memory_order_relaxed);
       home_settings_click.Move(point&&focused&&!event.handled&&permitted,point.value_or(Point{}));
       const auto hs=TrackMs();
-      if(point&&focused&&!event.handled&&permitted&&home_blank_fence.owner==owner&&
-         home_blank_fence.root&&home_blank_fence.view==steam_native_epoch&&
-         hs>=home_blank_fence.focus_at&&hs-home_blank_fence.focus_at<=80){
-        if(home_hover.pending&&home_hover.root==home_blank_fence.root&&
-           home_hover.view==steam_native_epoch){
-          home_hover.point=*point;
-          home_hover.expires=hs+560;
-        }else if(!home_hover_rest.Holds(*point,home_blank_fence.root,steam_native_epoch))
-          home_hover={*point,home_blank_fence.root,steam_native_epoch,hs+560,0,0,true};
-      }else home_hover.Reset();
+      // Pointing at a dimmed card no longer scrolls the menu to it: A/D or the wheel do.
+      home_hover.Reset();
       audio_pilot.Move(point&&focused&&!event.handled&&permitted,point.value_or(Point{}));
       settings_main_category.Move(point&&focused&&!event.handled&&permitted,
           static_cast<int>(event.x),static_cast<int>(event.y));
@@ -2880,6 +2985,16 @@ void ApplySteamNativePointer(unsigned edge,float x,float y) {
   pointer.TrackpadEdge(edge,x,y);
 }
 
+std::size_t RecentLegendGlyphs(LegendGlyph* out, std::size_t max) {
+  const auto now=MenuStepMs();
+  std::lock_guard lock(legend_mutex);
+  std::size_t count=0;
+  for(const auto& seen:legends)if(seen.at&&now-seen.at<=120&&count<max)out[count++]=seen.glyph;
+  return count;
+}
+bool TileRowShowing() { return MenuStepMs()-tiles_painted.load()<=150; }
+bool RaceBoostHeld() { return shift_held.load() && InRacePlay(); }
+unsigned CarCameraArrows() { return MenuStepMs()-car_select_painted.load()<=150 ? camera_arrows.load() : 0u; }
 bool HasNativeInRaceMenuShownRecently() {
   const auto at=last_exact_in_race_menu_paint.load(std::memory_order_relaxed);
   const auto now=ResumeMs();
@@ -3374,6 +3489,74 @@ void ObserveSelectedNativeFace(uint32_t leaf,uint32_t camera,uint32_t adjustment
   }
 }
 #endif
+void ObserveLegendGlyph(uint32_t drawn,uint32_t camera,uint32_t adjustment,float opacity) {
+  const float w=Float(drawn,12),h=Float(drawn,16);
+  const bool cap=w==234.f&&h==50.f,arrow=w==40.f&&h==74.f,tile=w==117.f&&h==117.f;
+  if(!cap&&!arrow&&!tile)return;
+  const auto own=CarStockId(drawn);
+  const std::string_view what(own.data());
+  const auto owner=Word(drawn,40);
+  if(!owner)return;
+  const auto id=CarStockId(owner);
+  const std::string_view name(id.data());
+  const auto button=Word(owner,40),box=button?Word(button,40):0;
+  const auto boxed=[&](std::string_view wanted){
+    // imgArrowUp < Menu < screen: the screen is the list's direct parent.
+    const auto screen=arrow&&name=="Menu"?button:box;
+    return screen&&std::string_view(CarStockId(screen).data())==wanted;
+  };
+  unsigned short code=0;
+  if(tile){
+    if(what=="imgMenuSquareSelected")tiles_painted.store(MenuStepMs());
+    // Clicking the highlighted weapon tile (including "no weapons") selects it.
+    if(what=="imgMenuSquareSelected"&&name=="WeaponSelectPresetButton")code=0x5800;
+  } else if(arrow){
+    // The game's own arrows: beside a list (pause menu, car paint, weapons) and beside a row of tiles.
+    const bool stacked=name=="grpArrows"||name.starts_with("grpVertical_Arrows");
+    // The arrows pulse, so one counts as shown if it was bright in the last moments. An arrow of a
+    // list that is not in use stays dark.
+    static std::unordered_map<uint32_t,std::int64_t> bright;  // render thread only
+    if(opacity>=.5f){if(bright.size()>64)bright.clear();bright[drawn]=MenuStepMs();}
+    else if(const auto at=bright.find(drawn);at==bright.end()||MenuStepMs()-at->second>1500)return;
+    if(stacked&&what=="imgArrowUp")code=0x5810;
+    else if(stacked&&what=="imgArrowUp1")code=0x5811;
+    else if(name=="Menu"&&what=="imgArrowUp"&&boxed("weaponselect_profile"))code=0x5810;
+    else if(name=="Menu"&&what=="imgArrowDown"&&boxed("weaponselect_profile"))code=0x5811;
+    else if(name.starts_with("grpHorizontal_Arrows")&&what=="imgArrowLeft")code=0x5812;
+    else if(name.starts_with("grpHorizontal_Arrows")&&what=="imgArrowRight")code=0x5813;
+  } else if(what=="imgButtonBG"){
+    if(name=="LT_Button")code=0x5806;
+    else if(name=="RT_Button")code=0x5807;
+    else if(name=="Y_Button1")code=0x5803;
+    else if(name=="B_Button1"&&boxed("grpDlgBox"))code=0x5801;
+    else if(name=="B_Button"&&boxed("pause_settings"))code=0x5801;
+  }
+  if(!code)return;
+  if(code==0x5810||code==0x5811)updown_painted.store(MenuStepMs());
+  const auto q=ProjectCard(drawn,camera,adjustment);
+  if(!q)return;
+  const float ax=(*q)[0][0],ay=(*q)[0][1],bx=(*q)[2][0],by=(*q)[2][1];
+  // The arrows are small and bounce, so their hit areas are a good deal larger than the pictures.
+  const float padx=code>=0x5810&&code<=0x5813?.014f:0.f,pady=padx>0.f?.016f:0.f;
+  const full_auto::LegendGlyph glyph{code,std::min(ax,bx)-padx,std::min(ay,by)-pady,std::max(ax,bx)+padx,std::max(ay,by)+pady};
+  const auto now=MenuStepMs();
+  std::lock_guard lock(legend_mutex);
+  SeenLegend* slot=&legends[0];
+  for(auto& seen:legends){
+    if(seen.glyph.code==code){slot=&seen;break;}
+    if(seen.at<slot->at)slot=&seen;
+  }
+  *slot={glyph,now};
+}
+void ObserveCarSelect(uint32_t drawn) {
+  uint32_t node=drawn;
+  for(int i=0;i<8&&node;++i,node=Word(node,40)){
+    const auto id=CarStockId(node);
+    const std::string_view name(id.data());
+    if(name=="carselect"){car_select_painted.store(MenuStepMs());return;}
+    if(name=="trackselect"){track_menu_painted.store(MenuStepMs());return;}
+  }
+}
 void FullAutoSampleMenuCamera(PPCContext& context) {
   if (!enabled.load(std::memory_order_relaxed)) return;
   const auto drawn = std::exchange(drawn_element, 0u);
@@ -3387,6 +3570,8 @@ void FullAutoSampleMenuCamera(PPCContext& context) {
   if(opacity_leaf==drawn)ObserveHomeFooterDraw(drawn,camera,adjustment,stock_opacity);
 #ifdef _WIN32
   if(opacity_leaf==drawn){
+    ObserveLegendGlyph(drawn,camera,adjustment,stock_opacity);
+    ObserveCarSelect(drawn);
     ObserveHomeBlankArt(drawn,camera,adjustment,stock_opacity);
     ObserveSelectedNativeFace(drawn,camera,adjustment,stock_opacity);
     ObserveSettingsMainBlankFence(drawn,camera,adjustment,stock_opacity);
@@ -3925,6 +4110,15 @@ void FullAutoTrackSetupPoll(PPCContext& c,uint32_t flags,uint32_t out) {
   auto* raw=full_auto::GuestOutput(out,sizeof(rex::xam::X_INPUT_KEYSTROKE));
   std::lock_guard lock(mouse_mutex);
   if(!empty&&Word(c.r1.u32,88)==0x8212DC90u)CancelHomeNetworkRelease();
+  if(empty&&raw&&enabled&&permitted&&menu_key.load()&&Word(c.r1.u32,88)==0x8212DC90u){
+    const auto code=menu_key.exchange(0);
+    if(code&&MenuStepMs()<menu_key_until.load()){
+      rex::xam::X_INPUT_KEYSTROKE key{};
+      key.virtual_key=static_cast<std::uint16_t>(code);
+      key.flags=1u;
+      std::memcpy(raw,&key,sizeof(key));c.r3.u64=0;return;
+    }
+  }
   // R123 independently observed ordinary mapped Right Shoulder, exact
   // native poll and its sole stock return site with scoped Home paint.
   if(home_settings_click.queued&&home_settings_click.queued->scene.thread==thread&&

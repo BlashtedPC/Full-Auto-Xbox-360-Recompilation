@@ -331,3 +331,14 @@
 331	POSTAVLJENO
 332	Odjaviti se iz RexLiveless?
 333	Pregled nagrade: {}
+334	Ako ne znate HDR svjetlinu (nite) zaslona, provjerite web-mjesto proizvođača.
+335	Povećavajte vršnu svjetlinu dok logotip u gornjem kvadratu ne nestane, zatim se vratite za korak.
+336	Povećavajte crnu samo dok se logotip u donjem kvadratu jedva vidi. Ostavite 0 ako ga već vidite.
+337	Kvadrati se prikazuju pokraj Vodiča kad je HDR izlaz uključen. Potrebni su Windows HDR i DirectX 12.
+338	Papirnato bijela određuje svjetlinu izbornika i bijele. Prikazuje je srednji kvadrat.
+339	Zasićenost mijenja jačinu boja. 100 je izvorna boja igre.
+340	Vršna HDR svjetlina (niti)
+341	HDR zasićenost (%)
+342	Bez obruba
+343	Monitor
+344	Preskoči uvodne videozapise

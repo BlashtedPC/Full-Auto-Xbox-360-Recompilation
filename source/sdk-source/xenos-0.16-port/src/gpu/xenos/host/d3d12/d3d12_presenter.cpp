@@ -168,6 +168,12 @@ void D3D12Presenter::ComposeHDR(ID3D12GraphicsCommandList* list, ID3D12Resource*
   const float calibration[] = {
       static_cast<float>(hdr_options.hdr_brightness.Get()),
       static_cast<float>(hdr_options.hdr_black_millinits.Get()) / 1000.0f,
+      static_cast<float>(hdr_options.hdr_peak_nits.Get()),
+      static_cast<float>(hdr_options.hdr_saturation.Get()) / 100.0f,
+      static_cast<float>(hdr_options.hdr_test_x.Get()) / 10000.0f * context.swap_chain_width,
+      static_cast<float>(hdr_options.hdr_test_y.Get()) / 10000.0f * context.swap_chain_height,
+      static_cast<float>(hdr_options.hdr_test_size.Get()) / 10000.0f * context.swap_chain_height,
+      0.0f,
   };
   list->SetGraphicsRoot32BitConstants(static_cast<UINT>(GuestOutputPaintRootParameter::kEffectConstants),
                                     static_cast<UINT>(std::size(calibration)), calibration, 0);
@@ -208,7 +214,8 @@ D3D12Presenter::ConnectOrReconnectPaintingToSurfaceFromUIThread(gpu::Surface& ne
   u32 new_swap_chain_height =
       std::min(new_surface_height, static_cast<u32>(D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION));
 
-  bool want_hdr = provider_.GetSettings().hdr.Get() && hdr_present_pipeline_ &&
+  paint_context_.hdr_setting = provider_.GetSettings().hdr.Get();
+  bool want_hdr = paint_context_.hdr_setting && hdr_present_pipeline_ &&
                   MonitorUsesHDR(provider_.GetDXGIFactory(), new_surface);
   if (paint_context_.swap_chain && paint_context_.hdr != want_hdr) {
     paint_context_.DestroySwapChain();
@@ -426,6 +433,10 @@ void D3D12Presenter::PaintContext::DestroySwapChain() {
 }
 
 Presenter::PaintResult D3D12Presenter::DriverPaintAndPresent(bool execute_ui_drawers) {
+  // HDR was switched on or off in the menu: reconnect to make the matching swap chain.
+  if (paint_context_.hdr_setting != provider_.GetSettings().hdr.Get()) {
+    return PaintResult::kNotPresentedConnectionOutdated;
+  }
   full_auto::presented_menu::RectV1 menu_rect;
   UINT64 current_paint_submission = paint_context_.paint_submission_tracker.GetCurrentSubmission();
   UINT64 command_allocator_count = static_cast<UINT64>(paint_context_.command_allocators.size());

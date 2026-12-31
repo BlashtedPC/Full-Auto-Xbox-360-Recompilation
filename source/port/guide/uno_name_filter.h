@@ -84,4 +84,23 @@ inline bool IsBlockedPlayer(std::string_view name) {
 }
 inline constexpr const char* kBlockedName = "Offensive Gamertag Blocked";
 inline constexpr const char* kBlockedShortName = "Blocked Name";  // the game shows 15 characters
+// Free text such as a motto: word by word, so two innocent words can't join into
+// a bad one. Letters spaced out one at a time are read together.
+inline bool IsProhibitedText(std::string_view text) {
+  std::string word, spaced;
+  for (size_t i = 0; i <= text.size(); ++i) {
+    if (i < text.size() && std::isalnum(static_cast<unsigned char>(text[i]))) {
+      word += text[i];
+      continue;
+    }
+    if (word.size() == 1) {
+      spaced += word;
+    } else if (!word.empty()) {
+      if (IsProhibitedGamertag(word) || (spaced.size() > 1 && IsProhibitedGamertag(spaced))) return true;
+      spaced.clear();
+    }
+    word.clear();
+  }
+  return spaced.size() > 1 && IsProhibitedGamertag(spaced);
+}
 }  // namespace rexglue_guide::names

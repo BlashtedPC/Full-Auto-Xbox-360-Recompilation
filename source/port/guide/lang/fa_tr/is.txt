@@ -331,3 +331,14 @@
 331	Á BÍLNUM
 332	Skrá út af RexLiveless?
 333	Forskoðun verðlauna: {}
+334	Ef þú veist ekki HDR-birtu (nit) skjásins skaltu skoða vefsíðu framleiðandans.
+335	Hækkaðu hámarksbirtu þar til merkið í efsta ferningnum hverfur og farðu svo eitt skref til baka.
+336	Hækkaðu svart aðeins þar til merkið í neðsta ferningnum sést rétt svo. Haltu 0 ef þú sérð það þegar.
+337	Ferningarnir sjást við hlið Leiðarvísisins þegar HDR-úttak er virkt. Windows HDR og DirectX 12 þarf.
+338	Pappírshvítt ræður birtu valmynda og hvíts. Miðferningurinn sýnir það.
+339	Mettun breytir litstyrk. 100 er litur leiksins.
+340	HDR-hámarksbirta (nit)
+341	HDR-mettun (%)
+342	Án ramma
+343	Skjár
+344	Sleppa kynningarmyndböndum

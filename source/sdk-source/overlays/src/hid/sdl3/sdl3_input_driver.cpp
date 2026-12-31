@@ -585,6 +585,12 @@ void SDL3InputDriver::State::Pump() const {
   if (!running || !events_up) {
     return;
   }
+  // The title reads input many times a frame; a window message per read cost a large share of its
+  // main thread. 2 ms is still far quicker than the title looks at the result.
+  static std::atomic<uint64_t> pumped{0};
+  const uint64_t now = SDL_GetTicksNS();
+  uint64_t last = pumped.load(std::memory_order_relaxed);
+  if (now - last < 2000000 || !pumped.compare_exchange_strong(last, now)) return;
   // Nightly 98d64e9e avoids a synchronous UI/input-system mutex deadlock.
   context->PostToUIThread([] { SDL_PumpEvents(); });
   SDL_UpdateJoysticks();

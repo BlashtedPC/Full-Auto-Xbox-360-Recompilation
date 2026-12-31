@@ -331,3 +331,14 @@
 331	EQUIPAT
 332	Vols tancar la sessió de RexLiveless?
 333	Vista prèvia de la recompensa: {}
+334	Si no saps la lluminositat HDR (nits) de la pantalla, consulta el web del fabricant.
+335	Puja la brillantor màxima fins que desaparegui el logotip del quadrat de dalt i torna un pas enrere.
+336	Puja el negre només fins que el logotip del quadrat de baix es vegi a penes. Deixa 0 si ja el veus.
+337	Els quadrats es mostren al costat de la Guia amb la sortida HDR activada. Calen l'HDR de Windows i DirectX 12.
+338	El blanc de paper defineix la brillantor dels menús i dels blancs. El quadrat central ho mostra.
+339	La saturació canvia la intensitat del color. 100 és el color del joc.
+340	Brillantor màxima HDR (nits)
+341	Saturació HDR (%)
+342	Sense vores
+343	Monitor
+344	Omet els vídeos d'introducció

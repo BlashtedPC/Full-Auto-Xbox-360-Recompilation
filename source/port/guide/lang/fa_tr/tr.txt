@@ -331,3 +331,14 @@
 331	KUŞANILDI
 332	RexLiveless oturumu kapatılsın mı?
 333	Ödül önizlemesi: {}
+334	Ekranınızın HDR değerini (nit) bilmiyorsanız üreticinin web sitesine bakın.
+335	Üstteki karedeki logo kaybolana kadar tepe parlaklığı artırın, sonra bir adım geri alın.
+336	Siyahı yalnızca alttaki karedeki logo zar zor görünene kadar yükseltin. Zaten görüyorsanız 0 bırakın.
+337	HDR çıkışı açıkken kareler Rehber'in yanında görünür. Windows HDR ve DirectX 12 gerekir.
+338	Kâğıt beyazı menülerin ve beyazların parlaklığını belirler. Ortadaki kare bunu gösterir.
+339	Doygunluk renk gücünü değiştirir. 100 oyunun kendi rengidir.
+340	HDR tepe parlaklığı (nit)
+341	HDR doygunluğu (%)
+342	Çerçevesiz
+343	Monitör
+344	Açılış Videolarını Atla

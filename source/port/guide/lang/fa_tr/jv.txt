@@ -331,3 +331,14 @@
 331	DIENGGO
 332	Metu saka RexLiveless?
 333	Pratinjau hadiah: {}
+334	Yen ora ngerti tingkat HDR (nit) layarmu, priksa situs web pabrike.
+335	Unggahake padhang puncak nganti logo ing kothak ndhuwur ilang, banjur mundur sak langkah.
+336	Unggahake ireng mung nganti logo ing kothak ngisor lagi katon. Tetep 0 yen wis katon.
+337	Kothak katon ing sandhing Pandhuan nalika output HDR urip. Butuh Windows HDR lan DirectX 12.
+338	Putih kertas nemtokake padhange menu lan werna putih. Kothak tengah nuduhake.
+339	Saturasi ngowahi kekuwatan werna. 100 iku werna asli game.
+340	Padhang puncak HDR (nit)
+341	Saturasi HDR (%)
+342	Tanpa Wates
+343	Monitor
+344	Liwati Video Pambuka

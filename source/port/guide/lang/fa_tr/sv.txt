@@ -331,3 +331,14 @@
 331	UTRUSTAD
 332	Logga ut från RexLiveless?
 333	Förhandsvisning av belöning: {}
+334	Om du inte vet skärmens HDR-ljusstyrka (nits), kontrollera tillverkarens webbplats.
+335	Höj toppljusstyrkan tills loggan i den övre rutan försvinner och gå sedan tillbaka ett steg.
+336	Höj svart bara tills loggan i den nedre rutan knappt syns. Behåll 0 om du redan ser den.
+337	Rutorna visas bredvid Guiden när HDR-utgången är på. Windows HDR och DirectX 12 krävs.
+338	Pappersvitt styr hur ljusa menyer och vitt ser ut. Mittenrutan visar det.
+339	Mättnaden ändrar färgstyrkan. 100 är spelets egen färg.
+340	HDR-toppljusstyrka (nits)
+341	HDR-mättnad (%)
+342	Utan ram
+343	Skärm
+344	Hoppa över introfilmer

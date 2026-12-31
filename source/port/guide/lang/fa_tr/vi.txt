@@ -331,3 +331,14 @@
 331	ĐANG DÙNG
 332	Đăng xuất khỏi RexLiveless?
 333	Xem trước phần thưởng: {}
+334	Nếu không biết độ sáng HDR (nit) của màn hình, hãy xem trang web của nhà sản xuất.
+335	Tăng độ sáng đỉnh đến khi logo ở ô trên biến mất, rồi lùi một nấc.
+336	Chỉ tăng màu đen đến khi logo ở ô dưới vừa đủ thấy. Giữ 0 nếu bạn đã thấy.
+337	Các ô hiện cạnh Hướng dẫn khi bật đầu ra HDR. Cần Windows HDR và DirectX 12.
+338	Trắng giấy quyết định độ sáng của menu và màu trắng. Ô giữa hiển thị mức này.
+339	Độ bão hòa thay đổi độ đậm của màu. 100 là màu gốc của game.
+340	Độ sáng đỉnh HDR (nit)
+341	Độ bão hòa HDR (%)
+342	Không viền
+343	Màn hình
+344	Bỏ qua video mở đầu

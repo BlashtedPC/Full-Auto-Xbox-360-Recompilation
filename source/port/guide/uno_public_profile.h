@@ -25,4 +25,25 @@ inline std::optional<Profile> PublicProfile(const std::string& gamertag) {
   if (fresh) store.wanted.push_back(gamertag);
   return it->second;
 }
+// Gamertags seen on the game's own leaderboards, so their cards can open for anyone listed.
+struct SeenNames {
+  std::mutex mutex;
+  std::map<unsigned long long, std::string> names;
+};
+inline SeenNames& SeenNameStore() {
+  static SeenNames store;
+  return store;
+}
+inline void RememberGamertag(unsigned long long xuid, const std::string& gamertag) {
+  if (!xuid || gamertag.empty()) return;
+  auto& store = SeenNameStore();
+  std::lock_guard lock(store.mutex);
+  store.names[xuid] = gamertag;
+}
+inline std::string KnownGamertag(unsigned long long xuid) {
+  auto& store = SeenNameStore();
+  std::lock_guard lock(store.mutex);
+  const auto it = store.names.find(xuid);
+  return it == store.names.end() ? std::string() : it->second;
+}
 }  // namespace rexglue_guide

@@ -331,3 +331,14 @@
 331	KIYILGAN
 332	RexLiveless'dan chiqasizmi?
 333	Mukofot ko'rinishi: {}
+334	Ekraningizning HDR yorqinligini (nit) bilmasangiz, ishlab chiqaruvchi saytini tekshiring.
+335	Yuqori kvadratdagi logotip yo‘qolguncha eng yuqori yorqinlikni oshiring, so‘ng bir qadam qayting.
+336	Qorani faqat pastki kvadratdagi logotip sal ko‘ringuncha oshiring. Allaqachon ko‘rinsa, 0 qoldiring.
+337	HDR chiqishi yoqilganda kvadratlar Qo‘llanma yonida ko‘rinadi. Windows HDR va DirectX 12 kerak.
+338	Qog‘oz oqi menyular va oq rang yorqinligini belgilaydi. O‘rtadagi kvadrat uni ko‘rsatadi.
+339	To‘yinganlik rang kuchini o‘zgartiradi. 100 o‘yinning o‘z rangi.
+340	HDR eng yuqori yorqinligi (nit)
+341	HDR to‘yinganligi (%)
+342	Hoshiyasiz
+343	Monitor
+344	Kirish videolarini o‘tkazib yuborish

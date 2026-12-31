@@ -34,7 +34,20 @@ extern "C" REX_FUNC(__imp__NetDll_accept) {
     return Return(ctx, kSocketError);
   }
   if (address) {
-    WriteAddr(address, ntohl(peer.sin_addr.s_addr), ntohs(peer.sin_port));
+    // The title knows other players by their token addresses, not the real ones.
+    uint32_t from = ntohl(peer.sin_addr.s_addr);
+    {
+      const uint32_t ip = peer.sin_addr.s_addr;
+      std::lock_guard peers_lock(g_peers_mutex);
+      for (const auto& [token, other] : g_peers) {
+        if (other.observed_ip == ip || other.addr.ina == ip || other.addr.ina_online == ip ||
+            (IsLocalAddress(ip) && IsLocalAddress(other.addr.ina))) {
+          from = token;
+          break;
+        }
+      }
+    }
+    WriteAddr(address, from, ntohs(peer.sin_port));
     Store32(addr_length, 16);
   }
   auto accepted = std::make_shared<Sock>();

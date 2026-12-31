@@ -19,7 +19,14 @@ inline constexpr std::array kRacerDefaults{
     std::pair{"hid.keybind_y", "V"},
     std::pair{"hid.keybind_left_shoulder", "Q"},
     std::pair{"hid.keybind_right_shoulder", "E"},
-    std::pair{"hid.keybind_start", "P"},
+    // Esc pauses (native_mouse sends it as Start), so Start only needs a key nobody presses.
+    std::pair{"hid.keybind_start", "Pause"},
+    // Change camera. The engine's Shift+arrow D-pad chords would stop the arrows steering
+    // while Shift boosts, so they are cleared.
+    std::pair{"hid.keybind_dpad_up", "T,MMB"},
+    std::pair{"hid.keybind_dpad_down", ""},
+    std::pair{"hid.keybind_dpad_left", ""},
+    std::pair{"hid.keybind_dpad_right", ""},
     std::pair{"hid.keybind_back", "Tab"},
 };
 

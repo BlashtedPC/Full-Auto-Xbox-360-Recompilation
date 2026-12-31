@@ -21,6 +21,7 @@
 #include <rex/kernel/object/object_table.h>
 #include <rex/kernel/types/io.h>
 #include <rex/logging/log_category.h>
+#include <rex/settings_registry.h>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -617,8 +618,17 @@ std::atomic<std::int64_t> start_first_poll{0};
 std::int64_t StartClockMs() {
   return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
 }
+// Menu steps still to be played (up or right is positive), and when the current one began.
+std::atomic<int> stick_steps{0};
+std::atomic<bool> stick_sideways{false};
+std::atomic<std::int64_t> stick_step_start{0};
+std::atomic<int> stick_step_way{0};
 }  // namespace
 namespace full_auto {
+void StepTitleStick(int steps,bool sideways) {
+  if(stick_sideways.exchange(sideways)!=sideways)stick_steps.store(0);
+  stick_steps.store(std::clamp(stick_steps.load()+steps,-4,4));
+}
 void PressTitleStart() {
   start_first_poll.store(0);
   start_wanted_until.store(StartClockMs() + 1500);
@@ -648,12 +658,66 @@ extern "C" REX_FUNC(__imp__XamInputGetState) {
       }
     } else start_wanted_until.store(0);
   }
+  if(const unsigned held=full_auto::CarCameraArrows()){  // car select: turn the camera
+    const auto existing=rt->GetGuestMemory().Load<rex::xam::X_INPUT_STATE>(dest);
+    auto* out=full_auto::GuestOutput(dest,sizeof(rex::xam::X_INPUT_STATE));
+    if(existing&&out){
+      auto updated=*existing;
+      updated.packet_number=static_cast<std::uint32_t>(updated.packet_number)+1;
+      const auto axis=[](bool minus,bool plus){return static_cast<std::int16_t>(minus==plus?0:plus?32767:-32767);};
+      updated.gamepad.thumb_rx=axis(held&1,held&2);
+      updated.gamepad.thumb_ry=axis(held&8,held&4);
+      std::memcpy(out,&updated,sizeof(updated));
+    }
+  }
+  if(full_auto::RaceBoostHeld()){  // Shift: the left bumper, which is boost
+    const auto existing=rt->GetGuestMemory().Load<rex::xam::X_INPUT_STATE>(dest);
+    auto* out=full_auto::GuestOutput(dest,sizeof(rex::xam::X_INPUT_STATE));
+    if(existing&&out){
+      auto updated=*existing;
+      updated.packet_number=static_cast<std::uint32_t>(updated.packet_number)+1;
+      updated.gamepad.buttons=static_cast<std::uint16_t>(updated.gamepad.buttons)|0x0100;
+      std::memcpy(out,&updated,sizeof(updated));
+    }
+  }
+  {
+    const auto now=StartClockMs();
+    auto began=stick_step_start.load();
+    // Each step: the stick held 60 ms, then let go for 60 ms so the next one registers.
+    if(now-began>=120&&stick_steps.load()){
+      const int way=stick_steps.load()>0?1:-1;
+      stick_steps.fetch_sub(way);stick_step_way.store(way);stick_step_start.store(began=now);
+    }
+    if(began&&now-began<60){
+      const auto existing=rt->GetGuestMemory().Load<rex::xam::X_INPUT_STATE>(dest);
+      auto* out=full_auto::GuestOutput(dest,sizeof(rex::xam::X_INPUT_STATE));
+      if(existing&&out){
+        auto updated=*existing;
+        updated.packet_number=static_cast<std::uint32_t>(updated.packet_number)+1;
+        const auto push=static_cast<std::int16_t>(stick_step_way.load()*32767);
+        if(stick_sideways.load())updated.gamepad.thumb_lx=push; else updated.gamepad.thumb_ly=push;
+        std::memcpy(out,&updated,sizeof(updated));
+      }
+    }
+  }
   std::lock_guard lock(intro_mutex);
   if(!intro_focused||!intro_role||reinterpret_cast<std::uintptr_t>(rt)!=intro_title)return;
   const auto now=IntroNow();
   const auto live=intro_media.ObservedAt(now,intro_title,*intro_role,true);
   if(!live)return;
   intro_polled=live;intro_polled_at=now;
+  // Skip Intro Videos: the same button a player would press, once the video has been up a
+  // moment, and again after two seconds if it is still playing.
+  if(!intro_pending){
+    static std::optional<BootMediaLease> seen;
+    static std::uint64_t seen_at=0,pressed_at=0;
+    if(seen!=live){seen=live;seen_at=now;pressed_at=0;}
+    const auto skip=REX_SETTINGS().Find("full_auto.skip_intro");
+    if(skip&&(*skip)->GetText()=="true"&&IntroScope(*live).Live()&&now-seen_at>=500000000ull&&
+        (!pressed_at||now-pressed_at>=2000000000ull)){
+      pressed_at=now;intro_pending=live;intro_expires=now+250000000ull;intro_first_delivery=0;
+    }
+  }
   if(!intro_pending||intro_pending!=live||now>intro_expires||
       (intro_first_delivery&&now-intro_first_delivery>=75000000ull)){
     intro_pending.reset();return;

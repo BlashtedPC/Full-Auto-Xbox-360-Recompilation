@@ -57,8 +57,14 @@ class D3D12Settings : public SettingOwner {
               Range{0, 3});
   REX_SETTING(bool, high_contrast, false, "Increase contrast in the game image");
   REX_SETTING(bool, hdr, false, "Output scRGB when Windows HDR is active");
-  REX_SETTING(i32, hdr_brightness, 200, "HDR reference white in nits", Range{80, 500});
-  REX_SETTING(i32, hdr_black_millinits, 0, "HDR black floor in thousandths of a nit", Range{0, 1000});
+  REX_SETTING(i32, hdr_brightness, 200, "HDR reference white in nits", Range{80, 1000});
+  REX_SETTING(i32, hdr_black_millinits, 0, "HDR black floor in thousandths of a nit", Range{0, 2000});
+  REX_SETTING(i32, hdr_peak_nits, 1000, "Brightest the HDR display shows, in nits", Range{400, 10000});
+  REX_SETTING(i32, hdr_saturation, 100, "HDR colour saturation in percent", Range{0, 200});
+  // Set by the menu while it shows the calibration squares; ten-thousandths of the screen.
+  REX_SETTING(i32, hdr_test_x, 0, "HDR calibration squares, left", Range{0, 10000});
+  REX_SETTING(i32, hdr_test_y, 0, "HDR calibration squares, top", Range{0, 10000});
+  REX_SETTING(i32, hdr_test_size, 0, "HDR calibration squares, side; 0 hides them", Range{0, 10000});
   REX_SETTING(bool, debug, false, "Enable Direct3D 12 and DXGI debug layer", kInitOnly);
   REX_SETTING(bool, break_on_error, false, "Break on Direct3D 12 validation errors");
   REX_SETTING(bool, break_on_warning, false, "Break on Direct3D 12 validation warnings");
