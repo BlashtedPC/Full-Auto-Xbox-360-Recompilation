@@ -40,7 +40,9 @@ void GuestComplete(const PPCContext& caller, uint32_t overlap, uint32_t result,
 
 void PublishGuestAccount(const rexglue_guide::LiveSnapshot& account);
 
-enum class GuestGuidePage { kNone, kAccount, kFriends, kHomeSignIn, kHomeConnection, kDownloadContent, kGamercard };
+enum class GuestGuidePage { kNone, kAccount, kFriends, kHomeSignIn, kHomeConnection, kDownloadContent, kGamercard, kPlayerReview, kNotifications };
+// A clicked pop-up opens the Guide on this page.
+void RequestGuestGuidePage(GuestGuidePage page);
 
 GuestGuidePage TakeGuestGuideRequest();
 // The player whose card the game last asked to see (kGamercard).
@@ -59,6 +61,8 @@ void PressTitleStart();
 void StepTitleStick(int steps,bool sideways=false);
 // A lobby or online race is open. Defined with the sessions (GuestBridge.cmake).
 bool InOnlineSession();
+// Takes this game's hosted lobby off the server as it closes.
+void CloseHostedLobby();
 
 bool IsFullAutoCreditsIntro();
 

@@ -23,6 +23,8 @@ bool TileRowShowing();
 // whole picture, as a fraction of the game picture, and the button sits in its left square.
 struct LegendGlyph { unsigned short code; float x0, y0, x1, y1; };
 std::size_t RecentLegendGlyphs(LegendGlyph* out, std::size_t max);
+// The online lobby's player list is on screen.
+bool LobbyListShown();
 bool IsNativeHomeHudReady();
 unsigned long long SteamNativeHomeScope();
 void ApplySteamNativePointer(unsigned edge, float x, float y);

@@ -8,337 +8,334 @@
 8	Dauft letur
 9	Hnappar
 10	Virkir biðsalir
-11	Númeraplötur
-12	Límmiðar
-13	Lakk
-14	Boð samþykkt. Full Auto reynir að tengjast.
-15	Ekki nettengd(ur)
-16	Skráð(ur) inn á RexLiveless
-17	Full Auto á netinu
-18	Skrá út?
-19	Afrek
-20	Skilaboð
-21	Tilkynning
-22	Aðstandendur
-23	Lyklatengingar
-24	Nánar um framvindu
-25	Xbox 360 avatarar
-26	Þessi leikur styður ekki avatara.
-27	Þessi leikur styður ekki Xbox 360 avatara.
-28	Streymishamur er á
-29	RexLiveless-leiðarvísirinn, skilaboð, boð og upplýsingar um biðsal eru falin hér.
-30	Önnur forrit og yfirlög kerfisins eru ekki falin.
-31	Slökkva á OBS-yfirlagi
-32	Kveikja á OBS-yfirlagi
-33	Staðbundna OBS-yfirlagið hlustar ekki.
-34	Discord Rich Presence: ekki í boði (valfrjálsa tölvusafnið er ekki uppsett).
-35	Loka leiðarvísi
-36	Slökkva á streymisham
-37	Kveikja á streymisham
-38	Skráðu þig inn til að sjá spilaða leiki.
-39	Aftur í spilaða leiki
-40	Engin afrek opnuð enn.
-41	Hleð leikjum…
-42	Engir spilaðir leikir enn.
-43	Staða nets: {}
-44	Samstilla afrek sem unnust í tækinu
-45	Útgáfa leiðarvísis: 1.0
-46	Skráðu þig inn til að sjá um reikninginn.
-47	Hætta í Full Auto?
-48	Þú ert ekki lengur skráð(ur) inn á RexLiveless. Farðu aftur í Full Auto og veldu Xbox Live til að skrá þig inn.
-49	RexLiveless-prófíllinn er skráður inn en þjónustan er ekki tengd. Athugaðu tenginguna og reyndu Xbox Live aftur.
-50	Tengt við RexLiveless. Farðu aftur í Full Auto og veldu Xbox Live til að halda áfram.
-51	Aftur í Full Auto
-52	Opinbert DLC
-53	Ekkert opinbert leikjaefni (DLC) var gefið út fyrir Full Auto.
-54	Óopinber staðbundin mod
-55	Staðbundin mod
-56	Staðbundna efnismappan er ekki aðgengileg.
-57	Endurhlaða mod
-58	Þessi staðbundna modmappa er ekki aðgengileg.
-59	Athuga staðbundnar modmöppur…
-60	Engar studdar modlýsingar fundust.
-61	Staðbundin forskoðun er ekki í boði.
-62	Athuga forskoðun…
-63	Lakk
-64	Límmiði
-65	Nafnspjald
-66	Númeraplata
-67	Aðeins fyrsta merkta settið er sýnt.
-68	Aðeins forskoðun. Þessar skrár eru ekki settar á bíla né deilt á netinu.
-69	Aðeins forskoðun
-70	Forskoðun skrauts er óvirk. Kveiktu á „Sýna skraut“ í stillingum leiksins.
-71	Ekkert skraut valið
-72	Opnað. Veldu aftur til að setja á.
-73	Forskoðun myndar er ekki í boði.
-74	Verðlaunaval
-75	Engin númeraplata
-76	Enginn límmiði
-77	Ekkert nafnspjald
-78	Upprunalegt lakk
-79	Spilað í röð: 7 dagar
-80	Spilað í röð: 30 dagar
-81	Fest forskoðun verðlauna
-82	Forskoðun landsmerkis. Að fletta setur ekki fána í biðsalnum.
-83	Forskoðun landsmerkja
-84	Enginn fáni
-85	Eigin tónlist er ekki í boði fyrir virka prófílinn í tækinu.
-86	Hljóðleiðin er ekki tiltæk.
-87	Upprunaleg tónlist
-88	Undirbý lag…
-89	Bíð eftir yfirfærslu tónlistar…
-90	Spilar: {}
-91	Endurheimti upprunalegu tónlistina…
-92	Eigin tónlist gat ekki staðfest örugga hljóðleið.
-93	Slökkt (upprunaleg tónlist)
-94	Stokka lög
-95	Engin WAV-lög fundust.
-96	Lög
-97	Staða á Discord: á
-98	Staða á Discord: af
-99	Grafík
-100	Upplýsingar á skjá
-101	Aðgengi
-102	F6 opnar stillingar leiksins beint. Breytingar vistast í tækinu.
-103	Vistað. Endurræstu Full Auto til að virkja breytingarnar.
-104	Ekki tókst að vista stillingar Full Auto. Skránni sem fyrir var hefur ekki verið breytt.
-105	Þessi stilling er læst af núverandi ræsingu.
-106	Endurræstu Full Auto til að virkja þessa stillingu.
-107	Vista…
-108	Innrauð stilling Wii Remote
-109	Stilla mið Wii Remote
-110	Settu skynjarastöng með straumi nálægt skjánum. Veldu Wii Remote og byrjaðu stillinguna. Haltu henni kyrri við hvert merki og veldu „Fanga“.
-111	Leita að Wii Remote
-112	Engin samhæfð Wii Remote fannst.
-113	Veldu Wii Remote.
-114	Veldu Wii Remote
-115	Wii Remote {}
-116	Fjarstýring
-117	Sækja vistaða stillingu
-118	Vistuð stilling fyrir þessa fjarstýringu sótt.
-119	Engin vistuð stilling er til fyrir þennan prófíl og Wii Remote.
-120	Byrja stillingu
-121	Bíð eftir nýju merki frá skynjarastönginni.
-122	Veldu tengda Wii Remote og reyndu aftur.
-123	Fanga
-124	Miðið er stöðugt. Veldu „Fanga“.
-125	Stilling vistuð. Sæktu hana eftir endurtengingu.
-126	Stilling fönguð fyrir þessa tengingu. Ekki tókst að vista endurnýtanlega stillingu fyrir þessa fjarstýringu.
-127	Stillingin mistókst. Athugaðu skynjarastöngina og reyndu aftur.
-128	Hætt við stillingu. Tengdu aftur og veldu fjarstýringuna á ný.
-129	Haltu fjarstýringunni kyrri þar til merkið er tilbúið.
-130	Staðbundinn leikmannsprófíl þarf.
-131	Stilling Wii Remote
-132	Stilla Wii Remote
-133	Skiptu í leikgluggann og endurhladdu tækjum. Hætt var við stillinguna.
-134	Haltu Wii Remote láréttri. Hallastýring á við um einspilun án nets. Fjarstýring með föstu auðkenni getur munað stillinguna á þessum Windows-reikningi.
-135	Endurhlaða Wii Remote
-136	Engin samhæfð Wii Remote án aukahluta fannst.
-137	Stýripinni
-138	Byrja stillingu
-139	Ekki hægt að byrja. Athugaðu að fjarstýringin sé tengd án aukahluta og endurhladdu.
-140	Haltu fjarstýringunni í miðju.
-141	Hallaðu til vinstri og haltu.
-142	Hallaðu til hægri og haltu.
-143	Fanga stöðu
-144	Staðan var ekki fönguð. Haltu umbeðinni stöðu og reyndu aftur.
-145	Nota þessa stillingu
-146	Ekki tókst að staðfesta stillinguna.
-147	Stilling vistuð í þessari tölvu. Kveiktu á Wii-hallastýringu undir Stýringar.
-148	Stillt fyrir þessa lotu. Kveiktu á Wii-hallastýringu undir Stýringar.
-149	Loka Wii-uppsetningu
-150	Beinskipting með stýri og gírstöng: á
-151	Beinskipting með stýri og gírstöng: af
-152	Kveiktu á beinskiptingu til að nota tengda gírstöng eða flipa á stýri. Sérstakir pedalar virka líka með sjálfskiptingu.
-153	Hallastýring með Wii Remote: á
-154	Hallastýring með Wii Remote: af
-155	Wii-bendill í leiðarvísi: á
-156	Wii-bendill í leiðarvísi: af
-157	Sérstakir pedalar og gírstöng
-158	Uppsetning stýris krefst virks glugga og studdrar stillingamöppu í tækinu.
-159	Sláðu inn mest tvö lyklaheiti, aðskilin með kommu.
-160	Sláðu inn gild lyklaheiti, aðskilin með kommum.
-161	Sérsniðið
-162	Endurstilla þessa síðu?
-163	Endurhlaða biðsölum
-164	Engar Full Auto-lotur eru skráðar núna.
-165	Óþekktur gestgjafi
-166	Keppnis
-167	Bjóða vini
-168	Veldu vin sem er á netinu
-169	Ekki tókst að lesa vistað þema leiðarvísisins.
-170	Ekki tókst að vista bakgrunnsmyndina.
-171	Þema leiðarvísis vistað í þessari tölvu.
-172	Ekki tókst að vista þemað.
-173	Hamur: dökkur
-174	Hamur: ljós
-175	Þema: {}
-176	Sýna viðkvæm þemu: á
-177	Sýna viðkvæm þemu: af
-178	Hljóð leiðarvísis: á
-179	Hljóð leiðarvísis: af
-180	Skilaboð frá: aðeins vinum
-181	Skilaboð frá: öllum
-182	Sprettitilkynningar: á
-183	Sprettitilkynningar: af
-184	Raddspjall: óvirkt
-185	Samstilling afreka: á
-186	Samstilling afreka: af
-187	Valfrjáls hljóð leiðarvísis fylgja ekki með.
-188	Taka líkar við af þema
-189	Heiti þema
-190	Deila þema á RexLiveless
-191	Breyti: {}
-192	Þekja bakgrunns
-193	Móða á bakgrunnsmynd
-194	Slóð PNG- eða JPEG-bakgrunns
-195	Sækja bakgrunn
-196	Veldu PNG eða JPEG undir 8 MiB og mest 4096 dílar á hlið.
-197	Fjarlægja bakgrunn
-198	Vista þema
-199	Þema samfélagsins sett á. Vistaðu það til að halda því í þessari tölvu.
-200	Ekki tókst að lesa þetta þema samfélagsins.
-201	Veldu læsilega PNG-mynd undir 1 MiB.
-202	Veldu 256 × 256 PNG.
-203	Skráðu þig inn til að skipta um leikmannsmynd.
-204	Leikmannsmynd {}
-205	Tengstu RexLiveless til að skoða leikmannsmyndir.
-206	Leita að leikjum
-207	Aftur í myndasafnið
-208	Fyrri
-209	Næsta
-210	Aftengt
-211	Eigin þjónn:
-212	Skráðu þig inn til að bæta við vini.
-213	Bæta við vini
-214	Senda vinabeiðni
-215	Skráðu þig inn til að sjá vinabeiðnir.
-216	Engar vinabeiðnir bíða.
-217	{}  (send af þér)
-218	Rétt í þessu
-219	Skráðu þig inn til að skoða prófíla.
-220	Spjald þessa leikmanns er ekki tiltækt. Bættu viðkomandi við sem vini til að sjá það.
-221	Skráðu þig inn til að sjá nýlega leikmenn.
-222	Spilaðu leik á netinu til að sjá leikmenn hér.
-223	RexLiveless-leikmaður
-224	Hleð prófíl leikmanns…
-225	Skráðu þig inn til að sjá vini.
-226	Bjóða í keppni
-227	Skráðu þig inn til að sjá skilaboð.
-228	Ýttu aftur til að eyða
-229	Eyðir úr þessu tæki
-230	Leita að lotunni úr boðinu.
-231	Ekki tókst að tengjast þessari Full Auto-lotu.
-232	Veldu áskorun til að sjá verðlaunin.
-233	Heildarspilunartími: {}
-234	Þetta tæki
-235	Heildarspilunartími: ekki tiltækur
-236	Keppnisskrá í þessu tæki
-237	Kláraðar keppnir: {#}    Unnar: {#}
-238	Engar staðfestar tölur í tækinu enn.
-239	Afrek hlaðast með leiknum.
-240	Afreksgögn Full Auto eru ekki tilbúin. Athugaðu eða gerðu við uppsetningu leiksins.
-241	Afrek ekki tiltækt.
-242	Opnað
-243	Veldu stigatöflu
-244	Skráðu þig inn á RexLiveless eða spilaðu án nets.
-245	Skjáhamur
-246	Í glugga
-247	VSync
-248	Hversu skarpt leikurinn er teiknaður. „Sjálfvirkt“ fylgir upplausn skjáborðsins. Lækkaðu ef skjákortið heldur ekki 60 FPS. Full Auto var gerður fyrir 720p og skalast í heilum þrepum, svo 1080p er teiknað í 1440p og minnkað. Endurræstu Full Auto til að virkja.
-249	Sjálfvirkt (upplausn skjáborðs)
-250	720p (upprunalegt)
-251	Stillir tungumál leiðarvísisins í leiknum og eigin texta Full Auto, ef leikurinn býður það tungumál. Endurræstu til að virkja.
-252	Læsa rammatíðni
-253	Heldur leiknum í 60 eða 30 römmum á sekúndu. 60 er mýkra. Auðveldara er að halda 30 í fjölmennum keppnum á hægari tölvum. Tekur strax gildi úr leiðarvísinum í leiknum.
-254	Misstefnusíun
-255	Eins og í upprunalega leiknum
-256	Myndteiknari
-257	DirectX 12 er sjálfgefið og heldur 60 FPS. Vulkan er hægara: keppnir geta farið langt undir 60, sérstaklega í 4K og við fyrstu þýðingu litara. Endurræstu Full Auto eftir breytingu.
-258	Sýna FPS-teljara
-259	Lítill rammateljari við klukkuna í valmyndum og keppnum.
-260	Sýna klukku efst til hægri.
-261	Sýna fjölda virkra leikja í aðalvalmynd.
-262	Sýna skilaboð dagsins
-263	Sýna skilaboð dagsins í aðalvalmynd.
-264	Sýna línur um höfund og þakkir í aðalvalmynd.
-265	Sýna fréttaborða
-266	Sýna skrunandi textann við klukkuna.
-267	Sýna helgar- og árstíðaráskoranir
-268	Sýna áskorunarspjöld í aðalvalmynd.
-269	Sýna sprettiglugga fyrir afrek og opnanir.
-270	Sýna valfrjálsar myndforskoðanir í RexLiveless-leiðarvísinum. Forskoðun setur hvorki á né deilir skrauti.
-271	Fela efni og sprettiglugga RexLiveless-leiðarvísisins í streymi. Felur ekki önnur forrit eða yfirlög.
-272	Vafragjafi fyrir OBS
-273	Valfrjálst opinbert virknimerki úr staðbundnum vafragjafa. Krefst streymishams; engum reiknings- eða leikjagögnum er deilt.
-274	Stýripinni með lyklaborði og mús
-275	Aukin svörun stýripinna (þarf endurræsingu)
-276	Bætir titringi í gikki á samhæfðum SDL-stýripinnum. Venjulegur titringur leiksins virkar þótt slökkt sé á þessu.
-277	Dautt svæði vinstri pinna (%) (þarf endurræsingu)
-278	Hunsar smáar hreyfingar vinstri pinna á SDL-stýripinnum. Breytir ekki hægri pinna eða stýri. Endurræstu Full Auto til að virkja.
-279	Sjálfgefið: lykillinn ` / ~ undir Esc (án Shift).
-280	Opna RexLiveless-leiðarvísinn
-281	Inngjöf / hægri gikkur
-282	Bremsa / vinstri gikkur
-283	Stýra til vinstri
-284	Stýra til hægri
-285	A-hnappur
-286	B-hnappur
-287	X-hnappur
-288	Y-hnappur
-289	Vinstri axlarhnappur
-290	Hægri axlarhnappur
-291	Einóma hljóð
-292	Blandar hljóði leiksins í eins vinstri og hægri framrásir.
-293	HDR-úttak
-294	Notar Direct3D 12 scRGB þegar Windows HDR er virkt á skjánum.
-295	HDR-pappírshvítt (nit)
-296	Birta hvíts í HDR. Hægt að breyta án þess að endurræsa HDR-lotuna.
-297	HDR-svartstig (0,001 nits þrep)
-298	Lyftu HDR-svörtu aðeins ef dökk smáatriði týnast. 0 heldur alsvörtu; 1000 er 1 nit.
-299	Litasjón
-300	Lagar liti leiksins í Direct3D 12-teiknaranum.
-301	Mikil birtuskil
-302	Eykur birtuskil myndarinnar í Direct3D 12-teiknaranum.
-303	Upprunalegar hnappavísbendingar í valmyndum (þarf endurræsingu)
-304	Breytir upprunalegum hnappamyndum sem hlaðast við næstu ræsingu. Endurtengir ekki hnappa. RexLiveless-leiðarvísirinn fylgir virka tækinu sérstaklega.
-305	Sjálfvirkt (síðasta tæki)
-306	Upprunalegi Steam Controller
-307	Snertiflötur Steam Controller
-308	Notaðu hvorn snertiflötinn sem er á studdum vélbúnaði af annarri kynslóð. Ef Steam Input sér um músina skaltu velja Steam Input og tengja flöt sem mús og þrýsting á hann sem vinstri smell. „Af“ slekkur aðeins á innbyggða bendlinum.
-309	Hægri snertiflötur (sjálfvirkt)
-310	Vinstri snertiflötur
-311	Steam Input-mús og hnappavísbendingar
-312	Af (venjulegur bendill)
-313	Sýndarskjár VR (þarf endurræsingu)
-314	Sýnir leikinn á sýndarskjá í Windows OpenXR-gleraugum. Ræstu fyrst Meta Horizon Link, Air Link eða SteamVR og hafðu leikgluggann sýnilegan og valinn í tölvunni.
-315	VR-bendill (þarf endurræsingu)
-316	Hvernig bent er á valmyndir í VR. Hendur og augnaráð þurfa búnað og hugbúnað sem styðja það; annars eru fjarstýringar notaðar.
-317	Fjarstýringar
-318	Hendur (benda og klípa)
-319	Augnaráð (haltu til að velja)
-320	Lengd augnaráðs í VR (ms) (þarf endurræsingu)
-321	Hversu lengi horfa þarf á atriði til að velja það. Aðeins fyrir augnbendil.
-322	Sýna opinbera virkni í valmynd, biðsal eða keppni á Discord þegar hægt er. Streymishamur slekkur á því.
-323	Opnaðu leiðarvísinn og veldu Kjörstillingar > Uppfæra og endurræsa.
-324	Forskoðun án nets
-325	Ekki nettengd(ur)
-326	Áskorun ({}): vinndu 100 keppnir
-327	Helgaráskorun: {}
-328	{#} / {#} opnuð  |  {#} / {#} G
-329	LÆST
-330	OPNAÐ
-331	Á BÍLNUM
-332	Skrá út af RexLiveless?
-333	Forskoðun verðlauna: {}
-334	Ef þú veist ekki HDR-birtu (nit) skjásins skaltu skoða vefsíðu framleiðandans.
-335	Hækkaðu hámarksbirtu þar til merkið í efsta ferningnum hverfur og farðu svo eitt skref til baka.
-336	Hækkaðu svart aðeins þar til merkið í neðsta ferningnum sést rétt svo. Haltu 0 ef þú sérð það þegar.
-337	Ferningarnir sjást við hlið Leiðarvísisins þegar HDR-úttak er virkt. Windows HDR og DirectX 12 þarf.
-338	Pappírshvítt ræður birtu valmynda og hvíts. Miðferningurinn sýnir það.
-339	Mettun breytir litstyrk. 100 er litur leiksins.
-340	HDR-hámarksbirta (nit)
-341	HDR-mettun (%)
-342	Án ramma
-343	Skjár
-344	Sleppa kynningarmyndböndum
+11	Límmiðar
+12	Lakk
+13	Boð samþykkt. Full Auto reynir að tengjast.
+14	Ekki nettengd(ur)
+15	Skráð(ur) inn á RexLiveless
+16	Full Auto á netinu
+17	Skrá út?
+18	Afrek
+19	Skilaboð
+20	Tilkynning
+21	Aðstandendur
+22	Lyklatengingar
+23	Nánar um framvindu
+24	Xbox 360 avatarar
+25	Þessi leikur styður ekki avatara.
+26	Þessi leikur styður ekki Xbox 360 avatara.
+27	Streymishamur er á
+28	RexLiveless-leiðarvísirinn, skilaboð, boð og upplýsingar um biðsal eru falin hér.
+29	Önnur forrit og yfirlög kerfisins eru ekki falin.
+30	Slökkva á OBS-yfirlagi
+31	Kveikja á OBS-yfirlagi
+32	Staðbundna OBS-yfirlagið hlustar ekki.
+33	Discord Rich Presence: ekki í boði (valfrjálsa tölvusafnið er ekki uppsett).
+34	Loka leiðarvísi
+35	Slökkva á streymisham
+36	Kveikja á streymisham
+37	Skráðu þig inn til að sjá spilaða leiki.
+38	Aftur í spilaða leiki
+39	Engin afrek opnuð enn.
+40	Hleð leikjum…
+41	Engir spilaðir leikir enn.
+42	Staða nets: {}
+43	Samstilla afrek sem unnust í tækinu
+44	Útgáfa leiðarvísis: 1.0
+45	Skráðu þig inn til að sjá um reikninginn.
+46	Hætta í Full Auto?
+47	Þú ert ekki lengur skráð(ur) inn á RexLiveless. Farðu aftur í Full Auto og veldu Xbox Live til að skrá þig inn.
+48	RexLiveless-prófíllinn er skráður inn en þjónustan er ekki tengd. Athugaðu tenginguna og reyndu Xbox Live aftur.
+49	Tengt við RexLiveless. Farðu aftur í Full Auto og veldu Xbox Live til að halda áfram.
+50	Aftur í Full Auto
+51	Opinbert DLC
+52	Ekkert opinbert leikjaefni (DLC) var gefið út fyrir Full Auto.
+53	Óopinber staðbundin mod
+54	Staðbundin mod
+55	Staðbundna efnismappan er ekki aðgengileg.
+56	Endurhlaða mod
+57	Þessi staðbundna modmappa er ekki aðgengileg.
+58	Athuga staðbundnar modmöppur…
+59	Engar studdar modlýsingar fundust.
+60	Staðbundin forskoðun er ekki í boði.
+61	Athuga forskoðun…
+62	Lakk
+63	Límmiði
+64	Nafnspjald
+65	Aðeins fyrsta merkta settið er sýnt.
+66	Aðeins forskoðun. Þessar skrár eru ekki settar á bíla né deilt á netinu.
+67	Aðeins forskoðun
+68	Forskoðun skrauts er óvirk. Kveiktu á „Sýna skraut“ í stillingum leiksins.
+69	Ekkert skraut valið
+70	Opnað. Veldu aftur til að setja á.
+71	Forskoðun myndar er ekki í boði.
+72	Verðlaunaval
+73	Enginn límmiði
+74	Ekkert nafnspjald
+75	Upprunalegt lakk
+76	Spilað í röð: 7 dagar
+77	Spilað í röð: 30 dagar
+78	Fest forskoðun verðlauna
+79	Forskoðun landsmerkis. Að fletta setur ekki fána í biðsalnum.
+80	Forskoðun landsmerkja
+81	Enginn fáni
+82	Eigin tónlist er ekki í boði fyrir virka prófílinn í tækinu.
+83	Hljóðleiðin er ekki tiltæk.
+84	Upprunaleg tónlist
+85	Undirbý lag…
+86	Bíð eftir yfirfærslu tónlistar…
+87	Spilar: {}
+88	Endurheimti upprunalegu tónlistina…
+89	Eigin tónlist gat ekki staðfest örugga hljóðleið.
+90	Slökkt (upprunaleg tónlist)
+91	Stokka lög
+92	Engin WAV-lög fundust.
+93	Lög
+94	Staða á Discord: á
+95	Staða á Discord: af
+96	Grafík
+97	Upplýsingar á skjá
+98	Aðgengi
+99	F6 opnar stillingar leiksins beint. Breytingar vistast í tækinu.
+100	Vistað. Endurræstu Full Auto til að virkja breytingarnar.
+101	Ekki tókst að vista stillingar Full Auto. Skránni sem fyrir var hefur ekki verið breytt.
+102	Þessi stilling er læst af núverandi ræsingu.
+103	Endurræstu Full Auto til að virkja þessa stillingu.
+104	Vista…
+105	Innrauð stilling Wii Remote
+106	Stilla mið Wii Remote
+107	Settu skynjarastöng með straumi nálægt skjánum. Veldu Wii Remote og byrjaðu stillinguna. Haltu henni kyrri við hvert merki og veldu „Fanga“.
+108	Leita að Wii Remote
+109	Engin samhæfð Wii Remote fannst.
+110	Veldu Wii Remote.
+111	Veldu Wii Remote
+112	Wii Remote {}
+113	Fjarstýring
+114	Sækja vistaða stillingu
+115	Vistuð stilling fyrir þessa fjarstýringu sótt.
+116	Engin vistuð stilling er til fyrir þennan prófíl og Wii Remote.
+117	Byrja stillingu
+118	Bíð eftir nýju merki frá skynjarastönginni.
+119	Veldu tengda Wii Remote og reyndu aftur.
+120	Fanga
+121	Miðið er stöðugt. Veldu „Fanga“.
+122	Stilling vistuð. Sæktu hana eftir endurtengingu.
+123	Stilling fönguð fyrir þessa tengingu. Ekki tókst að vista endurnýtanlega stillingu fyrir þessa fjarstýringu.
+124	Stillingin mistókst. Athugaðu skynjarastöngina og reyndu aftur.
+125	Hætt við stillingu. Tengdu aftur og veldu fjarstýringuna á ný.
+126	Haltu fjarstýringunni kyrri þar til merkið er tilbúið.
+127	Staðbundinn leikmannsprófíl þarf.
+128	Stilling Wii Remote
+129	Stilla Wii Remote
+130	Skiptu í leikgluggann og endurhladdu tækjum. Hætt var við stillinguna.
+131	Haltu Wii Remote láréttri. Hallastýring á við um einspilun án nets. Fjarstýring með föstu auðkenni getur munað stillinguna á þessum Windows-reikningi.
+132	Endurhlaða Wii Remote
+133	Engin samhæfð Wii Remote án aukahluta fannst.
+134	Stýripinni
+135	Byrja stillingu
+136	Ekki hægt að byrja. Athugaðu að fjarstýringin sé tengd án aukahluta og endurhladdu.
+137	Haltu fjarstýringunni í miðju.
+138	Hallaðu til vinstri og haltu.
+139	Hallaðu til hægri og haltu.
+140	Fanga stöðu
+141	Staðan var ekki fönguð. Haltu umbeðinni stöðu og reyndu aftur.
+142	Nota þessa stillingu
+143	Ekki tókst að staðfesta stillinguna.
+144	Stilling vistuð í þessari tölvu. Kveiktu á Wii-hallastýringu undir Stýringar.
+145	Stillt fyrir þessa lotu. Kveiktu á Wii-hallastýringu undir Stýringar.
+146	Loka Wii-uppsetningu
+147	Beinskipting með stýri og gírstöng: á
+148	Beinskipting með stýri og gírstöng: af
+149	Kveiktu á beinskiptingu til að nota tengda gírstöng eða flipa á stýri. Sérstakir pedalar virka líka með sjálfskiptingu.
+150	Hallastýring með Wii Remote: á
+151	Hallastýring með Wii Remote: af
+152	Wii-bendill í leiðarvísi: á
+153	Wii-bendill í leiðarvísi: af
+154	Sérstakir pedalar og gírstöng
+155	Uppsetning stýris krefst virks glugga og studdrar stillingamöppu í tækinu.
+156	Sláðu inn mest tvö lyklaheiti, aðskilin með kommu.
+157	Sláðu inn gild lyklaheiti, aðskilin með kommum.
+158	Sérsniðið
+159	Endurstilla þessa síðu?
+160	Endurhlaða biðsölum
+161	Engar Full Auto-lotur eru skráðar núna.
+162	Óþekktur gestgjafi
+163	Keppnis
+164	Bjóða vini
+165	Veldu vin sem er á netinu
+166	Ekki tókst að lesa vistað þema leiðarvísisins.
+167	Ekki tókst að vista bakgrunnsmyndina.
+168	Þema leiðarvísis vistað í þessari tölvu.
+169	Ekki tókst að vista þemað.
+170	Hamur: dökkur
+171	Hamur: ljós
+172	Þema: {}
+173	Sýna viðkvæm þemu: á
+174	Sýna viðkvæm þemu: af
+175	Hljóð leiðarvísis: á
+176	Hljóð leiðarvísis: af
+177	Skilaboð frá: aðeins vinum
+178	Skilaboð frá: öllum
+179	Sprettitilkynningar: á
+180	Sprettitilkynningar: af
+181	Raddspjall: óvirkt
+182	Samstilling afreka: á
+183	Samstilling afreka: af
+184	Valfrjáls hljóð leiðarvísis fylgja ekki með.
+185	Taka líkar við af þema
+186	Heiti þema
+187	Deila þema á RexLiveless
+188	Breyti: {}
+189	Þekja bakgrunns
+190	Móða á bakgrunnsmynd
+191	Slóð PNG- eða JPEG-bakgrunns
+192	Sækja bakgrunn
+193	Veldu PNG eða JPEG undir 8 MiB og mest 4096 dílar á hlið.
+194	Fjarlægja bakgrunn
+195	Vista þema
+196	Þema samfélagsins sett á. Vistaðu það til að halda því í þessari tölvu.
+197	Ekki tókst að lesa þetta þema samfélagsins.
+198	Veldu læsilega PNG-mynd undir 1 MiB.
+199	Veldu 256 × 256 PNG.
+200	Skráðu þig inn til að skipta um leikmannsmynd.
+201	Leikmannsmynd {}
+202	Tengstu RexLiveless til að skoða leikmannsmyndir.
+203	Leita að leikjum
+204	Aftur í myndasafnið
+205	Fyrri
+206	Næsta
+207	Aftengt
+208	Eigin þjónn:
+209	Skráðu þig inn til að bæta við vini.
+210	Bæta við vini
+211	Senda vinabeiðni
+212	Skráðu þig inn til að sjá vinabeiðnir.
+213	Engar vinabeiðnir bíða.
+214	{}  (send af þér)
+215	Rétt í þessu
+216	Skráðu þig inn til að skoða prófíla.
+217	Spjald þessa leikmanns er ekki tiltækt. Bættu viðkomandi við sem vini til að sjá það.
+218	Skráðu þig inn til að sjá nýlega leikmenn.
+219	Spilaðu leik á netinu til að sjá leikmenn hér.
+220	RexLiveless-leikmaður
+221	Hleð prófíl leikmanns…
+222	Skráðu þig inn til að sjá vini.
+223	Bjóða í keppni
+224	Skráðu þig inn til að sjá skilaboð.
+225	Ýttu aftur til að eyða
+226	Eyðir úr þessu tæki
+227	Leita að lotunni úr boðinu.
+228	Ekki tókst að tengjast þessari Full Auto-lotu.
+229	Veldu áskorun til að sjá verðlaunin.
+230	Heildarspilunartími: {}
+231	Þetta tæki
+232	Heildarspilunartími: ekki tiltækur
+233	Keppnisskrá í þessu tæki
+234	Kláraðar keppnir: {#}    Unnar: {#}
+235	Engar staðfestar tölur í tækinu enn.
+236	Afrek hlaðast með leiknum.
+237	Afreksgögn Full Auto eru ekki tilbúin. Athugaðu eða gerðu við uppsetningu leiksins.
+238	Afrek ekki tiltækt.
+239	Opnað
+240	Veldu stigatöflu
+241	Skráðu þig inn á RexLiveless eða spilaðu án nets.
+242	Skjáhamur
+243	Í glugga
+244	VSync
+245	Hversu skarpt leikurinn er teiknaður. „Sjálfvirkt“ fylgir upplausn skjáborðsins. Lækkaðu ef skjákortið heldur ekki 60 FPS. Full Auto var gerður fyrir 720p og skalast í heilum þrepum, svo 1080p er teiknað í 1440p og minnkað. Endurræstu Full Auto til að virkja.
+246	Sjálfvirkt (upplausn skjáborðs)
+247	720p (upprunalegt)
+248	Stillir tungumál leiðarvísisins í leiknum og eigin texta Full Auto, ef leikurinn býður það tungumál. Endurræstu til að virkja.
+249	Læsa rammatíðni
+250	Heldur leiknum í 60 eða 30 römmum á sekúndu. 60 er mýkra. Auðveldara er að halda 30 í fjölmennum keppnum á hægari tölvum. Tekur strax gildi úr leiðarvísinum í leiknum.
+251	Misstefnusíun
+252	Eins og í upprunalega leiknum
+253	Myndteiknari
+254	DirectX 12 er sjálfgefið og heldur 60 FPS. Vulkan er hægara: keppnir geta farið langt undir 60, sérstaklega í 4K og við fyrstu þýðingu litara. Endurræstu Full Auto eftir breytingu.
+255	Sýna FPS-teljara
+256	Lítill rammateljari við klukkuna í valmyndum og keppnum.
+257	Sýna klukku efst til hægri.
+258	Sýna fjölda virkra leikja í aðalvalmynd.
+259	Sýna skilaboð dagsins
+260	Sýna skilaboð dagsins í aðalvalmynd.
+261	Sýna línur um höfund og þakkir í aðalvalmynd.
+262	Sýna fréttaborða
+263	Sýna skrunandi textann við klukkuna.
+264	Sýna helgar- og árstíðaráskoranir
+265	Sýna áskorunarspjöld í aðalvalmynd.
+266	Sýna sprettiglugga fyrir afrek og opnanir.
+267	Sýna valfrjálsar myndforskoðanir í RexLiveless-leiðarvísinum. Forskoðun setur hvorki á né deilir skrauti.
+268	Fela efni og sprettiglugga RexLiveless-leiðarvísisins í streymi. Felur ekki önnur forrit eða yfirlög.
+269	Vafragjafi fyrir OBS
+270	Valfrjálst opinbert virknimerki úr staðbundnum vafragjafa. Krefst streymishams; engum reiknings- eða leikjagögnum er deilt.
+271	Stýripinni með lyklaborði og mús
+272	Aukin svörun stýripinna (þarf endurræsingu)
+273	Bætir titringi í gikki á samhæfðum SDL-stýripinnum. Venjulegur titringur leiksins virkar þótt slökkt sé á þessu.
+274	Dautt svæði vinstri pinna (%) (þarf endurræsingu)
+275	Hunsar smáar hreyfingar vinstri pinna á SDL-stýripinnum. Breytir ekki hægri pinna eða stýri. Endurræstu Full Auto til að virkja.
+276	Sjálfgefið: lykillinn ` / ~ undir Esc (án Shift).
+277	Opna RexLiveless-leiðarvísinn
+278	Inngjöf / hægri gikkur
+279	Bremsa / vinstri gikkur
+280	Stýra til vinstri
+281	Stýra til hægri
+282	A-hnappur
+283	B-hnappur
+284	X-hnappur
+285	Y-hnappur
+286	Vinstri axlarhnappur
+287	Hægri axlarhnappur
+288	Einóma hljóð
+289	Blandar hljóði leiksins í eins vinstri og hægri framrásir.
+290	HDR-úttak
+291	Notar Direct3D 12 scRGB þegar Windows HDR er virkt á skjánum.
+292	HDR-pappírshvítt (nit)
+293	Birta hvíts í HDR. Hægt að breyta án þess að endurræsa HDR-lotuna.
+294	HDR-svartstig (0,001 nits þrep)
+295	Lyftu HDR-svörtu aðeins ef dökk smáatriði týnast. 0 heldur alsvörtu; 1000 er 1 nit.
+296	Litasjón
+297	Lagar liti leiksins í Direct3D 12-teiknaranum.
+298	Mikil birtuskil
+299	Eykur birtuskil myndarinnar í Direct3D 12-teiknaranum.
+300	Upprunalegar hnappavísbendingar í valmyndum (þarf endurræsingu)
+301	Breytir upprunalegum hnappamyndum sem hlaðast við næstu ræsingu. Endurtengir ekki hnappa. RexLiveless-leiðarvísirinn fylgir virka tækinu sérstaklega.
+302	Sjálfvirkt (síðasta tæki)
+303	Upprunalegi Steam Controller
+304	Snertiflötur Steam Controller
+305	Notaðu hvorn snertiflötinn sem er á studdum vélbúnaði af annarri kynslóð. Ef Steam Input sér um músina skaltu velja Steam Input og tengja flöt sem mús og þrýsting á hann sem vinstri smell. „Af“ slekkur aðeins á innbyggða bendlinum.
+306	Hægri snertiflötur (sjálfvirkt)
+307	Vinstri snertiflötur
+308	Steam Input-mús og hnappavísbendingar
+309	Af (venjulegur bendill)
+310	Sýndarskjár VR (þarf endurræsingu)
+311	Sýnir leikinn á sýndarskjá í Windows OpenXR-gleraugum. Ræstu fyrst Meta Horizon Link, Air Link eða SteamVR og hafðu leikgluggann sýnilegan og valinn í tölvunni.
+312	VR-bendill (þarf endurræsingu)
+313	Hvernig bent er á valmyndir í VR. Hendur og augnaráð þurfa búnað og hugbúnað sem styðja það; annars eru fjarstýringar notaðar.
+314	Fjarstýringar
+315	Hendur (benda og klípa)
+316	Augnaráð (haltu til að velja)
+317	Lengd augnaráðs í VR (ms) (þarf endurræsingu)
+318	Hversu lengi horfa þarf á atriði til að velja það. Aðeins fyrir augnbendil.
+319	Sýna opinbera virkni í valmynd, biðsal eða keppni á Discord þegar hægt er. Streymishamur slekkur á því.
+320	Opnaðu leiðarvísinn og veldu Kjörstillingar > Uppfæra og endurræsa.
+321	Forskoðun án nets
+322	Ekki nettengd(ur)
+323	Áskorun ({}): vinndu 100 keppnir
+324	Helgaráskorun: {}
+325	{#} / {#} opnuð  |  {#} / {#} G
+326	LÆST
+327	OPNAÐ
+328	Á BÍLNUM
+329	Skrá út af RexLiveless?
+330	Forskoðun verðlauna: {}
+331	Ef þú veist ekki HDR-birtu (nit) skjásins skaltu skoða vefsíðu framleiðandans.
+332	Hækkaðu hámarksbirtu þar til merkið í efsta ferningnum hverfur og farðu svo eitt skref til baka.
+333	Hækkaðu svart aðeins þar til merkið í neðsta ferningnum sést rétt svo. Haltu 0 ef þú sérð það þegar.
+334	Ferningarnir sjást við hlið Leiðarvísisins þegar HDR-úttak er virkt. Windows HDR og DirectX 12 þarf.
+335	Pappírshvítt ræður birtu valmynda og hvíts. Miðferningurinn sýnir það.
+336	Mettun breytir litstyrk. 100 er litur leiksins.
+337	HDR-hámarksbirta (nit)
+338	HDR-mettun (%)
+339	Án ramma
+340	Skjár
+341	Sleppa kynningarmyndböndum

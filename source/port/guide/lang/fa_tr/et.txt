@@ -8,337 +8,334 @@
 8	Tuhm tekst
 9	Nupud
 10	Aktiivsed fuajeed
-11	Numbrimärgid
-12	Kleebised
-13	Värvilahendused
-14	Kutse vastu võetud. Full Auto proovib liituda.
-15	Pole võrgus
-16	RexLivelessi sisse logitud
-17	Full Auto võrgus
-18	Kas logid välja?
-19	Saavutus
-20	Sõnum
-21	Teade
-22	Tegijad
-23	Klahvisidumised
-24	Edenemise üksikasjad
-25	Xbox 360 avatarid
-26	See mäng ei toeta avatare.
-27	See mäng ei toeta Xbox 360 avatare.
-28	Voogedastaja režiim on sees
-29	RexLivelessi juhend, sõnumid, kutsed ja fuajee andmed on siin peidetud.
-30	Muid rakendusi ja süsteemi ülekatteid ei peideta.
-31	Lülita OBS-i ülekate välja
-32	Lülita OBS-i ülekate sisse
-33	Kohalik OBS-i ülekate ei kuula.
-34	Discord Rich Presence: pole saadaval (valikuline töölauateek pole paigaldatud).
-35	Sulge juhend
-36	Lülita voogedastaja režiim välja
-37	Lülita voogedastaja režiim sisse
-38	Mängitud mängude nägemiseks logi sisse.
-39	Tagasi mängitud mängude juurde
-40	Ühtegi saavutust pole veel avatud.
-41	Mängude laadimine…
-42	Mängitud mänge veel pole.
-43	Võrgu olek: {}
-44	Sünkrooni kohapeal teenitud saavutused
-45	Juhendi versioon: 1.0
-46	Konto haldamiseks logi sisse.
-47	Kas väljud Full Autost?
-48	Sa pole enam RexLivelessi sisse logitud. Naase Full Autosse ja vali sisselogimiseks Xbox Live.
-49	Sinu RexLivelessi profiil on sisse logitud, kuid teenus pole ühendatud. Kontrolli ühendust ja proovi Xbox Live'i uuesti.
-50	RexLivelessiga ühendatud. Naase Full Autosse ja jätkamiseks vali Xbox Live.
-51	Tagasi Full Autosse
-52	Ametlik DLC
-53	Full Autole pole avaldatud ametlikku mängusisu DLC-d.
-54	Mitteametlikud kohalikud modid
-55	Kohalikud modid
-56	Kohalik sisukaust pole saadaval.
-57	Värskenda modisid
-58	See kohalik modikaust pole saadaval.
-59	Kohalike modikaustade kontrollimine…
-60	Toetatud modikirjeldusi ei leitud.
-61	Kohalik eelvaade pole saadaval.
-62	Eelvaate kontrollimine…
-63	Värv
-64	Kleebis
-65	Nimesilt
-66	Numbrimärk
-67	Näidatakse ainult esimest märgitud komplekti.
-68	Ainult eelvaade. Neid faile ei rakendata autodele ega jagata võrgus.
-69	Ainult eelvaade
-70	Kaunistuste eelvaated on väljas. Lülita mängu seadetes sisse „Näita kaunistusi“.
-71	Kaunistust pole valitud
-72	Avatud. Paigaldamiseks vali uuesti.
-73	Pildi eelvaade pole saadaval.
-74	Auhinnavalikud
-75	Numbrimärgita
-76	Kleebiseta
-77	Nimesildita
-78	Algne värv
-79	Järjestikune mängimine: 7 päeva
-80	Järjestikune mängimine: 30 päeva
-81	Kinnitatud auhinna eelvaade
-82	Riigimärgi eelvaade. Sirvimine ei määra fuajees lippu.
-83	Riigimärkide eelvaated
-84	Liputa
-85	Oma muusika pole aktiivse kohaliku profiili jaoks saadaval.
-86	Helitee pole saadaval.
-87	Algne heliriba
-88	Loo ettevalmistamine…
-89	Heliriba üleandmise ootamine…
-90	Mängib: {}
-91	Algse heliriba taastamine…
-92	Oma muusika ei suutnud turvalist heliteed kinnitada.
-93	Väljas (algne heliriba)
-94	Sega lood
-95	WAV-lugusid ei leitud.
-96	Lood
-97	Olek Discordis: sees
-98	Olek Discordis: väljas
-99	Graafika
-100	Ekraanielemendid
-101	Hõlbustus
-102	F6 avab otse mängu seaded. Muudatused salvestatakse kohapeal.
-103	Salvestatud. Muudatuste rakendamiseks taaskäivita Full Auto.
-104	Full Auto seadeid ei õnnestunud salvestada. Olemasolevat faili ei muudetud.
-105	Praegune käivitus on selle seade lukustanud.
-106	Selle seade rakendamiseks taaskäivita Full Auto.
-107	Salvestamine…
-108	Wii Remote'i infrapunakalibreerimine
-109	Kalibreeri Wii Remote'i sihtimine
-110	Pane toitega andurriba ekraani lähedale. Vali Wii Remote ja alusta kalibreerimist. Hoia seda iga märgi juures paigal ja vali „Jäädvusta“.
-111	Otsi Wii Remote'e
-112	Ühilduvat Wii Remote'i ei leitud.
-113	Vali Wii Remote.
-114	Vali Wii Remote
-115	Wii Remote {}
-116	Pult
-117	Laadi salvestatud kalibreering
-118	Selle puldi salvestatud kalibreering on laaditud.
-119	Selle profiili ja Wii Remote'i jaoks pole salvestatud kalibreeringut.
-120	Alusta kalibreerimist
-121	Uue andurriba signaali ootamine.
-122	Vali ühendatud Wii Remote ja proovi uuesti.
-123	Jäädvusta
-124	Sihik on stabiilne. Vali „Jäädvusta“.
-125	Kalibreering salvestatud. Laadi see pärast uuesti ühendamist.
-126	Kalibreering jäädvustatud selle ühenduse jaoks. Selle puldi korduskasutatavat kalibreeringut ei õnnestunud salvestada.
-127	Kalibreerimine ebaõnnestus. Kontrolli andurriba ja proovi uuesti.
-128	Kalibreerimine katkestati. Ühenda uuesti ja vali pult.
-129	Hoia pulti paigal, kuni märk on valmis.
-130	Vajalik on kohalik mängijaprofiil.
-131	Wii Remote'i kalibreerimine
-132	Kalibreeri Wii Remote
-133	Mine mänguaknasse ja värskenda seadmeid. Kalibreerimine katkestati.
-134	Hoia Wii Remote'i rõhtsalt. Kallutusroolimine kehtib üksinda võrguvälistes sõitudes. Püsiva ID-ga pult võib selle Windowsi kontoga kalibreeringu meelde jätta.
-135	Värskenda Wii Remote'e
-136	Ühilduvat lisaseadmeta Wii Remote'i ei leitud.
-137	Pult
-138	Alusta kalibreerimist
-139	Ei saa alustada. Kontrolli, et pult oleks ühendatud ilma lisaseadmeta, ja värskenda.
-140	Hoia pulti keskel.
-141	Kalluta vasakule ja hoia.
-142	Kalluta paremale ja hoia.
-143	Jäädvusta asend
-144	Asendit ei jäädvustatud. Hoia nõutud asendit ja proovi uuesti.
-145	Kasuta seda kalibreeringut
-146	Kalibreeringut ei õnnestunud kinnitada.
-147	Kalibreering salvestatud selles arvutis. Lülita juhtimise all sisse Wii kallutusroolimine.
-148	Kalibreeritud selleks seansiks. Lülita juhtimise all sisse Wii kallutusroolimine.
-149	Sulge Wii seadistus
-150	Käsikast rooli ja käigukangiga: sees
-151	Käsikast rooli ja käigukangiga: väljas
-152	Seotud käigukangi või roolilabade kasutamiseks lülita sisse käsikast. Eraldi pedaalid töötavad ka automaatkastiga.
-153	Wii Remote'i kallutusroolimine: sees
-154	Wii Remote'i kallutusroolimine: väljas
-155	Wii-ga osutamine juhendis: sees
-156	Wii-ga osutamine juhendis: väljas
-157	Eraldi pedaalid ja käigukang
-158	Rooli seadistamine vajab aktiivset akent ja toetatud kohalikku seadete kausta.
-159	Sisesta kuni kaks klahvinime komaga eraldatult.
-160	Sisesta kehtivad klahvinimed komadega eraldatult.
-161	Kohandatud
-162	Kas lähtestada see leht?
-163	Värskenda fuajeesid
-164	Praegu pole ühtegi Full Auto seanssi loendis.
-165	Tundmatu võõrustaja
-166	Võistluslik
-167	Kutsu sõber
-168	Vali võrgus olev sõber
-169	Salvestatud juhendi teemat ei õnnestunud lugeda.
-170	Taustapilti ei õnnestunud salvestada.
-171	Juhendi teema salvestatud selles arvutis.
-172	Teemat ei õnnestunud salvestada.
-173	Režiim: tume
-174	Režiim: hele
-175	Teema: {}
-176	Näita tundlikke teemasid: sees
-177	Näita tundlikke teemasid: väljas
-178	Juhendi helid: sees
-179	Juhendi helid: väljas
-180	Sõnumid: ainult sõpradelt
-181	Sõnumid: kõigilt
-182	Hüpikteated: sees
-183	Hüpikteated: väljas
-184	Häälvestlus: keelatud
-185	Saavutuste sünkroonimine: sees
-186	Saavutuste sünkroonimine: väljas
-187	Juhendi valikulisi helisid pole kaasas.
-188	Eemalda teema meeldimine
-189	Teema nimi
-190	Jaga teemat RexLivelessis
-191	Muutmine: {}
-192	Tausta läbipaistmatus
-193	Taustapildi hägustus
-194	PNG- või JPEG-tausta tee
-195	Laadi taust
-196	Vali PNG või JPEG alla 8 MiB ja kuni 4096 pikslit külje kohta.
-197	Eemalda taust
-198	Salvesta teema
-199	Kogukonna teema rakendatud. Salvesta, et see jääks sellesse arvutisse.
-200	Seda kogukonna teemat ei õnnestunud lugeda.
-201	Vali loetav PNG alla 1 MiB.
-202	Vali 256 × 256 PNG.
-203	Mängijapildi muutmiseks logi sisse.
-204	Mängijapilt {}
-205	Mängijapiltide sirvimiseks ühendu RexLivelessiga.
-206	Otsi mänge
-207	Tagasi pildiandmebaasi
-208	Eelmine
-209	Järgmine
-210	Ühendus katkestatud
-211	Oma server:
-212	Sõbra lisamiseks logi sisse.
-213	Lisa sõber
-214	Saada sõbrakutse
-215	Sõbrakutsete nägemiseks logi sisse.
-216	Ootel sõbrakutseid pole.
-217	{}  (sinu saadetud)
-218	Just nüüd
-219	Profiilide vaatamiseks logi sisse.
-220	Selle mängija kaart pole saadaval. Lisa ta sõbraks, et seda näha.
-221	Hiljutiste mängijate nägemiseks logi sisse.
-222	Mängi võrgumatš, et siin mängijaid näha.
-223	RexLivelessi mängija
-224	Mängija profiili laadimine…
-225	Sõprade nägemiseks logi sisse.
-226	Kutsu sõitma
-227	Sõnumite nägemiseks logi sisse.
-228	Kustutamiseks vajuta uuesti
-229	Kustutab sellest seadmest
-230	Kutse seansi otsimine.
-231	Selle Full Auto seansiga ei õnnestunud liituda.
-232	Auhinna nägemiseks märgi väljakutse.
-233	Kogu mänguaeg: {}
-234	See seade
-235	Kogu mänguaeg: pole saadaval
-236	Sõitude statistika selles seadmes
-237	Lõpetatud sõidud: {#}    Võidetud: {#}
-238	Kontrollitud kohalikku statistikat veel pole.
-239	Saavutused laaditakse koos mänguga.
-240	Full Auto saavutuste andmed pole valmis. Kontrolli või paranda mängu paigaldust.
-241	Saavutus pole saadaval.
-242	Avatud
-243	Vali edetabel
-244	Logi RexLivelessi sisse või mängi võrguta.
-245	Kuvarežiim
-246	Aknas
-247	VSync
-248	Kui teravalt mängu joonistatakse. „Automaatne“ järgib töölaua eraldusvõimet. Vähenda, kui graafikakaart ei hoia 60 FPS-i. Full Auto tehti 720p jaoks ja skaleerub täisarvuliste sammudega, seega 1080p joonistatakse 1440p-na ja vähendatakse. Rakendamiseks taaskäivita Full Auto.
-249	Automaatne (töölaua eraldusvõime)
-250	720p (algne)
-251	Määrab mängusisese juhendi ja Full Auto enda tekstide keele, kui mängus see keel on. Rakendamiseks taaskäivita.
-252	Lukusta kaadrisagedus
-253	Hoiab mängu 60 või 30 kaadril sekundis. 60 on sujuvam. 30 on aeglasemas arvutis rahvarohketes sõitudes lihtsam hoida. Mängusisesest juhendist rakendub kohe.
-254	Anisotroopne filtreerimine
-255	Nagu algses mängus
-256	Renderdaja
-257	Vaikimisi on DirectX 12, mis hoiab 60 FPS-i. Vulkan on aeglasem: sõidud võivad langeda tunduvalt alla 60, eriti 4K-s ja varjutajate esmakordsel kompileerimisel. Pärast muutmist taaskäivita Full Auto.
-258	Näita FPS-loendurit
-259	Väike kaadriloendur kella kõrval menüüdes ja sõitudes.
-260	Näita kella üleval paremal.
-261	Näita peamenüüs käimasolevate matšide arvu.
-262	Näita päevasõnumit
-263	Näita päevasõnumit peamenüüs.
-264	Näita peamenüüs looja ja tänu ridu.
-265	Näita jooksvat riba
-266	Näita jooksvat teksti kella kõrval.
-267	Näita nädalavahetuse ja hooaja väljakutseid
-268	Näita väljakutsete kaarte peamenüüs.
-269	Näita saavutuste ja avamiste hüpikaknaid.
-270	Näita RexLivelessi juhendis valikulisi pildieelvaateid. Eelvaade ei paigalda ega jaga kaunistusi.
-271	Peida voogedastamise ajal RexLivelessi juhendi sisu ja hüpikaknad. Muid rakendusi ega ülekatteid ei peida.
-272	OBS-i brauseriallikas
-273	Valikuline avalik tegevussilt kohalikust brauseriallikast. Vajab voogedastaja režiimi; konto- ega matšiandmeid ei jagata.
-274	Klaviatuur ja hiir mängupuldina
-275	Täiustatud puldi tagasiside (vajab taaskäivitust)
-276	Lisab ühilduvatele SDL-pultidele päästikute värina. Mängu tavaline värin töötab ka siis, kui see on väljas.
-277	Vasaku kangi surnud ala (%) (vajab taaskäivitust)
-278	Eirab SDL-pultidel vasaku kangi väikseid liigutusi. Paremat kangi ega rooli ei muuda. Rakendamiseks taaskäivita Full Auto.
-279	Vaikimisi: klahv ` / ~ Esc-i all (ilma Shiftita).
-280	Ava RexLivelessi juhend
-281	Gaas / parem päästik
-282	Pidur / vasak päästik
-283	Pööra vasakule
-284	Pööra paremale
-285	A-nupp
-286	B-nupp
-287	X-nupp
-288	Y-nupp
-289	Vasak õlanupp
-290	Parem õlanupp
-291	Monoheli
-292	Segab mängu heli ühesugusteks eesmisteks vasakuks ja paremaks kanaliks.
-293	HDR-väljund
-294	Kasutab Direct3D 12 scRGB-d, kui ekraanil on Windowsi HDR aktiivne.
-295	HDR-i paberivalge (nitid)
-296	Valge heledus HDR-is. Saab muuta HDR-seanssi taaskäivitamata.
-297	HDR-i musta tase (0,001 niti sammud)
-298	Tõsta HDR-i musta ainult siis, kui tumedad detailid kaovad. 0 hoiab täieliku musta; 1000 on 1 nitt.
-299	Värvinägemine
-300	Kohandab mängu värve Direct3D 12 renderdajas.
-301	Suur kontrastsus
-302	Suurendab mängupildi kontrastsust Direct3D 12 renderdajas.
-303	Algsed nupuvihjed menüüdes (vajab taaskäivitust)
-304	Muudab järgmisel käivitamisel laaditavaid algseid nupupilte. Nuppe ümber ei seo. RexLivelessi juhend jälgib aktiivset seadet eraldi.
-305	Automaatne (viimane seade)
-306	Algne Steam Controller
-307	Steam Controlleri puuteplaat
-308	Kasuta toetatud teise põlvkonna riistvaral ükskõik kumba puuteplaati. Kui hiire annab Steam Input, vali Steam Input ja seo plaat hiireks ning plaadi vajutus vasakklikiks. „Väljas“ keelab ainult sisseehitatud kursori.
-309	Parem puuteplaat (automaatne)
-310	Vasak puuteplaat
-311	Steam Inputi hiir ja nupuvihjed
-312	Väljas (tavaline kursor)
-313	VR-virtuaalekraan (vajab taaskäivitust)
-314	Näitab mängu virtuaalekraanil Windows OpenXR peakomplektis. Käivita kõigepealt Meta Horizon Link, Air Link või SteamVR ja hoia mänguaken arvutis nähtaval ja valituna.
-315	VR-kursor (vajab taaskäivitust)
-316	Kuidas VR-is menüüdele osutada. Käed ja pilk vajavad neid toetavat peakomplekti ja tarkvara; muidu kasutatakse pulte.
-317	Puldid
-318	Käed (osuta ja näpista)
-319	Pilk (valimiseks hoia)
-320	VR-pilgu kestus (ms) (vajab taaskäivitust)
-321	Kui kaua tuleb elementi vaadata, et see valida. Ainult pilgukursorile.
-322	Võimaluse korral näita Discordis avalikku tegevust menüüs, fuajees või sõidus. Voogedastaja režiim lülitab selle välja.
-323	Ava juhend ja vali „Eelistused“ > „Uuenda ja taaskäivita“.
-324	Võrguväline eelvaade
-325	Pole võrgus
-326	Väljakutse ({}): võida 100 sõitu
-327	Nädalavahetuse väljakutse: {}
-328	Avatud: {#} / {#}  |  {#} / {#} G
-329	LUKUS
-330	AVATUD
-331	PAIGALDATUD
-332	Kas logid RexLivelessist välja?
-333	Auhinna eelvaade: {}
-334	Kui te ei tea oma ekraani HDR-heledust (nitid), vaadake tootja veebisaiti.
-335	Tõstke tippheledust, kuni logo ülemises ruudus kaob, siis minge sammu võrra tagasi.
-336	Tõstke musta ainult seni, kuni logo alumises ruudus on vaevu näha. Kui juba näete, jätke 0.
-337	Ruudud kuvatakse juhendi kõrval, kui HDR-väljund on sees. Vaja on Windows HDR-i ja DirectX 12.
-338	Paberivalge määrab menüüde ja valge heleduse. Seda näitab keskmine ruut.
-339	Küllastus muudab värvide tugevust. 100 on mängu enda värv.
-340	HDR tippheledus (nitid)
-341	HDR küllastus (%)
-342	Ääristeta
-343	Monitor
-344	Jäta sissejuhatavad videod vahele
+11	Kleebised
+12	Värvilahendused
+13	Kutse vastu võetud. Full Auto proovib liituda.
+14	Pole võrgus
+15	RexLivelessi sisse logitud
+16	Full Auto võrgus
+17	Kas logid välja?
+18	Saavutus
+19	Sõnum
+20	Teade
+21	Tegijad
+22	Klahvisidumised
+23	Edenemise üksikasjad
+24	Xbox 360 avatarid
+25	See mäng ei toeta avatare.
+26	See mäng ei toeta Xbox 360 avatare.
+27	Voogedastaja režiim on sees
+28	RexLivelessi juhend, sõnumid, kutsed ja fuajee andmed on siin peidetud.
+29	Muid rakendusi ja süsteemi ülekatteid ei peideta.
+30	Lülita OBS-i ülekate välja
+31	Lülita OBS-i ülekate sisse
+32	Kohalik OBS-i ülekate ei kuula.
+33	Discord Rich Presence: pole saadaval (valikuline töölauateek pole paigaldatud).
+34	Sulge juhend
+35	Lülita voogedastaja režiim välja
+36	Lülita voogedastaja režiim sisse
+37	Mängitud mängude nägemiseks logi sisse.
+38	Tagasi mängitud mängude juurde
+39	Ühtegi saavutust pole veel avatud.
+40	Mängude laadimine…
+41	Mängitud mänge veel pole.
+42	Võrgu olek: {}
+43	Sünkrooni kohapeal teenitud saavutused
+44	Juhendi versioon: 1.0
+45	Konto haldamiseks logi sisse.
+46	Kas väljud Full Autost?
+47	Sa pole enam RexLivelessi sisse logitud. Naase Full Autosse ja vali sisselogimiseks Xbox Live.
+48	Sinu RexLivelessi profiil on sisse logitud, kuid teenus pole ühendatud. Kontrolli ühendust ja proovi Xbox Live'i uuesti.
+49	RexLivelessiga ühendatud. Naase Full Autosse ja jätkamiseks vali Xbox Live.
+50	Tagasi Full Autosse
+51	Ametlik DLC
+52	Full Autole pole avaldatud ametlikku mängusisu DLC-d.
+53	Mitteametlikud kohalikud modid
+54	Kohalikud modid
+55	Kohalik sisukaust pole saadaval.
+56	Värskenda modisid
+57	See kohalik modikaust pole saadaval.
+58	Kohalike modikaustade kontrollimine…
+59	Toetatud modikirjeldusi ei leitud.
+60	Kohalik eelvaade pole saadaval.
+61	Eelvaate kontrollimine…
+62	Värv
+63	Kleebis
+64	Nimesilt
+65	Näidatakse ainult esimest märgitud komplekti.
+66	Ainult eelvaade. Neid faile ei rakendata autodele ega jagata võrgus.
+67	Ainult eelvaade
+68	Kaunistuste eelvaated on väljas. Lülita mängu seadetes sisse „Näita kaunistusi“.
+69	Kaunistust pole valitud
+70	Avatud. Paigaldamiseks vali uuesti.
+71	Pildi eelvaade pole saadaval.
+72	Auhinnavalikud
+73	Kleebiseta
+74	Nimesildita
+75	Algne värv
+76	Järjestikune mängimine: 7 päeva
+77	Järjestikune mängimine: 30 päeva
+78	Kinnitatud auhinna eelvaade
+79	Riigimärgi eelvaade. Sirvimine ei määra fuajees lippu.
+80	Riigimärkide eelvaated
+81	Liputa
+82	Oma muusika pole aktiivse kohaliku profiili jaoks saadaval.
+83	Helitee pole saadaval.
+84	Algne heliriba
+85	Loo ettevalmistamine…
+86	Heliriba üleandmise ootamine…
+87	Mängib: {}
+88	Algse heliriba taastamine…
+89	Oma muusika ei suutnud turvalist heliteed kinnitada.
+90	Väljas (algne heliriba)
+91	Sega lood
+92	WAV-lugusid ei leitud.
+93	Lood
+94	Olek Discordis: sees
+95	Olek Discordis: väljas
+96	Graafika
+97	Ekraanielemendid
+98	Hõlbustus
+99	F6 avab otse mängu seaded. Muudatused salvestatakse kohapeal.
+100	Salvestatud. Muudatuste rakendamiseks taaskäivita Full Auto.
+101	Full Auto seadeid ei õnnestunud salvestada. Olemasolevat faili ei muudetud.
+102	Praegune käivitus on selle seade lukustanud.
+103	Selle seade rakendamiseks taaskäivita Full Auto.
+104	Salvestamine…
+105	Wii Remote'i infrapunakalibreerimine
+106	Kalibreeri Wii Remote'i sihtimine
+107	Pane toitega andurriba ekraani lähedale. Vali Wii Remote ja alusta kalibreerimist. Hoia seda iga märgi juures paigal ja vali „Jäädvusta“.
+108	Otsi Wii Remote'e
+109	Ühilduvat Wii Remote'i ei leitud.
+110	Vali Wii Remote.
+111	Vali Wii Remote
+112	Wii Remote {}
+113	Pult
+114	Laadi salvestatud kalibreering
+115	Selle puldi salvestatud kalibreering on laaditud.
+116	Selle profiili ja Wii Remote'i jaoks pole salvestatud kalibreeringut.
+117	Alusta kalibreerimist
+118	Uue andurriba signaali ootamine.
+119	Vali ühendatud Wii Remote ja proovi uuesti.
+120	Jäädvusta
+121	Sihik on stabiilne. Vali „Jäädvusta“.
+122	Kalibreering salvestatud. Laadi see pärast uuesti ühendamist.
+123	Kalibreering jäädvustatud selle ühenduse jaoks. Selle puldi korduskasutatavat kalibreeringut ei õnnestunud salvestada.
+124	Kalibreerimine ebaõnnestus. Kontrolli andurriba ja proovi uuesti.
+125	Kalibreerimine katkestati. Ühenda uuesti ja vali pult.
+126	Hoia pulti paigal, kuni märk on valmis.
+127	Vajalik on kohalik mängijaprofiil.
+128	Wii Remote'i kalibreerimine
+129	Kalibreeri Wii Remote
+130	Mine mänguaknasse ja värskenda seadmeid. Kalibreerimine katkestati.
+131	Hoia Wii Remote'i rõhtsalt. Kallutusroolimine kehtib üksinda võrguvälistes sõitudes. Püsiva ID-ga pult võib selle Windowsi kontoga kalibreeringu meelde jätta.
+132	Värskenda Wii Remote'e
+133	Ühilduvat lisaseadmeta Wii Remote'i ei leitud.
+134	Pult
+135	Alusta kalibreerimist
+136	Ei saa alustada. Kontrolli, et pult oleks ühendatud ilma lisaseadmeta, ja värskenda.
+137	Hoia pulti keskel.
+138	Kalluta vasakule ja hoia.
+139	Kalluta paremale ja hoia.
+140	Jäädvusta asend
+141	Asendit ei jäädvustatud. Hoia nõutud asendit ja proovi uuesti.
+142	Kasuta seda kalibreeringut
+143	Kalibreeringut ei õnnestunud kinnitada.
+144	Kalibreering salvestatud selles arvutis. Lülita juhtimise all sisse Wii kallutusroolimine.
+145	Kalibreeritud selleks seansiks. Lülita juhtimise all sisse Wii kallutusroolimine.
+146	Sulge Wii seadistus
+147	Käsikast rooli ja käigukangiga: sees
+148	Käsikast rooli ja käigukangiga: väljas
+149	Seotud käigukangi või roolilabade kasutamiseks lülita sisse käsikast. Eraldi pedaalid töötavad ka automaatkastiga.
+150	Wii Remote'i kallutusroolimine: sees
+151	Wii Remote'i kallutusroolimine: väljas
+152	Wii-ga osutamine juhendis: sees
+153	Wii-ga osutamine juhendis: väljas
+154	Eraldi pedaalid ja käigukang
+155	Rooli seadistamine vajab aktiivset akent ja toetatud kohalikku seadete kausta.
+156	Sisesta kuni kaks klahvinime komaga eraldatult.
+157	Sisesta kehtivad klahvinimed komadega eraldatult.
+158	Kohandatud
+159	Kas lähtestada see leht?
+160	Värskenda fuajeesid
+161	Praegu pole ühtegi Full Auto seanssi loendis.
+162	Tundmatu võõrustaja
+163	Võistluslik
+164	Kutsu sõber
+165	Vali võrgus olev sõber
+166	Salvestatud juhendi teemat ei õnnestunud lugeda.
+167	Taustapilti ei õnnestunud salvestada.
+168	Juhendi teema salvestatud selles arvutis.
+169	Teemat ei õnnestunud salvestada.
+170	Režiim: tume
+171	Režiim: hele
+172	Teema: {}
+173	Näita tundlikke teemasid: sees
+174	Näita tundlikke teemasid: väljas
+175	Juhendi helid: sees
+176	Juhendi helid: väljas
+177	Sõnumid: ainult sõpradelt
+178	Sõnumid: kõigilt
+179	Hüpikteated: sees
+180	Hüpikteated: väljas
+181	Häälvestlus: keelatud
+182	Saavutuste sünkroonimine: sees
+183	Saavutuste sünkroonimine: väljas
+184	Juhendi valikulisi helisid pole kaasas.
+185	Eemalda teema meeldimine
+186	Teema nimi
+187	Jaga teemat RexLivelessis
+188	Muutmine: {}
+189	Tausta läbipaistmatus
+190	Taustapildi hägustus
+191	PNG- või JPEG-tausta tee
+192	Laadi taust
+193	Vali PNG või JPEG alla 8 MiB ja kuni 4096 pikslit külje kohta.
+194	Eemalda taust
+195	Salvesta teema
+196	Kogukonna teema rakendatud. Salvesta, et see jääks sellesse arvutisse.
+197	Seda kogukonna teemat ei õnnestunud lugeda.
+198	Vali loetav PNG alla 1 MiB.
+199	Vali 256 × 256 PNG.
+200	Mängijapildi muutmiseks logi sisse.
+201	Mängijapilt {}
+202	Mängijapiltide sirvimiseks ühendu RexLivelessiga.
+203	Otsi mänge
+204	Tagasi pildiandmebaasi
+205	Eelmine
+206	Järgmine
+207	Ühendus katkestatud
+208	Oma server:
+209	Sõbra lisamiseks logi sisse.
+210	Lisa sõber
+211	Saada sõbrakutse
+212	Sõbrakutsete nägemiseks logi sisse.
+213	Ootel sõbrakutseid pole.
+214	{}  (sinu saadetud)
+215	Just nüüd
+216	Profiilide vaatamiseks logi sisse.
+217	Selle mängija kaart pole saadaval. Lisa ta sõbraks, et seda näha.
+218	Hiljutiste mängijate nägemiseks logi sisse.
+219	Mängi võrgumatš, et siin mängijaid näha.
+220	RexLivelessi mängija
+221	Mängija profiili laadimine…
+222	Sõprade nägemiseks logi sisse.
+223	Kutsu sõitma
+224	Sõnumite nägemiseks logi sisse.
+225	Kustutamiseks vajuta uuesti
+226	Kustutab sellest seadmest
+227	Kutse seansi otsimine.
+228	Selle Full Auto seansiga ei õnnestunud liituda.
+229	Auhinna nägemiseks märgi väljakutse.
+230	Kogu mänguaeg: {}
+231	See seade
+232	Kogu mänguaeg: pole saadaval
+233	Sõitude statistika selles seadmes
+234	Lõpetatud sõidud: {#}    Võidetud: {#}
+235	Kontrollitud kohalikku statistikat veel pole.
+236	Saavutused laaditakse koos mänguga.
+237	Full Auto saavutuste andmed pole valmis. Kontrolli või paranda mängu paigaldust.
+238	Saavutus pole saadaval.
+239	Avatud
+240	Vali edetabel
+241	Logi RexLivelessi sisse või mängi võrguta.
+242	Kuvarežiim
+243	Aknas
+244	VSync
+245	Kui teravalt mängu joonistatakse. „Automaatne“ järgib töölaua eraldusvõimet. Vähenda, kui graafikakaart ei hoia 60 FPS-i. Full Auto tehti 720p jaoks ja skaleerub täisarvuliste sammudega, seega 1080p joonistatakse 1440p-na ja vähendatakse. Rakendamiseks taaskäivita Full Auto.
+246	Automaatne (töölaua eraldusvõime)
+247	720p (algne)
+248	Määrab mängusisese juhendi ja Full Auto enda tekstide keele, kui mängus see keel on. Rakendamiseks taaskäivita.
+249	Lukusta kaadrisagedus
+250	Hoiab mängu 60 või 30 kaadril sekundis. 60 on sujuvam. 30 on aeglasemas arvutis rahvarohketes sõitudes lihtsam hoida. Mängusisesest juhendist rakendub kohe.
+251	Anisotroopne filtreerimine
+252	Nagu algses mängus
+253	Renderdaja
+254	Vaikimisi on DirectX 12, mis hoiab 60 FPS-i. Vulkan on aeglasem: sõidud võivad langeda tunduvalt alla 60, eriti 4K-s ja varjutajate esmakordsel kompileerimisel. Pärast muutmist taaskäivita Full Auto.
+255	Näita FPS-loendurit
+256	Väike kaadriloendur kella kõrval menüüdes ja sõitudes.
+257	Näita kella üleval paremal.
+258	Näita peamenüüs käimasolevate matšide arvu.
+259	Näita päevasõnumit
+260	Näita päevasõnumit peamenüüs.
+261	Näita peamenüüs looja ja tänu ridu.
+262	Näita jooksvat riba
+263	Näita jooksvat teksti kella kõrval.
+264	Näita nädalavahetuse ja hooaja väljakutseid
+265	Näita väljakutsete kaarte peamenüüs.
+266	Näita saavutuste ja avamiste hüpikaknaid.
+267	Näita RexLivelessi juhendis valikulisi pildieelvaateid. Eelvaade ei paigalda ega jaga kaunistusi.
+268	Peida voogedastamise ajal RexLivelessi juhendi sisu ja hüpikaknad. Muid rakendusi ega ülekatteid ei peida.
+269	OBS-i brauseriallikas
+270	Valikuline avalik tegevussilt kohalikust brauseriallikast. Vajab voogedastaja režiimi; konto- ega matšiandmeid ei jagata.
+271	Klaviatuur ja hiir mängupuldina
+272	Täiustatud puldi tagasiside (vajab taaskäivitust)
+273	Lisab ühilduvatele SDL-pultidele päästikute värina. Mängu tavaline värin töötab ka siis, kui see on väljas.
+274	Vasaku kangi surnud ala (%) (vajab taaskäivitust)
+275	Eirab SDL-pultidel vasaku kangi väikseid liigutusi. Paremat kangi ega rooli ei muuda. Rakendamiseks taaskäivita Full Auto.
+276	Vaikimisi: klahv ` / ~ Esc-i all (ilma Shiftita).
+277	Ava RexLivelessi juhend
+278	Gaas / parem päästik
+279	Pidur / vasak päästik
+280	Pööra vasakule
+281	Pööra paremale
+282	A-nupp
+283	B-nupp
+284	X-nupp
+285	Y-nupp
+286	Vasak õlanupp
+287	Parem õlanupp
+288	Monoheli
+289	Segab mängu heli ühesugusteks eesmisteks vasakuks ja paremaks kanaliks.
+290	HDR-väljund
+291	Kasutab Direct3D 12 scRGB-d, kui ekraanil on Windowsi HDR aktiivne.
+292	HDR-i paberivalge (nitid)
+293	Valge heledus HDR-is. Saab muuta HDR-seanssi taaskäivitamata.
+294	HDR-i musta tase (0,001 niti sammud)
+295	Tõsta HDR-i musta ainult siis, kui tumedad detailid kaovad. 0 hoiab täieliku musta; 1000 on 1 nitt.
+296	Värvinägemine
+297	Kohandab mängu värve Direct3D 12 renderdajas.
+298	Suur kontrastsus
+299	Suurendab mängupildi kontrastsust Direct3D 12 renderdajas.
+300	Algsed nupuvihjed menüüdes (vajab taaskäivitust)
+301	Muudab järgmisel käivitamisel laaditavaid algseid nupupilte. Nuppe ümber ei seo. RexLivelessi juhend jälgib aktiivset seadet eraldi.
+302	Automaatne (viimane seade)
+303	Algne Steam Controller
+304	Steam Controlleri puuteplaat
+305	Kasuta toetatud teise põlvkonna riistvaral ükskõik kumba puuteplaati. Kui hiire annab Steam Input, vali Steam Input ja seo plaat hiireks ning plaadi vajutus vasakklikiks. „Väljas“ keelab ainult sisseehitatud kursori.
+306	Parem puuteplaat (automaatne)
+307	Vasak puuteplaat
+308	Steam Inputi hiir ja nupuvihjed
+309	Väljas (tavaline kursor)
+310	VR-virtuaalekraan (vajab taaskäivitust)
+311	Näitab mängu virtuaalekraanil Windows OpenXR peakomplektis. Käivita kõigepealt Meta Horizon Link, Air Link või SteamVR ja hoia mänguaken arvutis nähtaval ja valituna.
+312	VR-kursor (vajab taaskäivitust)
+313	Kuidas VR-is menüüdele osutada. Käed ja pilk vajavad neid toetavat peakomplekti ja tarkvara; muidu kasutatakse pulte.
+314	Puldid
+315	Käed (osuta ja näpista)
+316	Pilk (valimiseks hoia)
+317	VR-pilgu kestus (ms) (vajab taaskäivitust)
+318	Kui kaua tuleb elementi vaadata, et see valida. Ainult pilgukursorile.
+319	Võimaluse korral näita Discordis avalikku tegevust menüüs, fuajees või sõidus. Voogedastaja režiim lülitab selle välja.
+320	Ava juhend ja vali „Eelistused“ > „Uuenda ja taaskäivita“.
+321	Võrguväline eelvaade
+322	Pole võrgus
+323	Väljakutse ({}): võida 100 sõitu
+324	Nädalavahetuse väljakutse: {}
+325	Avatud: {#} / {#}  |  {#} / {#} G
+326	LUKUS
+327	AVATUD
+328	PAIGALDATUD
+329	Kas logid RexLivelessist välja?
+330	Auhinna eelvaade: {}
+331	Kui te ei tea oma ekraani HDR-heledust (nitid), vaadake tootja veebisaiti.
+332	Tõstke tippheledust, kuni logo ülemises ruudus kaob, siis minge sammu võrra tagasi.
+333	Tõstke musta ainult seni, kuni logo alumises ruudus on vaevu näha. Kui juba näete, jätke 0.
+334	Ruudud kuvatakse juhendi kõrval, kui HDR-väljund on sees. Vaja on Windows HDR-i ja DirectX 12.
+335	Paberivalge määrab menüüde ja valge heleduse. Seda näitab keskmine ruut.
+336	Küllastus muudab värvide tugevust. 100 on mängu enda värv.
+337	HDR tippheledus (nitid)
+338	HDR küllastus (%)
+339	Ääristeta
+340	Monitor
+341	Jäta sissejuhatavad videod vahele

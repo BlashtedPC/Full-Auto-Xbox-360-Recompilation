@@ -1,3 +1,4 @@
+#include "gpu/xenos/full_auto_car_paint.h"
 #include "full_auto_home_staging.h"
 #include "full_auto_pretyped_phase.h"
 /**
@@ -2486,7 +2487,42 @@ bool D3D12CommandProcessor::IssueDraw(xenos::PrimitiveType primitive_type,
       texture_cache_->WitnessFullAutoEnqueuedPromptDraw(pixel_shader?pixel_shader->GetUsedTextureMaskAfterTranslation():0,primitive_processing_result.host_draw_vertex_count);
       full_auto_pretyped_phase::phase=full_auto_pretyped_phase::Phase::binding;
     }
-    if (!UpdateBindings(vertex_shader, pixel_shader, root_signature, memexport_used)) return false;
+    // Full Auto car paint: the player's body draws use the paint job's own sheet, with a
+    // neutral shine instead of the skin colour; the game's values are put back after.
+    bool painted = false;
+    float kept[2][3]{};
+    const size_t c4 = std::to_underlying(xenos::Register::SHADER_CONSTANT_000_X) + 4 * (256 + 4);
+    const size_t c6 = std::to_underlying(xenos::Register::SHADER_CONSTANT_000_X) + 4 * (256 + 6);
+    if (pixel_shader && full_auto_paint::IsBodyShader(pixel_shader->GetUcodeDataHash())) {
+      for (const auto& binding : pixel_shader->GetTextureBindingsAfterTranslation()) {
+        std::lock_guard<std::mutex> lock(full_auto_paint::mutex);
+        painted |= full_auto_paint::sheet_pages.count(
+                       regs.GetTextureFetch(binding.fetch_constant).base_address) != 0;
+      }
+      // c4 is the body's ambient light and c6 its glint, which carries the skin's colour.
+      float ambient[3]{}, shine[3]{};
+      std::memcpy(ambient, &regs.values[c4], sizeof(ambient));
+      std::memcpy(shine, &regs.values[c6], sizeof(shine));
+      painted = painted && texture_cache_->PrepareFullAutoPaint(ambient, shine);
+      if (painted) {
+        std::memcpy(kept[0], &regs.values[c4], sizeof(kept[0]));
+        std::memcpy(kept[1], &regs.values[c6], sizeof(kept[1]));
+        std::memcpy(const_cast<void*>(static_cast<const void*>(&regs.values[c4])), ambient, sizeof(ambient));
+        std::memcpy(const_cast<void*>(static_cast<const void*>(&regs.values[c6])), shine, sizeof(shine));
+        cbuffer_binding_float_pixel_.up_to_date = false;
+        cbuffer_binding_descriptor_indices_pixel_.up_to_date = false;
+        texture_cache_->SetFullAutoPaintDraw(true);
+      }
+    }
+    const bool bound = UpdateBindings(vertex_shader, pixel_shader, root_signature, memexport_used);
+    if (painted) {
+      texture_cache_->SetFullAutoPaintDraw(false);
+      std::memcpy(const_cast<void*>(static_cast<const void*>(&regs.values[c4])), kept[0], sizeof(kept[0]));
+      std::memcpy(const_cast<void*>(static_cast<const void*>(&regs.values[c6])), kept[1], sizeof(kept[1]));
+      cbuffer_binding_float_pixel_.up_to_date = false;
+      cbuffer_binding_descriptor_indices_pixel_.up_to_date = false;
+    }
+    if (!bound) return false;
   }
   // Must not call anything that can change the descriptor heap from now on.
 
@@ -5050,3 +5086,13 @@ void D3D12CommandProcessor::WriteGammaRampSRV(bool is_pwl,
 }
 
 }  // namespace rex::gpu::d3d12
+
+// The game's side of the car paint: square RGBA pixels, or size 0 for the stock car.
+extern "C" __declspec(dllexport) void FullAutoSetCarPaint(const void* rgba, uint32_t size) {
+  std::lock_guard<std::mutex> lock(full_auto_paint::mutex);
+  if (!rgba || size < 64 || size > 2048 || (size & (size - 1))) size = 0;
+  const auto* bytes = static_cast<const uint8_t*>(rgba);
+  full_auto_paint::pixels.assign(bytes, bytes + size_t(size) * size * 4);
+  full_auto_paint::size = size;
+  ++full_auto_paint::revision;
+}

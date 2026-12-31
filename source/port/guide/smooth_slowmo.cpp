@@ -129,5 +129,11 @@ REX_HOOK_RAW(sub_821A2980) {
     REX_STORE_U32(ctx.r3.u32 + kFar, Bits(1024.0f));
     REX_STORE_U32(kDetailGain, Bits(1.0f));
   }
+  // Distant cars gained their tyres late. Hold the main view's detail twice as far out (the gain
+  // scales distance, so less is finer). FA_STOCK_DETAIL turns this off.
+  static const bool stock_detail = std::getenv("FA_STOCK_DETAIL") != nullptr;
+  if (!stock_detail && static_cast<u32>(ctx.lr) != kMirrorCall &&
+      Float(REX_LOAD_U32(ctx.r3.u32 + kFar)) == 16384.0f && Float(REX_LOAD_U32(kDetailGain)) == 1.0f)
+    REX_STORE_U32(kDetailGain, Bits(0.5f));
   __imp__sub_821A2980(ctx, base);
 }

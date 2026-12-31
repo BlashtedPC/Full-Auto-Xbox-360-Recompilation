@@ -8,337 +8,334 @@
 8	Malamlam na teksto
 9	Mga button
 10	Mga aktibong lobby
-11	Mga plaka
-12	Mga decal
-13	Mga pintura
-14	Tinanggap ang imbitasyon. Susubukang sumali ng Full Auto.
-15	Hindi online
-16	Naka-sign in sa RexLiveless
-17	Full Auto online
-18	Mag-sign out?
-19	Achievement
-20	Mensahe
-21	Abiso
-22	Mga kredito
-23	Mga binding ng key
-24	Mga detalye ng pag-usad
-25	Mga Xbox 360 Avatar
-26	Hindi sinusuportahan ng larong ito ang mga avatar.
-27	Hindi sinusuportahan ng larong ito ang mga Xbox 360 Avatar.
-28	Naka-on ang Streamer Mode
-29	Nakatago rito ang RexLiveless Guide, mga mensahe, imbitasyon at detalye ng lobby.
-30	Hindi itinatago ang ibang app at mga overlay ng system.
-31	I-off ang OBS overlay
-32	I-on ang OBS overlay
-33	Hindi nakikinig ang lokal na OBS overlay.
-34	Discord Rich Presence: hindi available (hindi naka-install ang opsyonal na desktop library).
-35	Isara ang Guide
-36	I-off ang Streamer Mode
-37	I-on ang Streamer Mode
-38	Mag-sign in para makita ang mga nalarong laro.
-39	Bumalik sa mga nalarong laro
-40	Wala pang na-unlock na achievement.
-41	Nilo-load ang mga laro…
-42	Wala pang nalarong laro.
-43	Status ng network: {}
-44	I-sync ang mga achievement na nakuha nang lokal
-45	Bersyon ng Guide: 1.0
-46	Mag-sign in para pamahalaan ang iyong account.
-47	Lumabas sa Full Auto?
-48	Hindi ka na naka-sign in sa RexLiveless. Bumalik sa Full Auto at piliin ang Xbox Live para mag-sign in.
-49	Naka-sign in ang iyong RexLiveless profile pero hindi konektado ang serbisyo. Suriin ang koneksyon at subukang muli ang Xbox Live.
-50	Konektado sa RexLiveless. Bumalik sa Full Auto at piliin ang Xbox Live para magpatuloy.
-51	Bumalik sa Full Auto
-52	Opisyal na DLC
-53	Walang inilabas na opisyal na gameplay DLC para sa Full Auto.
-54	Mga di-opisyal na lokal na mod
-55	Mga lokal na mod
-56	Hindi available ang lokal na folder ng content.
-57	I-refresh ang mga mod
-58	Hindi available ang lokal na folder ng mod na ito.
-59	Sinusuri ang mga lokal na folder ng mod…
-60	Walang nakitang suportadong mod manifest.
-61	Hindi available ang lokal na preview.
-62	Sinusuri ang preview…
-63	Pintura
-64	Decal
-65	Nameplate
-66	Plaka
-67	Unang naka-check na set lang ang ipinapakita.
-68	Preview lang. Hindi inilalapat sa mga kotse o ibinabahagi online ang mga file na ito.
-69	Preview lang
-70	Naka-off ang mga preview ng kosmetiko. I-on ang Ipakita ang mga kosmetiko sa Mga setting ng laro.
-71	Walang piniling kosmetiko
-72	Na-unlock. Piliin muli para isuot.
-73	Hindi available ang preview ng larawan.
-74	Mga pagpipiliang gantimpala
-75	Walang plaka
-76	Walang decal
-77	Walang nameplate
-78	Orihinal na pintura
-79	Sunod-sunod na paglalaro: 7 araw
-80	Sunod-sunod na paglalaro: 30 araw
-81	Naka-pin na preview ng gantimpala
-82	Preview ng badge ng bansa. Hindi nagtatakda ng bandila sa lobby ang pag-browse.
-83	Mga preview ng badge ng bansa
-84	Walang bandila
-85	Hindi available ang custom na musika para sa aktibong lokal na profile.
-86	Hindi available ang ruta ng audio.
-87	Orihinal na soundtrack
-88	Inihahanda ang kanta…
-89	Naghihintay sa paglilipat ng soundtrack…
-90	Tumutugtog: {}
-91	Ibinabalik ang orihinal na soundtrack…
-92	Hindi nakumpirma ng custom na musika ang ligtas na ruta ng audio.
-93	Naka-off (orihinal na soundtrack)
-94	I-shuffle ang mga kanta
-95	Walang nakitang WAV na kanta.
-96	Mga kanta
-97	Discord presence: naka-on
-98	Discord presence: naka-off
-99	Graphics
-100	Pagpapakita sa screen
-101	Accessibility
-102	Direktang binubuksan ng F6 ang mga setting ng laro. Lokal na sine-save ang mga pagbabago.
-103	Na-save. I-restart ang Full Auto para mailapat ang mga pagbabago.
-104	Hindi ma-save ang mga setting ng Full Auto. Hindi binago ang umiiral na file.
-105	Naka-lock ang setting na ito ng kasalukuyang pagbukas.
-106	I-restart ang Full Auto para mailapat ang setting na ito.
-107	Sine-save…
-108	Infrared calibration ng Wii Remote
-109	I-calibrate ang pagtutok ng Wii Remote
-110	Maglagay ng may-kuryenteng sensor bar malapit sa screen. Pumili ng Wii Remote at simulan ang calibration. Hawakan itong hindi gumagalaw sa bawat marka at piliin ang Kunin.
-111	Maghanap ng mga Wii Remote
-112	Walang nakitang compatible na Wii Remote.
-113	Pumili ng Wii Remote.
-114	Piliin ang Wii Remote
-115	Wii Remote {}
-116	Remote
-117	I-load ang naka-save na calibration
-118	Na-load ang naka-save na calibration para sa remote na ito.
-119	Walang naka-save na calibration para sa profile at Wii Remote na ito.
-120	Simulan ang calibration
-121	Naghihintay ng bagong signal mula sa sensor bar.
-122	Pumili ng nakakonektang Wii Remote at subukang muli.
-123	Kunin
-124	Matatag ang pagtutok. Piliin ang Kunin.
-125	Na-save ang calibration. I-load ito pagkatapos muling kumonekta.
-126	Nakuha ang calibration para sa koneksyong ito. Hindi ma-save ang magagamit muli na calibration para sa remote na ito.
-127	Nabigo ang calibration. Suriin ang sensor bar at subukang muli.
-128	Kinansela ang calibration. Kumonekta muli at piliin ulit ang remote.
-129	Huwag igalaw ang remote hanggang handa ang marka.
-130	Kailangan ng lokal na profile ng manlalaro.
-131	Calibration ng Wii Remote
-132	Mag-calibrate ng Wii Remote
-133	Pumunta sa window ng laro at i-refresh ang mga device. Kinansela ang calibration.
-134	Hawakan ang Wii Remote nang pahalang. Ang pagkiling na pagmaneho ay para sa mga solong offline na karera. Ang remote na may hindi nagbabagong device ID ay kayang tandaan ang calibration sa Windows account na ito.
-135	I-refresh ang mga Wii Remote
-136	Walang nakitang compatible na Wii Remote na walang accessory.
-137	Controller
-138	Simulan ang calibration
-139	Hindi makapagsimula. Tiyaking nakakonekta ang remote nang walang accessory, saka i-refresh.
-140	Hawakan ang remote sa gitna.
-141	Ikiling pakaliwa at hawakan.
-142	Ikiling pakanan at hawakan.
-143	Kunin ang posisyon
-144	Hindi nakuha ang posisyon. Panatilihin ang hinihinging ayos at subukang muli.
-145	Gamitin ang calibration na ito
-146	Hindi makumpirma ang calibration na ito.
-147	Na-save ang calibration sa PC na ito. I-on ang Wii tilt steering sa Mga kontrol.
-148	Na-calibrate para sa session na ito. I-on ang Wii tilt steering sa Mga kontrol.
-149	Isara ang Wii setup
-150	Manual na kambyo sa manibela/shifter: naka-on
-151	Manual na kambyo sa manibela/shifter: naka-off
-152	I-on ang manual na kambyo para gamitin ang naka-bind na shifter o mga paddle ng manibela. Gumagana rin sa automatic ang hiwalay na mga pedal.
-153	Tilt steering ng Wii Remote: naka-on
-154	Tilt steering ng Wii Remote: naka-off
-155	Pagturo sa Guide gamit ang Wii: naka-on
-156	Pagturo sa Guide gamit ang Wii: naka-off
-157	Hiwalay na mga pedal at shifter
-158	Nangangailangan ang setup ng manibela ng aktibong window at suportadong lokal na folder ng setting.
-159	Maglagay ng hanggang dalawang pangalan ng key, pinaghihiwalay ng kuwit.
-160	Maglagay ng mga wastong pangalan ng key na pinaghihiwalay ng kuwit.
-161	Custom
-162	I-reset ang pahinang ito?
-163	I-refresh ang mga lobby
-164	Walang nakalistang session ng Full Auto sa ngayon.
-165	Hindi kilalang host
-166	Kompetitibo
-167	Mag-imbita ng kaibigan
-168	Pumili ng online na kaibigan
-169	Hindi mabasa ang naka-save na tema ng Guide.
-170	Hindi ma-save ang larawan sa background.
-171	Na-save ang tema ng Guide sa PC na ito.
-172	Hindi ma-save ang tema.
-173	Mode: madilim
-174	Mode: maliwanag
-175	Tema: {}
-176	Ipakita ang mga sensitibong tema: naka-on
-177	Ipakita ang mga sensitibong tema: naka-off
-178	Mga tunog ng Guide: naka-on
-179	Mga tunog ng Guide: naka-off
-180	Mga mensahe mula sa: mga kaibigan lang
-181	Mga mensahe mula sa: lahat
-182	Mga popup na abiso: naka-on
-183	Mga popup na abiso: naka-off
-184	Voice chat: naka-disable
-185	Pag-sync ng mga achievement: naka-on
-186	Pag-sync ng mga achievement: naka-off
-187	Walang kasamang opsyonal na tunog ng Guide.
-188	I-unlike ang tema
-189	Pangalan ng tema
-190	Ibahagi ang tema sa RexLiveless
-191	Ine-edit: {}
-192	Opacity ng background
-193	Blur ng larawan sa background
-194	Path ng PNG o JPEG na background
-195	I-load ang background
-196	Pumili ng PNG o JPEG na mas mababa sa 8 MiB at hanggang 4096 pixel bawat gilid.
-197	Alisin ang background
-198	I-save ang tema
-199	Inilapat ang tema ng komunidad. I-save ang tema para manatili sa PC na ito.
-200	Hindi mabasa ang temang ito ng komunidad.
-201	Pumili ng nababasang PNG na mas mababa sa 1 MiB.
-202	Pumili ng 256 × 256 na PNG.
-203	Mag-sign in para palitan ang iyong gamerpic.
-204	Gamerpic {}
-205	Kumonekta sa RexLiveless para mag-browse ng mga gamerpic.
-206	Maghanap ng mga laro
-207	Bumalik sa database ng gamerpic
-208	Nakaraan
-209	Susunod
-210	Nadiskonekta
-211	Custom na server:
-212	Mag-sign in para magdagdag ng kaibigan.
-213	Magdagdag ng kaibigan
-214	Magpadala ng friend request
-215	Mag-sign in para makita ang mga friend request.
-216	Walang nakabinbing friend request.
-217	{}  (ipinadala mo)
-218	Ngayon lang
-219	Mag-sign in para makita ang mga profile.
-220	Hindi available ang card ng manlalarong ito. Idagdag bilang kaibigan para makita ito.
-221	Mag-sign in para makita ang mga kamakailang manlalaro.
-222	Maglaro ng online na laban para makita ang mga manlalaro rito.
-223	Manlalaro ng RexLiveless
-224	Nilo-load ang profile ng manlalarong ito…
-225	Mag-sign in para makita ang mga kaibigan.
-226	Imbitahan sa karera
-227	Mag-sign in para makita ang mga mensahe.
-228	Pindutin muli para burahin
-229	Binubura mula sa device na ito
-230	Hinahanap ang session na inimbitahan ka.
-231	Hindi makasali sa session na iyon ng Full Auto.
-232	Itapat sa isang hamon para makita ang gantimpala nito.
-233	Kabuuang oras ng laro: {}
-234	Device na ito
-235	Kabuuang oras ng laro: hindi available
-236	Talaan ng karera sa device na ito
-237	Natapos na karera: {#}    Napanalunang karera: {#}
-238	Wala pang napatunayang lokal na talaan.
-239	Naglo-load ang mga achievement kasama ng laro.
-240	Hindi pa handa ang data ng achievement ng Full Auto. Suriin o ayusin ang pagkaka-install ng laro.
-241	Hindi available ang achievement.
-242	Na-unlock
-243	Pumili ng leaderboard
-244	Mag-sign in sa RexLiveless o maglaro offline.
-245	Mode ng display
-246	Naka-window
-247	VSync
-248	Gaano katalas iguhit ang laro. Sinusunod ng Automatic ang resolution ng desktop. Babaan kung hindi kaya ng graphics card ang 60 FPS. Ginawa ang Full Auto para sa 720p at buong hakbang ang pag-scale, kaya iginuguhit ang 1080p sa 1440p at pinaliliit. I-restart ang Full Auto para mailapat.
-249	Automatic (resolution ng desktop)
-250	720p (orihinal)
-251	Itinatakda ang wika ng Guide sa loob ng laro at ng sariling teksto ng Full Auto kung mayroon ang laro ng wikang iyon. I-restart para mailapat.
-252	I-lock ang frame rate
-253	Pinananatili ang laro sa 60 o 30 frame bawat segundo. Mas makinis ang 60. Mas madaling mapanatili ang 30 sa siksikang karera sa mabagal na PC. Agad na gumagana mula sa Guide sa loob ng laro.
-254	Anisotropic filtering
-255	Gaya ng sa orihinal na laro
-256	Renderer
-257	DirectX 12 ang default at nananatili sa 60 FPS. Mas mabagal ang Vulkan: maaaring bumaba nang malayo sa 60 ang karera, lalo na sa 4K at habang unang kino-compile ang mga shader. I-restart ang Full Auto pagkatapos magpalit ng renderer.
-258	Ipakita ang FPS counter
-259	Magpakita ng maliit na frame counter sa tabi ng orasan sa mga menu at karera.
-260	Ipakita ang orasan sa kanang itaas.
-261	Ipakita ang bilang ng aktibong laban sa pangunahing menu.
-262	Ipakita ang mensahe ng araw
-263	Ipakita ang mensahe ng araw sa pangunahing menu.
-264	Ipakita ang mga linya ng gumawa at pasasalamat sa pangunahing menu.
-265	Ipakita ang ticker
-266	Ipakita ang umiikot na ticker sa tabi ng orasan.
-267	Ipakita ang mga hamon sa weekend at panahon
-268	Ipakita ang mga card ng hamon sa pangunahing menu.
-269	Ipakita ang mga popup ng achievement at pag-unlock.
-270	Ipakita ang mga opsyonal na preview ng larawan sa RexLiveless Guide. Hindi nagsusuot o nagbabahagi ng kosmetiko ang preview.
-271	Itago ang laman at mga popup ng RexLiveless Guide habang nag-i-stream. Hindi nito itinatago ang ibang app o overlay.
-272	OBS browser source
-273	Opsyonal na pampublikong label ng aktibidad mula sa lokal na browser source. Kailangan ang Streamer Mode; walang ibinabahaging data ng account o laban.
-274	Gamepad gamit ang keyboard at mouse
-275	Pinahusay na feedback ng controller (kailangan ng restart)
-276	Nagdaragdag ng vibration sa trigger sa mga compatible na SDL controller. Gumagana pa rin ang normal na vibration ng laro kapag naka-off ito.
-277	Deadzone ng kaliwang stick (%) (kailangan ng restart)
-278	Balewalain ang maliliit na galaw ng kaliwang stick sa mga SDL gamepad. Hindi binabago ang kanang stick o manibela. I-restart ang Full Auto para mailapat.
-279	Default: ang key na ` / ~ sa ilalim ng Esc (walang Shift).
-280	Buksan ang RexLiveless Guide
-281	Silinyador / kanang trigger
-282	Preno / kaliwang trigger
-283	Kumabig pakaliwa
-284	Kumabig pakanan
-285	A button
-286	B button
-287	X button
-288	Y button
-289	Kaliwang bumper
-290	Kanang bumper
-291	Mono audio
-292	Paghaluin ang audio ng laro sa magkaparehong kaliwa at kanang front channel.
-293	HDR output
-294	Gumagamit ng Direct3D 12 scRGB kapag aktibo ang Windows HDR sa display.
-295	HDR paper white (nits)
-296	Liwanag ng puti sa HDR. Maaaring baguhin nang hindi nire-restart ang HDR session.
-297	Antas ng itim sa HDR (hakbang na 0.001 nit)
-298	Taasan lang ang itim ng HDR kung nawawala ang madidilim na detalye. Pinananatili ng 0 ang purong itim; ang 1000 ay 1 nit.
-299	Paningin sa kulay
-300	Inaayos ang mga kulay ng laro sa Direct3D 12 renderer.
-301	Mataas na contrast
-302	Dinaragdagan ang contrast ng larawan ng laro sa Direct3D 12 renderer.
-303	Orihinal na mga prompt ng button sa menu (kailangan ng restart)
-304	Binabago ang orihinal na mga larawan ng button na nilo-load sa susunod na pagbukas. Hindi nito nire-remap ang mga button. Hiwalay na ginagamit ng RexLiveless Guide ang aktibong input device.
-305	Automatic (huling input device)
-306	Orihinal na Steam Controller
-307	Trackpad ng Steam Controller
-308	Gamitin ang alinmang trackpad sa suportadong hardware ng ikalawang henerasyon. Kung Steam Input ang nagbibigay ng mouse, piliin ang Steam Input at i-bind ang pad bilang mouse at ang pindot nito bilang kaliwang click. Ang Off ay pinapatay lang ang built-in na pointer.
-309	Kanang trackpad (automatic)
-310	Kaliwang trackpad
-311	Steam Input mouse at mga prompt ng button
-312	Off (karaniwang pointer)
-313	VR virtual na screen (kailangan ng restart)
-314	Ipinapakita ang laro sa virtual na screen sa isang Windows OpenXR headset. Simulan muna ang Meta Horizon Link, Air Link o SteamVR, at panatilihing kita at napili ang window ng laro sa PC.
-315	VR pointer (kailangan ng restart)
-316	Paraan ng pagturo sa mga menu sa VR. Kailangan ng headset at PC software na sumusuporta para sa mga kamay at tingin ng mata; kung wala, gagamitin ang mga controller.
-317	Mga controller
-318	Mga kamay (ituro at kurutin)
-319	Tingin ng mata (titigan para piliin)
-320	Tagal ng pagtitig sa VR (ms) (kailangan ng restart)
-321	Gaano katagal titingnan ang isang item para mapili ito. Para lang sa pointer ng mata.
-322	Ipakita sa Discord ang pampublikong aktibidad sa menu, lobby o karera kung maaari. Pinapatay ito ng Streamer Mode.
-323	Buksan ang Guide at piliin ang Preferences > I-update at i-restart.
-324	Offline na preview
-325	Hindi online
-326	Hamon ng {}: manalo ng 100 karera
-327	Hamon sa weekend: {}
-328	{#} / {#} na-unlock  |  {#} / {#} G
-329	NAKA-LOCK
-330	NA-UNLOCK
-331	SUOT
-332	Mag-sign out sa RexLiveless?
-333	Preview ng gantimpala: {}
-334	Kung hindi mo alam ang HDR rating (nits) ng display mo, tingnan ang website ng gumawa.
-335	Itaas ang peak brightness hanggang mawala ang logo sa itaas na parisukat, saka umatras ng isang hakbang.
-336	Itaas ang itim hanggang bahagya lang makita ang logo sa ibabang parisukat. Panatilihing 0 kung kita na.
-337	Lumalabas ang mga parisukat sa tabi ng Gabay kapag naka-on ang HDR output. Kailangan ang Windows HDR at DirectX 12.
-338	Ang paper white ang nagtatakda ng liwanag ng menu at puti. Ipinapakita ito ng gitnang parisukat.
-339	Binabago ng saturation ang tingkad ng kulay. 100 ang sariling kulay ng laro.
-340	HDR peak brightness (nits)
-341	HDR saturation (%)
-342	Walang Border
-343	Monitor
-344	Laktawan ang mga Intro Video
+11	Mga decal
+12	Mga pintura
+13	Tinanggap ang imbitasyon. Susubukang sumali ng Full Auto.
+14	Hindi online
+15	Naka-sign in sa RexLiveless
+16	Full Auto online
+17	Mag-sign out?
+18	Achievement
+19	Mensahe
+20	Abiso
+21	Mga kredito
+22	Mga binding ng key
+23	Mga detalye ng pag-usad
+24	Mga Xbox 360 Avatar
+25	Hindi sinusuportahan ng larong ito ang mga avatar.
+26	Hindi sinusuportahan ng larong ito ang mga Xbox 360 Avatar.
+27	Naka-on ang Streamer Mode
+28	Nakatago rito ang RexLiveless Guide, mga mensahe, imbitasyon at detalye ng lobby.
+29	Hindi itinatago ang ibang app at mga overlay ng system.
+30	I-off ang OBS overlay
+31	I-on ang OBS overlay
+32	Hindi nakikinig ang lokal na OBS overlay.
+33	Discord Rich Presence: hindi available (hindi naka-install ang opsyonal na desktop library).
+34	Isara ang Guide
+35	I-off ang Streamer Mode
+36	I-on ang Streamer Mode
+37	Mag-sign in para makita ang mga nalarong laro.
+38	Bumalik sa mga nalarong laro
+39	Wala pang na-unlock na achievement.
+40	Nilo-load ang mga laro…
+41	Wala pang nalarong laro.
+42	Status ng network: {}
+43	I-sync ang mga achievement na nakuha nang lokal
+44	Bersyon ng Guide: 1.0
+45	Mag-sign in para pamahalaan ang iyong account.
+46	Lumabas sa Full Auto?
+47	Hindi ka na naka-sign in sa RexLiveless. Bumalik sa Full Auto at piliin ang Xbox Live para mag-sign in.
+48	Naka-sign in ang iyong RexLiveless profile pero hindi konektado ang serbisyo. Suriin ang koneksyon at subukang muli ang Xbox Live.
+49	Konektado sa RexLiveless. Bumalik sa Full Auto at piliin ang Xbox Live para magpatuloy.
+50	Bumalik sa Full Auto
+51	Opisyal na DLC
+52	Walang inilabas na opisyal na gameplay DLC para sa Full Auto.
+53	Mga di-opisyal na lokal na mod
+54	Mga lokal na mod
+55	Hindi available ang lokal na folder ng content.
+56	I-refresh ang mga mod
+57	Hindi available ang lokal na folder ng mod na ito.
+58	Sinusuri ang mga lokal na folder ng mod…
+59	Walang nakitang suportadong mod manifest.
+60	Hindi available ang lokal na preview.
+61	Sinusuri ang preview…
+62	Pintura
+63	Decal
+64	Nameplate
+65	Unang naka-check na set lang ang ipinapakita.
+66	Preview lang. Hindi inilalapat sa mga kotse o ibinabahagi online ang mga file na ito.
+67	Preview lang
+68	Naka-off ang mga preview ng kosmetiko. I-on ang Ipakita ang mga kosmetiko sa Mga setting ng laro.
+69	Walang piniling kosmetiko
+70	Na-unlock. Piliin muli para isuot.
+71	Hindi available ang preview ng larawan.
+72	Mga pagpipiliang gantimpala
+73	Walang decal
+74	Walang nameplate
+75	Orihinal na pintura
+76	Sunod-sunod na paglalaro: 7 araw
+77	Sunod-sunod na paglalaro: 30 araw
+78	Naka-pin na preview ng gantimpala
+79	Preview ng badge ng bansa. Hindi nagtatakda ng bandila sa lobby ang pag-browse.
+80	Mga preview ng badge ng bansa
+81	Walang bandila
+82	Hindi available ang custom na musika para sa aktibong lokal na profile.
+83	Hindi available ang ruta ng audio.
+84	Orihinal na soundtrack
+85	Inihahanda ang kanta…
+86	Naghihintay sa paglilipat ng soundtrack…
+87	Tumutugtog: {}
+88	Ibinabalik ang orihinal na soundtrack…
+89	Hindi nakumpirma ng custom na musika ang ligtas na ruta ng audio.
+90	Naka-off (orihinal na soundtrack)
+91	I-shuffle ang mga kanta
+92	Walang nakitang WAV na kanta.
+93	Mga kanta
+94	Discord presence: naka-on
+95	Discord presence: naka-off
+96	Graphics
+97	Pagpapakita sa screen
+98	Accessibility
+99	Direktang binubuksan ng F6 ang mga setting ng laro. Lokal na sine-save ang mga pagbabago.
+100	Na-save. I-restart ang Full Auto para mailapat ang mga pagbabago.
+101	Hindi ma-save ang mga setting ng Full Auto. Hindi binago ang umiiral na file.
+102	Naka-lock ang setting na ito ng kasalukuyang pagbukas.
+103	I-restart ang Full Auto para mailapat ang setting na ito.
+104	Sine-save…
+105	Infrared calibration ng Wii Remote
+106	I-calibrate ang pagtutok ng Wii Remote
+107	Maglagay ng may-kuryenteng sensor bar malapit sa screen. Pumili ng Wii Remote at simulan ang calibration. Hawakan itong hindi gumagalaw sa bawat marka at piliin ang Kunin.
+108	Maghanap ng mga Wii Remote
+109	Walang nakitang compatible na Wii Remote.
+110	Pumili ng Wii Remote.
+111	Piliin ang Wii Remote
+112	Wii Remote {}
+113	Remote
+114	I-load ang naka-save na calibration
+115	Na-load ang naka-save na calibration para sa remote na ito.
+116	Walang naka-save na calibration para sa profile at Wii Remote na ito.
+117	Simulan ang calibration
+118	Naghihintay ng bagong signal mula sa sensor bar.
+119	Pumili ng nakakonektang Wii Remote at subukang muli.
+120	Kunin
+121	Matatag ang pagtutok. Piliin ang Kunin.
+122	Na-save ang calibration. I-load ito pagkatapos muling kumonekta.
+123	Nakuha ang calibration para sa koneksyong ito. Hindi ma-save ang magagamit muli na calibration para sa remote na ito.
+124	Nabigo ang calibration. Suriin ang sensor bar at subukang muli.
+125	Kinansela ang calibration. Kumonekta muli at piliin ulit ang remote.
+126	Huwag igalaw ang remote hanggang handa ang marka.
+127	Kailangan ng lokal na profile ng manlalaro.
+128	Calibration ng Wii Remote
+129	Mag-calibrate ng Wii Remote
+130	Pumunta sa window ng laro at i-refresh ang mga device. Kinansela ang calibration.
+131	Hawakan ang Wii Remote nang pahalang. Ang pagkiling na pagmaneho ay para sa mga solong offline na karera. Ang remote na may hindi nagbabagong device ID ay kayang tandaan ang calibration sa Windows account na ito.
+132	I-refresh ang mga Wii Remote
+133	Walang nakitang compatible na Wii Remote na walang accessory.
+134	Controller
+135	Simulan ang calibration
+136	Hindi makapagsimula. Tiyaking nakakonekta ang remote nang walang accessory, saka i-refresh.
+137	Hawakan ang remote sa gitna.
+138	Ikiling pakaliwa at hawakan.
+139	Ikiling pakanan at hawakan.
+140	Kunin ang posisyon
+141	Hindi nakuha ang posisyon. Panatilihin ang hinihinging ayos at subukang muli.
+142	Gamitin ang calibration na ito
+143	Hindi makumpirma ang calibration na ito.
+144	Na-save ang calibration sa PC na ito. I-on ang Wii tilt steering sa Mga kontrol.
+145	Na-calibrate para sa session na ito. I-on ang Wii tilt steering sa Mga kontrol.
+146	Isara ang Wii setup
+147	Manual na kambyo sa manibela/shifter: naka-on
+148	Manual na kambyo sa manibela/shifter: naka-off
+149	I-on ang manual na kambyo para gamitin ang naka-bind na shifter o mga paddle ng manibela. Gumagana rin sa automatic ang hiwalay na mga pedal.
+150	Tilt steering ng Wii Remote: naka-on
+151	Tilt steering ng Wii Remote: naka-off
+152	Pagturo sa Guide gamit ang Wii: naka-on
+153	Pagturo sa Guide gamit ang Wii: naka-off
+154	Hiwalay na mga pedal at shifter
+155	Nangangailangan ang setup ng manibela ng aktibong window at suportadong lokal na folder ng setting.
+156	Maglagay ng hanggang dalawang pangalan ng key, pinaghihiwalay ng kuwit.
+157	Maglagay ng mga wastong pangalan ng key na pinaghihiwalay ng kuwit.
+158	Custom
+159	I-reset ang pahinang ito?
+160	I-refresh ang mga lobby
+161	Walang nakalistang session ng Full Auto sa ngayon.
+162	Hindi kilalang host
+163	Kompetitibo
+164	Mag-imbita ng kaibigan
+165	Pumili ng online na kaibigan
+166	Hindi mabasa ang naka-save na tema ng Guide.
+167	Hindi ma-save ang larawan sa background.
+168	Na-save ang tema ng Guide sa PC na ito.
+169	Hindi ma-save ang tema.
+170	Mode: madilim
+171	Mode: maliwanag
+172	Tema: {}
+173	Ipakita ang mga sensitibong tema: naka-on
+174	Ipakita ang mga sensitibong tema: naka-off
+175	Mga tunog ng Guide: naka-on
+176	Mga tunog ng Guide: naka-off
+177	Mga mensahe mula sa: mga kaibigan lang
+178	Mga mensahe mula sa: lahat
+179	Mga popup na abiso: naka-on
+180	Mga popup na abiso: naka-off
+181	Voice chat: naka-disable
+182	Pag-sync ng mga achievement: naka-on
+183	Pag-sync ng mga achievement: naka-off
+184	Walang kasamang opsyonal na tunog ng Guide.
+185	I-unlike ang tema
+186	Pangalan ng tema
+187	Ibahagi ang tema sa RexLiveless
+188	Ine-edit: {}
+189	Opacity ng background
+190	Blur ng larawan sa background
+191	Path ng PNG o JPEG na background
+192	I-load ang background
+193	Pumili ng PNG o JPEG na mas mababa sa 8 MiB at hanggang 4096 pixel bawat gilid.
+194	Alisin ang background
+195	I-save ang tema
+196	Inilapat ang tema ng komunidad. I-save ang tema para manatili sa PC na ito.
+197	Hindi mabasa ang temang ito ng komunidad.
+198	Pumili ng nababasang PNG na mas mababa sa 1 MiB.
+199	Pumili ng 256 × 256 na PNG.
+200	Mag-sign in para palitan ang iyong gamerpic.
+201	Gamerpic {}
+202	Kumonekta sa RexLiveless para mag-browse ng mga gamerpic.
+203	Maghanap ng mga laro
+204	Bumalik sa database ng gamerpic
+205	Nakaraan
+206	Susunod
+207	Nadiskonekta
+208	Custom na server:
+209	Mag-sign in para magdagdag ng kaibigan.
+210	Magdagdag ng kaibigan
+211	Magpadala ng friend request
+212	Mag-sign in para makita ang mga friend request.
+213	Walang nakabinbing friend request.
+214	{}  (ipinadala mo)
+215	Ngayon lang
+216	Mag-sign in para makita ang mga profile.
+217	Hindi available ang card ng manlalarong ito. Idagdag bilang kaibigan para makita ito.
+218	Mag-sign in para makita ang mga kamakailang manlalaro.
+219	Maglaro ng online na laban para makita ang mga manlalaro rito.
+220	Manlalaro ng RexLiveless
+221	Nilo-load ang profile ng manlalarong ito…
+222	Mag-sign in para makita ang mga kaibigan.
+223	Imbitahan sa karera
+224	Mag-sign in para makita ang mga mensahe.
+225	Pindutin muli para burahin
+226	Binubura mula sa device na ito
+227	Hinahanap ang session na inimbitahan ka.
+228	Hindi makasali sa session na iyon ng Full Auto.
+229	Itapat sa isang hamon para makita ang gantimpala nito.
+230	Kabuuang oras ng laro: {}
+231	Device na ito
+232	Kabuuang oras ng laro: hindi available
+233	Talaan ng karera sa device na ito
+234	Natapos na karera: {#}    Napanalunang karera: {#}
+235	Wala pang napatunayang lokal na talaan.
+236	Naglo-load ang mga achievement kasama ng laro.
+237	Hindi pa handa ang data ng achievement ng Full Auto. Suriin o ayusin ang pagkaka-install ng laro.
+238	Hindi available ang achievement.
+239	Na-unlock
+240	Pumili ng leaderboard
+241	Mag-sign in sa RexLiveless o maglaro offline.
+242	Mode ng display
+243	Naka-window
+244	VSync
+245	Gaano katalas iguhit ang laro. Sinusunod ng Automatic ang resolution ng desktop. Babaan kung hindi kaya ng graphics card ang 60 FPS. Ginawa ang Full Auto para sa 720p at buong hakbang ang pag-scale, kaya iginuguhit ang 1080p sa 1440p at pinaliliit. I-restart ang Full Auto para mailapat.
+246	Automatic (resolution ng desktop)
+247	720p (orihinal)
+248	Itinatakda ang wika ng Guide sa loob ng laro at ng sariling teksto ng Full Auto kung mayroon ang laro ng wikang iyon. I-restart para mailapat.
+249	I-lock ang frame rate
+250	Pinananatili ang laro sa 60 o 30 frame bawat segundo. Mas makinis ang 60. Mas madaling mapanatili ang 30 sa siksikang karera sa mabagal na PC. Agad na gumagana mula sa Guide sa loob ng laro.
+251	Anisotropic filtering
+252	Gaya ng sa orihinal na laro
+253	Renderer
+254	DirectX 12 ang default at nananatili sa 60 FPS. Mas mabagal ang Vulkan: maaaring bumaba nang malayo sa 60 ang karera, lalo na sa 4K at habang unang kino-compile ang mga shader. I-restart ang Full Auto pagkatapos magpalit ng renderer.
+255	Ipakita ang FPS counter
+256	Magpakita ng maliit na frame counter sa tabi ng orasan sa mga menu at karera.
+257	Ipakita ang orasan sa kanang itaas.
+258	Ipakita ang bilang ng aktibong laban sa pangunahing menu.
+259	Ipakita ang mensahe ng araw
+260	Ipakita ang mensahe ng araw sa pangunahing menu.
+261	Ipakita ang mga linya ng gumawa at pasasalamat sa pangunahing menu.
+262	Ipakita ang ticker
+263	Ipakita ang umiikot na ticker sa tabi ng orasan.
+264	Ipakita ang mga hamon sa weekend at panahon
+265	Ipakita ang mga card ng hamon sa pangunahing menu.
+266	Ipakita ang mga popup ng achievement at pag-unlock.
+267	Ipakita ang mga opsyonal na preview ng larawan sa RexLiveless Guide. Hindi nagsusuot o nagbabahagi ng kosmetiko ang preview.
+268	Itago ang laman at mga popup ng RexLiveless Guide habang nag-i-stream. Hindi nito itinatago ang ibang app o overlay.
+269	OBS browser source
+270	Opsyonal na pampublikong label ng aktibidad mula sa lokal na browser source. Kailangan ang Streamer Mode; walang ibinabahaging data ng account o laban.
+271	Gamepad gamit ang keyboard at mouse
+272	Pinahusay na feedback ng controller (kailangan ng restart)
+273	Nagdaragdag ng vibration sa trigger sa mga compatible na SDL controller. Gumagana pa rin ang normal na vibration ng laro kapag naka-off ito.
+274	Deadzone ng kaliwang stick (%) (kailangan ng restart)
+275	Balewalain ang maliliit na galaw ng kaliwang stick sa mga SDL gamepad. Hindi binabago ang kanang stick o manibela. I-restart ang Full Auto para mailapat.
+276	Default: ang key na ` / ~ sa ilalim ng Esc (walang Shift).
+277	Buksan ang RexLiveless Guide
+278	Silinyador / kanang trigger
+279	Preno / kaliwang trigger
+280	Kumabig pakaliwa
+281	Kumabig pakanan
+282	A button
+283	B button
+284	X button
+285	Y button
+286	Kaliwang bumper
+287	Kanang bumper
+288	Mono audio
+289	Paghaluin ang audio ng laro sa magkaparehong kaliwa at kanang front channel.
+290	HDR output
+291	Gumagamit ng Direct3D 12 scRGB kapag aktibo ang Windows HDR sa display.
+292	HDR paper white (nits)
+293	Liwanag ng puti sa HDR. Maaaring baguhin nang hindi nire-restart ang HDR session.
+294	Antas ng itim sa HDR (hakbang na 0.001 nit)
+295	Taasan lang ang itim ng HDR kung nawawala ang madidilim na detalye. Pinananatili ng 0 ang purong itim; ang 1000 ay 1 nit.
+296	Paningin sa kulay
+297	Inaayos ang mga kulay ng laro sa Direct3D 12 renderer.
+298	Mataas na contrast
+299	Dinaragdagan ang contrast ng larawan ng laro sa Direct3D 12 renderer.
+300	Orihinal na mga prompt ng button sa menu (kailangan ng restart)
+301	Binabago ang orihinal na mga larawan ng button na nilo-load sa susunod na pagbukas. Hindi nito nire-remap ang mga button. Hiwalay na ginagamit ng RexLiveless Guide ang aktibong input device.
+302	Automatic (huling input device)
+303	Orihinal na Steam Controller
+304	Trackpad ng Steam Controller
+305	Gamitin ang alinmang trackpad sa suportadong hardware ng ikalawang henerasyon. Kung Steam Input ang nagbibigay ng mouse, piliin ang Steam Input at i-bind ang pad bilang mouse at ang pindot nito bilang kaliwang click. Ang Off ay pinapatay lang ang built-in na pointer.
+306	Kanang trackpad (automatic)
+307	Kaliwang trackpad
+308	Steam Input mouse at mga prompt ng button
+309	Off (karaniwang pointer)
+310	VR virtual na screen (kailangan ng restart)
+311	Ipinapakita ang laro sa virtual na screen sa isang Windows OpenXR headset. Simulan muna ang Meta Horizon Link, Air Link o SteamVR, at panatilihing kita at napili ang window ng laro sa PC.
+312	VR pointer (kailangan ng restart)
+313	Paraan ng pagturo sa mga menu sa VR. Kailangan ng headset at PC software na sumusuporta para sa mga kamay at tingin ng mata; kung wala, gagamitin ang mga controller.
+314	Mga controller
+315	Mga kamay (ituro at kurutin)
+316	Tingin ng mata (titigan para piliin)
+317	Tagal ng pagtitig sa VR (ms) (kailangan ng restart)
+318	Gaano katagal titingnan ang isang item para mapili ito. Para lang sa pointer ng mata.
+319	Ipakita sa Discord ang pampublikong aktibidad sa menu, lobby o karera kung maaari. Pinapatay ito ng Streamer Mode.
+320	Buksan ang Guide at piliin ang Preferences > I-update at i-restart.
+321	Offline na preview
+322	Hindi online
+323	Hamon ng {}: manalo ng 100 karera
+324	Hamon sa weekend: {}
+325	{#} / {#} na-unlock  |  {#} / {#} G
+326	NAKA-LOCK
+327	NA-UNLOCK
+328	SUOT
+329	Mag-sign out sa RexLiveless?
+330	Preview ng gantimpala: {}
+331	Kung hindi mo alam ang HDR rating (nits) ng display mo, tingnan ang website ng gumawa.
+332	Itaas ang peak brightness hanggang mawala ang logo sa itaas na parisukat, saka umatras ng isang hakbang.
+333	Itaas ang itim hanggang bahagya lang makita ang logo sa ibabang parisukat. Panatilihing 0 kung kita na.
+334	Lumalabas ang mga parisukat sa tabi ng Gabay kapag naka-on ang HDR output. Kailangan ang Windows HDR at DirectX 12.
+335	Ang paper white ang nagtatakda ng liwanag ng menu at puti. Ipinapakita ito ng gitnang parisukat.
+336	Binabago ng saturation ang tingkad ng kulay. 100 ang sariling kulay ng laro.
+337	HDR peak brightness (nits)
+338	HDR saturation (%)
+339	Walang Border
+340	Monitor
+341	Laktawan ang mga Intro Video

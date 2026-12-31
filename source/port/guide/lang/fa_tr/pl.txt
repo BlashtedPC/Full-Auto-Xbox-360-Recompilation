@@ -8,337 +8,334 @@
 8	Tekst przygaszony
 9	Przyciski
 10	Aktywne poczekalnie
-11	Tablice rejestracyjne
-12	Naklejki
-13	Malowania
-14	Zaproszenie przyjęte. Full Auto spróbuje dołączyć.
-15	Niedostępny
-16	Zalogowano do RexLiveless
-17	Full Auto online
-18	Wylogować?
-19	Osiągnięcie
-20	Wiadomość
-21	Powiadomienie
-22	Twórcy
-23	Przypisanie klawiszy
-24	Szczegóły postępów
-25	Awatary Xbox 360
-26	Ta gra nie obsługuje awatarów.
-27	Ta gra nie obsługuje awatarów Xbox 360.
-28	Tryb streamera jest włączony
-29	Przewodnik RexLiveless, wiadomości, zaproszenia i szczegóły poczekalni są tu ukryte.
-30	Inne aplikacje i nakładki systemowe nie są ukrywane.
-31	Wyłącz nakładkę OBS
-32	Włącz nakładkę OBS
-33	Lokalna nakładka OBS nie nasłuchuje.
-34	Status w Discordzie: niedostępny (nie zainstalowano opcjonalnej biblioteki).
-35	Zamknij Przewodnik
-36	Wyłącz tryb streamera
-37	Włącz tryb streamera
-38	Zaloguj się, aby zobaczyć rozegrane gry.
-39	Wróć do rozegranych gier
-40	Nie odblokowano jeszcze osiągnięć.
-41	Wczytywanie gier…
-42	Nie rozegrano jeszcze żadnej gry.
-43	Stan sieci: {}
-44	Synchronizuj lokalnie zdobyte osiągnięcia
-45	Wersja Przewodnika: 1.0
-46	Zaloguj się, aby zarządzać kontem.
-47	Wyjść z Full Auto?
-48	Logowanie do RexLiveless wygasło. Wróć do Full Auto i wybierz Xbox Live, aby się zalogować.
-49	Profil RexLiveless jest zalogowany, ale brak połączenia z usługą. Sprawdź połączenie i spróbuj ponownie przez Xbox Live.
-50	Połączono z RexLiveless. Wróć do Full Auto i wybierz Xbox Live, aby kontynuować.
-51	Wróć do Full Auto
-52	Oficjalne DLC
-53	Do Full Auto nie wydano oficjalnych dodatków z rozgrywką.
-54	Nieoficjalne mody lokalne
-55	Mody lokalne
-56	Lokalny folder zawartości jest niedostępny.
-57	Odśwież mody
-58	Ten lokalny folder modów jest niedostępny.
-59	Sprawdzanie lokalnych folderów modów…
-60	Nie znaleziono obsługiwanych manifestów modów.
-61	Podgląd lokalny niedostępny.
-62	Sprawdzanie podglądu…
-63	Malowanie
-64	Naklejka
-65	Tabliczka
-66	Tablica rejestracyjna
-67	Pokazywany jest tylko pierwszy zaznaczony zestaw.
-68	Tylko podgląd. Te pliki nie są nakładane na auta ani udostępniane online.
-69	Tylko podgląd
-70	Podgląd ozdób jest wyłączony. Włącz „Pokazuj ozdoby” w ustawieniach gry.
-71	Nie wybrano ozdoby
-72	Odblokowane. Wybierz ponownie, aby założyć.
-73	Podgląd grafiki jest niedostępny.
-74	Wybór nagród
-75	Bez tablicy rejestracyjnej
-76	Bez naklejki
-77	Bez tabliczki
-78	Oryginalny lakier
-79	Gra z rzędu: 7 dni
-80	Gra z rzędu: 30 dni
-81	Przypięty podgląd nagrody
-82	Podgląd odznaki kraju. Przeglądanie nie ustawia flagi w poczekalni.
-83	Podglądy odznak krajów
-84	Bez flagi
-85	Własna muzyka jest niedostępna dla aktywnego profilu lokalnego.
-86	Tor dźwięku niedostępny.
-87	Oryginalna ścieżka dźwiękowa
-88	Przygotowywanie utworu…
-89	Czekanie na przekazanie muzyki…
-90	Odtwarzanie: {}
-91	Przywracanie oryginalnej muzyki…
-92	Własna muzyka nie potwierdziła bezpiecznego toru dźwięku.
-93	Wył. (oryginalna muzyka)
-94	Losowa kolejność
-95	Nie znaleziono utworów WAV.
-96	Utwory
-97	Status w Discordzie: wł.
-98	Status w Discordzie: wył.
-99	Grafika
-100	Elementy na ekranie
-101	Ułatwienia dostępu
-102	F6 otwiera bezpośrednio ustawienia gry. Zmiany są zapisywane lokalnie.
-103	Zapisano. Uruchom Full Auto ponownie, aby zastosować zmiany.
-104	Nie udało się zapisać ustawień Full Auto. Istniejący plik pozostał bez zmian.
-105	To ustawienie jest zablokowane przez bieżące uruchomienie.
-106	Uruchom Full Auto ponownie, aby zastosować to ustawienie.
-107	Zapisywanie…
-108	Kalibracja podczerwieni Wii Remote
-109	Skalibruj celowanie Wii Remote
-110	Ustaw zasilaną listwę sensorową przy ekranie. Wybierz Wii Remote i rozpocznij kalibrację. Przy każdym znaczniku trzymaj go nieruchomo i wybierz „Przechwyć”.
-111	Szukaj Wii Remote
-112	Nie wykryto zgodnego Wii Remote.
-113	Wybierz Wii Remote.
-114	Wybór Wii Remote
-115	Wii Remote {}
-116	Pilot
-117	Wczytaj zapisaną kalibrację
-118	Wczytano zapisaną kalibrację tego pilota.
-119	Brak zapisanej kalibracji dla tego profilu i Wii Remote.
-120	Rozpocznij kalibrację
-121	Czekanie na nowy sygnał z listwy sensorowej.
-122	Wybierz podłączony Wii Remote i spróbuj ponownie.
-123	Przechwyć
-124	Celownik stabilny. Wybierz „Przechwyć”.
-125	Kalibrację zapisano. Wczytaj ją po ponownym podłączeniu pilota.
-126	Kalibrację przechwycono dla tego połączenia. Dla tego pilota nie udało się jej zapisać na później.
-127	Kalibracja nie powiodła się. Sprawdź listwę sensorową i spróbuj ponownie.
-128	Kalibrację anulowano. Podłącz pilota i wybierz go ponownie.
-129	Trzymaj pilota nieruchomo, aż znacznik będzie gotowy.
-130	Wymagany jest lokalny profil gracza.
-131	Kalibracja Wii Remote
-132	Skalibruj Wii Remote
-133	Przejdź do okna gry i odśwież urządzenia. Kalibrację anulowano.
-134	Trzymaj Wii Remote poziomo. Sterowanie przechyłem działa w wyścigach solo offline. Pilot ze stałym identyfikatorem może zapamiętać kalibrację na tym koncie Windows.
-135	Odśwież listę Wii Remote
-136	Nie wykryto zgodnego Wii Remote bez akcesoriów.
-137	Kontroler
-138	Rozpocznij kalibrację
-139	Nie można rozpocząć. Sprawdź, czy pilot jest podłączony bez akcesoriów, i odśwież.
-140	Trzymaj pilota pośrodku.
-141	Przechyl w lewo i przytrzymaj.
-142	Przechyl w prawo i przytrzymaj.
-143	Przechwyć położenie
-144	Nie zapisano położenia. Utrzymaj wymaganą pozycję i spróbuj ponownie.
-145	Użyj tej kalibracji
-146	Nie udało się potwierdzić kalibracji.
-147	Kalibrację zapisano na tym komputerze. Włącz sterowanie przechyłem Wii w sterowaniu.
-148	Skalibrowano na tę sesję. Włącz sterowanie przechyłem Wii w sterowaniu.
-149	Zamknij konfigurację Wii
-150	Ręczna skrzynia z kierownicą: wł.
-151	Ręczna skrzynia z kierownicą: wył.
-152	Włącz ręczną zmianę biegów, aby używać przypisanego lewarka lub łopatek. Osobne pedały działają też z automatem.
-153	Sterowanie przechyłem Wii Remote: wł.
-154	Sterowanie przechyłem Wii Remote: wył.
-155	Wskazywanie w Przewodniku Wii Remote: wł.
-156	Wskazywanie w Przewodniku Wii Remote: wył.
-157	Osobne pedały i lewarek
-158	Konfiguracja kierownicy wymaga aktywnego okna i obsługiwanego lokalnego folderu ustawień.
-159	Wpisz najwyżej dwie nazwy klawiszy, oddzielone przecinkiem.
-160	Wpisz poprawne nazwy klawiszy, oddzielone przecinkami.
-161	Własne
-162	Zresetować tę stronę?
-163	Odśwież poczekalnie
-164	Brak widocznych sesji Full Auto.
-165	Gospodarz nieznany
-166	Rankingowy
-167	Zaproś znajomego
-168	Wybierz dostępnego znajomego
-169	Nie można odczytać zapisanego motywu Przewodnika.
-170	Nie można zapisać obrazu tła.
-171	Motyw Przewodnika zapisano na tym komputerze.
-172	Nie można zapisać motywu.
-173	Tryb: ciemny
-174	Tryb: jasny
-175	Motyw: {}
-176	Pokazuj motywy 18+: wł.
-177	Pokazuj motywy 18+: wył.
-178	Dźwięki Przewodnika: wł.
-179	Dźwięki Przewodnika: wył.
-180	Wiadomości od: tylko znajomych
-181	Wiadomości od: wszystkich
-182	Wyskakujące powiadomienia: wł.
-183	Wyskakujące powiadomienia: wył.
-184	Czat głosowy: wyłączony
-185	Synchronizacja osiągnięć: wł.
-186	Synchronizacja osiągnięć: wył.
-187	Nie dołączono opcjonalnych dźwięków Przewodnika.
-188	Cofnij polubienie motywu
-189	Nazwa motywu
-190	Udostępnij motyw w RexLiveless
-191	Edytowanie: {}
-192	Krycie tła
-193	Rozmycie obrazu tła
-194	Ścieżka tła PNG lub JPEG
-195	Wczytaj tło
-196	Wybierz PNG lub JPEG mniejszy niż 8 MiB i do 4096 pikseli na bok.
-197	Usuń tło
-198	Zapisz motyw
-199	Zastosowano motyw społeczności. Zapisz go, aby został na tym komputerze.
-200	Nie można odczytać tego motywu społeczności.
-201	Wybierz czytelny PNG mniejszy niż 1 MiB.
-202	Wybierz PNG 256 × 256.
-203	Zaloguj się, aby zmienić obrazek gracza.
-204	Obrazek gracza {}
-205	Połącz z RexLiveless, aby przeglądać obrazki graczy.
-206	Szukaj gier
-207	Wróć do bazy obrazków
-208	Poprzednia
-209	Następna
-210	Rozłączono
-211	Własny serwer:
-212	Zaloguj się, aby dodać znajomego.
-213	Dodaj znajomego
-214	Wyślij zaproszenie do znajomych
-215	Zaloguj się, aby zobaczyć zaproszenia.
-216	Brak oczekujących zaproszeń.
-217	{}  (wysłane przez ciebie)
-218	Przed chwilą
-219	Zaloguj się, aby oglądać profile.
-220	Karta tego gracza jest niedostępna. Dodaj go do znajomych, aby ją zobaczyć.
-221	Zaloguj się, aby zobaczyć ostatnich graczy.
-222	Zagraj mecz online, aby zobaczyć tu graczy.
-223	Gracz RexLiveless
-224	Wczytywanie profilu gracza…
-225	Zaloguj się, aby zobaczyć znajomych.
-226	Zaproś do wyścigu
-227	Zaloguj się, aby zobaczyć wiadomości.
-228	Naciśnij ponownie, aby usunąć
-229	Usuwa z tego urządzenia
-230	Szukanie sesji z zaproszenia.
-231	Nie udało się dołączyć do tej sesji Full Auto.
-232	Wskaż wyzwanie, aby zobaczyć nagrodę.
-233	Łączny czas gry: {}
-234	To urządzenie
-235	Łączny czas gry: niedostępny
-236	Wyniki wyścigów na tym urządzeniu
-237	Ukończone wyścigi: {#}    Wygrane: {#}
-238	Brak zweryfikowanych lokalnych wyników.
-239	Osiągnięcia wczytują się z grą.
-240	Dane osiągnięć Full Auto nie są gotowe. Sprawdź lub napraw instalację gry.
-241	Osiągnięcie niedostępne.
-242	Odblokowane
-243	Wybierz tabelę
-244	Zaloguj się do RexLiveless lub graj offline.
-245	Tryb okna
-246	W oknie
-247	Synchronizacja pionowa
-248	Ostrość obrazu gry. „Automatycznie” odpowiada rozdzielczości pulpitu. Obniż, jeśli karta graficzna nie utrzymuje 60 FPS. Full Auto powstało dla 720p i skaluje się całkowitymi krokami, więc 1080p jest rysowane w 1440p i zmniejszane. Uruchom Full Auto ponownie, aby zastosować.
-249	Automatycznie (rozdzielczość pulpitu)
-250	720p (oryginał)
-251	Ustawia język Przewodnika w grze oraz własnych napisów Full Auto, jeśli gra ma ten język. Wymaga ponownego uruchomienia.
-252	Blokada liczby klatek
-253	Utrzymuje grę na 60 lub 30 klatkach na sekundę. 60 jest płynniejsze. 30 łatwiej utrzymać w tłocznych wyścigach na słabszych komputerach. Z Przewodnika w grze działa od razu.
-254	Filtrowanie anizotropowe
-255	Jak w oryginale
-256	Renderer
-257	Domyślnie DirectX 12, który utrzymuje 60 FPS. Vulkan jest wolniejszy: w wyścigach może spaść znacznie poniżej 60, zwłaszcza w 4K i przy pierwszej kompilacji shaderów. Po zmianie renderera uruchom Full Auto ponownie.
-258	Pokazuj licznik FPS
-259	Mały licznik klatek obok zegara w menu i wyścigach.
-260	Pokazuj zegar w prawym górnym rogu.
-261	Pokazuj liczbę trwających meczów w menu głównym.
-262	Pokazuj wiadomość dnia
-263	Pokazuj wiadomość dnia w menu głównym.
-264	Pokazuj w menu głównym informacje o twórcach i podziękowania.
-265	Pokazuj pasek informacyjny
-266	Pokazuj przewijany pasek obok zegara.
-267	Pokazuj wyzwania weekendowe i sezonowe
-268	Pokazuj karty wyzwań w menu głównym.
-269	Pokazuj powiadomienia o osiągnięciach i odblokowaniach.
-270	Pokazuj opcjonalne podglądy grafik w Przewodniku RexLiveless. Podgląd nie zakłada ani nie udostępnia ozdób.
-271	Ukrywaj zawartość i powiadomienia Przewodnika RexLiveless podczas transmisji. Nie ukrywa innych aplikacji ani nakładek.
-272	Źródło przeglądarki OBS
-273	Opcjonalna publiczna etykieta aktywności z lokalnego źródła przeglądarki. Wymaga trybu streamera; dane konta i meczów nie są udostępniane.
-274	Gamepad na klawiaturze i myszy
-275	Ulepszone wibracje kontrolera (wymaga restartu)
-276	Dodaje wibracje spustów na zgodnych kontrolerach SDL. Zwykłe wibracje gry działają także po wyłączeniu.
-277	Martwa strefa lewej gałki (%) (wymaga restartu)
-278	Ignoruje drobne ruchy lewej gałki na kontrolerach SDL. Nie zmienia prawej gałki ani kierownicy. Uruchom Full Auto ponownie, aby zastosować.
-279	Domyślnie: klawisz ` / ~ pod Esc (bez Shift).
-280	Otwórz Przewodnik RexLiveless
-281	Gaz / prawy spust
-282	Hamulec / lewy spust
-283	Skręt w lewo
-284	Skręt w prawo
-285	Przycisk A
-286	Przycisk B
-287	Przycisk X
-288	Przycisk Y
-289	Lewy bumper
-290	Prawy bumper
-291	Dźwięk mono
-292	Miksuje dźwięk gry do identycznych przednich kanałów lewego i prawego.
-293	Wyjście HDR
-294	Używa Direct3D 12 scRGB, gdy na ekranie działa HDR w Windows.
-295	Biel papieru HDR (nity)
-296	Jasność bieli w HDR. Można ją zmieniać bez restartu sesji HDR.
-297	Poziom czerni HDR (krok 0,001 nita)
-298	Podnoś czerń HDR tylko, gdy giną ciemne szczegóły. 0 zachowuje pełną czerń; 1000 to 1 nit.
-299	Widzenie barw
-300	Dostosowuje kolory gry w rendererze Direct3D 12.
-301	Wysoki kontrast
-302	Zwiększa kontrast obrazu gry w rendererze Direct3D 12.
-303	Podpowiedzi przycisków w menu gry (wymaga restartu)
-304	Zmienia oryginalne grafiki przycisków wczytywane przy następnym uruchomieniu. Nie zmienia przypisań. Przewodnik RexLiveless osobno korzysta z aktywnego urządzenia.
-305	Automatycznie (ostatnie urządzenie)
-306	Pierwszy Steam Controller
-307	Gładzik Steam Controllera
-308	Użyj jednego z gładzików na obsługiwanym sprzęcie drugiej generacji. Jeśli mysz daje Steam Input, wybierz Steam Input i przypisz gładzik jako mysz, a nacisk jako lewy przycisk. „Wył.” wyłącza tylko wbudowany wskaźnik.
-309	Prawy gładzik (automatycznie)
-310	Lewy gładzik
-311	Mysz Steam Input i podpowiedzi przycisków
-312	Wył. (zwykły wskaźnik)
-313	Wirtualny ekran VR (wymaga restartu)
-314	Pokazuje grę na wirtualnym ekranie w goglach Windows OpenXR. Najpierw uruchom Meta Horizon Link, Air Link lub SteamVR i pozostaw okno gry widoczne i aktywne na komputerze.
-315	Wskaźnik VR (wymaga restartu)
-316	Sposób wskazywania w menu w VR. Dłonie i wzrok wymagają gogli i oprogramowania z ich obsługą; w przeciwnym razie używane są kontrolery.
-317	Kontrolery
-318	Dłonie (wskazanie i uszczypnięcie)
-319	Wzrok (przytrzymaj, aby wybrać)
-320	Czas przytrzymania wzroku w VR (ms) (wymaga restartu)
-321	Jak długo trzeba patrzeć na element, aby go wybrać. Tylko dla wskaźnika wzrokowego.
-322	Pokazuj w Discordzie publiczną aktywność: menu, poczekalnię lub wyścig. W trybie streamera jest wyłączone.
-323	Otwórz Przewodnik, potem Preferencje > Zaktualizuj i uruchom ponownie.
-324	Podgląd offline
-325	Niedostępny online
-326	Wyzwanie ({}): wygraj 100 wyścigów
-327	Wyzwanie weekendowe: {}
-328	Odblokowane: {#} / {#}  |  {#} / {#} G
-329	ZABLOKOWANE
-330	ODBLOKOWANE
-331	ZAŁOŻONE
-332	Wylogować z RexLiveless?
-333	Podgląd nagrody: {}
-334	Jeśli nie znasz jasności HDR (nitów) swojego ekranu, sprawdź stronę producenta.
-335	Podnoś jasność szczytową, aż logo w górnym kwadracie zniknie, potem cofnij o krok.
-336	Podnoś czerń tylko do chwili, gdy logo w dolnym kwadracie będzie ledwo widoczne. Zostaw 0, jeśli już je widzisz.
-337	Kwadraty pojawiają się obok Przewodnika przy włączonym wyjściu HDR. Potrzebne są Windows HDR i DirectX 12.
-338	Biel papieru ustala jasność menu i bieli. Pokazuje ją środkowy kwadrat.
-339	Nasycenie zmienia siłę kolorów. 100 to kolory gry.
-340	Jasność szczytowa HDR (nity)
-341	Nasycenie HDR (%)
-342	Bez ramki
-343	Monitor
-344	Pomijaj filmy wprowadzające
+11	Naklejki
+12	Malowania
+13	Zaproszenie przyjęte. Full Auto spróbuje dołączyć.
+14	Niedostępny
+15	Zalogowano do RexLiveless
+16	Full Auto online
+17	Wylogować?
+18	Osiągnięcie
+19	Wiadomość
+20	Powiadomienie
+21	Twórcy
+22	Przypisanie klawiszy
+23	Szczegóły postępów
+24	Awatary Xbox 360
+25	Ta gra nie obsługuje awatarów.
+26	Ta gra nie obsługuje awatarów Xbox 360.
+27	Tryb streamera jest włączony
+28	Przewodnik RexLiveless, wiadomości, zaproszenia i szczegóły poczekalni są tu ukryte.
+29	Inne aplikacje i nakładki systemowe nie są ukrywane.
+30	Wyłącz nakładkę OBS
+31	Włącz nakładkę OBS
+32	Lokalna nakładka OBS nie nasłuchuje.
+33	Status w Discordzie: niedostępny (nie zainstalowano opcjonalnej biblioteki).
+34	Zamknij Przewodnik
+35	Wyłącz tryb streamera
+36	Włącz tryb streamera
+37	Zaloguj się, aby zobaczyć rozegrane gry.
+38	Wróć do rozegranych gier
+39	Nie odblokowano jeszcze osiągnięć.
+40	Wczytywanie gier…
+41	Nie rozegrano jeszcze żadnej gry.
+42	Stan sieci: {}
+43	Synchronizuj lokalnie zdobyte osiągnięcia
+44	Wersja Przewodnika: 1.0
+45	Zaloguj się, aby zarządzać kontem.
+46	Wyjść z Full Auto?
+47	Logowanie do RexLiveless wygasło. Wróć do Full Auto i wybierz Xbox Live, aby się zalogować.
+48	Profil RexLiveless jest zalogowany, ale brak połączenia z usługą. Sprawdź połączenie i spróbuj ponownie przez Xbox Live.
+49	Połączono z RexLiveless. Wróć do Full Auto i wybierz Xbox Live, aby kontynuować.
+50	Wróć do Full Auto
+51	Oficjalne DLC
+52	Do Full Auto nie wydano oficjalnych dodatków z rozgrywką.
+53	Nieoficjalne mody lokalne
+54	Mody lokalne
+55	Lokalny folder zawartości jest niedostępny.
+56	Odśwież mody
+57	Ten lokalny folder modów jest niedostępny.
+58	Sprawdzanie lokalnych folderów modów…
+59	Nie znaleziono obsługiwanych manifestów modów.
+60	Podgląd lokalny niedostępny.
+61	Sprawdzanie podglądu…
+62	Malowanie
+63	Naklejka
+64	Tabliczka
+65	Pokazywany jest tylko pierwszy zaznaczony zestaw.
+66	Tylko podgląd. Te pliki nie są nakładane na auta ani udostępniane online.
+67	Tylko podgląd
+68	Podgląd ozdób jest wyłączony. Włącz „Pokazuj ozdoby” w ustawieniach gry.
+69	Nie wybrano ozdoby
+70	Odblokowane. Wybierz ponownie, aby założyć.
+71	Podgląd grafiki jest niedostępny.
+72	Wybór nagród
+73	Bez naklejki
+74	Bez tabliczki
+75	Oryginalny lakier
+76	Gra z rzędu: 7 dni
+77	Gra z rzędu: 30 dni
+78	Przypięty podgląd nagrody
+79	Podgląd odznaki kraju. Przeglądanie nie ustawia flagi w poczekalni.
+80	Podglądy odznak krajów
+81	Bez flagi
+82	Własna muzyka jest niedostępna dla aktywnego profilu lokalnego.
+83	Tor dźwięku niedostępny.
+84	Oryginalna ścieżka dźwiękowa
+85	Przygotowywanie utworu…
+86	Czekanie na przekazanie muzyki…
+87	Odtwarzanie: {}
+88	Przywracanie oryginalnej muzyki…
+89	Własna muzyka nie potwierdziła bezpiecznego toru dźwięku.
+90	Wył. (oryginalna muzyka)
+91	Losowa kolejność
+92	Nie znaleziono utworów WAV.
+93	Utwory
+94	Status w Discordzie: wł.
+95	Status w Discordzie: wył.
+96	Grafika
+97	Elementy na ekranie
+98	Ułatwienia dostępu
+99	F6 otwiera bezpośrednio ustawienia gry. Zmiany są zapisywane lokalnie.
+100	Zapisano. Uruchom Full Auto ponownie, aby zastosować zmiany.
+101	Nie udało się zapisać ustawień Full Auto. Istniejący plik pozostał bez zmian.
+102	To ustawienie jest zablokowane przez bieżące uruchomienie.
+103	Uruchom Full Auto ponownie, aby zastosować to ustawienie.
+104	Zapisywanie…
+105	Kalibracja podczerwieni Wii Remote
+106	Skalibruj celowanie Wii Remote
+107	Ustaw zasilaną listwę sensorową przy ekranie. Wybierz Wii Remote i rozpocznij kalibrację. Przy każdym znaczniku trzymaj go nieruchomo i wybierz „Przechwyć”.
+108	Szukaj Wii Remote
+109	Nie wykryto zgodnego Wii Remote.
+110	Wybierz Wii Remote.
+111	Wybór Wii Remote
+112	Wii Remote {}
+113	Pilot
+114	Wczytaj zapisaną kalibrację
+115	Wczytano zapisaną kalibrację tego pilota.
+116	Brak zapisanej kalibracji dla tego profilu i Wii Remote.
+117	Rozpocznij kalibrację
+118	Czekanie na nowy sygnał z listwy sensorowej.
+119	Wybierz podłączony Wii Remote i spróbuj ponownie.
+120	Przechwyć
+121	Celownik stabilny. Wybierz „Przechwyć”.
+122	Kalibrację zapisano. Wczytaj ją po ponownym podłączeniu pilota.
+123	Kalibrację przechwycono dla tego połączenia. Dla tego pilota nie udało się jej zapisać na później.
+124	Kalibracja nie powiodła się. Sprawdź listwę sensorową i spróbuj ponownie.
+125	Kalibrację anulowano. Podłącz pilota i wybierz go ponownie.
+126	Trzymaj pilota nieruchomo, aż znacznik będzie gotowy.
+127	Wymagany jest lokalny profil gracza.
+128	Kalibracja Wii Remote
+129	Skalibruj Wii Remote
+130	Przejdź do okna gry i odśwież urządzenia. Kalibrację anulowano.
+131	Trzymaj Wii Remote poziomo. Sterowanie przechyłem działa w wyścigach solo offline. Pilot ze stałym identyfikatorem może zapamiętać kalibrację na tym koncie Windows.
+132	Odśwież listę Wii Remote
+133	Nie wykryto zgodnego Wii Remote bez akcesoriów.
+134	Kontroler
+135	Rozpocznij kalibrację
+136	Nie można rozpocząć. Sprawdź, czy pilot jest podłączony bez akcesoriów, i odśwież.
+137	Trzymaj pilota pośrodku.
+138	Przechyl w lewo i przytrzymaj.
+139	Przechyl w prawo i przytrzymaj.
+140	Przechwyć położenie
+141	Nie zapisano położenia. Utrzymaj wymaganą pozycję i spróbuj ponownie.
+142	Użyj tej kalibracji
+143	Nie udało się potwierdzić kalibracji.
+144	Kalibrację zapisano na tym komputerze. Włącz sterowanie przechyłem Wii w sterowaniu.
+145	Skalibrowano na tę sesję. Włącz sterowanie przechyłem Wii w sterowaniu.
+146	Zamknij konfigurację Wii
+147	Ręczna skrzynia z kierownicą: wł.
+148	Ręczna skrzynia z kierownicą: wył.
+149	Włącz ręczną zmianę biegów, aby używać przypisanego lewarka lub łopatek. Osobne pedały działają też z automatem.
+150	Sterowanie przechyłem Wii Remote: wł.
+151	Sterowanie przechyłem Wii Remote: wył.
+152	Wskazywanie w Przewodniku Wii Remote: wł.
+153	Wskazywanie w Przewodniku Wii Remote: wył.
+154	Osobne pedały i lewarek
+155	Konfiguracja kierownicy wymaga aktywnego okna i obsługiwanego lokalnego folderu ustawień.
+156	Wpisz najwyżej dwie nazwy klawiszy, oddzielone przecinkiem.
+157	Wpisz poprawne nazwy klawiszy, oddzielone przecinkami.
+158	Własne
+159	Zresetować tę stronę?
+160	Odśwież poczekalnie
+161	Brak widocznych sesji Full Auto.
+162	Gospodarz nieznany
+163	Rankingowy
+164	Zaproś znajomego
+165	Wybierz dostępnego znajomego
+166	Nie można odczytać zapisanego motywu Przewodnika.
+167	Nie można zapisać obrazu tła.
+168	Motyw Przewodnika zapisano na tym komputerze.
+169	Nie można zapisać motywu.
+170	Tryb: ciemny
+171	Tryb: jasny
+172	Motyw: {}
+173	Pokazuj motywy 18+: wł.
+174	Pokazuj motywy 18+: wył.
+175	Dźwięki Przewodnika: wł.
+176	Dźwięki Przewodnika: wył.
+177	Wiadomości od: tylko znajomych
+178	Wiadomości od: wszystkich
+179	Wyskakujące powiadomienia: wł.
+180	Wyskakujące powiadomienia: wył.
+181	Czat głosowy: wyłączony
+182	Synchronizacja osiągnięć: wł.
+183	Synchronizacja osiągnięć: wył.
+184	Nie dołączono opcjonalnych dźwięków Przewodnika.
+185	Cofnij polubienie motywu
+186	Nazwa motywu
+187	Udostępnij motyw w RexLiveless
+188	Edytowanie: {}
+189	Krycie tła
+190	Rozmycie obrazu tła
+191	Ścieżka tła PNG lub JPEG
+192	Wczytaj tło
+193	Wybierz PNG lub JPEG mniejszy niż 8 MiB i do 4096 pikseli na bok.
+194	Usuń tło
+195	Zapisz motyw
+196	Zastosowano motyw społeczności. Zapisz go, aby został na tym komputerze.
+197	Nie można odczytać tego motywu społeczności.
+198	Wybierz czytelny PNG mniejszy niż 1 MiB.
+199	Wybierz PNG 256 × 256.
+200	Zaloguj się, aby zmienić obrazek gracza.
+201	Obrazek gracza {}
+202	Połącz z RexLiveless, aby przeglądać obrazki graczy.
+203	Szukaj gier
+204	Wróć do bazy obrazków
+205	Poprzednia
+206	Następna
+207	Rozłączono
+208	Własny serwer:
+209	Zaloguj się, aby dodać znajomego.
+210	Dodaj znajomego
+211	Wyślij zaproszenie do znajomych
+212	Zaloguj się, aby zobaczyć zaproszenia.
+213	Brak oczekujących zaproszeń.
+214	{}  (wysłane przez ciebie)
+215	Przed chwilą
+216	Zaloguj się, aby oglądać profile.
+217	Karta tego gracza jest niedostępna. Dodaj go do znajomych, aby ją zobaczyć.
+218	Zaloguj się, aby zobaczyć ostatnich graczy.
+219	Zagraj mecz online, aby zobaczyć tu graczy.
+220	Gracz RexLiveless
+221	Wczytywanie profilu gracza…
+222	Zaloguj się, aby zobaczyć znajomych.
+223	Zaproś do wyścigu
+224	Zaloguj się, aby zobaczyć wiadomości.
+225	Naciśnij ponownie, aby usunąć
+226	Usuwa z tego urządzenia
+227	Szukanie sesji z zaproszenia.
+228	Nie udało się dołączyć do tej sesji Full Auto.
+229	Wskaż wyzwanie, aby zobaczyć nagrodę.
+230	Łączny czas gry: {}
+231	To urządzenie
+232	Łączny czas gry: niedostępny
+233	Wyniki wyścigów na tym urządzeniu
+234	Ukończone wyścigi: {#}    Wygrane: {#}
+235	Brak zweryfikowanych lokalnych wyników.
+236	Osiągnięcia wczytują się z grą.
+237	Dane osiągnięć Full Auto nie są gotowe. Sprawdź lub napraw instalację gry.
+238	Osiągnięcie niedostępne.
+239	Odblokowane
+240	Wybierz tabelę
+241	Zaloguj się do RexLiveless lub graj offline.
+242	Tryb okna
+243	W oknie
+244	Synchronizacja pionowa
+245	Ostrość obrazu gry. „Automatycznie” odpowiada rozdzielczości pulpitu. Obniż, jeśli karta graficzna nie utrzymuje 60 FPS. Full Auto powstało dla 720p i skaluje się całkowitymi krokami, więc 1080p jest rysowane w 1440p i zmniejszane. Uruchom Full Auto ponownie, aby zastosować.
+246	Automatycznie (rozdzielczość pulpitu)
+247	720p (oryginał)
+248	Ustawia język Przewodnika w grze oraz własnych napisów Full Auto, jeśli gra ma ten język. Wymaga ponownego uruchomienia.
+249	Blokada liczby klatek
+250	Utrzymuje grę na 60 lub 30 klatkach na sekundę. 60 jest płynniejsze. 30 łatwiej utrzymać w tłocznych wyścigach na słabszych komputerach. Z Przewodnika w grze działa od razu.
+251	Filtrowanie anizotropowe
+252	Jak w oryginale
+253	Renderer
+254	Domyślnie DirectX 12, który utrzymuje 60 FPS. Vulkan jest wolniejszy: w wyścigach może spaść znacznie poniżej 60, zwłaszcza w 4K i przy pierwszej kompilacji shaderów. Po zmianie renderera uruchom Full Auto ponownie.
+255	Pokazuj licznik FPS
+256	Mały licznik klatek obok zegara w menu i wyścigach.
+257	Pokazuj zegar w prawym górnym rogu.
+258	Pokazuj liczbę trwających meczów w menu głównym.
+259	Pokazuj wiadomość dnia
+260	Pokazuj wiadomość dnia w menu głównym.
+261	Pokazuj w menu głównym informacje o twórcach i podziękowania.
+262	Pokazuj pasek informacyjny
+263	Pokazuj przewijany pasek obok zegara.
+264	Pokazuj wyzwania weekendowe i sezonowe
+265	Pokazuj karty wyzwań w menu głównym.
+266	Pokazuj powiadomienia o osiągnięciach i odblokowaniach.
+267	Pokazuj opcjonalne podglądy grafik w Przewodniku RexLiveless. Podgląd nie zakłada ani nie udostępnia ozdób.
+268	Ukrywaj zawartość i powiadomienia Przewodnika RexLiveless podczas transmisji. Nie ukrywa innych aplikacji ani nakładek.
+269	Źródło przeglądarki OBS
+270	Opcjonalna publiczna etykieta aktywności z lokalnego źródła przeglądarki. Wymaga trybu streamera; dane konta i meczów nie są udostępniane.
+271	Gamepad na klawiaturze i myszy
+272	Ulepszone wibracje kontrolera (wymaga restartu)
+273	Dodaje wibracje spustów na zgodnych kontrolerach SDL. Zwykłe wibracje gry działają także po wyłączeniu.
+274	Martwa strefa lewej gałki (%) (wymaga restartu)
+275	Ignoruje drobne ruchy lewej gałki na kontrolerach SDL. Nie zmienia prawej gałki ani kierownicy. Uruchom Full Auto ponownie, aby zastosować.
+276	Domyślnie: klawisz ` / ~ pod Esc (bez Shift).
+277	Otwórz Przewodnik RexLiveless
+278	Gaz / prawy spust
+279	Hamulec / lewy spust
+280	Skręt w lewo
+281	Skręt w prawo
+282	Przycisk A
+283	Przycisk B
+284	Przycisk X
+285	Przycisk Y
+286	Lewy bumper
+287	Prawy bumper
+288	Dźwięk mono
+289	Miksuje dźwięk gry do identycznych przednich kanałów lewego i prawego.
+290	Wyjście HDR
+291	Używa Direct3D 12 scRGB, gdy na ekranie działa HDR w Windows.
+292	Biel papieru HDR (nity)
+293	Jasność bieli w HDR. Można ją zmieniać bez restartu sesji HDR.
+294	Poziom czerni HDR (krok 0,001 nita)
+295	Podnoś czerń HDR tylko, gdy giną ciemne szczegóły. 0 zachowuje pełną czerń; 1000 to 1 nit.
+296	Widzenie barw
+297	Dostosowuje kolory gry w rendererze Direct3D 12.
+298	Wysoki kontrast
+299	Zwiększa kontrast obrazu gry w rendererze Direct3D 12.
+300	Podpowiedzi przycisków w menu gry (wymaga restartu)
+301	Zmienia oryginalne grafiki przycisków wczytywane przy następnym uruchomieniu. Nie zmienia przypisań. Przewodnik RexLiveless osobno korzysta z aktywnego urządzenia.
+302	Automatycznie (ostatnie urządzenie)
+303	Pierwszy Steam Controller
+304	Gładzik Steam Controllera
+305	Użyj jednego z gładzików na obsługiwanym sprzęcie drugiej generacji. Jeśli mysz daje Steam Input, wybierz Steam Input i przypisz gładzik jako mysz, a nacisk jako lewy przycisk. „Wył.” wyłącza tylko wbudowany wskaźnik.
+306	Prawy gładzik (automatycznie)
+307	Lewy gładzik
+308	Mysz Steam Input i podpowiedzi przycisków
+309	Wył. (zwykły wskaźnik)
+310	Wirtualny ekran VR (wymaga restartu)
+311	Pokazuje grę na wirtualnym ekranie w goglach Windows OpenXR. Najpierw uruchom Meta Horizon Link, Air Link lub SteamVR i pozostaw okno gry widoczne i aktywne na komputerze.
+312	Wskaźnik VR (wymaga restartu)
+313	Sposób wskazywania w menu w VR. Dłonie i wzrok wymagają gogli i oprogramowania z ich obsługą; w przeciwnym razie używane są kontrolery.
+314	Kontrolery
+315	Dłonie (wskazanie i uszczypnięcie)
+316	Wzrok (przytrzymaj, aby wybrać)
+317	Czas przytrzymania wzroku w VR (ms) (wymaga restartu)
+318	Jak długo trzeba patrzeć na element, aby go wybrać. Tylko dla wskaźnika wzrokowego.
+319	Pokazuj w Discordzie publiczną aktywność: menu, poczekalnię lub wyścig. W trybie streamera jest wyłączone.
+320	Otwórz Przewodnik, potem Preferencje > Zaktualizuj i uruchom ponownie.
+321	Podgląd offline
+322	Niedostępny online
+323	Wyzwanie ({}): wygraj 100 wyścigów
+324	Wyzwanie weekendowe: {}
+325	Odblokowane: {#} / {#}  |  {#} / {#} G
+326	ZABLOKOWANE
+327	ODBLOKOWANE
+328	ZAŁOŻONE
+329	Wylogować z RexLiveless?
+330	Podgląd nagrody: {}
+331	Jeśli nie znasz jasności HDR (nitów) swojego ekranu, sprawdź stronę producenta.
+332	Podnoś jasność szczytową, aż logo w górnym kwadracie zniknie, potem cofnij o krok.
+333	Podnoś czerń tylko do chwili, gdy logo w dolnym kwadracie będzie ledwo widoczne. Zostaw 0, jeśli już je widzisz.
+334	Kwadraty pojawiają się obok Przewodnika przy włączonym wyjściu HDR. Potrzebne są Windows HDR i DirectX 12.
+335	Biel papieru ustala jasność menu i bieli. Pokazuje ją środkowy kwadrat.
+336	Nasycenie zmienia siłę kolorów. 100 to kolory gry.
+337	Jasność szczytowa HDR (nity)
+338	Nasycenie HDR (%)
+339	Bez ramki
+340	Monitor
+341	Pomijaj filmy wprowadzające

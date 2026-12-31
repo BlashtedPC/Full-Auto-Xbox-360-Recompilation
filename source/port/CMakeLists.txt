@@ -49,7 +49,6 @@ target_include_directories(full_auto_recompiled PRIVATE
 
 # Add in the Full Auto title after its target exists.
 if(WIN32)
-  target_sources(full_auto PRIVATE guide/full_auto_obs_server.cpp)
   target_link_libraries(full_auto PRIVATE ws2_32)
   include("${CMAKE_CURRENT_SOURCE_DIR}/guide/discord_desktop_presence.cmake")
   full_auto_add_discord_static_presence(full_auto)

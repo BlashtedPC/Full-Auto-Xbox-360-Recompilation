@@ -346,6 +346,8 @@ void Keyboard::Layout(ImVec2 display) {
   scale_ = std::min(display.x * 0.82f / kPanelW, display.y * 0.92f / kBlockH);
   origin_ = ImVec2(std::floor((display.x - kPanelW * scale_) * 0.5f),
                    std::floor((display.y - kBlockH * scale_) * 0.5f - kBlockTop * scale_));
+  origin_.x += offset_.x;
+  origin_.y += offset_.y;
 }
 
 char16_t Keyboard::KeyChar(int row, int col) const {
@@ -694,10 +696,20 @@ void Keyboard::Draw(ImDrawList* dl, Textures& textures, ImVec2 display, bool dim
   // accent; the shading of each worked out from its colour.
   namespace palette = rexglue_guide::themes;
   const ImU32 accent = theme.colors[palette::kAccent];
-  const ImU32 key = theme.colors[palette::kKey], key_ink = theme.colors[palette::kKeyLabel];
+  const ImU32 key = theme.colors[palette::kKey];
   const ImU32 header = theme.colors[palette::kKeyboardHeader], body = theme.colors[palette::kKeyboardBody];
   const ImU32 field = theme.colors[palette::kKeyboardField], text_ink = theme.colors[palette::kText];
-  if (dim) dl->AddRectFilled(ImVec2(0.0f, 0.0f), display, Rgb(0, 0, 0, 110));
+  // A theme may pair pale ink with a pale panel. Where it would not show, use dark or light ink.
+  const auto readable = [](ImU32 ink, ImU32 on) {
+    const auto light = [](ImU32 c) {
+      return (0.299f * float((c >> IM_COL32_R_SHIFT) & 0xFF) + 0.587f * float((c >> IM_COL32_G_SHIFT) & 0xFF) +
+              0.114f * float((c >> IM_COL32_B_SHIFT) & 0xFF)) / 255.0f;
+    };
+    if (std::abs(light(ink) - light(on)) >= 0.4f) return ink;
+    return light(on) > 0.5f ? IM_COL32(58, 58, 60, 255) : IM_COL32(226, 229, 233, 255);
+  };
+  const ImU32 key_ink = readable(theme.colors[palette::kKeyLabel], body);
+  if (dim) dl->AddRectFilled(offset_, ImVec2(offset_.x + display.x, offset_.y + display.y), Rgb(0, 0, 0, 110));
 
   const float header_y = -58.0f;
   if (!request_.title.empty()) {
@@ -724,7 +736,7 @@ void Keyboard::Draw(ImDrawList* dl, Textures& textures, ImVec2 display, bool dim
   dl->AddLine(P(0.0f, kUpperH), P(kPanelW, kUpperH), Mix(body, Rgb(255, 255, 255), 0.6f), std::max(1.0f, 2.0f * s));
 
   if (!request_.description.empty()) {
-    guide_lang::AddText(*dl, font, 30.0f * s, P(50.0f, 46.0f), text_ink, guide_lang::Trs(request_.description).c_str(), nullptr, 1250.0f * s);
+    guide_lang::AddText(*dl, font, 30.0f * s, P(50.0f, 46.0f), readable(text_ink, header), guide_lang::Trs(request_.description).c_str(), nullptr, 1250.0f * s);
   }
 
   // The text field, scrolled to keep the caret in view.

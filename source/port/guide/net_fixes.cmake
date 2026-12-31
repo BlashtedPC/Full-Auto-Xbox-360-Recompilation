@@ -268,3 +268,33 @@ string(REPLACE "${net_find}" [==[
     if (ptrs[2]) native[2] = failed;
   }
 ]==] source "${source}")
+
+# 12. A dropped datagram or a path probe was handed to the title as an empty one. Full Auto's reader
+#     takes that for a real packet and parses whatever is left in its buffer (the last TCP lobby
+#     message), which crashed the host as a two-player race loaded. It reads "would block" properly.
+foreach(net_find IN ITEMS
+    [==[      if (Readable(s.fd, 0)) continue;
+      WriteAddr(from_ptr, 0, 0);
+      if (uint8_t* fl = At(fromlen_ptr)) Store32(fl, 16);
+      return 0;]==]
+    [==[    if (!Readable(s.fd, 0)) {
+      WriteAddr(from_ptr, 0, 0);
+      if (uint8_t* fl = At(fromlen_ptr)) Store32(fl, 16);
+      return 0;
+    }]==])
+  string(FIND "${source}" "${net_find}" net_at)
+  if(net_at EQUAL -1)
+    message(FATAL_ERROR "Could not apply Full Auto's network fix 12")
+  endif()
+  if(net_find MATCHES "continue")
+    set(net_new [==[      if (Readable(s.fd, 0)) continue;
+      t_last_error = kWsaEWouldBlock;
+      return -1;]==])
+  else()
+    set(net_new [==[    if (!Readable(s.fd, 0)) {
+      t_last_error = kWsaEWouldBlock;
+      return -1;
+    }]==])
+  endif()
+  string(REPLACE "${net_find}" "${net_new}" source "${source}")
+endforeach()

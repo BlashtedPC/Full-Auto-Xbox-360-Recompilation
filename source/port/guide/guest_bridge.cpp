@@ -357,6 +357,8 @@ unsigned RouteHomeXboxLive(uint32_t native_result) {
 
 uint64_t GuestGamercardXuid() { return requested_card.load(); }
 
+void RequestGuestGuidePage(GuestGuidePage page) { requested_page = page; }
+
 GuestGuidePage TakeGuestGuideRequest() {
   return requested_page.exchange(GuestGuidePage::kNone);
 }
@@ -565,6 +567,12 @@ extern "C" REX_FUNC(__imp__XamShowFriendsUI) {
 extern "C" REX_FUNC(__imp__XamShowGamerCardUIForXUID) {
   requested_card = ctx.r4.u64;
   requested_page = full_auto::GuestGuidePage::kGamercard;
+  Return(ctx, 0);
+}
+
+// The lobby's "Player Review" does what Send Feedback on a gamercard does.
+extern "C" REX_FUNC(__imp__XamShowPlayerReviewUI) {
+  requested_page = full_auto::GuestGuidePage::kPlayerReview;
   Return(ctx, 0);
 }
 

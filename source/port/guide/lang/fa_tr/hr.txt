@@ -8,337 +8,334 @@
 8	Prigušeni tekst
 9	Tipke
 10	Aktivna predvorja
-11	Registarske pločice
-12	Naljepnice
-13	Lakovi
-14	Pozivnica prihvaćena. Full Auto pokušat će se pridružiti.
-15	Nisi na mreži
-16	Prijavljen u RexLiveless
-17	Full Auto na mreži
-18	Odjaviti se?
-19	Postignuće
-20	Poruka
-21	Obavijest
-22	Zasluge
-23	Dodjele tipki
-24	Pojedinosti o napretku
-25	Xbox 360 avatari
-26	Ova igra ne podržava avatare.
-27	Ova igra ne podržava Xbox 360 avatare.
-28	Način za streamere je uključen
-29	Vodič RexLiveless, poruke, pozivnice i pojedinosti predvorja ovdje su skriveni.
-30	Druge aplikacije i sistemski slojevi nisu skriveni.
-31	Isključi sloj za OBS
-32	Uključi sloj za OBS
-33	Lokalni sloj za OBS ne sluša.
-34	Discord Rich Presence: nedostupno (neobavezna biblioteka za računalo nije instalirana).
-35	Zatvori vodič
-36	Isključi način za streamere
-37	Uključi način za streamere
-38	Prijavi se za prikaz igranih igara.
-39	Natrag na igrane igre
-40	Još nema otključanih postignuća.
-41	Učitavanje igara…
-42	Još nema igranih igara.
-43	Stanje mreže: {}
-44	Sinkroniziraj lokalno osvojena postignuća
-45	Verzija vodiča: 1.0
-46	Prijavi se za upravljanje računom.
-47	Izaći iz Full Auto?
-48	Više nisi prijavljen u RexLiveless. Vrati se u Full Auto i odaberi Xbox Live za prijavu.
-49	Tvoj profil RexLiveless je prijavljen, ali usluga nije povezana. Provjeri vezu i ponovno pokušaj Xbox Live.
-50	Povezano s RexLiveless. Vrati se u Full Auto i odaberi Xbox Live za nastavak.
-51	Natrag u Full Auto
-52	Službeni DLC
-53	Za Full Auto nije objavljen službeni DLC sa sadržajem za igranje.
-54	Neslužbeni lokalni modovi
-55	Lokalni modovi
-56	Lokalna mapa sadržaja nije dostupna.
-57	Osvježi modove
-58	Ova lokalna mapa modova nije dostupna.
-59	Provjera lokalnih mapa modova…
-60	Nisu pronađeni podržani manifesti modova.
-61	Lokalni pregled nije dostupan.
-62	Provjera pregleda…
-63	Lak
-64	Naljepnica
-65	Pločica s imenom
-66	Registarska pločica
-67	Prikazuje se samo prvi označeni komplet.
-68	Samo pregled. Te se datoteke ne primjenjuju na aute niti dijele na mreži.
-69	Samo pregled
-70	Pregled ukrasa je isključen. Uključi Prikaži ukrase u postavkama igre.
-71	Nije odabran ukras
-72	Otključano. Odaberi ponovno za postavljanje.
-73	Pregled slike nije dostupan.
-74	Izbor nagrada
-75	Bez registarske pločice
-76	Bez naljepnice
-77	Bez pločice s imenom
-78	Izvorni lak
-79	Igranje zaredom: 7 dana
-80	Igranje zaredom: 30 dana
-81	Prikvačeni pregled nagrade
-82	Pregled značke države. Listanje ne postavlja zastavu u predvorju.
-83	Pregledi znački država
-84	Bez zastave
-85	Vlastita glazba nije dostupna za aktivni lokalni profil.
-86	Zvučni put nije dostupan.
-87	Izvorni soundtrack
-88	Priprema pjesme…
-89	Čekanje na predaju soundtracka…
-90	Svira: {}
-91	Vraćanje izvornog soundtracka…
-92	Vlastita glazba nije mogla potvrditi siguran zvučni put.
-93	Isključeno (izvorni soundtrack)
-94	Nasumični redoslijed
-95	Nisu pronađene WAV pjesme.
-96	Pjesme
-97	Status na Discordu: uključen
-98	Status na Discordu: isključen
-99	Grafika
-100	Prikaz na zaslonu
-101	Pristupačnost
-102	F6 izravno otvara postavke igre. Promjene se spremaju lokalno.
-103	Spremljeno. Ponovno pokreni Full Auto za primjenu promjena.
-104	Postavke Full Auto nisu se mogle spremiti. Postojeća datoteka nije promijenjena.
-105	Ovu je postavku zaključalo trenutačno pokretanje.
-106	Ponovno pokreni Full Auto za primjenu ove postavke.
-107	Spremanje…
-108	Infracrveno umjeravanje Wii Remotea
-109	Umjeri ciljanje Wii Remoteom
-110	Postavi senzorsku traku s napajanjem blizu zaslona. Odaberi Wii Remote i pokreni umjeravanje. Kod svake oznake drži ga mirno i odaberi Zabilježi.
-111	Traži Wii Remote uređaje
-112	Nije pronađen kompatibilan Wii Remote.
-113	Odaberi Wii Remote.
-114	Odabir Wii Remotea
-115	Wii Remote {}
-116	Daljinski
-117	Učitaj spremljeno umjeravanje
-118	Spremljeno umjeravanje za ovaj daljinski je učitano.
-119	Nema spremljenog umjeravanja za ovaj profil i Wii Remote.
-120	Pokreni umjeravanje
-121	Čekanje na novi signal senzorske trake.
-122	Odaberi povezani Wii Remote i pokušaj ponovno.
-123	Zabilježi
-124	Ciljanje je stabilno. Odaberi Zabilježi.
-125	Umjeravanje spremljeno. Učitaj ga nakon ponovnog povezivanja.
-126	Umjeravanje zabilježeno za ovu vezu. Za ovaj daljinski nije se moglo spremiti umjeravanje za ponovnu upotrebu.
-127	Umjeravanje nije uspjelo. Provjeri senzorsku traku i pokušaj ponovno.
-128	Umjeravanje otkazano. Ponovno se poveži i odaberi daljinski.
-129	Drži daljinski mirno dok oznaka ne bude spremna.
-130	Potreban je lokalni profil igrača.
-131	Umjeravanje Wii Remotea
-132	Umjeri Wii Remote
-133	Prijeđi u prozor igre i osvježi uređaje. Umjeravanje je otkazano.
-134	Drži Wii Remote vodoravno. Upravljanje naginjanjem vrijedi za samostalne utrke izvan mreže. Daljinski sa stalnim ID-om može zapamtiti umjeravanje na ovom Windows računu.
-135	Osvježi Wii Remote uređaje
-136	Nije pronađen kompatibilan Wii Remote bez dodataka.
-137	Kontroler
-138	Pokreni umjeravanje
-139	Nije moguće pokrenuti. Provjeri je li daljinski povezan bez dodataka pa osvježi.
-140	Drži daljinski u sredini.
-141	Nagni ulijevo i zadrži.
-142	Nagni udesno i zadrži.
-143	Zabilježi položaj
-144	Položaj nije zabilježen. Zadrži traženi položaj i pokušaj ponovno.
-145	Koristi ovo umjeravanje
-146	Umjeravanje nije moguće potvrditi.
-147	Umjeravanje spremljeno na ovom računalu. Uključi Wii upravljanje naginjanjem u Kontrolama.
-148	Umjereno za ovu sesiju. Uključi Wii upravljanje naginjanjem u Kontrolama.
-149	Zatvori postavljanje Wii
-150	Ručni mjenjač s volanom i ručicom: uključen
-151	Ručni mjenjač s volanom i ručicom: isključen
-152	Uključi ručni mjenjač za korištenje dodijeljene ručice ili ručica na volanu. Odvojene pedale rade i s automatskim.
-153	Naginjanje Wii Remotea: uključeno
-154	Naginjanje Wii Remotea: isključeno
-155	Pokazivanje u vodiču s Wii: uključeno
-156	Pokazivanje u vodiču s Wii: isključeno
-157	Odvojene pedale i ručica mjenjača
-158	Postavljanje volana traži aktivan prozor i podržanu lokalnu mapu postavki.
-159	Unesi najviše dva naziva tipki, odvojena zarezom.
-160	Unesi ispravne nazive tipki odvojene zarezima.
-161	Prilagođeno
-162	Vratiti ovu stranicu na zadano?
-163	Osvježi predvorja
-164	Trenutačno nema navedenih Full Auto sesija.
-165	Nepoznat domaćin
-166	Natjecateljski
-167	Pozovi prijatelja
-168	Odaberi prijatelja na mreži
-169	Spremljenu temu vodiča nije moguće pročitati.
-170	Pozadinsku sliku nije moguće spremiti.
-171	Tema vodiča spremljena na ovom računalu.
-172	Temu nije moguće spremiti.
-173	Način: tamni
-174	Način: svijetli
-175	Tema: {}
-176	Prikazuj osjetljive teme: uključeno
-177	Prikazuj osjetljive teme: isključeno
-178	Zvukovi vodiča: uključeni
-179	Zvukovi vodiča: isključeni
-180	Poruke od: samo prijatelja
-181	Poruke od: svih
-182	Skočne obavijesti: uključene
-183	Skočne obavijesti: isključene
-184	Glasovni razgovor: onemogućen
-185	Sinkronizacija postignuća: uključena
-186	Sinkronizacija postignuća: isključena
-187	Neobavezni zvukovi vodiča nisu uključeni.
-188	Poništi sviđanje teme
-189	Naziv teme
-190	Podijeli temu na RexLiveless
-191	Uređivanje: {}
-192	Neprozirnost pozadine
-193	Zamućenje pozadinske slike
-194	Putanja PNG ili JPEG pozadine
-195	Učitaj pozadinu
-196	Odaberi PNG ili JPEG manji od 8 MiB i do 4096 piksela po strani.
-197	Ukloni pozadinu
-198	Spremi temu
-199	Tema zajednice primijenjena. Spremi je da ostane na ovom računalu.
-200	Ovu temu zajednice nije moguće pročitati.
-201	Odaberi čitljiv PNG manji od 1 MiB.
-202	Odaberi PNG 256 × 256.
-203	Prijavi se za promjenu slike igrača.
-204	Slika igrača {}
-205	Poveži se s RexLiveless za pregled slika igrača.
-206	Traži igre
-207	Natrag na bazu slika
-208	Prethodna
-209	Sljedeća
-210	Veza prekinuta
-211	Vlastiti poslužitelj:
-212	Prijavi se za dodavanje prijatelja.
-213	Dodaj prijatelja
-214	Pošalji zahtjev za prijateljstvo
-215	Prijavi se za prikaz zahtjeva za prijateljstvo.
-216	Nema zahtjeva za prijateljstvo na čekanju.
-217	{}  (poslao si)
-218	Upravo sada
-219	Prijavi se za pregled profila.
-220	Kartica ovog igrača nije dostupna. Dodaj ga za prijatelja da je vidiš.
-221	Prijavi se za prikaz nedavnih igrača.
-222	Odigraj meč na mreži da ovdje vidiš igrače.
-223	Igrač RexLiveless
-224	Učitavanje profila igrača…
-225	Prijavi se za prikaz prijatelja.
-226	Pozovi na utrku
-227	Prijavi se za prikaz poruka.
-228	Pritisni ponovno za brisanje
-229	Briše s ovog uređaja
-230	Traženje sesije iz pozivnice.
-231	Nije se moguće pridružiti toj Full Auto sesiji.
-232	Označi izazov za prikaz nagrade.
-233	Ukupno vrijeme igranja: {}
-234	Ovaj uređaj
-235	Ukupno vrijeme igranja: nedostupno
-236	Statistika utrka na ovom uređaju
-237	Završene utrke: {#}    Pobjede: {#}
-238	Još nema provjerene lokalne statistike.
-239	Postignuća se učitavaju s igrom.
-240	Podaci o postignućima za Full Auto nisu spremni. Provjeri ili popravi instalaciju igre.
-241	Postignuće nije dostupno.
-242	Otključano
-243	Odaberi ljestvicu
-244	Prijavi se u RexLiveless ili igraj izvan mreže.
-245	Način prikaza
-246	U prozoru
-247	VSync
-248	Koliko se oštro igra crta. Automatski prati razlučivost radne površine. Smanji ako grafička kartica ne drži 60 FPS. Full Auto je napravljen za 720p i skalira se u cijelim koracima, pa se 1080p crta u 1440p i smanjuje. Ponovno pokreni Full Auto za primjenu.
-249	Automatski (razlučivost radne površine)
-250	720p (izvorno)
-251	Postavlja jezik vodiča u igri i vlastitih tekstova Full Auto ako igra ima taj jezik. Ponovno pokreni za primjenu.
-252	Zaključaj broj sličica
-253	Drži igru na 60 ili 30 sličica u sekundi. 60 je glađe. 30 je lakše održati u gužvi na sporijim računalima. Iz vodiča u igri djeluje odmah.
-254	Anizotropno filtriranje
-255	Kao u izvornoj igri
-256	Renderer
-257	Zadani je DirectX 12 i drži 60 FPS. Vulkan je sporiji: utrke mogu pasti znatno ispod 60, osobito u 4K i pri prvom prevođenju shadera. Nakon promjene renderera ponovno pokreni Full Auto.
-258	Prikaži brojač FPS
-259	Mali brojač sličica uz sat u izbornicima i utrkama.
-260	Prikaži sat gore desno.
-261	Prikaži broj aktivnih mečeva u glavnom izborniku.
-262	Prikaži poruku dana
-263	Prikaži poruku dana u glavnom izborniku.
-264	Prikaži retke o autoru i zahvale u glavnom izborniku.
-265	Prikaži tekuću traku
-266	Prikaži tekući tekst uz sat.
-267	Prikaži vikend i sezonske izazove
-268	Prikaži kartice izazova u glavnom izborniku.
-269	Prikaži skočne prozore za postignuća i otključavanja.
-270	Prikaži neobavezne preglede slika u vodiču RexLiveless. Pregled ne postavlja niti dijeli ukrase.
-271	Sakrij sadržaj i skočne prozore vodiča RexLiveless tijekom streamanja. Ne skriva druge aplikacije ni slojeve.
-272	Izvor preglednika za OBS
-273	Neobavezna javna oznaka aktivnosti iz lokalnog izvora preglednika. Traži način za streamere; ne dijele se podaci o računu ni mečevima.
-274	Gamepad preko tipkovnice i miša
-275	Poboljšan odziv kontrolera (potrebno ponovno pokretanje)
-276	Dodaje vibraciju okidača na kompatibilnim SDL kontrolerima. Uobičajena vibracija igre radi i kad je ovo isključeno.
-277	Mrtva zona lijeve palice (%) (potrebno ponovno pokretanje)
-278	Zanemaruje male pomake lijeve palice na SDL gamepadima. Ne mijenja desnu palicu ni volan. Ponovno pokreni Full Auto za primjenu.
-279	Zadano: tipka ` / ~ ispod Esc (bez Shifta).
-280	Otvori vodič RexLiveless
-281	Gas / desni okidač
-282	Kočnica / lijevi okidač
-283	Skreni lijevo
-284	Skreni desno
-285	Tipka A
-286	Tipka B
-287	Tipka X
-288	Tipka Y
-289	Lijevi bumper
-290	Desni bumper
-291	Mono zvuk
-292	Miješa zvuk igre u jednake prednje lijevi i desni kanal.
-293	HDR izlaz
-294	Koristi Direct3D 12 scRGB kad je na zaslonu aktivan Windows HDR.
-295	HDR bijela papira (niti)
-296	Svjetlina bijele u HDR-u. Može se mijenjati bez ponovnog pokretanja HDR sesije.
-297	HDR razina crne (koraci od 0,001 nita)
-298	Podigni HDR crnu samo ako nestaju tamni detalji. 0 zadržava potpunu crnu; 1000 je 1 nit.
-299	Vid boja
-300	Prilagođava boje igre u Direct3D 12 rendereru.
-301	Visoki kontrast
-302	Povećava kontrast slike igre u Direct3D 12 rendereru.
-303	Izvorne oznake tipki u izbornicima (potrebno ponovno pokretanje)
-304	Mijenja izvorne slike tipki koje se učitavaju pri sljedećem pokretanju. Ne mijenja dodjele tipki. Vodič RexLiveless zasebno prati aktivni uređaj.
-305	Automatski (zadnji uređaj)
-306	Izvorni Steam Controller
-307	Trackpad Steam Controllera
-308	Koristi bilo koji trackpad na podržanom hardveru druge generacije. Ako miš daje Steam Input, odaberi Steam Input i dodijeli pad kao miš, a pritisak na pad kao lijevi klik. Isključeno gasi samo ugrađeni pokazivač.
-309	Desni trackpad (automatski)
-310	Lijevi trackpad
-311	Steam Input miš i oznake tipki
-312	Isključeno (obični pokazivač)
-313	Virtualni VR zaslon (potrebno ponovno pokretanje)
-314	Prikazuje igru na virtualnom zaslonu u Windows OpenXR naglavnom uređaju. Najprije pokreni Meta Horizon Link, Air Link ili SteamVR i drži prozor igre vidljivim i odabranim na računalu.
-315	VR pokazivač (potrebno ponovno pokretanje)
-316	Kako pokazivati na izbornike u VR-u. Ruke i pogled traže uređaj i softver koji ih podržavaju; inače se koriste kontroleri.
-317	Kontroleri
-318	Ruke (pokaži i stisni prste)
-319	Pogled (zadrži za odabir)
-320	Trajanje pogleda u VR-u (ms) (potrebno ponovno pokretanje)
-321	Koliko dugo gledati stavku da bi se odabrala. Samo za pokazivač pogledom.
-322	Kad je moguće, prikaži na Discordu javnu aktivnost u izborniku, predvorju ili utrci. Način za streamere to isključuje.
-323	Otvori vodič i odaberi Postavke > Ažuriraj i ponovno pokreni.
-324	Izvanmrežni pregled
-325	Nisi na mreži
-326	Izazov ({}): pobijedi u 100 utrka
-327	Vikend izazov: {}
-328	Otključano: {#} / {#}  |  {#} / {#} G
-329	ZAKLJUČANO
-330	OTKLJUČANO
-331	POSTAVLJENO
-332	Odjaviti se iz RexLiveless?
-333	Pregled nagrade: {}
-334	Ako ne znate HDR svjetlinu (nite) zaslona, provjerite web-mjesto proizvođača.
-335	Povećavajte vršnu svjetlinu dok logotip u gornjem kvadratu ne nestane, zatim se vratite za korak.
-336	Povećavajte crnu samo dok se logotip u donjem kvadratu jedva vidi. Ostavite 0 ako ga već vidite.
-337	Kvadrati se prikazuju pokraj Vodiča kad je HDR izlaz uključen. Potrebni su Windows HDR i DirectX 12.
-338	Papirnato bijela određuje svjetlinu izbornika i bijele. Prikazuje je srednji kvadrat.
-339	Zasićenost mijenja jačinu boja. 100 je izvorna boja igre.
-340	Vršna HDR svjetlina (niti)
-341	HDR zasićenost (%)
-342	Bez obruba
-343	Monitor
-344	Preskoči uvodne videozapise
+11	Naljepnice
+12	Lakovi
+13	Pozivnica prihvaćena. Full Auto pokušat će se pridružiti.
+14	Nisi na mreži
+15	Prijavljen u RexLiveless
+16	Full Auto na mreži
+17	Odjaviti se?
+18	Postignuće
+19	Poruka
+20	Obavijest
+21	Zasluge
+22	Dodjele tipki
+23	Pojedinosti o napretku
+24	Xbox 360 avatari
+25	Ova igra ne podržava avatare.
+26	Ova igra ne podržava Xbox 360 avatare.
+27	Način za streamere je uključen
+28	Vodič RexLiveless, poruke, pozivnice i pojedinosti predvorja ovdje su skriveni.
+29	Druge aplikacije i sistemski slojevi nisu skriveni.
+30	Isključi sloj za OBS
+31	Uključi sloj za OBS
+32	Lokalni sloj za OBS ne sluša.
+33	Discord Rich Presence: nedostupno (neobavezna biblioteka za računalo nije instalirana).
+34	Zatvori vodič
+35	Isključi način za streamere
+36	Uključi način za streamere
+37	Prijavi se za prikaz igranih igara.
+38	Natrag na igrane igre
+39	Još nema otključanih postignuća.
+40	Učitavanje igara…
+41	Još nema igranih igara.
+42	Stanje mreže: {}
+43	Sinkroniziraj lokalno osvojena postignuća
+44	Verzija vodiča: 1.0
+45	Prijavi se za upravljanje računom.
+46	Izaći iz Full Auto?
+47	Više nisi prijavljen u RexLiveless. Vrati se u Full Auto i odaberi Xbox Live za prijavu.
+48	Tvoj profil RexLiveless je prijavljen, ali usluga nije povezana. Provjeri vezu i ponovno pokušaj Xbox Live.
+49	Povezano s RexLiveless. Vrati se u Full Auto i odaberi Xbox Live za nastavak.
+50	Natrag u Full Auto
+51	Službeni DLC
+52	Za Full Auto nije objavljen službeni DLC sa sadržajem za igranje.
+53	Neslužbeni lokalni modovi
+54	Lokalni modovi
+55	Lokalna mapa sadržaja nije dostupna.
+56	Osvježi modove
+57	Ova lokalna mapa modova nije dostupna.
+58	Provjera lokalnih mapa modova…
+59	Nisu pronađeni podržani manifesti modova.
+60	Lokalni pregled nije dostupan.
+61	Provjera pregleda…
+62	Lak
+63	Naljepnica
+64	Pločica s imenom
+65	Prikazuje se samo prvi označeni komplet.
+66	Samo pregled. Te se datoteke ne primjenjuju na aute niti dijele na mreži.
+67	Samo pregled
+68	Pregled ukrasa je isključen. Uključi Prikaži ukrase u postavkama igre.
+69	Nije odabran ukras
+70	Otključano. Odaberi ponovno za postavljanje.
+71	Pregled slike nije dostupan.
+72	Izbor nagrada
+73	Bez naljepnice
+74	Bez pločice s imenom
+75	Izvorni lak
+76	Igranje zaredom: 7 dana
+77	Igranje zaredom: 30 dana
+78	Prikvačeni pregled nagrade
+79	Pregled značke države. Listanje ne postavlja zastavu u predvorju.
+80	Pregledi znački država
+81	Bez zastave
+82	Vlastita glazba nije dostupna za aktivni lokalni profil.
+83	Zvučni put nije dostupan.
+84	Izvorni soundtrack
+85	Priprema pjesme…
+86	Čekanje na predaju soundtracka…
+87	Svira: {}
+88	Vraćanje izvornog soundtracka…
+89	Vlastita glazba nije mogla potvrditi siguran zvučni put.
+90	Isključeno (izvorni soundtrack)
+91	Nasumični redoslijed
+92	Nisu pronađene WAV pjesme.
+93	Pjesme
+94	Status na Discordu: uključen
+95	Status na Discordu: isključen
+96	Grafika
+97	Prikaz na zaslonu
+98	Pristupačnost
+99	F6 izravno otvara postavke igre. Promjene se spremaju lokalno.
+100	Spremljeno. Ponovno pokreni Full Auto za primjenu promjena.
+101	Postavke Full Auto nisu se mogle spremiti. Postojeća datoteka nije promijenjena.
+102	Ovu je postavku zaključalo trenutačno pokretanje.
+103	Ponovno pokreni Full Auto za primjenu ove postavke.
+104	Spremanje…
+105	Infracrveno umjeravanje Wii Remotea
+106	Umjeri ciljanje Wii Remoteom
+107	Postavi senzorsku traku s napajanjem blizu zaslona. Odaberi Wii Remote i pokreni umjeravanje. Kod svake oznake drži ga mirno i odaberi Zabilježi.
+108	Traži Wii Remote uređaje
+109	Nije pronađen kompatibilan Wii Remote.
+110	Odaberi Wii Remote.
+111	Odabir Wii Remotea
+112	Wii Remote {}
+113	Daljinski
+114	Učitaj spremljeno umjeravanje
+115	Spremljeno umjeravanje za ovaj daljinski je učitano.
+116	Nema spremljenog umjeravanja za ovaj profil i Wii Remote.
+117	Pokreni umjeravanje
+118	Čekanje na novi signal senzorske trake.
+119	Odaberi povezani Wii Remote i pokušaj ponovno.
+120	Zabilježi
+121	Ciljanje je stabilno. Odaberi Zabilježi.
+122	Umjeravanje spremljeno. Učitaj ga nakon ponovnog povezivanja.
+123	Umjeravanje zabilježeno za ovu vezu. Za ovaj daljinski nije se moglo spremiti umjeravanje za ponovnu upotrebu.
+124	Umjeravanje nije uspjelo. Provjeri senzorsku traku i pokušaj ponovno.
+125	Umjeravanje otkazano. Ponovno se poveži i odaberi daljinski.
+126	Drži daljinski mirno dok oznaka ne bude spremna.
+127	Potreban je lokalni profil igrača.
+128	Umjeravanje Wii Remotea
+129	Umjeri Wii Remote
+130	Prijeđi u prozor igre i osvježi uređaje. Umjeravanje je otkazano.
+131	Drži Wii Remote vodoravno. Upravljanje naginjanjem vrijedi za samostalne utrke izvan mreže. Daljinski sa stalnim ID-om može zapamtiti umjeravanje na ovom Windows računu.
+132	Osvježi Wii Remote uređaje
+133	Nije pronađen kompatibilan Wii Remote bez dodataka.
+134	Kontroler
+135	Pokreni umjeravanje
+136	Nije moguće pokrenuti. Provjeri je li daljinski povezan bez dodataka pa osvježi.
+137	Drži daljinski u sredini.
+138	Nagni ulijevo i zadrži.
+139	Nagni udesno i zadrži.
+140	Zabilježi položaj
+141	Položaj nije zabilježen. Zadrži traženi položaj i pokušaj ponovno.
+142	Koristi ovo umjeravanje
+143	Umjeravanje nije moguće potvrditi.
+144	Umjeravanje spremljeno na ovom računalu. Uključi Wii upravljanje naginjanjem u Kontrolama.
+145	Umjereno za ovu sesiju. Uključi Wii upravljanje naginjanjem u Kontrolama.
+146	Zatvori postavljanje Wii
+147	Ručni mjenjač s volanom i ručicom: uključen
+148	Ručni mjenjač s volanom i ručicom: isključen
+149	Uključi ručni mjenjač za korištenje dodijeljene ručice ili ručica na volanu. Odvojene pedale rade i s automatskim.
+150	Naginjanje Wii Remotea: uključeno
+151	Naginjanje Wii Remotea: isključeno
+152	Pokazivanje u vodiču s Wii: uključeno
+153	Pokazivanje u vodiču s Wii: isključeno
+154	Odvojene pedale i ručica mjenjača
+155	Postavljanje volana traži aktivan prozor i podržanu lokalnu mapu postavki.
+156	Unesi najviše dva naziva tipki, odvojena zarezom.
+157	Unesi ispravne nazive tipki odvojene zarezima.
+158	Prilagođeno
+159	Vratiti ovu stranicu na zadano?
+160	Osvježi predvorja
+161	Trenutačno nema navedenih Full Auto sesija.
+162	Nepoznat domaćin
+163	Natjecateljski
+164	Pozovi prijatelja
+165	Odaberi prijatelja na mreži
+166	Spremljenu temu vodiča nije moguće pročitati.
+167	Pozadinsku sliku nije moguće spremiti.
+168	Tema vodiča spremljena na ovom računalu.
+169	Temu nije moguće spremiti.
+170	Način: tamni
+171	Način: svijetli
+172	Tema: {}
+173	Prikazuj osjetljive teme: uključeno
+174	Prikazuj osjetljive teme: isključeno
+175	Zvukovi vodiča: uključeni
+176	Zvukovi vodiča: isključeni
+177	Poruke od: samo prijatelja
+178	Poruke od: svih
+179	Skočne obavijesti: uključene
+180	Skočne obavijesti: isključene
+181	Glasovni razgovor: onemogućen
+182	Sinkronizacija postignuća: uključena
+183	Sinkronizacija postignuća: isključena
+184	Neobavezni zvukovi vodiča nisu uključeni.
+185	Poništi sviđanje teme
+186	Naziv teme
+187	Podijeli temu na RexLiveless
+188	Uređivanje: {}
+189	Neprozirnost pozadine
+190	Zamućenje pozadinske slike
+191	Putanja PNG ili JPEG pozadine
+192	Učitaj pozadinu
+193	Odaberi PNG ili JPEG manji od 8 MiB i do 4096 piksela po strani.
+194	Ukloni pozadinu
+195	Spremi temu
+196	Tema zajednice primijenjena. Spremi je da ostane na ovom računalu.
+197	Ovu temu zajednice nije moguće pročitati.
+198	Odaberi čitljiv PNG manji od 1 MiB.
+199	Odaberi PNG 256 × 256.
+200	Prijavi se za promjenu slike igrača.
+201	Slika igrača {}
+202	Poveži se s RexLiveless za pregled slika igrača.
+203	Traži igre
+204	Natrag na bazu slika
+205	Prethodna
+206	Sljedeća
+207	Veza prekinuta
+208	Vlastiti poslužitelj:
+209	Prijavi se za dodavanje prijatelja.
+210	Dodaj prijatelja
+211	Pošalji zahtjev za prijateljstvo
+212	Prijavi se za prikaz zahtjeva za prijateljstvo.
+213	Nema zahtjeva za prijateljstvo na čekanju.
+214	{}  (poslao si)
+215	Upravo sada
+216	Prijavi se za pregled profila.
+217	Kartica ovog igrača nije dostupna. Dodaj ga za prijatelja da je vidiš.
+218	Prijavi se za prikaz nedavnih igrača.
+219	Odigraj meč na mreži da ovdje vidiš igrače.
+220	Igrač RexLiveless
+221	Učitavanje profila igrača…
+222	Prijavi se za prikaz prijatelja.
+223	Pozovi na utrku
+224	Prijavi se za prikaz poruka.
+225	Pritisni ponovno za brisanje
+226	Briše s ovog uređaja
+227	Traženje sesije iz pozivnice.
+228	Nije se moguće pridružiti toj Full Auto sesiji.
+229	Označi izazov za prikaz nagrade.
+230	Ukupno vrijeme igranja: {}
+231	Ovaj uređaj
+232	Ukupno vrijeme igranja: nedostupno
+233	Statistika utrka na ovom uređaju
+234	Završene utrke: {#}    Pobjede: {#}
+235	Još nema provjerene lokalne statistike.
+236	Postignuća se učitavaju s igrom.
+237	Podaci o postignućima za Full Auto nisu spremni. Provjeri ili popravi instalaciju igre.
+238	Postignuće nije dostupno.
+239	Otključano
+240	Odaberi ljestvicu
+241	Prijavi se u RexLiveless ili igraj izvan mreže.
+242	Način prikaza
+243	U prozoru
+244	VSync
+245	Koliko se oštro igra crta. Automatski prati razlučivost radne površine. Smanji ako grafička kartica ne drži 60 FPS. Full Auto je napravljen za 720p i skalira se u cijelim koracima, pa se 1080p crta u 1440p i smanjuje. Ponovno pokreni Full Auto za primjenu.
+246	Automatski (razlučivost radne površine)
+247	720p (izvorno)
+248	Postavlja jezik vodiča u igri i vlastitih tekstova Full Auto ako igra ima taj jezik. Ponovno pokreni za primjenu.
+249	Zaključaj broj sličica
+250	Drži igru na 60 ili 30 sličica u sekundi. 60 je glađe. 30 je lakše održati u gužvi na sporijim računalima. Iz vodiča u igri djeluje odmah.
+251	Anizotropno filtriranje
+252	Kao u izvornoj igri
+253	Renderer
+254	Zadani je DirectX 12 i drži 60 FPS. Vulkan je sporiji: utrke mogu pasti znatno ispod 60, osobito u 4K i pri prvom prevođenju shadera. Nakon promjene renderera ponovno pokreni Full Auto.
+255	Prikaži brojač FPS
+256	Mali brojač sličica uz sat u izbornicima i utrkama.
+257	Prikaži sat gore desno.
+258	Prikaži broj aktivnih mečeva u glavnom izborniku.
+259	Prikaži poruku dana
+260	Prikaži poruku dana u glavnom izborniku.
+261	Prikaži retke o autoru i zahvale u glavnom izborniku.
+262	Prikaži tekuću traku
+263	Prikaži tekući tekst uz sat.
+264	Prikaži vikend i sezonske izazove
+265	Prikaži kartice izazova u glavnom izborniku.
+266	Prikaži skočne prozore za postignuća i otključavanja.
+267	Prikaži neobavezne preglede slika u vodiču RexLiveless. Pregled ne postavlja niti dijeli ukrase.
+268	Sakrij sadržaj i skočne prozore vodiča RexLiveless tijekom streamanja. Ne skriva druge aplikacije ni slojeve.
+269	Izvor preglednika za OBS
+270	Neobavezna javna oznaka aktivnosti iz lokalnog izvora preglednika. Traži način za streamere; ne dijele se podaci o računu ni mečevima.
+271	Gamepad preko tipkovnice i miša
+272	Poboljšan odziv kontrolera (potrebno ponovno pokretanje)
+273	Dodaje vibraciju okidača na kompatibilnim SDL kontrolerima. Uobičajena vibracija igre radi i kad je ovo isključeno.
+274	Mrtva zona lijeve palice (%) (potrebno ponovno pokretanje)
+275	Zanemaruje male pomake lijeve palice na SDL gamepadima. Ne mijenja desnu palicu ni volan. Ponovno pokreni Full Auto za primjenu.
+276	Zadano: tipka ` / ~ ispod Esc (bez Shifta).
+277	Otvori vodič RexLiveless
+278	Gas / desni okidač
+279	Kočnica / lijevi okidač
+280	Skreni lijevo
+281	Skreni desno
+282	Tipka A
+283	Tipka B
+284	Tipka X
+285	Tipka Y
+286	Lijevi bumper
+287	Desni bumper
+288	Mono zvuk
+289	Miješa zvuk igre u jednake prednje lijevi i desni kanal.
+290	HDR izlaz
+291	Koristi Direct3D 12 scRGB kad je na zaslonu aktivan Windows HDR.
+292	HDR bijela papira (niti)
+293	Svjetlina bijele u HDR-u. Može se mijenjati bez ponovnog pokretanja HDR sesije.
+294	HDR razina crne (koraci od 0,001 nita)
+295	Podigni HDR crnu samo ako nestaju tamni detalji. 0 zadržava potpunu crnu; 1000 je 1 nit.
+296	Vid boja
+297	Prilagođava boje igre u Direct3D 12 rendereru.
+298	Visoki kontrast
+299	Povećava kontrast slike igre u Direct3D 12 rendereru.
+300	Izvorne oznake tipki u izbornicima (potrebno ponovno pokretanje)
+301	Mijenja izvorne slike tipki koje se učitavaju pri sljedećem pokretanju. Ne mijenja dodjele tipki. Vodič RexLiveless zasebno prati aktivni uređaj.
+302	Automatski (zadnji uređaj)
+303	Izvorni Steam Controller
+304	Trackpad Steam Controllera
+305	Koristi bilo koji trackpad na podržanom hardveru druge generacije. Ako miš daje Steam Input, odaberi Steam Input i dodijeli pad kao miš, a pritisak na pad kao lijevi klik. Isključeno gasi samo ugrađeni pokazivač.
+306	Desni trackpad (automatski)
+307	Lijevi trackpad
+308	Steam Input miš i oznake tipki
+309	Isključeno (obični pokazivač)
+310	Virtualni VR zaslon (potrebno ponovno pokretanje)
+311	Prikazuje igru na virtualnom zaslonu u Windows OpenXR naglavnom uređaju. Najprije pokreni Meta Horizon Link, Air Link ili SteamVR i drži prozor igre vidljivim i odabranim na računalu.
+312	VR pokazivač (potrebno ponovno pokretanje)
+313	Kako pokazivati na izbornike u VR-u. Ruke i pogled traže uređaj i softver koji ih podržavaju; inače se koriste kontroleri.
+314	Kontroleri
+315	Ruke (pokaži i stisni prste)
+316	Pogled (zadrži za odabir)
+317	Trajanje pogleda u VR-u (ms) (potrebno ponovno pokretanje)
+318	Koliko dugo gledati stavku da bi se odabrala. Samo za pokazivač pogledom.
+319	Kad je moguće, prikaži na Discordu javnu aktivnost u izborniku, predvorju ili utrci. Način za streamere to isključuje.
+320	Otvori vodič i odaberi Postavke > Ažuriraj i ponovno pokreni.
+321	Izvanmrežni pregled
+322	Nisi na mreži
+323	Izazov ({}): pobijedi u 100 utrka
+324	Vikend izazov: {}
+325	Otključano: {#} / {#}  |  {#} / {#} G
+326	ZAKLJUČANO
+327	OTKLJUČANO
+328	POSTAVLJENO
+329	Odjaviti se iz RexLiveless?
+330	Pregled nagrade: {}
+331	Ako ne znate HDR svjetlinu (nite) zaslona, provjerite web-mjesto proizvođača.
+332	Povećavajte vršnu svjetlinu dok logotip u gornjem kvadratu ne nestane, zatim se vratite za korak.
+333	Povećavajte crnu samo dok se logotip u donjem kvadratu jedva vidi. Ostavite 0 ako ga već vidite.
+334	Kvadrati se prikazuju pokraj Vodiča kad je HDR izlaz uključen. Potrebni su Windows HDR i DirectX 12.
+335	Papirnato bijela određuje svjetlinu izbornika i bijele. Prikazuje je srednji kvadrat.
+336	Zasićenost mijenja jačinu boja. 100 je izvorna boja igre.
+337	Vršna HDR svjetlina (niti)
+338	HDR zasićenost (%)
+339	Bez obruba
+340	Monitor
+341	Preskoči uvodne videozapise

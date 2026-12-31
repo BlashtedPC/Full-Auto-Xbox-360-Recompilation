@@ -23,6 +23,17 @@ void GuideTextureDeleter::operator()(ImTextureData* texture) const {
   delete texture;
 }
 
+bool DecodeGuidePixels(std::string_view bytes, std::vector<uint8_t>& out, int& width, int& height) {
+  int components = 0;
+  std::unique_ptr<stbi_uc, decltype(&stbi_image_free)> pixels(
+      stbi_load_from_memory(reinterpret_cast<const stbi_uc*>(bytes.data()),
+                            static_cast<int>(bytes.size()), &width, &height, &components, 4),
+      stbi_image_free);
+  if (!pixels) return false;
+  out.assign(pixels.get(), pixels.get() + static_cast<size_t>(width) * height * 4);
+  return true;
+}
+
 GuideTexture DecodeGuideTexture(std::string_view bytes, float blur) {
   if (bytes.empty() || bytes.size() > 8 * 1024 * 1024) {
     return {};

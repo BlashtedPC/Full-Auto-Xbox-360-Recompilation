@@ -8,21 +8,21 @@
 #include <string_view>
 
 namespace full_auto::award_schedule {
-enum class Kind { Plate,Decal,Nameplate,Livery };
+enum class Kind { Decal,Livery };
 struct Award {Kind kind;std::string_view id,label;};
 inline constexpr std::array<Award,3> kSpecialWeekend{{
- {Kind::Nameplate,"weekend-pit-pass","Pit Pass"},
- {Kind::Nameplate,"weekend-photo-finish","Photo Finish"},
- {Kind::Nameplate,"weekend-overnight-crew","Overnight Crew"}
+ {Kind::Decal,"weekend-pit-pass","Pit Pass"},
+ {Kind::Decal,"weekend-photo-finish","Photo Finish"},
+ {Kind::Decal,"weekend-overnight-crew","Overnight Crew"}
 }};
 inline constexpr std::array<Award,8> kWeekend{{
- {Kind::Plate,"weekend-warrior-plate","Weekend Warrior"},
+ {Kind::Decal,"weekend-warrior-decal","Weekend Warrior"},
  {Kind::Decal,"wrecking-crew-decal","Wrecking Crew"},
- {Kind::Plate,"last-lap-plate","Last Lap"},
+ {Kind::Decal,"last-lap-decal","Last Lap"},
  {Kind::Decal,"apex-hunter-decal","Apex Hunter"},
- {Kind::Plate,"night-shift-plate","Night Shift"},
+ {Kind::Decal,"night-shift-decal","Night Shift"},
  {Kind::Decal,"chain-reaction-decal","Chain Reaction"},
- {Kind::Plate,"podium-run-plate","Podium Run"},
+ {Kind::Decal,"podium-run-decal","Podium Run"},
  {Kind::Decal,"grid-regular-decal","Grid Regular"}
 }};
 inline constexpr std::uint32_t kTitle=0x534507D5;

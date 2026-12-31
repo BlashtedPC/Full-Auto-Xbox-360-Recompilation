@@ -9,6 +9,7 @@
  * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
  */
 
+#include "gpu/xenos/full_auto_car_paint.h"
 #include <algorithm>
 #include <array>
 #include <cfloat>
@@ -1176,8 +1177,144 @@ void D3D12TextureCache::WitnessFullAutoEnqueuedPromptDraw(u32 pixel_fetch_mask,u
   }
 }
 
+uint32_t D3D12TextureCache::FullAutoUpload(std::vector<uint8_t> level, uint32_t size) {
+  auto* device = command_processor_.GetD3D12Provider().GetDevice();
+  UINT levels = 1;
+  while ((size >> levels) != 0) ++levels;
+  D3D12_RESOURCE_DESC tex{};
+  tex.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
+  tex.Width = tex.Height = size;
+  tex.DepthOrArraySize = 1;
+  tex.MipLevels = UINT16(levels);
+  tex.SampleDesc = {1, 0};
+  tex.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+  std::vector<D3D12_PLACED_SUBRESOURCE_FOOTPRINT> feet(levels);
+  UINT64 total = 0;
+  device->GetCopyableFootprints(&tex, 0, levels, 0, feet.data(), nullptr, nullptr, &total);
+  D3D12_RESOURCE_DESC buffer{};
+  buffer.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
+  buffer.Width = total;
+  buffer.Height = buffer.DepthOrArraySize = buffer.MipLevels = 1;
+  buffer.SampleDesc = {1, 0};
+  buffer.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
+  const D3D12_HEAP_PROPERTIES gpu{D3D12_HEAP_TYPE_DEFAULT, D3D12_CPU_PAGE_PROPERTY_UNKNOWN,
+                                  D3D12_MEMORY_POOL_UNKNOWN, 1, 1};
+  const D3D12_HEAP_PROPERTIES host{D3D12_HEAP_TYPE_UPLOAD, D3D12_CPU_PAGE_PROPERTY_UNKNOWN,
+                                   D3D12_MEMORY_POOL_UNKNOWN, 1, 1};
+  Microsoft::WRL::ComPtr<ID3D12Resource> image, upload;
+  if (FAILED(device->CreateCommittedResource(&gpu, D3D12_HEAP_FLAG_NONE, &tex,
+                                             D3D12_RESOURCE_STATE_COPY_DEST, nullptr,
+                                             IID_PPV_ARGS(&image))) ||
+      FAILED(device->CreateCommittedResource(&host, D3D12_HEAP_FLAG_NONE, &buffer,
+                                             D3D12_RESOURCE_STATE_GENERIC_READ, nullptr,
+                                             IID_PPV_ARGS(&upload))))
+    return UINT32_MAX;
+  uint8_t* memory = nullptr;
+  const D3D12_RANGE none{0, 0};
+  if (FAILED(upload->Map(0, &none, reinterpret_cast<void**>(&memory)))) return UINT32_MAX;
+  for (UINT mip = 0; mip < levels; ++mip) {
+    const uint32_t side = std::max(size >> mip, 1u);
+    for (uint32_t y = 0; y < side; ++y)
+      std::memcpy(memory + feet[mip].Offset + size_t(y) * feet[mip].Footprint.RowPitch,
+                  level.data() + size_t(y) * side * 4, size_t(side) * 4);
+    if (mip + 1 == levels) break;
+    const uint32_t half = std::max(side >> 1, 1u);
+    std::vector<uint8_t> next(size_t(half) * half * 4);
+    for (uint32_t y = 0; y < half; ++y)
+      for (uint32_t x = 0; x < half; ++x)
+        for (uint32_t k = 0; k < 4; ++k) {
+          const size_t top = (size_t(y) * 2 * side + x * 2) * 4 + k;
+          const size_t bottom = top + size_t(side) * 4;
+          next[(size_t(y) * half + x) * 4 + k] =
+              uint8_t((level[top] + level[top + 4] + level[bottom] + level[bottom + 4] + 2) / 4);
+        }
+    level = std::move(next);
+  }
+  upload->Unmap(0, nullptr);
+  // A fresh slot each time, so frames in flight keep their own view.
+  const uint32_t slot = command_processor_.RequestPersistentViewBindlessDescriptor();
+  if (slot == UINT32_MAX) return UINT32_MAX;
+  auto& commands = command_processor_.GetDeferredCommandList();
+  for (UINT mip = 0; mip < levels; ++mip) {
+    D3D12_TEXTURE_COPY_LOCATION from{}, to{};
+    from.pResource = upload.Get();
+    from.Type = D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT;
+    from.PlacedFootprint = feet[mip];
+    to.pResource = image.Get();
+    to.Type = D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX;
+    to.SubresourceIndex = mip;
+    commands.D3DCopyTextureRegion(&to, 0, 0, 0, &from, nullptr);
+  }
+  command_processor_.PushTransitionBarrier(
+      image.Get(), D3D12_RESOURCE_STATE_COPY_DEST,
+      D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE | D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
+  command_processor_.SubmitBarriers();
+  D3D12_SHADER_RESOURCE_VIEW_DESC view{};
+  view.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+  view.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2DARRAY;
+  view.Texture2DArray.ArraySize = 1;
+  view.Texture2DArray.MipLevels = levels;
+  view.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
+  device->CreateShaderResourceView(image.Get(), &view, GetTextureDescriptorCPUHandle(slot));
+  full_auto_paint_resources_.push_back(std::move(image));
+  full_auto_paint_resources_.push_back(std::move(upload));
+  return slot;
+}
+
+bool D3D12TextureCache::PrepareFullAutoPaint(float ambient[3], float shine[3]) {
+  // The body takes a plain glint and a slightly cool ambient light: the streets light
+  // warm, and with less the colours turn dim and yellow. A decal without a paint job has
+  // the car's own colour painted round it, so the sticker keeps its colours too.
+  const float top = std::max({shine[0], shine[1], shine[2], 1.0f});
+  uint8_t fill[3];
+  for (int k = 0; k < 3; ++k) fill[k] = uint8_t(std::clamp(shine[k] / top, 0.0f, 1.0f) * (k == 2 ? 190.0f : 172.0f));  // as dark as stock
+  const uint32_t fill_key = fill[0] | (fill[1] << 8) | (fill[2] << 16);
+  const auto light = [&] {
+    ambient[0] = .35f, ambient[1] = .4f, ambient[2] = .6f;
+    shine[0] = shine[1] = shine[2] = 1.f;
+  };
+  std::vector<uint8_t> level;
+  uint32_t size = 0, revision = 0;
+  {
+    std::lock_guard<std::mutex> lock(full_auto_paint::mutex);
+    if (!full_auto_paint::size) return false;
+    if (full_auto_paint::revision == full_auto_paint_revision_ &&
+        (!full_auto_paint_clear_ || fill_key == full_auto_paint_fill_)) {
+      light();
+      return full_auto_paint_descriptor_ != UINT32_MAX;
+    }
+    level = full_auto_paint::pixels;
+    size = full_auto_paint::size;
+    revision = full_auto_paint::revision;
+  }
+  if (!bindless_resources_used_ || level.size() != size_t(size) * size * 4) return false;
+  bool clear = false;
+  for (size_t at = 0; at < level.size(); at += 4) {
+    const uint32_t alpha = level[at + 3];
+    if (alpha < 255) {
+      clear = true;
+      for (int k = 0; k < 3; ++k) level[at + k] = uint8_t((level[at + k] * alpha + fill[k] * (255 - alpha)) / 255);
+      level[at + 3] = 255;
+    }
+  }
+  const uint32_t slot = FullAutoUpload(std::move(level), size);
+  if (slot == UINT32_MAX) return false;
+  full_auto_paint_descriptor_ = slot;
+  full_auto_paint_revision_ = revision;
+  full_auto_paint_clear_ = clear;
+  full_auto_paint_fill_ = fill_key;
+  light();
+  return true;
+}
+
 u32 D3D12TextureCache::GetActiveTextureBindlessSRVIndex(
     const D3D12Shader::TextureBinding& host_shader_binding) {
+  if (full_auto_paint_draw_ && full_auto_paint_descriptor_ != UINT32_MAX) {
+    if (auto* b = GetValidTextureBinding(host_shader_binding.fetch_constant)) {
+      std::lock_guard<std::mutex> lock(full_auto_paint::mutex);
+      if (full_auto_paint::sheet_pages.count(b->key.base_page)) return full_auto_paint_descriptor_;
+    }
+  }
   if(auto* b=GetValidTextureBinding(host_shader_binding.fetch_constant)){
     const auto alt=FullAutoPilotDescriptor(b,host_shader_binding.is_signed);
     if(alt!=UINT32_MAX){

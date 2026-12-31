@@ -8,337 +8,334 @@
 8	Text atenuat
 9	Botons
 10	Sales actives
-11	Matrícules
-12	Adhesius
-13	Pintures
-14	Invitació acceptada. Full Auto provarà d'unir-se.
-15	Sense connexió
-16	Sessió iniciada a RexLiveless
-17	Full Auto en línia
-18	Vols tancar la sessió?
-19	Assoliment
-20	Missatge
-21	Notificació
-22	Crèdits
-23	Assignacions de tecles
-24	Detalls del progrés
-25	Avatars de Xbox 360
-26	Aquest joc no admet avatars.
-27	Aquest joc no admet avatars de Xbox 360.
-28	El mode de streaming està activat
-29	La Guia RexLiveless, els missatges, les invitacions i els detalls de les sales estan amagats aquí.
-30	Les altres aplicacions i superposicions del sistema no s'amaguen.
-31	Desactiva la superposició d'OBS
-32	Activa la superposició d'OBS
-33	La superposició local d'OBS no està escoltant.
-34	Discord Rich Presence: no disponible (la biblioteca opcional d'escriptori no està instal·lada).
-35	Tanca la Guia
-36	Desactiva el mode de streaming
-37	Activa el mode de streaming
-38	Inicia la sessió per veure els jocs jugats.
-39	Torna als jocs jugats
-40	Encara no hi ha cap assoliment desblocat.
-41	S'estan carregant els jocs…
-42	Encara no hi ha jocs jugats.
-43	Estat de la xarxa: {}
-44	Sincronitza els assoliments obtinguts localment
-45	Versió de la Guia: 1.0
-46	Inicia la sessió per gestionar el compte.
-47	Vols sortir de Full Auto?
-48	Ja no tens la sessió iniciada a RexLiveless. Torna a Full Auto i tria Xbox Live per iniciar-la.
-49	El teu perfil de RexLiveless ha iniciat la sessió, però el servei no està connectat. Comprova la connexió i torna a provar Xbox Live.
-50	Connectat a RexLiveless. Torna a Full Auto i tria Xbox Live per continuar.
-51	Torna a Full Auto
-52	DLC oficial
-53	No s'ha publicat cap DLC de joc oficial per a Full Auto.
-54	Mods locals no oficials
-55	Mods locals
-56	La carpeta local de contingut no està disponible.
-57	Actualitza els mods
-58	Aquesta carpeta local de mods no està disponible.
-59	S'estan comprovant les carpetes locals de mods…
-60	No s'ha trobat cap manifest de mod compatible.
-61	La vista prèvia local no està disponible.
-62	S'està comprovant la vista prèvia…
-63	Pintura
-64	Adhesiu
-65	Placa de nom
-66	Matrícula
-67	Només es mostra el primer conjunt marcat.
-68	Només vista prèvia. Aquests fitxers no s'apliquen als cotxes ni es comparteixen en línia.
-69	Només vista prèvia
-70	Les vistes prèvies de cosmètics estan desactivades. Activa Mostra cosmètics a la configuració del joc.
-71	No s'ha triat cap cosmètic
-72	Desblocat. Torna'l a triar per equipar-lo.
-73	La vista prèvia de la imatge no està disponible.
-74	Tria de recompenses
-75	Sense matrícula
-76	Sense adhesiu
-77	Sense placa de nom
-78	Pintura original
-79	Joc consecutiu: 7 dies
-80	Joc consecutiu: 30 dies
-81	Vista prèvia de recompensa fixada
-82	Vista prèvia d'insígnia de país. Navegar no posa cap bandera a la sala.
-83	Vistes prèvies d'insígnies de país
-84	Sense bandera
-85	La música personalitzada no està disponible per al perfil local actiu.
-86	La ruta d'àudio no està disponible.
-87	Banda sonora original
-88	S'està preparant la pista…
-89	S'està esperant el relleu de la banda sonora…
-90	Sona: {}
-91	S'està restaurant la banda sonora original…
-92	La música personalitzada no ha pogut confirmar una ruta d'àudio segura.
-93	Desactivat (banda sonora original)
-94	Barreja les pistes
-95	No s'ha trobat cap pista WAV.
-96	Pistes
-97	Estat a Discord: activat
-98	Estat a Discord: desactivat
-99	Gràfics
-100	Elements en pantalla
-101	Accessibilitat
-102	F6 obre directament la configuració del joc. Els canvis es desen localment.
-103	Desat. Reinicia Full Auto per aplicar els canvis.
-104	No s'ha pogut desar la configuració de Full Auto. El fitxer existent no s'ha modificat.
-105	Aquesta opció està blocada per l'inici actual.
-106	Reinicia Full Auto per aplicar aquesta opció.
-107	S'està desant…
-108	Calibratge infraroig del Wii Remote
-109	Calibra la punteria del Wii Remote
-110	Posa una barra de sensors amb corrent prop de la pantalla. Tria un Wii Remote i comença el calibratge. Mantén-lo quiet a cada marcador i tria Captura.
-111	Cerca Wii Remotes
-112	No s'ha trobat cap Wii Remote compatible.
-113	Tria un Wii Remote.
-114	Selecció del Wii Remote
-115	Wii Remote {}
-116	Comandament
-117	Carrega el calibratge desat
-118	S'ha carregat el calibratge desat d'aquest comandament.
-119	No hi ha cap calibratge desat per a aquest perfil i Wii Remote.
-120	Comença el calibratge
-121	S'està esperant un senyal nou de la barra de sensors.
-122	Tria un Wii Remote connectat i torna-ho a provar.
-123	Captura
-124	Punteria estable. Tria Captura.
-125	Calibratge desat. Carrega'l després de tornar a connectar.
-126	Calibratge capturat per a aquesta connexió. No s'ha pogut desar un calibratge reutilitzable per a aquest comandament.
-127	El calibratge ha fallat. Comprova la barra de sensors i torna-ho a provar.
-128	Calibratge cancel·lat. Torna a connectar i selecciona el comandament.
-129	Mantén el comandament quiet fins que el marcador estigui a punt.
-130	Cal un perfil de jugador local.
-131	Calibratge del Wii Remote
-132	Calibra un Wii Remote
-133	Canvia a la finestra del joc i actualitza els dispositius. Calibratge cancel·lat.
-134	Aguanta el Wii Remote horitzontal. La direcció per inclinació serveix per a curses en solitari sense connexió. Un comandament amb ID estable pot recordar el calibratge en aquest compte de Windows.
-135	Actualitza els Wii Remotes
-136	No s'ha trobat cap Wii Remote compatible sense accessoris.
-137	Controlador
-138	Comença el calibratge
-139	No es pot començar. Comprova que el comandament estigui connectat sense accessoris i actualitza.
-140	Mantén el comandament al centre.
-141	Inclina'l a l'esquerra i aguanta.
-142	Inclina'l a la dreta i aguanta.
-143	Captura la posició
-144	Posició no capturada. Mantén la postura demanada i torna-ho a provar.
-145	Fes servir aquest calibratge
-146	No s'ha pogut confirmar el calibratge.
-147	Calibratge desat en aquest PC. Activa la direcció per inclinació Wii a Controls.
-148	Calibrat per a aquesta sessió. Activa la direcció per inclinació Wii a Controls.
-149	Tanca la configuració de Wii
-150	Canvi manual amb volant i palanca: activat
-151	Canvi manual amb volant i palanca: desactivat
-152	Activa el canvi manual per fer servir la palanca assignada o les lleves del volant. Els pedals separats també funcionen amb l'automàtic.
-153	Direcció per inclinació Wii Remote: activada
-154	Direcció per inclinació Wii Remote: desactivada
-155	Apuntar a la Guia amb Wii: activat
-156	Apuntar a la Guia amb Wii: desactivat
-157	Pedals i palanca de canvis separats
-158	Configurar el volant requereix una finestra activa i una carpeta local de configuració compatible.
-159	Escriu com a màxim dos noms de tecla separats per una coma.
-160	Escriu noms de tecla vàlids separats per comes.
-161	Personalitzat
-162	Vols restablir aquesta pàgina?
-163	Actualitza les sales
-164	Ara no hi ha cap sessió de Full Auto a la llista.
-165	Amfitrió desconegut
-166	Competitiu
-167	Convida un amic
-168	Tria un amic connectat
-169	No s'ha pogut llegir el tema desat de la Guia.
-170	No s'ha pogut desar la imatge de fons.
-171	Tema de la Guia desat en aquest PC.
-172	No s'ha pogut desar el tema.
-173	Mode: fosc
-174	Mode: clar
-175	Tema: {}
-176	Mostra temes sensibles: sí
-177	Mostra temes sensibles: no
-178	Sons de la Guia: activats
-179	Sons de la Guia: desactivats
-180	Missatges de: només amics
-181	Missatges de: tothom
-182	Notificacions emergents: activades
-183	Notificacions emergents: desactivades
-184	Xat de veu: desactivat
-185	Sincronització d'assoliments: activada
-186	Sincronització d'assoliments: desactivada
-187	No s'inclouen sons opcionals de la Guia.
-188	Treu el m'agrada del tema
-189	Nom del tema
-190	Comparteix el tema a RexLiveless
-191	S'està editant: {}
-192	Opacitat del fons
-193	Difuminat de la imatge de fons
-194	Camí d'un fons PNG o JPEG
-195	Carrega el fons
-196	Tria un PNG o JPEG de menys de 8 MiB i fins a 4096 píxels per costat.
-197	Treu el fons
-198	Desa el tema
-199	S'ha aplicat el tema de la comunitat. Desa'l per conservar-lo en aquest PC.
-200	No s'ha pogut llegir aquest tema de la comunitat.
-201	Tria un PNG llegible de menys d'1 MiB.
-202	Tria un PNG de 256 × 256.
-203	Inicia la sessió per canviar la imatge de jugador.
-204	Imatge de jugador {}
-205	Connecta't a RexLiveless per veure imatges de jugador.
-206	Cerca jocs
-207	Torna a la base d'imatges
-208	Anterior
-209	Següent
-210	Desconnectat
-211	Servidor personalitzat:
-212	Inicia la sessió per afegir un amic.
-213	Afegeix un amic
-214	Envia una sol·licitud d'amistat
-215	Inicia la sessió per veure les sol·licituds d'amistat.
-216	No hi ha cap sol·licitud d'amistat pendent.
-217	{}  (enviada per tu)
-218	Ara mateix
-219	Inicia la sessió per veure perfils.
-220	La targeta d'aquest jugador no està disponible. Afegeix-lo com a amic per veure-la.
-221	Inicia la sessió per veure jugadors recents.
-222	Juga una partida en línia per veure jugadors aquí.
-223	Jugador de RexLiveless
-224	S'està carregant el perfil del jugador…
-225	Inicia la sessió per veure els amics.
-226	Convida a la cursa
-227	Inicia la sessió per veure els missatges.
-228	Torna a prémer per suprimir
-229	Se suprimeix d'aquest dispositiu
-230	S'està cercant la sessió de la invitació.
-231	No t'has pogut unir a aquesta sessió de Full Auto.
-232	Ressalta un repte per veure'n la recompensa.
-233	Temps total de joc: {}
-234	Aquest dispositiu
-235	Temps total de joc: no disponible
-236	Registre de curses en aquest dispositiu
-237	Curses acabades: {#}    Curses guanyades: {#}
-238	Encara no hi ha registres locals verificats.
-239	Els assoliments es carreguen amb el joc.
-240	Les dades d'assoliments de Full Auto no estan a punt. Comprova o repara la instal·lació del joc.
-241	Assoliment no disponible.
-242	Desblocat
-243	Tria una classificació
-244	Inicia la sessió a RexLiveless o juga sense connexió.
-245	Mode de pantalla
-246	En finestra
-247	VSync
-248	Amb quina nitidesa es dibuixa el joc. Automàtic segueix la resolució de l'escriptori. Abaixa-ho si la targeta gràfica no aguanta 60 FPS. Full Auto es va fer per a 720p i s'escala en passos enters, així que 1080p es dibuixa a 1440p i es redueix. Reinicia Full Auto per aplicar-ho.
-249	Automàtic (resolució de l'escriptori)
-250	720p (original)
-251	Defineix l'idioma de la Guia del joc i dels textos propis de Full Auto, si el joc té aquest idioma. Reinicia per aplicar-ho.
-252	Fixa la freqüència d'imatges
-253	Manté el joc a 60 o 30 imatges per segon. 60 és més fluid. 30 és més fàcil de mantenir en curses plenes en PC lents. Des de la Guia del joc s'aplica a l'instant.
-254	Filtratge anisotròpic
-255	Com el joc original
-256	Motor de renderització
-257	DirectX 12 és el predeterminat i manté 60 FPS. Vulkan és més lent: les curses poden baixar molt per sota de 60, sobretot en 4K i mentre compila shaders per primer cop. Reinicia Full Auto després de canviar-lo.
-258	Mostra el comptador de FPS
-259	Un petit comptador d'imatges al costat del rellotge als menús i les curses.
-260	Mostra el rellotge a dalt a la dreta.
-261	Mostra el nombre de partides actives al menú principal.
-262	Mostra el missatge del dia
-263	Mostra el missatge del dia al menú principal.
-264	Mostra al menú principal les línies del creador i els agraïments.
-265	Mostra la cinta de notícies
-266	Mostra el text que es desplaça al costat del rellotge.
-267	Mostra reptes de cap de setmana i de temporada
-268	Mostra les targetes de reptes al menú principal.
-269	Mostra finestres emergents d'assoliments i desblocatges.
-270	Mostra vistes prèvies opcionals d'imatges a la Guia RexLiveless. La vista prèvia no equipa ni comparteix cosmètics.
-271	Amaga el contingut i les finestres emergents de la Guia RexLiveless en fer streaming. No amaga altres aplicacions ni superposicions.
-272	Font de navegador per a OBS
-273	Etiqueta pública opcional d'activitat des d'una font de navegador local. Cal el mode de streaming; no es comparteixen dades del compte ni de partides.
-274	Comandament amb teclat i ratolí
-275	Resposta millorada del controlador (cal reiniciar)
-276	Afegeix vibració als gallets en controladors SDL compatibles. La vibració normal del joc funciona encara que estigui desactivat.
-277	Zona morta del joystick esquerre (%) (cal reiniciar)
-278	Ignora petits moviments del joystick esquerre en comandaments SDL. No canvia el joystick dret ni el volant. Reinicia Full Auto per aplicar-ho.
-279	Predeterminat: la tecla ` / ~ sota Esc (sense Maj).
-280	Obre la Guia RexLiveless
-281	Accelerador / gallet dret
-282	Fre / gallet esquerre
-283	Gira a l'esquerra
-284	Gira a la dreta
-285	Botó A
-286	Botó B
-287	Botó X
-288	Botó Y
-289	Botó superior esquerre
-290	Botó superior dret
-291	Àudio mono
-292	Barreja l'àudio del joc en canals frontals esquerre i dret idèntics.
-293	Sortida HDR
-294	Fa servir Direct3D 12 scRGB quan l'HDR del Windows està actiu a la pantalla.
-295	Blanc de paper HDR (nits)
-296	Lluminositat del blanc en HDR. Es pot ajustar sense reiniciar la sessió HDR.
-297	Nivell de negre HDR (passos de 0,001 nits)
-298	Puja el negre HDR només si es perden detalls foscos. 0 conserva el negre total; 1000 és 1 nit.
-299	Visió del color
-300	Ajusta els colors del joc al motor Direct3D 12.
-301	Contrast alt
-302	Augmenta el contrast de la imatge al motor Direct3D 12.
-303	Indicacions originals de botons als menús (cal reiniciar)
-304	Canvia les imatges originals de botons que es carreguen al proper inici. No reassigna botons. La Guia RexLiveless segueix el dispositiu actiu per separat.
-305	Automàtic (últim dispositiu)
-306	Steam Controller original
-307	Trackpad de l'Steam Controller
-308	Fes servir qualsevol trackpad en maquinari compatible de segona generació. Si Steam Input proporciona el ratolí, tria Steam Input i assigna un pad com a ratolí i el seu clic com a clic esquerre. Desactivat només treu el punter integrat.
-309	Trackpad dret (automàtic)
-310	Trackpad esquerre
-311	Ratolí de Steam Input i indicacions de botons
-312	Desactivat (punter normal)
-313	Pantalla virtual de VR (cal reiniciar)
-314	Mostra el joc en una pantalla virtual en un visor Windows OpenXR. Obre primer Meta Horizon Link, Air Link o SteamVR i mantén la finestra del joc visible i seleccionada al PC.
-315	Punter de VR (cal reiniciar)
-316	Com apuntar als menús en VR. Les mans i la mirada requereixen un visor i programari que les admetin; si no, es fan servir els controladors.
-317	Controladors
-318	Mans (apunta i pessiga)
-319	Mirada (mantén per triar)
-320	Durada de la mirada en VR (ms) (cal reiniciar)
-321	Quanta estona cal mirar un element per triar-lo. Només per al punter de mirada.
-322	Mostra a Discord l'activitat pública del menú, la sala o la cursa quan es pugui. El mode de streaming ho desactiva.
-323	Obre la Guia i tria Preferències > Actualitza i reinicia.
-324	Vista prèvia sense connexió
-325	Sense connexió
-326	Repte ({}): guanya 100 curses
-327	Repte de cap de setmana: {}
-328	{#} / {#} desblocats  |  {#} / {#} G
-329	BLOCAT
-330	DESBLOCAT
-331	EQUIPAT
-332	Vols tancar la sessió de RexLiveless?
-333	Vista prèvia de la recompensa: {}
-334	Si no saps la lluminositat HDR (nits) de la pantalla, consulta el web del fabricant.
-335	Puja la brillantor màxima fins que desaparegui el logotip del quadrat de dalt i torna un pas enrere.
-336	Puja el negre només fins que el logotip del quadrat de baix es vegi a penes. Deixa 0 si ja el veus.
-337	Els quadrats es mostren al costat de la Guia amb la sortida HDR activada. Calen l'HDR de Windows i DirectX 12.
-338	El blanc de paper defineix la brillantor dels menús i dels blancs. El quadrat central ho mostra.
-339	La saturació canvia la intensitat del color. 100 és el color del joc.
-340	Brillantor màxima HDR (nits)
-341	Saturació HDR (%)
-342	Sense vores
-343	Monitor
-344	Omet els vídeos d'introducció
+11	Adhesius
+12	Pintures
+13	Invitació acceptada. Full Auto provarà d'unir-se.
+14	Sense connexió
+15	Sessió iniciada a RexLiveless
+16	Full Auto en línia
+17	Vols tancar la sessió?
+18	Assoliment
+19	Missatge
+20	Notificació
+21	Crèdits
+22	Assignacions de tecles
+23	Detalls del progrés
+24	Avatars de Xbox 360
+25	Aquest joc no admet avatars.
+26	Aquest joc no admet avatars de Xbox 360.
+27	El mode de streaming està activat
+28	La Guia RexLiveless, els missatges, les invitacions i els detalls de les sales estan amagats aquí.
+29	Les altres aplicacions i superposicions del sistema no s'amaguen.
+30	Desactiva la superposició d'OBS
+31	Activa la superposició d'OBS
+32	La superposició local d'OBS no està escoltant.
+33	Discord Rich Presence: no disponible (la biblioteca opcional d'escriptori no està instal·lada).
+34	Tanca la Guia
+35	Desactiva el mode de streaming
+36	Activa el mode de streaming
+37	Inicia la sessió per veure els jocs jugats.
+38	Torna als jocs jugats
+39	Encara no hi ha cap assoliment desblocat.
+40	S'estan carregant els jocs…
+41	Encara no hi ha jocs jugats.
+42	Estat de la xarxa: {}
+43	Sincronitza els assoliments obtinguts localment
+44	Versió de la Guia: 1.0
+45	Inicia la sessió per gestionar el compte.
+46	Vols sortir de Full Auto?
+47	Ja no tens la sessió iniciada a RexLiveless. Torna a Full Auto i tria Xbox Live per iniciar-la.
+48	El teu perfil de RexLiveless ha iniciat la sessió, però el servei no està connectat. Comprova la connexió i torna a provar Xbox Live.
+49	Connectat a RexLiveless. Torna a Full Auto i tria Xbox Live per continuar.
+50	Torna a Full Auto
+51	DLC oficial
+52	No s'ha publicat cap DLC de joc oficial per a Full Auto.
+53	Mods locals no oficials
+54	Mods locals
+55	La carpeta local de contingut no està disponible.
+56	Actualitza els mods
+57	Aquesta carpeta local de mods no està disponible.
+58	S'estan comprovant les carpetes locals de mods…
+59	No s'ha trobat cap manifest de mod compatible.
+60	La vista prèvia local no està disponible.
+61	S'està comprovant la vista prèvia…
+62	Pintura
+63	Adhesiu
+64	Placa de nom
+65	Només es mostra el primer conjunt marcat.
+66	Només vista prèvia. Aquests fitxers no s'apliquen als cotxes ni es comparteixen en línia.
+67	Només vista prèvia
+68	Les vistes prèvies de cosmètics estan desactivades. Activa Mostra cosmètics a la configuració del joc.
+69	No s'ha triat cap cosmètic
+70	Desblocat. Torna'l a triar per equipar-lo.
+71	La vista prèvia de la imatge no està disponible.
+72	Tria de recompenses
+73	Sense adhesiu
+74	Sense placa de nom
+75	Pintura original
+76	Joc consecutiu: 7 dies
+77	Joc consecutiu: 30 dies
+78	Vista prèvia de recompensa fixada
+79	Vista prèvia d'insígnia de país. Navegar no posa cap bandera a la sala.
+80	Vistes prèvies d'insígnies de país
+81	Sense bandera
+82	La música personalitzada no està disponible per al perfil local actiu.
+83	La ruta d'àudio no està disponible.
+84	Banda sonora original
+85	S'està preparant la pista…
+86	S'està esperant el relleu de la banda sonora…
+87	Sona: {}
+88	S'està restaurant la banda sonora original…
+89	La música personalitzada no ha pogut confirmar una ruta d'àudio segura.
+90	Desactivat (banda sonora original)
+91	Barreja les pistes
+92	No s'ha trobat cap pista WAV.
+93	Pistes
+94	Estat a Discord: activat
+95	Estat a Discord: desactivat
+96	Gràfics
+97	Elements en pantalla
+98	Accessibilitat
+99	F6 obre directament la configuració del joc. Els canvis es desen localment.
+100	Desat. Reinicia Full Auto per aplicar els canvis.
+101	No s'ha pogut desar la configuració de Full Auto. El fitxer existent no s'ha modificat.
+102	Aquesta opció està blocada per l'inici actual.
+103	Reinicia Full Auto per aplicar aquesta opció.
+104	S'està desant…
+105	Calibratge infraroig del Wii Remote
+106	Calibra la punteria del Wii Remote
+107	Posa una barra de sensors amb corrent prop de la pantalla. Tria un Wii Remote i comença el calibratge. Mantén-lo quiet a cada marcador i tria Captura.
+108	Cerca Wii Remotes
+109	No s'ha trobat cap Wii Remote compatible.
+110	Tria un Wii Remote.
+111	Selecció del Wii Remote
+112	Wii Remote {}
+113	Comandament
+114	Carrega el calibratge desat
+115	S'ha carregat el calibratge desat d'aquest comandament.
+116	No hi ha cap calibratge desat per a aquest perfil i Wii Remote.
+117	Comença el calibratge
+118	S'està esperant un senyal nou de la barra de sensors.
+119	Tria un Wii Remote connectat i torna-ho a provar.
+120	Captura
+121	Punteria estable. Tria Captura.
+122	Calibratge desat. Carrega'l després de tornar a connectar.
+123	Calibratge capturat per a aquesta connexió. No s'ha pogut desar un calibratge reutilitzable per a aquest comandament.
+124	El calibratge ha fallat. Comprova la barra de sensors i torna-ho a provar.
+125	Calibratge cancel·lat. Torna a connectar i selecciona el comandament.
+126	Mantén el comandament quiet fins que el marcador estigui a punt.
+127	Cal un perfil de jugador local.
+128	Calibratge del Wii Remote
+129	Calibra un Wii Remote
+130	Canvia a la finestra del joc i actualitza els dispositius. Calibratge cancel·lat.
+131	Aguanta el Wii Remote horitzontal. La direcció per inclinació serveix per a curses en solitari sense connexió. Un comandament amb ID estable pot recordar el calibratge en aquest compte de Windows.
+132	Actualitza els Wii Remotes
+133	No s'ha trobat cap Wii Remote compatible sense accessoris.
+134	Controlador
+135	Comença el calibratge
+136	No es pot començar. Comprova que el comandament estigui connectat sense accessoris i actualitza.
+137	Mantén el comandament al centre.
+138	Inclina'l a l'esquerra i aguanta.
+139	Inclina'l a la dreta i aguanta.
+140	Captura la posició
+141	Posició no capturada. Mantén la postura demanada i torna-ho a provar.
+142	Fes servir aquest calibratge
+143	No s'ha pogut confirmar el calibratge.
+144	Calibratge desat en aquest PC. Activa la direcció per inclinació Wii a Controls.
+145	Calibrat per a aquesta sessió. Activa la direcció per inclinació Wii a Controls.
+146	Tanca la configuració de Wii
+147	Canvi manual amb volant i palanca: activat
+148	Canvi manual amb volant i palanca: desactivat
+149	Activa el canvi manual per fer servir la palanca assignada o les lleves del volant. Els pedals separats també funcionen amb l'automàtic.
+150	Direcció per inclinació Wii Remote: activada
+151	Direcció per inclinació Wii Remote: desactivada
+152	Apuntar a la Guia amb Wii: activat
+153	Apuntar a la Guia amb Wii: desactivat
+154	Pedals i palanca de canvis separats
+155	Configurar el volant requereix una finestra activa i una carpeta local de configuració compatible.
+156	Escriu com a màxim dos noms de tecla separats per una coma.
+157	Escriu noms de tecla vàlids separats per comes.
+158	Personalitzat
+159	Vols restablir aquesta pàgina?
+160	Actualitza les sales
+161	Ara no hi ha cap sessió de Full Auto a la llista.
+162	Amfitrió desconegut
+163	Competitiu
+164	Convida un amic
+165	Tria un amic connectat
+166	No s'ha pogut llegir el tema desat de la Guia.
+167	No s'ha pogut desar la imatge de fons.
+168	Tema de la Guia desat en aquest PC.
+169	No s'ha pogut desar el tema.
+170	Mode: fosc
+171	Mode: clar
+172	Tema: {}
+173	Mostra temes sensibles: sí
+174	Mostra temes sensibles: no
+175	Sons de la Guia: activats
+176	Sons de la Guia: desactivats
+177	Missatges de: només amics
+178	Missatges de: tothom
+179	Notificacions emergents: activades
+180	Notificacions emergents: desactivades
+181	Xat de veu: desactivat
+182	Sincronització d'assoliments: activada
+183	Sincronització d'assoliments: desactivada
+184	No s'inclouen sons opcionals de la Guia.
+185	Treu el m'agrada del tema
+186	Nom del tema
+187	Comparteix el tema a RexLiveless
+188	S'està editant: {}
+189	Opacitat del fons
+190	Difuminat de la imatge de fons
+191	Camí d'un fons PNG o JPEG
+192	Carrega el fons
+193	Tria un PNG o JPEG de menys de 8 MiB i fins a 4096 píxels per costat.
+194	Treu el fons
+195	Desa el tema
+196	S'ha aplicat el tema de la comunitat. Desa'l per conservar-lo en aquest PC.
+197	No s'ha pogut llegir aquest tema de la comunitat.
+198	Tria un PNG llegible de menys d'1 MiB.
+199	Tria un PNG de 256 × 256.
+200	Inicia la sessió per canviar la imatge de jugador.
+201	Imatge de jugador {}
+202	Connecta't a RexLiveless per veure imatges de jugador.
+203	Cerca jocs
+204	Torna a la base d'imatges
+205	Anterior
+206	Següent
+207	Desconnectat
+208	Servidor personalitzat:
+209	Inicia la sessió per afegir un amic.
+210	Afegeix un amic
+211	Envia una sol·licitud d'amistat
+212	Inicia la sessió per veure les sol·licituds d'amistat.
+213	No hi ha cap sol·licitud d'amistat pendent.
+214	{}  (enviada per tu)
+215	Ara mateix
+216	Inicia la sessió per veure perfils.
+217	La targeta d'aquest jugador no està disponible. Afegeix-lo com a amic per veure-la.
+218	Inicia la sessió per veure jugadors recents.
+219	Juga una partida en línia per veure jugadors aquí.
+220	Jugador de RexLiveless
+221	S'està carregant el perfil del jugador…
+222	Inicia la sessió per veure els amics.
+223	Convida a la cursa
+224	Inicia la sessió per veure els missatges.
+225	Torna a prémer per suprimir
+226	Se suprimeix d'aquest dispositiu
+227	S'està cercant la sessió de la invitació.
+228	No t'has pogut unir a aquesta sessió de Full Auto.
+229	Ressalta un repte per veure'n la recompensa.
+230	Temps total de joc: {}
+231	Aquest dispositiu
+232	Temps total de joc: no disponible
+233	Registre de curses en aquest dispositiu
+234	Curses acabades: {#}    Curses guanyades: {#}
+235	Encara no hi ha registres locals verificats.
+236	Els assoliments es carreguen amb el joc.
+237	Les dades d'assoliments de Full Auto no estan a punt. Comprova o repara la instal·lació del joc.
+238	Assoliment no disponible.
+239	Desblocat
+240	Tria una classificació
+241	Inicia la sessió a RexLiveless o juga sense connexió.
+242	Mode de pantalla
+243	En finestra
+244	VSync
+245	Amb quina nitidesa es dibuixa el joc. Automàtic segueix la resolució de l'escriptori. Abaixa-ho si la targeta gràfica no aguanta 60 FPS. Full Auto es va fer per a 720p i s'escala en passos enters, així que 1080p es dibuixa a 1440p i es redueix. Reinicia Full Auto per aplicar-ho.
+246	Automàtic (resolució de l'escriptori)
+247	720p (original)
+248	Defineix l'idioma de la Guia del joc i dels textos propis de Full Auto, si el joc té aquest idioma. Reinicia per aplicar-ho.
+249	Fixa la freqüència d'imatges
+250	Manté el joc a 60 o 30 imatges per segon. 60 és més fluid. 30 és més fàcil de mantenir en curses plenes en PC lents. Des de la Guia del joc s'aplica a l'instant.
+251	Filtratge anisotròpic
+252	Com el joc original
+253	Motor de renderització
+254	DirectX 12 és el predeterminat i manté 60 FPS. Vulkan és més lent: les curses poden baixar molt per sota de 60, sobretot en 4K i mentre compila shaders per primer cop. Reinicia Full Auto després de canviar-lo.
+255	Mostra el comptador de FPS
+256	Un petit comptador d'imatges al costat del rellotge als menús i les curses.
+257	Mostra el rellotge a dalt a la dreta.
+258	Mostra el nombre de partides actives al menú principal.
+259	Mostra el missatge del dia
+260	Mostra el missatge del dia al menú principal.
+261	Mostra al menú principal les línies del creador i els agraïments.
+262	Mostra la cinta de notícies
+263	Mostra el text que es desplaça al costat del rellotge.
+264	Mostra reptes de cap de setmana i de temporada
+265	Mostra les targetes de reptes al menú principal.
+266	Mostra finestres emergents d'assoliments i desblocatges.
+267	Mostra vistes prèvies opcionals d'imatges a la Guia RexLiveless. La vista prèvia no equipa ni comparteix cosmètics.
+268	Amaga el contingut i les finestres emergents de la Guia RexLiveless en fer streaming. No amaga altres aplicacions ni superposicions.
+269	Font de navegador per a OBS
+270	Etiqueta pública opcional d'activitat des d'una font de navegador local. Cal el mode de streaming; no es comparteixen dades del compte ni de partides.
+271	Comandament amb teclat i ratolí
+272	Resposta millorada del controlador (cal reiniciar)
+273	Afegeix vibració als gallets en controladors SDL compatibles. La vibració normal del joc funciona encara que estigui desactivat.
+274	Zona morta del joystick esquerre (%) (cal reiniciar)
+275	Ignora petits moviments del joystick esquerre en comandaments SDL. No canvia el joystick dret ni el volant. Reinicia Full Auto per aplicar-ho.
+276	Predeterminat: la tecla ` / ~ sota Esc (sense Maj).
+277	Obre la Guia RexLiveless
+278	Accelerador / gallet dret
+279	Fre / gallet esquerre
+280	Gira a l'esquerra
+281	Gira a la dreta
+282	Botó A
+283	Botó B
+284	Botó X
+285	Botó Y
+286	Botó superior esquerre
+287	Botó superior dret
+288	Àudio mono
+289	Barreja l'àudio del joc en canals frontals esquerre i dret idèntics.
+290	Sortida HDR
+291	Fa servir Direct3D 12 scRGB quan l'HDR del Windows està actiu a la pantalla.
+292	Blanc de paper HDR (nits)
+293	Lluminositat del blanc en HDR. Es pot ajustar sense reiniciar la sessió HDR.
+294	Nivell de negre HDR (passos de 0,001 nits)
+295	Puja el negre HDR només si es perden detalls foscos. 0 conserva el negre total; 1000 és 1 nit.
+296	Visió del color
+297	Ajusta els colors del joc al motor Direct3D 12.
+298	Contrast alt
+299	Augmenta el contrast de la imatge al motor Direct3D 12.
+300	Indicacions originals de botons als menús (cal reiniciar)
+301	Canvia les imatges originals de botons que es carreguen al proper inici. No reassigna botons. La Guia RexLiveless segueix el dispositiu actiu per separat.
+302	Automàtic (últim dispositiu)
+303	Steam Controller original
+304	Trackpad de l'Steam Controller
+305	Fes servir qualsevol trackpad en maquinari compatible de segona generació. Si Steam Input proporciona el ratolí, tria Steam Input i assigna un pad com a ratolí i el seu clic com a clic esquerre. Desactivat només treu el punter integrat.
+306	Trackpad dret (automàtic)
+307	Trackpad esquerre
+308	Ratolí de Steam Input i indicacions de botons
+309	Desactivat (punter normal)
+310	Pantalla virtual de VR (cal reiniciar)
+311	Mostra el joc en una pantalla virtual en un visor Windows OpenXR. Obre primer Meta Horizon Link, Air Link o SteamVR i mantén la finestra del joc visible i seleccionada al PC.
+312	Punter de VR (cal reiniciar)
+313	Com apuntar als menús en VR. Les mans i la mirada requereixen un visor i programari que les admetin; si no, es fan servir els controladors.
+314	Controladors
+315	Mans (apunta i pessiga)
+316	Mirada (mantén per triar)
+317	Durada de la mirada en VR (ms) (cal reiniciar)
+318	Quanta estona cal mirar un element per triar-lo. Només per al punter de mirada.
+319	Mostra a Discord l'activitat pública del menú, la sala o la cursa quan es pugui. El mode de streaming ho desactiva.
+320	Obre la Guia i tria Preferències > Actualitza i reinicia.
+321	Vista prèvia sense connexió
+322	Sense connexió
+323	Repte ({}): guanya 100 curses
+324	Repte de cap de setmana: {}
+325	{#} / {#} desblocats  |  {#} / {#} G
+326	BLOCAT
+327	DESBLOCAT
+328	EQUIPAT
+329	Vols tancar la sessió de RexLiveless?
+330	Vista prèvia de la recompensa: {}
+331	Si no saps la lluminositat HDR (nits) de la pantalla, consulta el web del fabricant.
+332	Puja la brillantor màxima fins que desaparegui el logotip del quadrat de dalt i torna un pas enrere.
+333	Puja el negre només fins que el logotip del quadrat de baix es vegi a penes. Deixa 0 si ja el veus.
+334	Els quadrats es mostren al costat de la Guia amb la sortida HDR activada. Calen l'HDR de Windows i DirectX 12.
+335	El blanc de paper defineix la brillantor dels menús i dels blancs. El quadrat central ho mostra.
+336	La saturació canvia la intensitat del color. 100 és el color del joc.
+337	Brillantor màxima HDR (nits)
+338	Saturació HDR (%)
+339	Sense vores
+340	Monitor
+341	Omet els vídeos d'introducció

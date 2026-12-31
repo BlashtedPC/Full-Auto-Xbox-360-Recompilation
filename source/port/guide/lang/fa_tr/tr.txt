@@ -8,337 +8,334 @@
 8	Soluk metin
 9	Düğmeler
 10	Etkin Lobiler
-11	Plakalar
-12	Çıkartmalar
-13	Boyalar
-14	Davet kabul edildi. Full Auto katılmayı deneyecek.
-15	Çevrimdışı
-16	RexLiveless oturumu açık
-17	Full Auto çevrimiçi
-18	Oturum kapatılsın mı?
-19	Başarım
-20	Mesaj
-21	Bildirim
-22	Yapımcılar
-23	Klavye tuş atamaları
-24	İlerleme ayrıntıları
-25	Xbox 360 avatarları
-26	Bu oyun avatarları desteklemiyor.
-27	Bu oyun Xbox 360 avatarlarını desteklemiyor.
-28	Yayıncı Modu açık
-29	RexLiveless Rehberi, mesajlar, davetler ve lobi ayrıntıları burada gizlidir.
-30	Diğer uygulamalar ve sistem katmanları gizlenmez.
-31	OBS katmanını kapat
-32	OBS katmanını aç
-33	Yerel OBS katmanı dinlemiyor.
-34	Discord durumu kullanılamıyor (isteğe bağlı masaüstü bileşeni yüklü değil).
-35	Rehberi Kapat
-36	Yayıncı Modunu Kapat
-37	Yayıncı Modunu Aç
-38	Oynanan oyunları görmek için oturum aç.
-39	Oynanan Oyunlara Dön
-40	Henüz açılan başarım yok.
-41	Oyunlar yükleniyor…
-42	Henüz oyun oynanmadı.
-43	Ağ Durumu: {}
-44	Yerel başarımları eşitle
-45	Rehber Sürümü: 1.0
-46	Hesabını yönetmek için oturum aç.
-47	Full Auto'dan çıkılsın mı?
-48	RexLiveless oturumu artık etkin değil. Full Auto'ya dön ve oturum açmak için Xbox Live'ı seç.
-49	RexLiveless profilinde oturum açık ancak hizmete bağlanılamıyor. Bağlantını kontrol edip Xbox Live'ı yeniden dene.
-50	RexLiveless'a bağlanıldı. Devam etmek için Full Auto'ya dön ve Xbox Live'ı seç.
-51	Full Auto'ya Dön
-52	Resmi Ek İçerik
-53	Full Auto için resmi bir oynanış ek içeriği yayınlanmadı.
-54	Resmi olmayan yerel modlar
-55	Yerel modlar
-56	Yerel içerik klasörü kullanılamıyor.
-57	Modları Yenile
-58	Bu yerel mod klasörü kullanılamıyor.
-59	Yerel mod klasörleri denetleniyor…
-60	Desteklenen mod bildirimi bulunamadı.
-61	Yerel önizleme kullanılamıyor.
-62	Önizleme denetleniyor…
-63	Boya
-64	Çıkartma
-65	İsim levhası
-66	Plaka
-67	Yalnızca işaretli ilk set gösteriliyor.
-68	Yalnızca önizleme. Bu dosyalar arabalara uygulanmaz ve çevrimiçi paylaşılmaz.
-69	Yalnızca önizleme
-70	Kozmetik önizlemeleri kapalı. Oyun Ayarları'ndan Kozmetikleri Göster'i aç.
-71	Kozmetik seçilmedi
-72	Açıldı. Kuşanmak için yeniden seç.
-73	Görsel önizlemesi kullanılamıyor.
-74	Ödül seçenekleri
-75	Plaka yok
-76	Çıkartma yok
-77	İsim levhası yok
-78	Orijinal boya
-79	Kesintisiz oyun: 7 gün
-80	Kesintisiz oyun: 30 gün
-81	Sabitlenen ödül önizlemesi
-82	Ülke rozeti önizlemesi. Göz atmak lobi bayrağını ayarlamaz.
-83	Ülke rozeti önizlemeleri
-84	Bayrak yok
-85	Etkin yerel profil için Özel Müzik kullanılamıyor.
-86	Ses yolu kullanılamıyor.
-87	Orijinal film müziği
-88	Parça hazırlanıyor…
-89	Müziğin devredilmesi bekleniyor…
-90	Çalıyor: {}
-91	Orijinal müzik geri yükleniyor…
-92	Özel Müzik güvenli bir ses yolunu doğrulayamadı.
-93	Kapalı (Orijinal Müzik)
-94	Parçaları Karıştır
-95	WAV parçası bulunamadı.
-96	Parçalar
-97	Discord durumu: Açık
-98	Discord durumu: Kapalı
-99	Grafik
-100	Ekran Göstergeleri
-101	Erişilebilirlik
-102	F6 doğrudan Oyun Ayarları'nı açar. Değişiklikler yerel olarak kaydedilir.
-103	Kaydedildi. Bekleyen değişiklikler için Full Auto'yu yeniden başlat.
-104	Full Auto ayarları kaydedilemedi. Mevcut dosya değiştirilmedi.
-105	Bu ayar geçerli başlatma tarafından kilitlendi.
-106	Bu ayarı uygulamak için Full Auto'yu yeniden başlat.
-107	Kaydediliyor…
-108	Wii Remote kızılötesi kalibrasyonu
-109	Wii Remote işaretlemesini kalibre et
-110	Çalışan bir sensör çubuğunu ekranın yakınına koy. Bir Wii Remote seçip kalibrasyonu başlat. Her işarette kumandayı sabit tut ve Yakala'yı seç.
-111	Wii Remote Bul
-112	Uyumlu Wii Remote algılanmadı.
-113	Bir Wii Remote seç.
-114	Wii Remote Seç
-115	Wii Remote {}
-116	Kumanda
-117	Kayıtlı Kalibrasyonu Yükle
-118	Bu kumanda için kayıtlı kalibrasyon yüklendi.
-119	Bu profil ve Wii Remote ile eşleşen kayıtlı kalibrasyon yok.
-120	Kalibrasyonu Başlat
-121	Sensör çubuğundan yeni sinyal bekleniyor.
-122	Bağlı bir Wii Remote seç ve yeniden dene.
-123	Yakala
-124	Nişan sabit. Yakala'yı seç.
-125	Kalibrasyon kaydedildi. Bu kumandayı yeniden bağladıktan sonra yükle.
-126	Kalibrasyon bu bağlantı için alındı. Bu kumanda yeniden kullanılabilir kalibrasyon kaydedemedi.
-127	Kalibrasyon başarısız. Sensör çubuğunu kontrol edip yeniden dene.
-128	Kalibrasyon iptal edildi. Yeniden bağlan ve kumandayı tekrar seç.
-129	İşaret hazır olana kadar kumandayı sabit tut.
-130	Yerel bir oyuncu profili gerekli.
-131	Wii Remote kalibrasyonu
-132	Wii Remote Kalibre Et
-133	Oyun penceresine geç ve aygıtları yenile. Kalibrasyon iptal edildi.
-134	Wii Remote'u yan tut. Wii eğme direksiyonu yalnızca tek kişilik çevrimdışı yarışlar içindir. Kalıcı aygıt kimliği olan bir kumanda bu Windows hesabında kalibrasyonu hatırlayabilir.
-135	Wii Remote Listesini Yenile
-136	Aksesuarsız uyumlu Wii Remote algılanmadı.
-137	Oyun kumandası
-138	Kalibrasyona başla
-139	Başlatılamadı. Kumandanın aksesuarsız bağlı olduğunu doğrulayıp yenile.
-140	Kumandayı ortada tut.
-141	Sola eğ ve tut.
-142	Sağa eğ ve tut.
-143	Konumu kaydet
-144	Konum kaydedilmedi. İstenen duruşu koruyup yeniden dene.
-145	Bu kalibrasyonu kullan
-146	Bu kalibrasyon doğrulanamadı.
-147	Kalibrasyon bu bilgisayara kaydedildi. Kontroller'den Wii eğme direksiyonunu aç.
-148	Bu oturum için kalibre edildi. Kontroller'den Wii eğme direksiyonunu aç.
-149	Wii kurulumunu kapat
-150	Manuel direksiyon ve vites: Açık
-151	Manuel direksiyon ve vites: Kapalı
-152	Atanmış vites kolunu veya direksiyon kulakçıklarını kullanmak için manuel vitesi aç. Ayrı pedallar otomatikte de çalışır.
-153	Wii Remote eğme direksiyonu: Açık
-154	Wii Remote eğme direksiyonu: Kapalı
-155	Wii Remote Rehber işaretlemesi: Açık
-156	Wii Remote Rehber işaretlemesi: Kapalı
-157	Ayrı Direksiyon Pedalları ve Vites
-158	Direksiyon kurulumu için odakta bir pencere ve desteklenen bir yerel ayar klasörü gerekir.
-159	Virgülle ayırarak en fazla iki tuş adı gir.
-160	Virgülle ayrılmış geçerli tuş adları gir.
-161	Özel
-162	Bu sayfa sıfırlansın mı?
-163	Lobileri yenile
-164	Şu anda listelenen Full Auto oturumu yok.
-165	Kurucu bilinmiyor
-166	Dereceli
-167	Arkadaş davet et
-168	Çevrimiçi bir arkadaş seç
-169	Kayıtlı Rehber teması okunamadı.
-170	Arka plan görseli kaydedilemedi.
-171	Rehber teması bu bilgisayara kaydedildi.
-172	Tema kaydedilemedi.
-173	Mod: Koyu
-174	Mod: Açık
-175	Tema: {}
-176	Yetişkin Temalarını Göster: Açık
-177	Yetişkin Temalarını Göster: Kapalı
-178	Rehber Sesleri: Açık
-179	Rehber Sesleri: Kapalı
-180	Mesajlar: Yalnızca Arkadaşlardan
-181	Mesajlar: Herkesten
-182	Bildirim Pencereleri: Açık
-183	Bildirim Pencereleri: Kapalı
-184	Sesli Sohbet: Devre Dışı
-185	Başarım Eşitleme: Açık
-186	Başarım Eşitleme: Kapalı
-187	İsteğe bağlı Rehber sesleri pakette yok.
-188	Temayı Beğenmekten Vazgeç
-189	Tema adı
-190	Temayı RexLiveless ile paylaş
-191	Düzenleniyor: {}
-192	Arka plan opaklığı
-193	Arka plan görseli bulanıklığı
-194	Arka plan PNG veya JPEG yolu
-195	Arka planı yükle
-196	8 MiB'den küçük ve kenar başına en çok 4096 piksel olan bir PNG veya JPEG seç.
-197	Arka planı temizle
-198	Temayı kaydet
-199	Topluluk teması uygulandı. Bu bilgisayarda kalması için temayı kaydet.
-200	Bu topluluk teması okunamadı.
-201	1 MiB'den küçük, okunabilir bir PNG seç.
-202	256 × 256 bir PNG seç.
-203	Oyuncu resmini değiştirmek için oturum aç.
-204	Oyuncu resmi {}
-205	Oyuncu resimlerine göz atmak için RexLiveless'a bağlan.
-206	Oyun ara
-207	Resim Veritabanına Dön
-208	Önceki
-209	Sonraki
-210	Bağlantı kesildi
-211	Özel sunucu:
-212	Arkadaş eklemek için oturum aç.
-213	Arkadaş ekle
-214	Arkadaşlık isteği gönder
-215	Arkadaşlık isteklerini görmek için oturum aç.
-216	Bekleyen arkadaşlık isteği yok.
-217	{}  (gönderdiğin istek)
-218	Az önce
-219	Profilleri görmek için oturum aç.
-220	Bu oyuncunun kartı görüntülenemiyor. Görmek için arkadaş ekle.
-221	Son Oyuncular'ı görmek için oturum aç.
-222	Oyuncuları burada görmek için çevrimiçi bir maç oyna.
-223	RexLiveless oyuncusu
-224	Oyuncu profili yükleniyor…
-225	Arkadaşları görmek için oturum aç.
-226	Yarışa davet et
-227	Mesajları görmek için oturum aç.
-228	Silmek için tekrar bas
-229	Bu cihazdan kaldırılır
-230	Davet edilen oturum aranıyor.
-231	O Full Auto oturumuna katılınamadı.
-232	Ödülünü görmek için bir etkinlik seç.
-233	Toplam Oyun Süresi: {}
-234	Bu cihaz
-235	Toplam Oyun Süresi: Yok
-236	Bu cihazdaki yarış kaydı
-237	Bitirilen yarış: {#}    Kazanılan yarış: {#}
-238	Henüz doğrulanmış yerel yarış kaydı yok.
-239	Başarımlar oyunla birlikte yüklenir.
-240	Full Auto başarım verileri hazır değil. Oyun kurulumunu doğrula veya onar.
-241	Başarım kullanılamıyor.
-242	Açıldı
-243	Bir tablo seç
-244	RexLiveless'ta oturum aç veya çevrimdışı oyna.
-245	Pencere modu
-246	Pencereli
-247	Dikey eşitleme
-248	Oyunun çizim netliği. Otomatik, masaüstü çözünürlüğünü izler. Ekran kartın 60 FPS tutamıyorsa düşür. Full Auto 720p için yapıldı ve tam katlarla ölçeklenir; bu yüzden 1080p, 1440p çizilip küçültülür. Uygulamak için Full Auto'yu yeniden başlat.
-249	Otomatik (masaüstü çözünürlüğü)
-250	720p (orijinal)
-251	Oyun içi Rehber'in ve oyunda o dil varsa Full Auto'nun kendi metinlerinin dilini ayarlar. Uygulamak için yeniden başlat.
-252	Kare hızı kilidi
-253	Oyunu saniyede 60 veya 30 karede tutar. 60 daha akıcıdır. 30, yavaş bilgisayarlarda yoğun yarışlarda daha kolay korunur. Oyun içi Rehber'den hemen uygulanır.
-254	Eşyönsüz filtreleme
-255	Orijinal oyun
-256	İşleyici
-257	Varsayılan DirectX 12'dir ve 60 FPS tutar. Vulkan daha yavaştır: özellikle 4K'da ve ilk gölgelendirici derlemesinde yarışlar 60'ın çok altına düşebilir. İşleyiciyi değiştirdikten sonra Full Auto'yu yeniden başlat.
-258	FPS Sayacını Göster
-259	Menülerde ve yarışlarda saatin yanında küçük bir kare hızı sayacı göster.
-260	Sağ üst köşede saati göster.
-261	Ana menüde etkin maç sayısını göster.
-262	Haber Mesajını Göster
-263	Ana menüde günün mesajını göster.
-264	Ana menüde yapımcı ve teşekkür satırlarını göster.
-265	Kayan Yazıyı Göster
-266	Saatin yanında kayan yazıyı göster.
-267	Hafta Sonu ve Sezon Etkinliklerini Göster
-268	Ana menüde etkinlik kartlarını göster.
-269	Başarım ve kilit açma bildirimlerini göster.
-270	RexLiveless Rehberi'nde isteğe bağlı görsel önizlemeleri göster. Önizlemek kozmetikleri kuşandırmaz veya paylaşmaz.
-271	Yayın sırasında RexLiveless Rehberi içeriğini ve bildirimlerini gizle. Diğer uygulamaları veya masaüstü katmanlarını gizlemez.
-272	OBS Tarayıcı Kaynağı
-273	Yerel bir Tarayıcı Kaynağından isteğe bağlı herkese açık etkinlik etiketi. Yayıncı Modu gerekir; hesap veya maç ayrıntıları paylaşılmaz.
-274	Klavye ve fare ile oyun kumandası
-275	Gelişmiş kumanda geri bildirimi (yeniden başlatma gerekir)
-276	Uyumlu SDL kumandalarında tetik geri bildirimi ekler. Kapalıyken oyunun normal titreşimi yine çalışır.
-277	Sol çubuk ölü bölgesi (%) (yeniden başlatma gerekir)
-278	SDL kumandalarında sol çubuğun küçük hareketlerini yok sayar. Sağ çubuğu veya direksiyonu etkilemez. Uygulamak için Full Auto'yu yeniden başlat.
-279	Varsayılan: Esc altındaki ` / ~ tuşu (Shift gerekmez).
-280	RexLiveless Rehberini Aç
-281	Hızlan / Sağ tetik
-282	Fren / Sol tetik
-283	Sola dön
-284	Sağa dön
-285	A düğmesi
-286	B düğmesi
-287	X düğmesi
-288	Y düğmesi
-289	Sol omuz düğmesi
-290	Sağ omuz düğmesi
-291	Mono ses
-292	Oyun sesini sol ve sağ ön kanallara aynı biçimde karıştırır.
-293	HDR çıkışı
-294	Ekranda Windows HDR açıkken Direct3D 12 scRGB kullanır.
-295	HDR kağıt beyazı (nit)
-296	HDR'de beyaz parlaklığı. HDR oturumu yeniden başlatılmadan ayarlanabilir.
-297	HDR siyah düzeyi (0,001 nit adımlar)
-298	HDR siyah tabanını yalnızca koyu ayrıntılar kayboluyorsa yükselt. 0 mutlak siyahı korur; 1000, 1 nite eşittir.
-299	Renk görüşü
-300	Direct3D 12 işleyicisinde oyun renklerini ayarlar.
-301	Yüksek karşıtlık
-302	Direct3D 12 işleyicisinde oyun görüntüsünün karşıtlığını artırır.
-303	Yerel menü tuş ipuçları (yeniden başlatma gerekir)
-304	Sonraki açılışta yüklenen yerel düğme görsellerini değiştirir. Kumanda düğmelerini yeniden atamaz. RexLiveless Rehberi etkin giriş aygıtını ayrıca kullanır.
-305	Otomatik (son giriş aygıtı)
-306	İlk Steam Controller
-307	Steam Controller izleme yüzeyi
-308	Desteklenen ikinci nesil donanımda yerel izleme yüzeylerinden birini kullan. Fareyi Steam Input sağlıyorsa Steam Input'u seç, bir yüzeyi Fare olarak, basışını Sol Tık olarak ata. Kapalı yalnızca yerleşik imleci devre dışı bırakır.
-309	Sağ izleme yüzeyi (otomatik)
-310	Sol izleme yüzeyi
-311	Steam Input faresi ve düğme ipuçları
-312	Kapalı (normal imleç)
-313	VR sanal ekran (yeniden başlatma gerekir)
-314	Oyunu bir Windows OpenXR başlığında sanal ekranda gösterir. Önce Meta Horizon Link, Air Link veya SteamVR'ı başlat ve oyun penceresini bilgisayarda görünür ve seçili tut.
-315	VR imleci (yeniden başlatma gerekir)
-316	VR'da menüleri nasıl işaretlediğin. Eller ve göz bakışı, bunları destekleyen başlık ve yazılım gerektirir; aksi halde kumandalar kullanılır.
-317	Kumandalar
-318	Eller (işaret et ve çimdikle)
-319	Göz bakışı (seçmek için bekle)
-320	VR bakış bekleme süresi (ms) (yeniden başlatma gerekir)
-321	Bir şeyi seçmek için ne kadar bakman gerektiği. Yalnızca göz bakışı imlecinde kullanılır.
-322	Mümkün olduğunda Discord'da herkese açık menü, lobi veya yarış etkinliğini göster. Yayıncı Modu açıkken kapatılır.
-323	Rehber'i aç, sonra Tercihler > Güncelle ve Yeniden Başlat'ı seç.
-324	Çevrimdışı önizleme
-325	Çevrimiçi değil
-326	{} Etkinliği: 100 yarış kazan
-327	Hafta sonu etkinliği: {}
-328	{#} / {#} açıldı  |  {#} / {#} G
-329	KİLİTLİ
-330	AÇILDI
-331	KUŞANILDI
-332	RexLiveless oturumu kapatılsın mı?
-333	Ödül önizlemesi: {}
-334	Ekranınızın HDR değerini (nit) bilmiyorsanız üreticinin web sitesine bakın.
-335	Üstteki karedeki logo kaybolana kadar tepe parlaklığı artırın, sonra bir adım geri alın.
-336	Siyahı yalnızca alttaki karedeki logo zar zor görünene kadar yükseltin. Zaten görüyorsanız 0 bırakın.
-337	HDR çıkışı açıkken kareler Rehber'in yanında görünür. Windows HDR ve DirectX 12 gerekir.
-338	Kâğıt beyazı menülerin ve beyazların parlaklığını belirler. Ortadaki kare bunu gösterir.
-339	Doygunluk renk gücünü değiştirir. 100 oyunun kendi rengidir.
-340	HDR tepe parlaklığı (nit)
-341	HDR doygunluğu (%)
-342	Çerçevesiz
-343	Monitör
-344	Açılış Videolarını Atla
+11	Çıkartmalar
+12	Boyalar
+13	Davet kabul edildi. Full Auto katılmayı deneyecek.
+14	Çevrimdışı
+15	RexLiveless oturumu açık
+16	Full Auto çevrimiçi
+17	Oturum kapatılsın mı?
+18	Başarım
+19	Mesaj
+20	Bildirim
+21	Yapımcılar
+22	Klavye tuş atamaları
+23	İlerleme ayrıntıları
+24	Xbox 360 avatarları
+25	Bu oyun avatarları desteklemiyor.
+26	Bu oyun Xbox 360 avatarlarını desteklemiyor.
+27	Yayıncı Modu açık
+28	RexLiveless Rehberi, mesajlar, davetler ve lobi ayrıntıları burada gizlidir.
+29	Diğer uygulamalar ve sistem katmanları gizlenmez.
+30	OBS katmanını kapat
+31	OBS katmanını aç
+32	Yerel OBS katmanı dinlemiyor.
+33	Discord durumu kullanılamıyor (isteğe bağlı masaüstü bileşeni yüklü değil).
+34	Rehberi Kapat
+35	Yayıncı Modunu Kapat
+36	Yayıncı Modunu Aç
+37	Oynanan oyunları görmek için oturum aç.
+38	Oynanan Oyunlara Dön
+39	Henüz açılan başarım yok.
+40	Oyunlar yükleniyor…
+41	Henüz oyun oynanmadı.
+42	Ağ Durumu: {}
+43	Yerel başarımları eşitle
+44	Rehber Sürümü: 1.0
+45	Hesabını yönetmek için oturum aç.
+46	Full Auto'dan çıkılsın mı?
+47	RexLiveless oturumu artık etkin değil. Full Auto'ya dön ve oturum açmak için Xbox Live'ı seç.
+48	RexLiveless profilinde oturum açık ancak hizmete bağlanılamıyor. Bağlantını kontrol edip Xbox Live'ı yeniden dene.
+49	RexLiveless'a bağlanıldı. Devam etmek için Full Auto'ya dön ve Xbox Live'ı seç.
+50	Full Auto'ya Dön
+51	Resmi Ek İçerik
+52	Full Auto için resmi bir oynanış ek içeriği yayınlanmadı.
+53	Resmi olmayan yerel modlar
+54	Yerel modlar
+55	Yerel içerik klasörü kullanılamıyor.
+56	Modları Yenile
+57	Bu yerel mod klasörü kullanılamıyor.
+58	Yerel mod klasörleri denetleniyor…
+59	Desteklenen mod bildirimi bulunamadı.
+60	Yerel önizleme kullanılamıyor.
+61	Önizleme denetleniyor…
+62	Boya
+63	Çıkartma
+64	İsim levhası
+65	Yalnızca işaretli ilk set gösteriliyor.
+66	Yalnızca önizleme. Bu dosyalar arabalara uygulanmaz ve çevrimiçi paylaşılmaz.
+67	Yalnızca önizleme
+68	Kozmetik önizlemeleri kapalı. Oyun Ayarları'ndan Kozmetikleri Göster'i aç.
+69	Kozmetik seçilmedi
+70	Açıldı. Kuşanmak için yeniden seç.
+71	Görsel önizlemesi kullanılamıyor.
+72	Ödül seçenekleri
+73	Çıkartma yok
+74	İsim levhası yok
+75	Orijinal boya
+76	Kesintisiz oyun: 7 gün
+77	Kesintisiz oyun: 30 gün
+78	Sabitlenen ödül önizlemesi
+79	Ülke rozeti önizlemesi. Göz atmak lobi bayrağını ayarlamaz.
+80	Ülke rozeti önizlemeleri
+81	Bayrak yok
+82	Etkin yerel profil için Özel Müzik kullanılamıyor.
+83	Ses yolu kullanılamıyor.
+84	Orijinal film müziği
+85	Parça hazırlanıyor…
+86	Müziğin devredilmesi bekleniyor…
+87	Çalıyor: {}
+88	Orijinal müzik geri yükleniyor…
+89	Özel Müzik güvenli bir ses yolunu doğrulayamadı.
+90	Kapalı (Orijinal Müzik)
+91	Parçaları Karıştır
+92	WAV parçası bulunamadı.
+93	Parçalar
+94	Discord durumu: Açık
+95	Discord durumu: Kapalı
+96	Grafik
+97	Ekran Göstergeleri
+98	Erişilebilirlik
+99	F6 doğrudan Oyun Ayarları'nı açar. Değişiklikler yerel olarak kaydedilir.
+100	Kaydedildi. Bekleyen değişiklikler için Full Auto'yu yeniden başlat.
+101	Full Auto ayarları kaydedilemedi. Mevcut dosya değiştirilmedi.
+102	Bu ayar geçerli başlatma tarafından kilitlendi.
+103	Bu ayarı uygulamak için Full Auto'yu yeniden başlat.
+104	Kaydediliyor…
+105	Wii Remote kızılötesi kalibrasyonu
+106	Wii Remote işaretlemesini kalibre et
+107	Çalışan bir sensör çubuğunu ekranın yakınına koy. Bir Wii Remote seçip kalibrasyonu başlat. Her işarette kumandayı sabit tut ve Yakala'yı seç.
+108	Wii Remote Bul
+109	Uyumlu Wii Remote algılanmadı.
+110	Bir Wii Remote seç.
+111	Wii Remote Seç
+112	Wii Remote {}
+113	Kumanda
+114	Kayıtlı Kalibrasyonu Yükle
+115	Bu kumanda için kayıtlı kalibrasyon yüklendi.
+116	Bu profil ve Wii Remote ile eşleşen kayıtlı kalibrasyon yok.
+117	Kalibrasyonu Başlat
+118	Sensör çubuğundan yeni sinyal bekleniyor.
+119	Bağlı bir Wii Remote seç ve yeniden dene.
+120	Yakala
+121	Nişan sabit. Yakala'yı seç.
+122	Kalibrasyon kaydedildi. Bu kumandayı yeniden bağladıktan sonra yükle.
+123	Kalibrasyon bu bağlantı için alındı. Bu kumanda yeniden kullanılabilir kalibrasyon kaydedemedi.
+124	Kalibrasyon başarısız. Sensör çubuğunu kontrol edip yeniden dene.
+125	Kalibrasyon iptal edildi. Yeniden bağlan ve kumandayı tekrar seç.
+126	İşaret hazır olana kadar kumandayı sabit tut.
+127	Yerel bir oyuncu profili gerekli.
+128	Wii Remote kalibrasyonu
+129	Wii Remote Kalibre Et
+130	Oyun penceresine geç ve aygıtları yenile. Kalibrasyon iptal edildi.
+131	Wii Remote'u yan tut. Wii eğme direksiyonu yalnızca tek kişilik çevrimdışı yarışlar içindir. Kalıcı aygıt kimliği olan bir kumanda bu Windows hesabında kalibrasyonu hatırlayabilir.
+132	Wii Remote Listesini Yenile
+133	Aksesuarsız uyumlu Wii Remote algılanmadı.
+134	Oyun kumandası
+135	Kalibrasyona başla
+136	Başlatılamadı. Kumandanın aksesuarsız bağlı olduğunu doğrulayıp yenile.
+137	Kumandayı ortada tut.
+138	Sola eğ ve tut.
+139	Sağa eğ ve tut.
+140	Konumu kaydet
+141	Konum kaydedilmedi. İstenen duruşu koruyup yeniden dene.
+142	Bu kalibrasyonu kullan
+143	Bu kalibrasyon doğrulanamadı.
+144	Kalibrasyon bu bilgisayara kaydedildi. Kontroller'den Wii eğme direksiyonunu aç.
+145	Bu oturum için kalibre edildi. Kontroller'den Wii eğme direksiyonunu aç.
+146	Wii kurulumunu kapat
+147	Manuel direksiyon ve vites: Açık
+148	Manuel direksiyon ve vites: Kapalı
+149	Atanmış vites kolunu veya direksiyon kulakçıklarını kullanmak için manuel vitesi aç. Ayrı pedallar otomatikte de çalışır.
+150	Wii Remote eğme direksiyonu: Açık
+151	Wii Remote eğme direksiyonu: Kapalı
+152	Wii Remote Rehber işaretlemesi: Açık
+153	Wii Remote Rehber işaretlemesi: Kapalı
+154	Ayrı Direksiyon Pedalları ve Vites
+155	Direksiyon kurulumu için odakta bir pencere ve desteklenen bir yerel ayar klasörü gerekir.
+156	Virgülle ayırarak en fazla iki tuş adı gir.
+157	Virgülle ayrılmış geçerli tuş adları gir.
+158	Özel
+159	Bu sayfa sıfırlansın mı?
+160	Lobileri yenile
+161	Şu anda listelenen Full Auto oturumu yok.
+162	Kurucu bilinmiyor
+163	Dereceli
+164	Arkadaş davet et
+165	Çevrimiçi bir arkadaş seç
+166	Kayıtlı Rehber teması okunamadı.
+167	Arka plan görseli kaydedilemedi.
+168	Rehber teması bu bilgisayara kaydedildi.
+169	Tema kaydedilemedi.
+170	Mod: Koyu
+171	Mod: Açık
+172	Tema: {}
+173	Yetişkin Temalarını Göster: Açık
+174	Yetişkin Temalarını Göster: Kapalı
+175	Rehber Sesleri: Açık
+176	Rehber Sesleri: Kapalı
+177	Mesajlar: Yalnızca Arkadaşlardan
+178	Mesajlar: Herkesten
+179	Bildirim Pencereleri: Açık
+180	Bildirim Pencereleri: Kapalı
+181	Sesli Sohbet: Devre Dışı
+182	Başarım Eşitleme: Açık
+183	Başarım Eşitleme: Kapalı
+184	İsteğe bağlı Rehber sesleri pakette yok.
+185	Temayı Beğenmekten Vazgeç
+186	Tema adı
+187	Temayı RexLiveless ile paylaş
+188	Düzenleniyor: {}
+189	Arka plan opaklığı
+190	Arka plan görseli bulanıklığı
+191	Arka plan PNG veya JPEG yolu
+192	Arka planı yükle
+193	8 MiB'den küçük ve kenar başına en çok 4096 piksel olan bir PNG veya JPEG seç.
+194	Arka planı temizle
+195	Temayı kaydet
+196	Topluluk teması uygulandı. Bu bilgisayarda kalması için temayı kaydet.
+197	Bu topluluk teması okunamadı.
+198	1 MiB'den küçük, okunabilir bir PNG seç.
+199	256 × 256 bir PNG seç.
+200	Oyuncu resmini değiştirmek için oturum aç.
+201	Oyuncu resmi {}
+202	Oyuncu resimlerine göz atmak için RexLiveless'a bağlan.
+203	Oyun ara
+204	Resim Veritabanına Dön
+205	Önceki
+206	Sonraki
+207	Bağlantı kesildi
+208	Özel sunucu:
+209	Arkadaş eklemek için oturum aç.
+210	Arkadaş ekle
+211	Arkadaşlık isteği gönder
+212	Arkadaşlık isteklerini görmek için oturum aç.
+213	Bekleyen arkadaşlık isteği yok.
+214	{}  (gönderdiğin istek)
+215	Az önce
+216	Profilleri görmek için oturum aç.
+217	Bu oyuncunun kartı görüntülenemiyor. Görmek için arkadaş ekle.
+218	Son Oyuncular'ı görmek için oturum aç.
+219	Oyuncuları burada görmek için çevrimiçi bir maç oyna.
+220	RexLiveless oyuncusu
+221	Oyuncu profili yükleniyor…
+222	Arkadaşları görmek için oturum aç.
+223	Yarışa davet et
+224	Mesajları görmek için oturum aç.
+225	Silmek için tekrar bas
+226	Bu cihazdan kaldırılır
+227	Davet edilen oturum aranıyor.
+228	O Full Auto oturumuna katılınamadı.
+229	Ödülünü görmek için bir etkinlik seç.
+230	Toplam Oyun Süresi: {}
+231	Bu cihaz
+232	Toplam Oyun Süresi: Yok
+233	Bu cihazdaki yarış kaydı
+234	Bitirilen yarış: {#}    Kazanılan yarış: {#}
+235	Henüz doğrulanmış yerel yarış kaydı yok.
+236	Başarımlar oyunla birlikte yüklenir.
+237	Full Auto başarım verileri hazır değil. Oyun kurulumunu doğrula veya onar.
+238	Başarım kullanılamıyor.
+239	Açıldı
+240	Bir tablo seç
+241	RexLiveless'ta oturum aç veya çevrimdışı oyna.
+242	Pencere modu
+243	Pencereli
+244	Dikey eşitleme
+245	Oyunun çizim netliği. Otomatik, masaüstü çözünürlüğünü izler. Ekran kartın 60 FPS tutamıyorsa düşür. Full Auto 720p için yapıldı ve tam katlarla ölçeklenir; bu yüzden 1080p, 1440p çizilip küçültülür. Uygulamak için Full Auto'yu yeniden başlat.
+246	Otomatik (masaüstü çözünürlüğü)
+247	720p (orijinal)
+248	Oyun içi Rehber'in ve oyunda o dil varsa Full Auto'nun kendi metinlerinin dilini ayarlar. Uygulamak için yeniden başlat.
+249	Kare hızı kilidi
+250	Oyunu saniyede 60 veya 30 karede tutar. 60 daha akıcıdır. 30, yavaş bilgisayarlarda yoğun yarışlarda daha kolay korunur. Oyun içi Rehber'den hemen uygulanır.
+251	Eşyönsüz filtreleme
+252	Orijinal oyun
+253	İşleyici
+254	Varsayılan DirectX 12'dir ve 60 FPS tutar. Vulkan daha yavaştır: özellikle 4K'da ve ilk gölgelendirici derlemesinde yarışlar 60'ın çok altına düşebilir. İşleyiciyi değiştirdikten sonra Full Auto'yu yeniden başlat.
+255	FPS Sayacını Göster
+256	Menülerde ve yarışlarda saatin yanında küçük bir kare hızı sayacı göster.
+257	Sağ üst köşede saati göster.
+258	Ana menüde etkin maç sayısını göster.
+259	Haber Mesajını Göster
+260	Ana menüde günün mesajını göster.
+261	Ana menüde yapımcı ve teşekkür satırlarını göster.
+262	Kayan Yazıyı Göster
+263	Saatin yanında kayan yazıyı göster.
+264	Hafta Sonu ve Sezon Etkinliklerini Göster
+265	Ana menüde etkinlik kartlarını göster.
+266	Başarım ve kilit açma bildirimlerini göster.
+267	RexLiveless Rehberi'nde isteğe bağlı görsel önizlemeleri göster. Önizlemek kozmetikleri kuşandırmaz veya paylaşmaz.
+268	Yayın sırasında RexLiveless Rehberi içeriğini ve bildirimlerini gizle. Diğer uygulamaları veya masaüstü katmanlarını gizlemez.
+269	OBS Tarayıcı Kaynağı
+270	Yerel bir Tarayıcı Kaynağından isteğe bağlı herkese açık etkinlik etiketi. Yayıncı Modu gerekir; hesap veya maç ayrıntıları paylaşılmaz.
+271	Klavye ve fare ile oyun kumandası
+272	Gelişmiş kumanda geri bildirimi (yeniden başlatma gerekir)
+273	Uyumlu SDL kumandalarında tetik geri bildirimi ekler. Kapalıyken oyunun normal titreşimi yine çalışır.
+274	Sol çubuk ölü bölgesi (%) (yeniden başlatma gerekir)
+275	SDL kumandalarında sol çubuğun küçük hareketlerini yok sayar. Sağ çubuğu veya direksiyonu etkilemez. Uygulamak için Full Auto'yu yeniden başlat.
+276	Varsayılan: Esc altındaki ` / ~ tuşu (Shift gerekmez).
+277	RexLiveless Rehberini Aç
+278	Hızlan / Sağ tetik
+279	Fren / Sol tetik
+280	Sola dön
+281	Sağa dön
+282	A düğmesi
+283	B düğmesi
+284	X düğmesi
+285	Y düğmesi
+286	Sol omuz düğmesi
+287	Sağ omuz düğmesi
+288	Mono ses
+289	Oyun sesini sol ve sağ ön kanallara aynı biçimde karıştırır.
+290	HDR çıkışı
+291	Ekranda Windows HDR açıkken Direct3D 12 scRGB kullanır.
+292	HDR kağıt beyazı (nit)
+293	HDR'de beyaz parlaklığı. HDR oturumu yeniden başlatılmadan ayarlanabilir.
+294	HDR siyah düzeyi (0,001 nit adımlar)
+295	HDR siyah tabanını yalnızca koyu ayrıntılar kayboluyorsa yükselt. 0 mutlak siyahı korur; 1000, 1 nite eşittir.
+296	Renk görüşü
+297	Direct3D 12 işleyicisinde oyun renklerini ayarlar.
+298	Yüksek karşıtlık
+299	Direct3D 12 işleyicisinde oyun görüntüsünün karşıtlığını artırır.
+300	Yerel menü tuş ipuçları (yeniden başlatma gerekir)
+301	Sonraki açılışta yüklenen yerel düğme görsellerini değiştirir. Kumanda düğmelerini yeniden atamaz. RexLiveless Rehberi etkin giriş aygıtını ayrıca kullanır.
+302	Otomatik (son giriş aygıtı)
+303	İlk Steam Controller
+304	Steam Controller izleme yüzeyi
+305	Desteklenen ikinci nesil donanımda yerel izleme yüzeylerinden birini kullan. Fareyi Steam Input sağlıyorsa Steam Input'u seç, bir yüzeyi Fare olarak, basışını Sol Tık olarak ata. Kapalı yalnızca yerleşik imleci devre dışı bırakır.
+306	Sağ izleme yüzeyi (otomatik)
+307	Sol izleme yüzeyi
+308	Steam Input faresi ve düğme ipuçları
+309	Kapalı (normal imleç)
+310	VR sanal ekran (yeniden başlatma gerekir)
+311	Oyunu bir Windows OpenXR başlığında sanal ekranda gösterir. Önce Meta Horizon Link, Air Link veya SteamVR'ı başlat ve oyun penceresini bilgisayarda görünür ve seçili tut.
+312	VR imleci (yeniden başlatma gerekir)
+313	VR'da menüleri nasıl işaretlediğin. Eller ve göz bakışı, bunları destekleyen başlık ve yazılım gerektirir; aksi halde kumandalar kullanılır.
+314	Kumandalar
+315	Eller (işaret et ve çimdikle)
+316	Göz bakışı (seçmek için bekle)
+317	VR bakış bekleme süresi (ms) (yeniden başlatma gerekir)
+318	Bir şeyi seçmek için ne kadar bakman gerektiği. Yalnızca göz bakışı imlecinde kullanılır.
+319	Mümkün olduğunda Discord'da herkese açık menü, lobi veya yarış etkinliğini göster. Yayıncı Modu açıkken kapatılır.
+320	Rehber'i aç, sonra Tercihler > Güncelle ve Yeniden Başlat'ı seç.
+321	Çevrimdışı önizleme
+322	Çevrimiçi değil
+323	{} Etkinliği: 100 yarış kazan
+324	Hafta sonu etkinliği: {}
+325	{#} / {#} açıldı  |  {#} / {#} G
+326	KİLİTLİ
+327	AÇILDI
+328	KUŞANILDI
+329	RexLiveless oturumu kapatılsın mı?
+330	Ödül önizlemesi: {}
+331	Ekranınızın HDR değerini (nit) bilmiyorsanız üreticinin web sitesine bakın.
+332	Üstteki karedeki logo kaybolana kadar tepe parlaklığı artırın, sonra bir adım geri alın.
+333	Siyahı yalnızca alttaki karedeki logo zar zor görünene kadar yükseltin. Zaten görüyorsanız 0 bırakın.
+334	HDR çıkışı açıkken kareler Rehber'in yanında görünür. Windows HDR ve DirectX 12 gerekir.
+335	Kâğıt beyazı menülerin ve beyazların parlaklığını belirler. Ortadaki kare bunu gösterir.
+336	Doygunluk renk gücünü değiştirir. 100 oyunun kendi rengidir.
+337	HDR tepe parlaklığı (nit)
+338	HDR doygunluğu (%)
+339	Çerçevesiz
+340	Monitör
+341	Açılış Videolarını Atla

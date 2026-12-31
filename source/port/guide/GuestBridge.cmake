@@ -33,14 +33,19 @@ function(full_auto_attach_guest_bridge target backend here)
       # XSessionStart/End, never the discovery list or raw packet senders.
       # The three matchmaking flaws found in UNO (AGENTS.md). 1: with no OVERLAPPED the result also has to be the
       # calling thread's last error, or a successful join reads as failed.
-      string(PREPEND source "#include <rex/kernel/thread_registry.h>\n#include <set>\n")
+      string(PREPEND source "#include <rex/kernel/thread_registry.h>\n#include <filesystem>\n#include <fstream>\n#include <set>\n")
+      # The newest lobby of a host is the live one, also for joining through the friends list.
+      string(REPLACE "        joinable[xuid] = kid;\n" "        joinable.emplace(xuid, kid);\n" source "${source}")
+      string(REPLACE "void PublishLocked(const Session& s) {" "void NoteLobby(uint64_t xuid, const std::string& id, bool listed);\nvoid PublishLocked(const Session& s) {" source "${source}")
+      string(REPLACE "couldn't publish session ({} {})\", r.status, r.error);\n" "couldn't publish session ({} {})\", r.status, r.error);\n  else if (s.host) NoteLobby(live::Snapshot().me.xuid, Hex(s.info, 8), true);\n" source "${source}")
+      string(REPLACE "    Api(\"DELETE\", \"/api/sessions/\" + Hex(it->second.info, 8));\n" "    DeleteLobby(Hex(it->second.info, 8));\n" source "${source}")
       string(REPLACE "    return Return(ctx, kIoPending);\n  }\n  Return(ctx, result);" "    return Return(ctx, kIoPending);\n  }\n  if (auto* threads = REX_INTERFACE(rex::kernel::IThreadRegistry)) threads->GetCallingThread()->SetLastError(result);\n  Return(ctx, result);" source "${source}")
       # 2: one lobby per host, and no leftovers of our own.
       string(REPLACE "uint32_t SessionCreate(const uint8_t* buf) {" "#include \"matchmaking.inc\"\nuint32_t SessionCreate(const uint8_t* buf) {" source "${source}")
-      string(REPLACE "  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" "  sessions = OneLobbyPerHost(sessions, HostedIds());\n  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" source "${source}")
-      string(REPLACE "    PublishLocked(s);\n  }\n" "    PublishLocked(s);\n    std::set<std::string> hosting{g_hosted_id};\n    for (const auto& [other, session] : g_sessions)\n      if (session.host) hosting.insert(Hex(session.info, 8));\n    const auto listed = Api(\"GET\", \"/api/sessions?title_id=\" + TitleId());\n    const json body = json::parse(listed.body, nullptr, false);\n    if (listed.status == 200 && body.is_object()) OneLobbyPerHost(body.value(\"sessions\", json::array()), hosting);\n  }\n" source "${source}")
-      string(APPEND source "\nnamespace full_auto {\nbool InOnlineSession() {\n  std::lock_guard lock(rexglue_guide::sessions::g_mutex);\n  return !rexglue_guide::sessions::g_sessions.empty();\n}\n}\n")
-      if(NOT source MATCHES "GetCallingThread\\(\\)->SetLastError" OR NOT source MATCHES "sessions = OneLobbyPerHost" OR NOT source MATCHES "hosting\\{g_hosted_id\\}" OR NOT source MATCHES "matchmaking.inc")
+      string(REPLACE "  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" "  DeleteOldLobbies(HostedIds());\n  sessions = OneLobbyPerHost(sessions, HostedIds());\n  const uint32_t count = std::min<uint32_t>(uint32_t(sessions.size()), max_results);" source "${source}")
+      string(REPLACE "    PublishLocked(s);\n  }\n" "    PublishLocked(s);\n    std::set<std::string> hosting{g_hosted_id};\n    for (const auto& [other, session] : g_sessions)\n      if (session.host) hosting.insert(Hex(session.info, 8));\n    DeleteOldLobbies(hosting);\n    const auto listed = Api(\"GET\", \"/api/sessions?title_id=\" + TitleId());\n    const json body = json::parse(listed.body, nullptr, false);\n    if (listed.status == 200 && body.is_object()) OneLobbyPerHost(body.value(\"sessions\", json::array()), hosting);\n  }\n" source "${source}")
+      string(APPEND source "\nnamespace full_auto {\nbool InOnlineSession() {\n  std::lock_guard lock(rexglue_guide::sessions::g_mutex);\n  return !rexglue_guide::sessions::g_sessions.empty();\n}\nvoid CloseHostedLobby() {\n  using namespace rexglue_guide::sessions;\n  std::set<std::string> ids = HostedIds();\n  for (const auto& id : ids) DeleteLobby(id);\n}\n}\n")
+      if(NOT source MATCHES "GetCallingThread\\(\\)->SetLastError" OR NOT source MATCHES "sessions = OneLobbyPerHost" OR NOT source MATCHES "hosting\\{g_hosted_id\\}" OR NOT source MATCHES "joinable.emplace" OR NOT source MATCHES "else if \\(s.host\\) NoteLobby" OR NOT source MATCHES "DeleteLobby\\(Hex" OR NOT source MATCHES "matchmaking.inc")
         message(FATAL_ERROR "Could not apply Full Auto's matchmaking fixes")
       endif()
       # Host handover: the SDK source answered success and did nothing, so the lobby vanished.
@@ -216,6 +221,9 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequestEx) {
       include("${here}/VersionGate.cmake")
       set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${here}/VersionGate.cmake")
       full_auto_patch_version_gate(source)
+      include("${here}/cross_game.cmake")
+      set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${here}/cross_game.cmake")
+      full_auto_patch_cross_game(source)
     endif()
     file(CONFIGURE OUTPUT "${output}/${name}" CONTENT "${source}" @ONLY)
   endforeach()

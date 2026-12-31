@@ -1673,6 +1673,7 @@ std::mutex legend_mutex;
 std::array<SeenLegend,16> legends;
 std::atomic<bool> shift_held{false};
 std::atomic<std::int64_t> car_select_painted{0};
+std::atomic<std::int64_t> lobby_list_painted{0};
 std::atomic<std::int64_t> track_menu_painted{0};
 std::atomic<unsigned> camera_arrows{0};
 std::atomic<std::int64_t> tiles_painted{0};
@@ -1721,7 +1722,7 @@ class MenuPointer final : public rex::ui::IUIEventListener {
       if(hit){
         const auto& g=*hit;
         if(event.type==Type::kButtonDown){
-          menu_key.store(g.code);menu_key_until.store(MenuStepMs()+250);
+          menu_key.store(g.code==0x5808?0x5800:g.code);menu_key_until.store(MenuStepMs()+250);
           // Lists and tile rows also read the stick.
           if(g.code>=0x5810&&g.code<=0x5813)
             full_auto::StepTitleStick(g.code==0x5810||g.code==0x5813?1:-1,g.code>=0x5812);
@@ -2985,6 +2986,10 @@ void ApplySteamNativePointer(unsigned edge,float x,float y) {
   pointer.TrackpadEdge(edge,x,y);
 }
 
+bool LobbyListShown() {
+  const auto at=lobby_list_painted.load();
+  return at&&MenuStepMs()-at<200;
+}
 std::size_t RecentLegendGlyphs(LegendGlyph* out, std::size_t max) {
   const auto now=MenuStepMs();
   std::lock_guard lock(legend_mutex);
@@ -3525,7 +3530,10 @@ void ObserveLegendGlyph(uint32_t drawn,uint32_t camera,uint32_t adjustment,float
     else if(name.starts_with("grpHorizontal_Arrows")&&what=="imgArrowLeft")code=0x5812;
     else if(name.starts_with("grpHorizontal_Arrows")&&what=="imgArrowRight")code=0x5813;
   } else if(what=="imgButtonBG"){
-    if(name=="LT_Button")code=0x5806;
+    // The footer's A. The renderer's picture swap misses some states of it (a joining player's
+    // Ready), so it gets a drawn key cap like the others. Its own code: 0x5800 is a menu tile.
+    if(name=="A_Button1")code=0x5808;
+    else if(name=="LT_Button")code=0x5806;
     else if(name=="RT_Button")code=0x5807;
     else if(name=="Y_Button1")code=0x5803;
     else if(name=="B_Button1"&&boxed("grpDlgBox"))code=0x5801;
@@ -3553,6 +3561,7 @@ void ObserveCarSelect(uint32_t drawn) {
   for(int i=0;i<8&&node;++i,node=Word(node,40)){
     const auto id=CarStockId(node);
     const std::string_view name(id.data());
+    if(name=="Button_lobby_white_720"||name=="btnPlayer"){lobby_list_painted.store(MenuStepMs());return;}
     if(name=="carselect"){car_select_painted.store(MenuStepMs());return;}
     if(name=="trackselect"){track_menu_painted.store(MenuStepMs());return;}
   }

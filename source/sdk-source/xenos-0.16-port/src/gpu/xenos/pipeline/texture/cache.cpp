@@ -1,3 +1,4 @@
+#include <vector>
 /**
  ******************************************************************************
  * Xenia : Xbox 360 Emulator Research Project                                 *
@@ -9,6 +10,7 @@
  * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
  */
 
+#include "gpu/xenos/full_auto_car_paint.h"
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -513,6 +515,23 @@ bool TextureCache::CommitPreparedTextureLoad(const PendingTextureLoad& pending_l
   // Scaled resolves are watched too, to detect CPU reuse of the memory.
   texture.UpdateAndWatch(GetSharedMemory().AcquireLock());
   texture.LogAction("Loaded");
+
+  if (texture_key.GetWidth() == 64 && texture_key.GetHeight() == 64 &&
+      texture_key.format == xenos::TextureFormat::k_DXT1 && pending_load.load_base) {
+    std::vector<std::byte> bytes(8192);
+    // All 16x16 blocks of the tiled sheet lie in its first 8 KB.
+    bool white = GetSharedMemory().PhysicalMemory().CopyFromPhysical(texture_key.base_page << 12, bytes).has_value();
+    for (uint32_t y = 0; white && y < 16; ++y)
+      for (uint32_t x = 0; white && x < 16; ++x) {
+        const size_t at = full_auto_paint::BlockAt(x, y);
+        white = uint8_t(bytes[at]) >= 0xF7 && uint8_t(bytes[at + 2]) >= 0xF7;
+      }
+    std::lock_guard<std::mutex> lock(full_auto_paint::mutex);
+    if (white)
+      full_auto_paint::sheet_pages.insert(texture_key.base_page);
+    else
+      full_auto_paint::sheet_pages.erase(texture_key.base_page);
+  }
 
   return true;
 }

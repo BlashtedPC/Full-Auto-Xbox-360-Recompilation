@@ -61,6 +61,8 @@ class Keyboard {
   // Once a frame while active, before Draw: the pad from `in`, the keyboard
   // and mouse from ImGui.
   void Update(const NavInput& in, ImVec2 display, float dt);
+  // Top left of the area to lay out in: the game's picture, when the window is another shape.
+  void SetOrigin(ImVec2 offset) { offset_ = offset; }
   // In the theme's colours. `dim`: darken what's behind it (the Guide, when
   // the keyboard is over that). `header`, when set, draws over the top part's
   // colour [min, max] (the theme's picture), under its text.
@@ -150,6 +152,7 @@ class Keyboard {
 
   // Reference-unit point p is drawn at origin_ + p * scale_.
   ImVec2 origin_;
+  ImVec2 offset_{};
   float scale_ = 1.0f;
 };
 

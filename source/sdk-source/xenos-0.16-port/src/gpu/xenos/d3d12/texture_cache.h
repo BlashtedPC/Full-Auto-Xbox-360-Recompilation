@@ -126,6 +126,10 @@ class D3D12TextureCache final : public TextureCache {
   void WriteActiveTextureBindfulSRV(const D3D12Shader::TextureBinding& host_shader_binding,
                                     D3D12_CPU_DESCRIPTOR_HANDLE handle);
   u32 GetActiveTextureBindlessSRVIndex(const D3D12Shader::TextureBinding& host_shader_binding);
+  // Full Auto car paint: uploads the current paint job; false when there is none.
+  // skin is the game's own paint colour; reflect receives the reflection tint to use.
+  bool PrepareFullAutoPaint(float ambient[3], float shine[3]);
+  void SetFullAutoPaintDraw(bool painted) { full_auto_paint_draw_ = painted; }
   void WitnessFullAutoEnqueuedPromptDraw(u32 pixel_fetch_mask,u32 primitive_vertices);
 
   SamplerParameters GetSamplerParameters(const D3D12Shader::SamplerBinding& binding) const;
@@ -538,6 +542,15 @@ class D3D12TextureCache final : public TextureCache {
                                             30];
   u64 scaled_resolve_current_range_start_scaled_;
   u64 scaled_resolve_current_range_length_scaled_;
+  bool full_auto_paint_draw_ = false;
+  // Makes a mipmapped RGBA picture and a bindless view of it; UINT32_MAX on failure.
+  uint32_t FullAutoUpload(std::vector<uint8_t> level, uint32_t size);
+  uint32_t full_auto_paint_revision_ = 0;
+  bool full_auto_paint_clear_ = false;
+  uint32_t full_auto_paint_fill_ = 0;
+  uint32_t full_auto_paint_descriptor_ = UINT32_MAX;
+  // Every picture made stays alive: frames in flight may still read a replaced one.
+  std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> full_auto_paint_resources_;
 };
 
 }  // namespace rex::gpu::d3d12

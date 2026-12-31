@@ -8,337 +8,334 @@
 8	Xira matn
 9	Tugmalar
 10	Faol lobbilar
-11	Davlat raqamlari
-12	Stikerlar
-13	Bo'yoqlar
-14	Taklif qabul qilindi. Full Auto qo'shilishga urinadi.
-15	Oflayn
-16	RexLiveless'ga kirilgan
-17	Full Auto onlayn
-18	Chiqasizmi?
-19	Yutuq
-20	Xabar
-21	Bildirishnoma
-22	Mualliflar
-23	Tugma biriktirishlari
-24	Taraqqiyot tafsilotlari
-25	Xbox 360 avatarlari
-26	Bu o'yin avatarlarni qo'llab-quvvatlamaydi.
-27	Bu o'yin Xbox 360 avatarlarini qo'llab-quvvatlamaydi.
-28	Strimer rejimi yoqilgan
-29	RexLiveless qo'llanmasi, xabarlar, takliflar va lobbi tafsilotlari bu yerda yashirilgan.
-30	Boshqa ilovalar va tizim qatlamlari yashirilmaydi.
-31	OBS qatlamini o'chirish
-32	OBS qatlamini yoqish
-33	Mahalliy OBS qatlami tinglamayapti.
-34	Discord Rich Presence: mavjud emas (ixtiyoriy kompyuter kutubxonasi o'rnatilmagan).
-35	Qo'llanmani yopish
-36	Strimer rejimini o'chirish
-37	Strimer rejimini yoqish
-38	O'ynalgan o'yinlarni ko'rish uchun kiring.
-39	O'ynalgan o'yinlarga qaytish
-40	Hali birorta yutuq ochilmagan.
-41	O'yinlar yuklanmoqda…
-42	Hali o'ynalgan o'yin yo'q.
-43	Tarmoq holati: {}
-44	Mahalliy qo'lga kiritilgan yutuqlarni sinxronlash
-45	Qo'llanma versiyasi: 1.0
-46	Hisobingizni boshqarish uchun kiring.
-47	Full Auto'dan chiqasizmi?
-48	Siz endi RexLiveless'ga kirmagansiz. Full Auto'ga qayting va kirish uchun Xbox Live'ni tanlang.
-49	RexLiveless profilingiz kirgan, ammo xizmat ulanmagan. Ulanishni tekshirib, Xbox Live'ni qayta sinab ko'ring.
-50	RexLiveless'ga ulandi. Full Auto'ga qayting va davom etish uchun Xbox Live'ni tanlang.
-51	Full Auto'ga qaytish
-52	Rasmiy DLC
-53	Full Auto uchun rasmiy o'yin kontenti DLC chiqarilmagan.
-54	Norasmiy mahalliy modlar
-55	Mahalliy modlar
-56	Mahalliy kontent jildi mavjud emas.
-57	Modlarni yangilash
-58	Bu mahalliy mod jildi mavjud emas.
-59	Mahalliy mod jildlari tekshirilmoqda…
-60	Qo'llab-quvvatlanadigan mod manifestlari topilmadi.
-61	Mahalliy ko'rib chiqish mavjud emas.
-62	Ko'rib chiqish tekshirilmoqda…
-63	Bo'yoq
-64	Stiker
-65	Ism taxtachasi
-66	Davlat raqami
-67	Faqat birinchi belgilangan to'plam ko'rsatiladi.
-68	Faqat ko'rib chiqish. Bu fayllar mashinalarga qo'llanmaydi va onlayn ulashilmaydi.
-69	Faqat ko'rib chiqish
-70	Bezaklarni ko'rib chiqish o'chirilgan. O'yin sozlamalarida "Bezaklarni ko'rsatish"ni yoqing.
-71	Bezak tanlanmagan
-72	Ochilgan. Kiygizish uchun yana tanlang.
-73	Rasmni ko'rib chiqish mavjud emas.
-74	Mukofot tanlovlari
-75	Davlat raqamisiz
-76	Stikersiz
-77	Ism taxtachasisiz
-78	Asl bo'yoq
-79	Ketma-ket o'yin: 7 kun
-80	Ketma-ket o'yin: 30 kun
-81	Mahkamlangan mukofot ko'rinishi
-82	Davlat nishonini ko'rib chiqish. Varaqlash lobbida bayroq o'rnatmaydi.
-83	Davlat nishonlarini ko'rib chiqish
-84	Bayroqsiz
-85	Faol mahalliy profil uchun shaxsiy musiqa mavjud emas.
-86	Audio yo'li mavjud emas.
-87	Asl saundtrek
-88	Trek tayyorlanmoqda…
-89	Saundtrek topshirilishi kutilmoqda…
-90	Ijro etilmoqda: {}
-91	Asl saundtrek tiklanmoqda…
-92	Shaxsiy musiqa xavfsiz audio yo'lini tasdiqlay olmadi.
-93	O'chiq (asl saundtrek)
-94	Treklarni aralashtirish
-95	WAV treklar topilmadi.
-96	Treklar
-97	Discord holati: yoniq
-98	Discord holati: o'chiq
-99	Grafika
-100	Ekran elementlari
-101	Maxsus imkoniyatlar
-102	F6 o'yin sozlamalarini to'g'ridan-to'g'ri ochadi. O'zgarishlar mahalliy saqlanadi.
-103	Saqlandi. O'zgarishlar kuchga kirishi uchun Full Auto'ni qayta ishga tushiring.
-104	Full Auto sozlamalarini saqlab bo'lmadi. Mavjud fayl o'zgartirilmadi.
-105	Bu sozlama joriy ishga tushirish tomonidan qulflangan.
-106	Sozlama kuchga kirishi uchun Full Auto'ni qayta ishga tushiring.
-107	Saqlanmoqda…
-108	Wii Remote infraqizil kalibrlash
-109	Wii Remote nishonga olishini kalibrlash
-110	Quvvatli sensor panelini ekran yoniga qo'ying. Wii Remote tanlang va kalibrlashni boshlang. Har bir belgida uni qimirlatmay tuting va "Qayd etish"ni tanlang.
-111	Wii Remote qidirish
-112	Mos Wii Remote topilmadi.
-113	Wii Remote tanlang.
-114	Wii Remote tanlash
-115	Wii Remote {}
-116	Pult
-117	Saqlangan kalibrlashni yuklash
-118	Bu pult uchun saqlangan kalibrlash yuklandi.
-119	Bu profil va Wii Remote uchun saqlangan kalibrlash yo'q.
-120	Kalibrlashni boshlash
-121	Sensor panelidan yangi signal kutilmoqda.
-122	Ulangan Wii Remote'ni tanlab, qayta urining.
-123	Qayd etish
-124	Nishon barqaror. "Qayd etish"ni tanlang.
-125	Kalibrlash saqlandi. Qayta ulangach uni yuklang.
-126	Kalibrlash shu ulanish uchun qayd etildi. Bu pult uchun qayta ishlatiladigan kalibrlashni saqlab bo'lmadi.
-127	Kalibrlash muvaffaqiyatsiz. Sensor panelini tekshirib, qayta urining.
-128	Kalibrlash bekor qilindi. Qayta ulang va pultni yana tanlang.
-129	Belgi tayyor bo'lguncha pultni qimirlatmay tuting.
-130	Mahalliy o'yinchi profili kerak.
-131	Wii Remote kalibrlash
-132	Wii Remote'ni kalibrlash
-133	O'yin oynasiga o'ting va qurilmalarni yangilang. Kalibrlash bekor qilindi.
-134	Wii Remote'ni yotiq tuting. Egib boshqarish oflayn yakka poygalar uchun. Barqaror ID'li pult kalibrlashni shu Windows hisobida eslab qolishi mumkin.
-135	Wii Remote'larni yangilash
-136	Qo'shimcha moslamasiz mos Wii Remote topilmadi.
-137	Kontroller
-138	Kalibrlashni boshlash
-139	Boshlab bo'lmaydi. Pult qo'shimcha moslamasiz ulanganini tekshirib, yangilang.
-140	Pultni o'rtada tuting.
-141	Chapga eging va ushlab turing.
-142	O'ngga eging va ushlab turing.
-143	Holatni qayd etish
-144	Holat qayd etilmadi. So'ralgan holatni ushlab, qayta urining.
-145	Shu kalibrlashdan foydalanish
-146	Kalibrlashni tasdiqlab bo'lmadi.
-147	Kalibrlash shu kompyuterda saqlandi. "Boshqaruv" bo'limida Wii bilan egib boshqarishni yoqing.
-148	Shu seans uchun kalibrlandi. "Boshqaruv" bo'limida Wii bilan egib boshqarishni yoqing.
-149	Wii sozlashni yopish
-150	Rul va richag bilan mexanik uzatma: yoniq
-151	Rul va richag bilan mexanik uzatma: o'chiq
-152	Biriktirilgan richag yoki rul qanotchalaridan foydalanish uchun mexanik uzatmani yoqing. Alohida pedallar avtomatda ham ishlaydi.
-153	Wii Remote bilan egib boshqarish: yoniq
-154	Wii Remote bilan egib boshqarish: o'chiq
-155	Qo'llanmada Wii bilan ko'rsatish: yoniq
-156	Qo'llanmada Wii bilan ko'rsatish: o'chiq
-157	Alohida pedallar va uzatma richagi
-158	Rulni sozlash uchun faol oyna va qo'llab-quvvatlanadigan mahalliy sozlamalar jildi kerak.
-159	Vergul bilan ajratib, ko'pi bilan ikkita tugma nomini kiriting.
-160	Vergul bilan ajratilgan to'g'ri tugma nomlarini kiriting.
-161	Maxsus
-162	Bu sahifa tiklansinmi?
-163	Lobbilarni yangilash
-164	Hozir ro'yxatda Full Auto seanslari yo'q.
-165	Noma'lum mezbon
-166	Raqobatli
-167	Do'stni taklif qilish
-168	Onlayn do'stni tanlang
-169	Saqlangan qo'llanma mavzusini o'qib bo'lmadi.
-170	Fon rasmini saqlab bo'lmadi.
-171	Qo'llanma mavzusi shu kompyuterda saqlandi.
-172	Mavzuni saqlab bo'lmadi.
-173	Rejim: qorong'i
-174	Rejim: yorug'
-175	Mavzu: {}
-176	Nozik mavzularni ko'rsatish: yoniq
-177	Nozik mavzularni ko'rsatish: o'chiq
-178	Qo'llanma tovushlari: yoniq
-179	Qo'llanma tovushlari: o'chiq
-180	Xabarlar: faqat do'stlardan
-181	Xabarlar: hammadan
-182	Qalqib chiquvchi bildirishnomalar: yoniq
-183	Qalqib chiquvchi bildirishnomalar: o'chiq
-184	Ovozli suhbat: o'chirib qo'yilgan
-185	Yutuqlarni sinxronlash: yoniq
-186	Yutuqlarni sinxronlash: o'chiq
-187	Qo'llanmaning ixtiyoriy tovushlari kiritilmagan.
-188	Mavzudan yoqtirishni olib tashlash
-189	Mavzu nomi
-190	Mavzuni RexLiveless'da ulashish
-191	Tahrirlanmoqda: {}
-192	Fon noshaffofligi
-193	Fon rasmining xiraligi
-194	PNG yoki JPEG fon yo'li
-195	Fonni yuklash
-196	8 MiB dan kichik va har tomoni 4096 pikseldan oshmaydigan PNG yoki JPEG tanlang.
-197	Fonni olib tashlash
-198	Mavzuni saqlash
-199	Hamjamiyat mavzusi qo'llandi. Shu kompyuterda qolishi uchun saqlang.
-200	Bu hamjamiyat mavzusini o'qib bo'lmadi.
-201	1 MiB dan kichik, o'qiladigan PNG tanlang.
-202	256 × 256 PNG tanlang.
-203	O'yinchi rasmini o'zgartirish uchun kiring.
-204	O'yinchi rasmi {}
-205	O'yinchi rasmlarini ko'rish uchun RexLiveless'ga ulaning.
-206	O'yinlarni qidirish
-207	Rasmlar bazasiga qaytish
-208	Oldingi
-209	Keyingi
-210	Uzilgan
-211	Shaxsiy server:
-212	Do'st qo'shish uchun kiring.
-213	Do'st qo'shish
-214	Do'stlik so'rovi yuborish
-215	Do'stlik so'rovlarini ko'rish uchun kiring.
-216	Kutilayotgan do'stlik so'rovlari yo'q.
-217	{}  (siz yuborgansiz)
-218	Hozirgina
-219	Profillarni ko'rish uchun kiring.
-220	Bu o'yinchining kartasi mavjud emas. Uni ko'rish uchun do'stlarga qo'shing.
-221	So'nggi o'yinchilarni ko'rish uchun kiring.
-222	Bu yerda o'yinchilarni ko'rish uchun onlayn o'yin o'ynang.
-223	RexLiveless o'yinchisi
-224	O'yinchi profili yuklanmoqda…
-225	Do'stlarni ko'rish uchun kiring.
-226	Poygaga taklif qilish
-227	Xabarlarni ko'rish uchun kiring.
-228	O'chirish uchun yana bosing
-229	Shu qurilmadan o'chiradi
-230	Taklif qilingan seans qidirilmoqda.
-231	Bu Full Auto seansiga qo'shilib bo'lmadi.
-232	Mukofotini ko'rish uchun sinovni belgilang.
-233	Umumiy o'yin vaqti: {}
-234	Shu qurilma
-235	Umumiy o'yin vaqti: mavjud emas
-236	Shu qurilmadagi poyga qaydlari
-237	Tugatilgan poygalar: {#}    G'alabalar: {#}
-238	Hali tasdiqlangan mahalliy qaydlar yo'q.
-239	Yutuqlar o'yin bilan birga yuklanadi.
-240	Full Auto yutuq ma'lumotlari tayyor emas. O'yin o'rnatmasini tekshiring yoki tuzating.
-241	Yutuq mavjud emas.
-242	Ochilgan
-243	Peshqadamlar jadvalini tanlang
-244	RexLiveless'ga kiring yoki oflayn o'ynang.
-245	Ekran rejimi
-246	Oynada
-247	VSync
-248	O'yin qanchalik tiniq chiziladi. "Avtomatik" ish stoli o'lchamiga mos keladi. Videokarta 60 FPS ni ushlab turolmasa, pasaytiring. Full Auto 720p uchun yaratilgan va butun qadamlarda kattalashadi, shuning uchun 1080p 1440p da chizilib, kichraytiriladi. Qo'llash uchun Full Auto'ni qayta ishga tushiring.
-249	Avtomatik (ish stoli o'lchami)
-250	720p (asl)
-251	O'yindagi qo'llanma va Full Auto'ning o'z matnlari tilini belgilaydi, agar o'yinda shu til bo'lsa. Qo'llash uchun qayta ishga tushiring.
-252	Kadr tezligini qulflash
-253	O'yinni soniyasiga 60 yoki 30 kadrda ushlaydi. 60 silliqroq. 30 ni sekin kompyuterlarda gavjum poygalarda ushlash osonroq. O'yindagi qo'llanmadan darhol kuchga kiradi.
-254	Anizotrop filtrlash
-255	Asl o'yindagidek
-256	Render
-257	Sukut bo'yicha DirectX 12, u 60 FPS ni ushlaydi. Vulkan sekinroq: poygalar 60 dan ancha pastga tushishi mumkin, ayniqsa 4K da va sheyderlar birinchi marta kompilyatsiya qilinganda. O'zgartirgach Full Auto'ni qayta ishga tushiring.
-258	FPS hisoblagichini ko'rsatish
-259	Menyu va poygalarda soat yonida kichik kadr hisoblagichi.
-260	Soatni yuqori o'ngda ko'rsatish.
-261	Bosh menyuda faol o'yinlar sonini ko'rsatish.
-262	Kun xabarini ko'rsatish
-263	Bosh menyuda kun xabarini ko'rsatish.
-264	Bosh menyuda muallif va minnatdorchilik satrlarini ko'rsatish.
-265	Yuguruvchi qatorni ko'rsatish
-266	Soat yonida yuguruvchi matnni ko'rsatish.
-267	Dam olish kunlari va mavsum sinovlarini ko'rsatish
-268	Bosh menyuda sinov kartalarini ko'rsatish.
-269	Yutuq va ochilish oynalarini ko'rsatish.
-270	RexLiveless qo'llanmasida ixtiyoriy rasm ko'rinishlarini ko'rsatish. Ko'rib chiqish bezakni kiygizmaydi va ulashmaydi.
-271	Strim paytida RexLiveless qo'llanmasi mazmuni va oynalarini yashirish. Boshqa ilova va qatlamlarni yashirmaydi.
-272	OBS brauzer manbasi
-273	Mahalliy brauzer manbasidan ixtiyoriy ommaviy faollik yorlig'i. Strimer rejimi kerak; hisob yoki o'yin ma'lumotlari ulashilmaydi.
-274	Klaviatura va sichqoncha geympad sifatida
-275	Kengaytirilgan kontroller javobi (qayta ishga tushirish kerak)
-276	Mos SDL kontrollerlarda tepki tebranishini qo'shadi. O'yinning odatiy tebranishi bu o'chiq bo'lsa ham ishlaydi.
-277	Chap stikning sezmas sohasi (%) (qayta ishga tushirish kerak)
-278	SDL geympadlarda chap stikning mayda harakatlarini e'tiborsiz qoldiradi. O'ng stik yoki rulni o'zgartirmaydi. Qo'llash uchun Full Auto'ni qayta ishga tushiring.
-279	Sukut bo'yicha: Esc ostidagi ` / ~ tugmasi (Shiftsiz).
-280	RexLiveless qo'llanmasini ochish
-281	Gaz / o'ng tepki
-282	Tormoz / chap tepki
-283	Chapga burish
-284	O'ngga burish
-285	A tugmasi
-286	B tugmasi
-287	X tugmasi
-288	Y tugmasi
-289	Chap yelka tugmasi
-290	O'ng yelka tugmasi
-291	Mono ovoz
-292	O'yin ovozini bir xil old chap va o'ng kanallarga aralashtiradi.
-293	HDR chiqishi
-294	Displeyda Windows HDR faol bo'lganda Direct3D 12 scRGB ishlatadi.
-295	HDR qog'oz oqi (nit)
-296	HDR'da oq yorqinligi. HDR seansini qayta ishga tushirmay sozlanadi.
-297	HDR qora darajasi (0,001 nit qadamlar)
-298	Faqat qorong'i tafsilotlar yo'qolsa, HDR qorasini ko'taring. 0 to'liq qorani saqlaydi; 1000 bu 1 nit.
-299	Rang ko'rish
-300	O'yin ranglarini Direct3D 12 renderida moslaydi.
-301	Yuqori kontrast
-302	Direct3D 12 renderida tasvir kontrastini oshiradi.
-303	Menyulardagi asl tugma belgilari (qayta ishga tushirish kerak)
-304	Keyingi ishga tushirishda yuklanadigan asl tugma rasmlarini o'zgartiradi. Tugmalarni qayta biriktirmaydi. RexLiveless qo'llanmasi faol qurilmani alohida kuzatadi.
-305	Avtomatik (oxirgi qurilma)
-306	Asl Steam Controller
-307	Steam Controller trekpadi
-308	Qo'llab-quvvatlanadigan ikkinchi avlod qurilmasida istalgan trekpaddan foydalaning. Sichqonchani Steam Input bersa, Steam Input'ni tanlab, padni sichqoncha, uni bosishni chap tugma qilib biriktiring. "O'chiq" faqat ichki ko'rsatkichni o'chiradi.
-309	O'ng trekpad (avtomatik)
-310	Chap trekpad
-311	Steam Input sichqonchasi va tugma belgilari
-312	O'chiq (oddiy ko'rsatkich)
-313	VR virtual ekrani (qayta ishga tushirish kerak)
-314	O'yinni Windows OpenXR shlemidagi virtual ekranda ko'rsatadi. Avval Meta Horizon Link, Air Link yoki SteamVR'ni ishga tushiring va o'yin oynasini kompyuterda ko'rinadigan va tanlangan holda qoldiring.
-315	VR ko'rsatkichi (qayta ishga tushirish kerak)
-316	VR'da menyularni qanday ko'rsatish. Qo'l va nigoh uchun ularni qo'llaydigan shlem va dastur kerak; aks holda kontrollerlar ishlatiladi.
-317	Kontrollerlar
-318	Qo'llar (ko'rsatish va chimchilash)
-319	Nigoh (tanlash uchun tutib turing)
-320	VR'da nigoh davomiyligi (ms) (qayta ishga tushirish kerak)
-321	Elementni tanlash uchun unga qancha qarash kerak. Faqat nigoh ko'rsatkichi uchun.
-322	Iloji bo'lsa, menyu, lobbi yoki poygadagi ommaviy faollikni Discord'da ko'rsatish. Strimer rejimi buni o'chiradi.
-323	Qo'llanmani ochib, Afzalliklar > Yangilash va qayta ishga tushirish'ni tanlang.
-324	Oflayn ko'rib chiqish
-325	Oflayn
-326	Sinov ({}): 100 ta poygada g'olib bo'ling
-327	Dam olish kunlari sinovi: {}
-328	{#} / {#} ochildi  |  {#} / {#} G
-329	QULFLANGAN
-330	OCHILGAN
-331	KIYILGAN
-332	RexLiveless'dan chiqasizmi?
-333	Mukofot ko'rinishi: {}
-334	Ekraningizning HDR yorqinligini (nit) bilmasangiz, ishlab chiqaruvchi saytini tekshiring.
-335	Yuqori kvadratdagi logotip yo‘qolguncha eng yuqori yorqinlikni oshiring, so‘ng bir qadam qayting.
-336	Qorani faqat pastki kvadratdagi logotip sal ko‘ringuncha oshiring. Allaqachon ko‘rinsa, 0 qoldiring.
-337	HDR chiqishi yoqilganda kvadratlar Qo‘llanma yonida ko‘rinadi. Windows HDR va DirectX 12 kerak.
-338	Qog‘oz oqi menyular va oq rang yorqinligini belgilaydi. O‘rtadagi kvadrat uni ko‘rsatadi.
-339	To‘yinganlik rang kuchini o‘zgartiradi. 100 o‘yinning o‘z rangi.
-340	HDR eng yuqori yorqinligi (nit)
-341	HDR to‘yinganligi (%)
-342	Hoshiyasiz
-343	Monitor
-344	Kirish videolarini o‘tkazib yuborish
+11	Stikerlar
+12	Bo'yoqlar
+13	Taklif qabul qilindi. Full Auto qo'shilishga urinadi.
+14	Oflayn
+15	RexLiveless'ga kirilgan
+16	Full Auto onlayn
+17	Chiqasizmi?
+18	Yutuq
+19	Xabar
+20	Bildirishnoma
+21	Mualliflar
+22	Tugma biriktirishlari
+23	Taraqqiyot tafsilotlari
+24	Xbox 360 avatarlari
+25	Bu o'yin avatarlarni qo'llab-quvvatlamaydi.
+26	Bu o'yin Xbox 360 avatarlarini qo'llab-quvvatlamaydi.
+27	Strimer rejimi yoqilgan
+28	RexLiveless qo'llanmasi, xabarlar, takliflar va lobbi tafsilotlari bu yerda yashirilgan.
+29	Boshqa ilovalar va tizim qatlamlari yashirilmaydi.
+30	OBS qatlamini o'chirish
+31	OBS qatlamini yoqish
+32	Mahalliy OBS qatlami tinglamayapti.
+33	Discord Rich Presence: mavjud emas (ixtiyoriy kompyuter kutubxonasi o'rnatilmagan).
+34	Qo'llanmani yopish
+35	Strimer rejimini o'chirish
+36	Strimer rejimini yoqish
+37	O'ynalgan o'yinlarni ko'rish uchun kiring.
+38	O'ynalgan o'yinlarga qaytish
+39	Hali birorta yutuq ochilmagan.
+40	O'yinlar yuklanmoqda…
+41	Hali o'ynalgan o'yin yo'q.
+42	Tarmoq holati: {}
+43	Mahalliy qo'lga kiritilgan yutuqlarni sinxronlash
+44	Qo'llanma versiyasi: 1.0
+45	Hisobingizni boshqarish uchun kiring.
+46	Full Auto'dan chiqasizmi?
+47	Siz endi RexLiveless'ga kirmagansiz. Full Auto'ga qayting va kirish uchun Xbox Live'ni tanlang.
+48	RexLiveless profilingiz kirgan, ammo xizmat ulanmagan. Ulanishni tekshirib, Xbox Live'ni qayta sinab ko'ring.
+49	RexLiveless'ga ulandi. Full Auto'ga qayting va davom etish uchun Xbox Live'ni tanlang.
+50	Full Auto'ga qaytish
+51	Rasmiy DLC
+52	Full Auto uchun rasmiy o'yin kontenti DLC chiqarilmagan.
+53	Norasmiy mahalliy modlar
+54	Mahalliy modlar
+55	Mahalliy kontent jildi mavjud emas.
+56	Modlarni yangilash
+57	Bu mahalliy mod jildi mavjud emas.
+58	Mahalliy mod jildlari tekshirilmoqda…
+59	Qo'llab-quvvatlanadigan mod manifestlari topilmadi.
+60	Mahalliy ko'rib chiqish mavjud emas.
+61	Ko'rib chiqish tekshirilmoqda…
+62	Bo'yoq
+63	Stiker
+64	Ism taxtachasi
+65	Faqat birinchi belgilangan to'plam ko'rsatiladi.
+66	Faqat ko'rib chiqish. Bu fayllar mashinalarga qo'llanmaydi va onlayn ulashilmaydi.
+67	Faqat ko'rib chiqish
+68	Bezaklarni ko'rib chiqish o'chirilgan. O'yin sozlamalarida "Bezaklarni ko'rsatish"ni yoqing.
+69	Bezak tanlanmagan
+70	Ochilgan. Kiygizish uchun yana tanlang.
+71	Rasmni ko'rib chiqish mavjud emas.
+72	Mukofot tanlovlari
+73	Stikersiz
+74	Ism taxtachasisiz
+75	Asl bo'yoq
+76	Ketma-ket o'yin: 7 kun
+77	Ketma-ket o'yin: 30 kun
+78	Mahkamlangan mukofot ko'rinishi
+79	Davlat nishonini ko'rib chiqish. Varaqlash lobbida bayroq o'rnatmaydi.
+80	Davlat nishonlarini ko'rib chiqish
+81	Bayroqsiz
+82	Faol mahalliy profil uchun shaxsiy musiqa mavjud emas.
+83	Audio yo'li mavjud emas.
+84	Asl saundtrek
+85	Trek tayyorlanmoqda…
+86	Saundtrek topshirilishi kutilmoqda…
+87	Ijro etilmoqda: {}
+88	Asl saundtrek tiklanmoqda…
+89	Shaxsiy musiqa xavfsiz audio yo'lini tasdiqlay olmadi.
+90	O'chiq (asl saundtrek)
+91	Treklarni aralashtirish
+92	WAV treklar topilmadi.
+93	Treklar
+94	Discord holati: yoniq
+95	Discord holati: o'chiq
+96	Grafika
+97	Ekran elementlari
+98	Maxsus imkoniyatlar
+99	F6 o'yin sozlamalarini to'g'ridan-to'g'ri ochadi. O'zgarishlar mahalliy saqlanadi.
+100	Saqlandi. O'zgarishlar kuchga kirishi uchun Full Auto'ni qayta ishga tushiring.
+101	Full Auto sozlamalarini saqlab bo'lmadi. Mavjud fayl o'zgartirilmadi.
+102	Bu sozlama joriy ishga tushirish tomonidan qulflangan.
+103	Sozlama kuchga kirishi uchun Full Auto'ni qayta ishga tushiring.
+104	Saqlanmoqda…
+105	Wii Remote infraqizil kalibrlash
+106	Wii Remote nishonga olishini kalibrlash
+107	Quvvatli sensor panelini ekran yoniga qo'ying. Wii Remote tanlang va kalibrlashni boshlang. Har bir belgida uni qimirlatmay tuting va "Qayd etish"ni tanlang.
+108	Wii Remote qidirish
+109	Mos Wii Remote topilmadi.
+110	Wii Remote tanlang.
+111	Wii Remote tanlash
+112	Wii Remote {}
+113	Pult
+114	Saqlangan kalibrlashni yuklash
+115	Bu pult uchun saqlangan kalibrlash yuklandi.
+116	Bu profil va Wii Remote uchun saqlangan kalibrlash yo'q.
+117	Kalibrlashni boshlash
+118	Sensor panelidan yangi signal kutilmoqda.
+119	Ulangan Wii Remote'ni tanlab, qayta urining.
+120	Qayd etish
+121	Nishon barqaror. "Qayd etish"ni tanlang.
+122	Kalibrlash saqlandi. Qayta ulangach uni yuklang.
+123	Kalibrlash shu ulanish uchun qayd etildi. Bu pult uchun qayta ishlatiladigan kalibrlashni saqlab bo'lmadi.
+124	Kalibrlash muvaffaqiyatsiz. Sensor panelini tekshirib, qayta urining.
+125	Kalibrlash bekor qilindi. Qayta ulang va pultni yana tanlang.
+126	Belgi tayyor bo'lguncha pultni qimirlatmay tuting.
+127	Mahalliy o'yinchi profili kerak.
+128	Wii Remote kalibrlash
+129	Wii Remote'ni kalibrlash
+130	O'yin oynasiga o'ting va qurilmalarni yangilang. Kalibrlash bekor qilindi.
+131	Wii Remote'ni yotiq tuting. Egib boshqarish oflayn yakka poygalar uchun. Barqaror ID'li pult kalibrlashni shu Windows hisobida eslab qolishi mumkin.
+132	Wii Remote'larni yangilash
+133	Qo'shimcha moslamasiz mos Wii Remote topilmadi.
+134	Kontroller
+135	Kalibrlashni boshlash
+136	Boshlab bo'lmaydi. Pult qo'shimcha moslamasiz ulanganini tekshirib, yangilang.
+137	Pultni o'rtada tuting.
+138	Chapga eging va ushlab turing.
+139	O'ngga eging va ushlab turing.
+140	Holatni qayd etish
+141	Holat qayd etilmadi. So'ralgan holatni ushlab, qayta urining.
+142	Shu kalibrlashdan foydalanish
+143	Kalibrlashni tasdiqlab bo'lmadi.
+144	Kalibrlash shu kompyuterda saqlandi. "Boshqaruv" bo'limida Wii bilan egib boshqarishni yoqing.
+145	Shu seans uchun kalibrlandi. "Boshqaruv" bo'limida Wii bilan egib boshqarishni yoqing.
+146	Wii sozlashni yopish
+147	Rul va richag bilan mexanik uzatma: yoniq
+148	Rul va richag bilan mexanik uzatma: o'chiq
+149	Biriktirilgan richag yoki rul qanotchalaridan foydalanish uchun mexanik uzatmani yoqing. Alohida pedallar avtomatda ham ishlaydi.
+150	Wii Remote bilan egib boshqarish: yoniq
+151	Wii Remote bilan egib boshqarish: o'chiq
+152	Qo'llanmada Wii bilan ko'rsatish: yoniq
+153	Qo'llanmada Wii bilan ko'rsatish: o'chiq
+154	Alohida pedallar va uzatma richagi
+155	Rulni sozlash uchun faol oyna va qo'llab-quvvatlanadigan mahalliy sozlamalar jildi kerak.
+156	Vergul bilan ajratib, ko'pi bilan ikkita tugma nomini kiriting.
+157	Vergul bilan ajratilgan to'g'ri tugma nomlarini kiriting.
+158	Maxsus
+159	Bu sahifa tiklansinmi?
+160	Lobbilarni yangilash
+161	Hozir ro'yxatda Full Auto seanslari yo'q.
+162	Noma'lum mezbon
+163	Raqobatli
+164	Do'stni taklif qilish
+165	Onlayn do'stni tanlang
+166	Saqlangan qo'llanma mavzusini o'qib bo'lmadi.
+167	Fon rasmini saqlab bo'lmadi.
+168	Qo'llanma mavzusi shu kompyuterda saqlandi.
+169	Mavzuni saqlab bo'lmadi.
+170	Rejim: qorong'i
+171	Rejim: yorug'
+172	Mavzu: {}
+173	Nozik mavzularni ko'rsatish: yoniq
+174	Nozik mavzularni ko'rsatish: o'chiq
+175	Qo'llanma tovushlari: yoniq
+176	Qo'llanma tovushlari: o'chiq
+177	Xabarlar: faqat do'stlardan
+178	Xabarlar: hammadan
+179	Qalqib chiquvchi bildirishnomalar: yoniq
+180	Qalqib chiquvchi bildirishnomalar: o'chiq
+181	Ovozli suhbat: o'chirib qo'yilgan
+182	Yutuqlarni sinxronlash: yoniq
+183	Yutuqlarni sinxronlash: o'chiq
+184	Qo'llanmaning ixtiyoriy tovushlari kiritilmagan.
+185	Mavzudan yoqtirishni olib tashlash
+186	Mavzu nomi
+187	Mavzuni RexLiveless'da ulashish
+188	Tahrirlanmoqda: {}
+189	Fon noshaffofligi
+190	Fon rasmining xiraligi
+191	PNG yoki JPEG fon yo'li
+192	Fonni yuklash
+193	8 MiB dan kichik va har tomoni 4096 pikseldan oshmaydigan PNG yoki JPEG tanlang.
+194	Fonni olib tashlash
+195	Mavzuni saqlash
+196	Hamjamiyat mavzusi qo'llandi. Shu kompyuterda qolishi uchun saqlang.
+197	Bu hamjamiyat mavzusini o'qib bo'lmadi.
+198	1 MiB dan kichik, o'qiladigan PNG tanlang.
+199	256 × 256 PNG tanlang.
+200	O'yinchi rasmini o'zgartirish uchun kiring.
+201	O'yinchi rasmi {}
+202	O'yinchi rasmlarini ko'rish uchun RexLiveless'ga ulaning.
+203	O'yinlarni qidirish
+204	Rasmlar bazasiga qaytish
+205	Oldingi
+206	Keyingi
+207	Uzilgan
+208	Shaxsiy server:
+209	Do'st qo'shish uchun kiring.
+210	Do'st qo'shish
+211	Do'stlik so'rovi yuborish
+212	Do'stlik so'rovlarini ko'rish uchun kiring.
+213	Kutilayotgan do'stlik so'rovlari yo'q.
+214	{}  (siz yuborgansiz)
+215	Hozirgina
+216	Profillarni ko'rish uchun kiring.
+217	Bu o'yinchining kartasi mavjud emas. Uni ko'rish uchun do'stlarga qo'shing.
+218	So'nggi o'yinchilarni ko'rish uchun kiring.
+219	Bu yerda o'yinchilarni ko'rish uchun onlayn o'yin o'ynang.
+220	RexLiveless o'yinchisi
+221	O'yinchi profili yuklanmoqda…
+222	Do'stlarni ko'rish uchun kiring.
+223	Poygaga taklif qilish
+224	Xabarlarni ko'rish uchun kiring.
+225	O'chirish uchun yana bosing
+226	Shu qurilmadan o'chiradi
+227	Taklif qilingan seans qidirilmoqda.
+228	Bu Full Auto seansiga qo'shilib bo'lmadi.
+229	Mukofotini ko'rish uchun sinovni belgilang.
+230	Umumiy o'yin vaqti: {}
+231	Shu qurilma
+232	Umumiy o'yin vaqti: mavjud emas
+233	Shu qurilmadagi poyga qaydlari
+234	Tugatilgan poygalar: {#}    G'alabalar: {#}
+235	Hali tasdiqlangan mahalliy qaydlar yo'q.
+236	Yutuqlar o'yin bilan birga yuklanadi.
+237	Full Auto yutuq ma'lumotlari tayyor emas. O'yin o'rnatmasini tekshiring yoki tuzating.
+238	Yutuq mavjud emas.
+239	Ochilgan
+240	Peshqadamlar jadvalini tanlang
+241	RexLiveless'ga kiring yoki oflayn o'ynang.
+242	Ekran rejimi
+243	Oynada
+244	VSync
+245	O'yin qanchalik tiniq chiziladi. "Avtomatik" ish stoli o'lchamiga mos keladi. Videokarta 60 FPS ni ushlab turolmasa, pasaytiring. Full Auto 720p uchun yaratilgan va butun qadamlarda kattalashadi, shuning uchun 1080p 1440p da chizilib, kichraytiriladi. Qo'llash uchun Full Auto'ni qayta ishga tushiring.
+246	Avtomatik (ish stoli o'lchami)
+247	720p (asl)
+248	O'yindagi qo'llanma va Full Auto'ning o'z matnlari tilini belgilaydi, agar o'yinda shu til bo'lsa. Qo'llash uchun qayta ishga tushiring.
+249	Kadr tezligini qulflash
+250	O'yinni soniyasiga 60 yoki 30 kadrda ushlaydi. 60 silliqroq. 30 ni sekin kompyuterlarda gavjum poygalarda ushlash osonroq. O'yindagi qo'llanmadan darhol kuchga kiradi.
+251	Anizotrop filtrlash
+252	Asl o'yindagidek
+253	Render
+254	Sukut bo'yicha DirectX 12, u 60 FPS ni ushlaydi. Vulkan sekinroq: poygalar 60 dan ancha pastga tushishi mumkin, ayniqsa 4K da va sheyderlar birinchi marta kompilyatsiya qilinganda. O'zgartirgach Full Auto'ni qayta ishga tushiring.
+255	FPS hisoblagichini ko'rsatish
+256	Menyu va poygalarda soat yonida kichik kadr hisoblagichi.
+257	Soatni yuqori o'ngda ko'rsatish.
+258	Bosh menyuda faol o'yinlar sonini ko'rsatish.
+259	Kun xabarini ko'rsatish
+260	Bosh menyuda kun xabarini ko'rsatish.
+261	Bosh menyuda muallif va minnatdorchilik satrlarini ko'rsatish.
+262	Yuguruvchi qatorni ko'rsatish
+263	Soat yonida yuguruvchi matnni ko'rsatish.
+264	Dam olish kunlari va mavsum sinovlarini ko'rsatish
+265	Bosh menyuda sinov kartalarini ko'rsatish.
+266	Yutuq va ochilish oynalarini ko'rsatish.
+267	RexLiveless qo'llanmasida ixtiyoriy rasm ko'rinishlarini ko'rsatish. Ko'rib chiqish bezakni kiygizmaydi va ulashmaydi.
+268	Strim paytida RexLiveless qo'llanmasi mazmuni va oynalarini yashirish. Boshqa ilova va qatlamlarni yashirmaydi.
+269	OBS brauzer manbasi
+270	Mahalliy brauzer manbasidan ixtiyoriy ommaviy faollik yorlig'i. Strimer rejimi kerak; hisob yoki o'yin ma'lumotlari ulashilmaydi.
+271	Klaviatura va sichqoncha geympad sifatida
+272	Kengaytirilgan kontroller javobi (qayta ishga tushirish kerak)
+273	Mos SDL kontrollerlarda tepki tebranishini qo'shadi. O'yinning odatiy tebranishi bu o'chiq bo'lsa ham ishlaydi.
+274	Chap stikning sezmas sohasi (%) (qayta ishga tushirish kerak)
+275	SDL geympadlarda chap stikning mayda harakatlarini e'tiborsiz qoldiradi. O'ng stik yoki rulni o'zgartirmaydi. Qo'llash uchun Full Auto'ni qayta ishga tushiring.
+276	Sukut bo'yicha: Esc ostidagi ` / ~ tugmasi (Shiftsiz).
+277	RexLiveless qo'llanmasini ochish
+278	Gaz / o'ng tepki
+279	Tormoz / chap tepki
+280	Chapga burish
+281	O'ngga burish
+282	A tugmasi
+283	B tugmasi
+284	X tugmasi
+285	Y tugmasi
+286	Chap yelka tugmasi
+287	O'ng yelka tugmasi
+288	Mono ovoz
+289	O'yin ovozini bir xil old chap va o'ng kanallarga aralashtiradi.
+290	HDR chiqishi
+291	Displeyda Windows HDR faol bo'lganda Direct3D 12 scRGB ishlatadi.
+292	HDR qog'oz oqi (nit)
+293	HDR'da oq yorqinligi. HDR seansini qayta ishga tushirmay sozlanadi.
+294	HDR qora darajasi (0,001 nit qadamlar)
+295	Faqat qorong'i tafsilotlar yo'qolsa, HDR qorasini ko'taring. 0 to'liq qorani saqlaydi; 1000 bu 1 nit.
+296	Rang ko'rish
+297	O'yin ranglarini Direct3D 12 renderida moslaydi.
+298	Yuqori kontrast
+299	Direct3D 12 renderida tasvir kontrastini oshiradi.
+300	Menyulardagi asl tugma belgilari (qayta ishga tushirish kerak)
+301	Keyingi ishga tushirishda yuklanadigan asl tugma rasmlarini o'zgartiradi. Tugmalarni qayta biriktirmaydi. RexLiveless qo'llanmasi faol qurilmani alohida kuzatadi.
+302	Avtomatik (oxirgi qurilma)
+303	Asl Steam Controller
+304	Steam Controller trekpadi
+305	Qo'llab-quvvatlanadigan ikkinchi avlod qurilmasida istalgan trekpaddan foydalaning. Sichqonchani Steam Input bersa, Steam Input'ni tanlab, padni sichqoncha, uni bosishni chap tugma qilib biriktiring. "O'chiq" faqat ichki ko'rsatkichni o'chiradi.
+306	O'ng trekpad (avtomatik)
+307	Chap trekpad
+308	Steam Input sichqonchasi va tugma belgilari
+309	O'chiq (oddiy ko'rsatkich)
+310	VR virtual ekrani (qayta ishga tushirish kerak)
+311	O'yinni Windows OpenXR shlemidagi virtual ekranda ko'rsatadi. Avval Meta Horizon Link, Air Link yoki SteamVR'ni ishga tushiring va o'yin oynasini kompyuterda ko'rinadigan va tanlangan holda qoldiring.
+312	VR ko'rsatkichi (qayta ishga tushirish kerak)
+313	VR'da menyularni qanday ko'rsatish. Qo'l va nigoh uchun ularni qo'llaydigan shlem va dastur kerak; aks holda kontrollerlar ishlatiladi.
+314	Kontrollerlar
+315	Qo'llar (ko'rsatish va chimchilash)
+316	Nigoh (tanlash uchun tutib turing)
+317	VR'da nigoh davomiyligi (ms) (qayta ishga tushirish kerak)
+318	Elementni tanlash uchun unga qancha qarash kerak. Faqat nigoh ko'rsatkichi uchun.
+319	Iloji bo'lsa, menyu, lobbi yoki poygadagi ommaviy faollikni Discord'da ko'rsatish. Strimer rejimi buni o'chiradi.
+320	Qo'llanmani ochib, Afzalliklar > Yangilash va qayta ishga tushirish'ni tanlang.
+321	Oflayn ko'rib chiqish
+322	Oflayn
+323	Sinov ({}): 100 ta poygada g'olib bo'ling
+324	Dam olish kunlari sinovi: {}
+325	{#} / {#} ochildi  |  {#} / {#} G
+326	QULFLANGAN
+327	OCHILGAN
+328	KIYILGAN
+329	RexLiveless'dan chiqasizmi?
+330	Mukofot ko'rinishi: {}
+331	Ekraningizning HDR yorqinligini (nit) bilmasangiz, ishlab chiqaruvchi saytini tekshiring.
+332	Yuqori kvadratdagi logotip yo‘qolguncha eng yuqori yorqinlikni oshiring, so‘ng bir qadam qayting.
+333	Qorani faqat pastki kvadratdagi logotip sal ko‘ringuncha oshiring. Allaqachon ko‘rinsa, 0 qoldiring.
+334	HDR chiqishi yoqilganda kvadratlar Qo‘llanma yonida ko‘rinadi. Windows HDR va DirectX 12 kerak.
+335	Qog‘oz oqi menyular va oq rang yorqinligini belgilaydi. O‘rtadagi kvadrat uni ko‘rsatadi.
+336	To‘yinganlik rang kuchini o‘zgartiradi. 100 o‘yinning o‘z rangi.
+337	HDR eng yuqori yorqinligi (nit)
+338	HDR to‘yinganligi (%)
+339	Hoshiyasiz
+340	Monitor
+341	Kirish videolarini o‘tkazib yuborish

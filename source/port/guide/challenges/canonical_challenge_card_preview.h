@@ -10,8 +10,7 @@ struct WeekendCard {
 inline std::optional<Asset> ResolveAward(const award_schedule::Award& award){
   if(award.id.empty())return {};
   const auto expected=award.kind==award_schedule::Kind::Livery?"paint":
-      award.kind==award_schedule::Kind::Decal?"decals":
-      award.kind==award_schedule::Kind::Plate?"plates":"nameplates";
+      "decals";
   const Asset* hit=nullptr;
   for(const auto& a:reward_preview::kAssets) {
     if(a.id!=award.id)continue;

@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "port/CMakeLists.txt",
-      "sha256": "5c869f2b512272655a616c254c40453194c5b49dacbe1e77750bc980b9f9145d"
+      "sha256": "dfe5868e9741f268d994da4c8309fcaac528c65d1d9f97e9acefaf97ecb580f6"
     },
     {
       "path": "port/full_auto_manifest.toml",
@@ -13,11 +13,11 @@
     },
     {
       "path": "port/guide/Attach.cmake",
-      "sha256": "cd67f98a16305b3b2784ac22e1781a38ec41848e82abe4c97218b4dcb2882125"
+      "sha256": "1dfc6425dd7ee4c6930ab2b97cfd5f3e4429bf57965756c1ec2096cd7c61ed34"
     },
     {
       "path": "port/guide/GuestBridge.cmake",
-      "sha256": "9afd491a6d56cc6df88db47f915cc16a21b2470f6ac5d042ae606bd374b286c8"
+      "sha256": "aea45ec8f9c36f3ae262166992d316c35d5ffc492a51257b75d2ba8ecc6858d0"
     },
     {
       "path": "port/guide/LICENSE.kenney-input-prompts.txt",
@@ -145,23 +145,35 @@
     },
     {
       "path": "port/guide/challenges/award_schedule.h",
-      "sha256": "6fbbf4efa939fc2a3828cfc15d87d67ba8083d69290bf7c1166d29e3c4b13ded"
+      "sha256": "7e58dd22371e3ec4adc78e172f09a7dfad27444e751fd5a8da8bc51254699f45"
     },
     {
       "path": "port/guide/challenges/canonical_challenge_card_preview.h",
-      "sha256": "c6193caab9c152cb929b8af8abbda97514f088f3daf2b4ca7bcfaec6951e2703"
+      "sha256": "5d217fa169dce8987303593f44991673ecd62ed3a70062c75b7a4351efdf8b5d"
     },
     {
       "path": "port/guide/challenges/challenge_display_cards.h",
       "sha256": "d01e8bcc73f14cc8b23bb0d68aaba4c3fa831ebd4bc985d94454dfa5132f28f5"
     },
     {
+      "path": "port/guide/challenges/full_auto_car_art.inc",
+      "sha256": "247bdacc3d8f88fa408a5f31ae1429702bd8347bd9db26d980cfe9846efefa21"
+    },
+    {
+      "path": "port/guide/challenges/full_auto_car_paint.h",
+      "sha256": "bc542d698d9185bb11f0f4b4f724de1ed2dc1bf0d60301d1e2b6e4ab6402e150"
+    },
+    {
+      "path": "port/guide/challenges/full_auto_career.h",
+      "sha256": "087f8a846ca0e314e90049364c09e4a6eb936a3843ca7a8ac717741c1b138f29"
+    },
+    {
       "path": "port/guide/challenges/full_auto_reward_preview.inc",
-      "sha256": "7939e6fe3f20617e8f61608766d4db2dc5fcb757db3718a3a59ffa8945e8c756"
+      "sha256": "50b0f9a2240ec8d1463f9e715f751a7e27a25cc3627b2a6571c92bd9118ca963"
     },
     {
       "path": "port/guide/challenges/full_auto_reward_preview_model.h",
-      "sha256": "fe5030c3036a1e14725057aebb77aa37d7854b9e29b4d5f90295cd219b16670d"
+      "sha256": "c8ac8dab2d878f0f86e39c11ae4fa7d63c1616035b68e8b53fab3adc93e13b62"
     },
     {
       "path": "port/guide/challenges/recomp_season.h",
@@ -181,7 +193,7 @@
     },
     {
       "path": "port/guide/challenges/weekend_challenge.h",
-      "sha256": "cb3f169ba1ec3296e334578a655e9ad818cb968896614d3b11bc0090fe7e8d07"
+      "sha256": "28f2e4b20e9101d13162dd07317c843107996dfe7d9d51aa6bf1eacbc8383054"
     },
     {
       "path": "port/guide/compat/rex/logging.h",
@@ -194,6 +206,14 @@
     {
       "path": "port/guide/crash_lightbar_bridge.h",
       "sha256": "139827429126b0823104e59279b1e8e7ef70a68108b1a45638cdf29e2b07ddaa"
+    },
+    {
+      "path": "port/guide/cross_game.cmake",
+      "sha256": "a606cc944c126c4ddf249b9319f5cae4e4996bdd9d826483b3d2ccaaf6172c83"
+    },
+    {
+      "path": "port/guide/cross_game_api.h",
+      "sha256": "f56706a7cb50503eeeb0255109dd1d5dc6cc732468c6121dab924b80a4957876"
     },
     {
       "path": "port/guide/discord_activity_queue.h",
@@ -268,18 +288,6 @@
       "sha256": "6d447f2bbf79d5d8ef52300882ad034bacb1d129a760a8949e364ae37b3dc936"
     },
     {
-      "path": "port/guide/full_auto_obs_server.cpp",
-      "sha256": "5c71ce6e856e09f5a32a033477170ee3aa8274647c4d25ecd878a8170fdc328b"
-    },
-    {
-      "path": "port/guide/full_auto_obs_server.h",
-      "sha256": "32c3ff7b7d317810f1b381152b9c7bbdb48223eabda303ffe0dd753ca9a23bca"
-    },
-    {
-      "path": "port/guide/full_auto_obs_state.h",
-      "sha256": "e99f075c651dd5d960e41a67b22b0ebca7fdcfc1be28dd68ee612edf4cfc87fd"
-    },
-    {
       "path": "port/guide/full_auto_pretyped_bind_wire.h",
       "sha256": "432db2a0e70a10c5c196107f2e27e291bc85a2c1c94603dd4d81f30aa4688ff6"
     },
@@ -313,15 +321,15 @@
     },
     {
       "path": "port/guide/full_auto_version_gate.h",
-      "sha256": "e111d388b98c03477f4a85f5150ff7c15deff611d0c73292ef0bfaefedcb12c1"
+      "sha256": "0fa19e1d811a4f20137beb93a6061016aa5ba74770d9742b696e8f2e5f4e2c37"
     },
     {
       "path": "port/guide/guest_bridge.cpp",
-      "sha256": "e6f79530ec8e7ed1e773af8dd79b71025355814cac9b92eb1286953a213fdf05"
+      "sha256": "83fe0c1599e6f9e1999f0fc7f59f353177530bb7f0b72ab7d90087d01dc2bba4"
     },
     {
       "path": "port/guide/guest_bridge.h",
-      "sha256": "1519794dcd1c911c4f38beaa5b3dfa30781fe9d418b3b5b09e87fa8dab1ca276"
+      "sha256": "e9cc39d15907e74eb030f788145f84fd25deb1c3a9f442a4b7d1e400732d2024"
     },
     {
       "path": "port/guide/guest_enumerator.cpp",
@@ -353,11 +361,11 @@
     },
     {
       "path": "port/guide/guide_texture.cpp",
-      "sha256": "f856ee09d67a6833a3f4d070173b4ca9bedf556f221055b1cb939b68c293d86a"
+      "sha256": "6227d6442c32493670ca1d8d6053869c7128f602613b14940555ab227352f8dc"
     },
     {
       "path": "port/guide/guide_texture.h",
-      "sha256": "3ddd5127dbf1789c315c1d707cb458a12cb70bf7c1a4504dbcff05c238573434"
+      "sha256": "02815399b6892a3f4e6f86682d6dda36338748a36f520eb6138c396c68c85f45"
     },
     {
       "path": "port/guide/home_challenge_preview_focus.h",
@@ -377,215 +385,215 @@
     },
     {
       "path": "port/guide/lang/fa_extra.tsv",
-      "sha256": "65547a10a2735b94c96ca7027b3eb8ef01b93ed4b86d882df5fad31f79e2f34e"
+      "sha256": "d489d1dc9c2a66eaca86e6084cccf2901339fdf040669466eba37440a2ae350b"
     },
     {
       "path": "port/guide/lang/fa_tr/af.txt",
-      "sha256": "e4da7588fb29e3c2848a51b8718d5e83ab4d50cdb17e198a2a897b29cbbf89ba"
+      "sha256": "637b933c1c302faf53d87c62f62e13419ecc2c15e90aba6912a0b68930d51aad"
     },
     {
       "path": "port/guide/lang/fa_tr/am.txt",
-      "sha256": "81f7135a34a6ba37f8c5bc03dc47e1fe137cd01497614f2b6413be0155c4b54b"
+      "sha256": "9236ff292344141d6ec5335037b7be541a89362bd1315c4db7a45daf2f4c4e32"
     },
     {
       "path": "port/guide/lang/fa_tr/ar.txt",
-      "sha256": "61ad48673f1efc06e432d10bde01e4aa26f530e4183e4d350de57112e71722cf"
+      "sha256": "3cd2186fe7420bdd1d95dae882360f8714aabb0a8950e37df1bc9c33e3104327"
     },
     {
       "path": "port/guide/lang/fa_tr/bg.txt",
-      "sha256": "f0e11850763bd703dc32b567560c526ee0113e49ac03d98d91c2e68457c945ea"
+      "sha256": "c9691c7f08cdb932a6225a8778b6997c2ab540386a89faf0df13e416cecc4d59"
     },
     {
       "path": "port/guide/lang/fa_tr/bn.txt",
-      "sha256": "5d8c131360ce6d4a5f769e6574744640c3f02048e29ca46c626c965b189b3b43"
+      "sha256": "940758b631da97ec386fad04b0cf0510c4492b80f41f33418a76dafe992cab72"
     },
     {
       "path": "port/guide/lang/fa_tr/ca.txt",
-      "sha256": "1f630e8ea32ede64b2b3fc7fb66ef12e743101a36fb57dbaf7fe7bd379243856"
+      "sha256": "811571cc90f7f4c213434b7aa83e96384fbf13fa115652b0795c94ed39b559e8"
     },
     {
       "path": "port/guide/lang/fa_tr/cs.txt",
-      "sha256": "5b78d328f93d3566cbba5e0ea9e3a568cf2082ecaa865fb91780bc2d8aef52e0"
+      "sha256": "30fabafd2c39fdd971f5f1c7fc11388db30ef147bf452b0989612db919ae897e"
     },
     {
       "path": "port/guide/lang/fa_tr/da.txt",
-      "sha256": "a142a6ad65f7a987946efd85e75d245f587dcceabd2957524dca0ba5eaf247d7"
+      "sha256": "ac4a6b22f66dddbbf4d40d3182ed3ac2ae3c6831ffd85f305e7a806fd7f77a1b"
     },
     {
       "path": "port/guide/lang/fa_tr/el.txt",
-      "sha256": "77acb72704487cfc62882fb487a3bef422f0f71c748b3e0e5da3f96efbbd3d1a"
+      "sha256": "898f995b4894c2b10fe3d6a0c7f9991217cc12e50b1409c7ceb3eeeb21ee1c65"
     },
     {
       "path": "port/guide/lang/fa_tr/et.txt",
-      "sha256": "2a5eeb246578b387ac752d102dedea3e857c31ee9c008e3ce0e89170bf8c0cb1"
+      "sha256": "c60409e706a48b2e53f52af358afcfb5289e55b6ea9604b7da6b6ecebeb08cc9"
     },
     {
       "path": "port/guide/lang/fa_tr/fa.txt",
-      "sha256": "32f4020e349f65dc803bd93dad070cd9134b646aa596a9442d508219c5ea3ed8"
+      "sha256": "f0cecd71ccf8b0da782e5483f72c435639fd830a6ebb42d1327cabe0bb82a1a6"
     },
     {
       "path": "port/guide/lang/fa_tr/fi.txt",
-      "sha256": "8b32cc533be3115a98bf0a26c1509e09d216d3b8069f82921f9cb456364294b6"
+      "sha256": "d0893d25716899bd4ed8f02f09514e97f544a45520421cb2e61fb4b5e926d2c5"
     },
     {
       "path": "port/guide/lang/fa_tr/fil.txt",
-      "sha256": "7a82459d2cd225cdaf8008365bd014a9a3db64d74ca1c093b6d248715c39b119"
+      "sha256": "45d98442623381bb3d6d5f43596e541b23458259eb4535b4dcdc8881bff2bbc4"
     },
     {
       "path": "port/guide/lang/fa_tr/gu.txt",
-      "sha256": "2fb23f212ced993f07b7ec4170c5142a5b593ce655c7053804c32ec78a868c96"
+      "sha256": "31f7640321d96cad58740a24632335c103355b6415c5deecc78504a1b298e217"
     },
     {
       "path": "port/guide/lang/fa_tr/ha.txt",
-      "sha256": "f1c5c697b1985db8273065e750b88a30d5c2ecf9afbd0c843481b3df8adddf40"
+      "sha256": "e7050c3cd7659d990d88f4cc85888c3bf624f4eb89cf4e0eb692b784bb9ec1d1"
     },
     {
       "path": "port/guide/lang/fa_tr/he.txt",
-      "sha256": "1dd08fc3372c37eb6d970ec8f75db4ab25a8f1c4d5fcce7136e3e78309627314"
+      "sha256": "e348180fff33c7af61252016a3ce0a5a460d18bea2ade9a3da366a24ed2432ae"
     },
     {
       "path": "port/guide/lang/fa_tr/hi.txt",
-      "sha256": "e5f05a1f963bcd289987e362431333c9273e28106e287a9b58fa1ba97f50f816"
+      "sha256": "49cf2c176a239c7a438879c8edeb53bc97db75b32f01f1eb80bce3dd9c733ffa"
     },
     {
       "path": "port/guide/lang/fa_tr/hr.txt",
-      "sha256": "6787eeb483af8ecdd55ff035991c32e2bd75af811787c45cb9b8978a72ccece1"
+      "sha256": "1b933c9551bd1dc1e0819a9dd791bec1a1485338b5585542098ea9b2e8645f42"
     },
     {
       "path": "port/guide/lang/fa_tr/hu.txt",
-      "sha256": "df956106c24a4ae198029437056779410e16bdc28fdb0a8f082743012bce95e5"
+      "sha256": "9c7ea4029848c4c200b9a1a08516b5c72da849b06f7ebffeb830516a834f695d"
     },
     {
       "path": "port/guide/lang/fa_tr/id.txt",
-      "sha256": "035fd7342f67fc8f2e25b78cb30a567c7d143936548b667a13a7f74e1e5362f1"
+      "sha256": "40c987999bf7d456114892df06cf6917151b698439af04b9cfb4988bae9293f5"
     },
     {
       "path": "port/guide/lang/fa_tr/is.txt",
-      "sha256": "2f78d7c3548baf791fecca9b315aff3214190717c84ec7c10ecd6742efde071d"
+      "sha256": "d59d3b8560627d1a12ec68afb2328f5b8598e3d5aafee3b627fa172e72250e4b"
     },
     {
       "path": "port/guide/lang/fa_tr/jv.txt",
-      "sha256": "3fcdd2cf8a374217a4b29665293c78781c166bd8070d36980880cf306a98ae54"
+      "sha256": "7f972b805387a5da4031a9f214c625fd258863647a792c2e918d369bd904c2ae"
     },
     {
       "path": "port/guide/lang/fa_tr/km.txt",
-      "sha256": "1dd22d1c6f338ff7983a23ab2f02e8577f096586f58ff50147a2bac6db92d4f3"
+      "sha256": "967aec6cde797e583ecb33a68080317d3c6c82277ba1d31f3b741d0d34e24c0a"
     },
     {
       "path": "port/guide/lang/fa_tr/kn.txt",
-      "sha256": "0d58d228c9aa9f4901be183528772ed5863cb3252970891690be74229fe9da32"
+      "sha256": "df869e60ce8bb59fa8961b9c8ec3da506a3b39645f8f05101c837c078fc8d601"
     },
     {
       "path": "port/guide/lang/fa_tr/lt.txt",
-      "sha256": "668669bc5c41f35c84a8d498299c15ff7948ea6022f7a703e4f3a7dfe79923ad"
+      "sha256": "b34866d551c10d87a6dd9032f0928a0bc252095a97cc28a18bc08e24c029f853"
     },
     {
       "path": "port/guide/lang/fa_tr/lv.txt",
-      "sha256": "b93a4d473d6ee22e85df80d568cf69553b6fb6bd197466258213cd2afe397bc1"
+      "sha256": "08699004924a5e9115f6ca24b790948c41379145a89cd35cdbc6c81aff2389cc"
     },
     {
       "path": "port/guide/lang/fa_tr/ml.txt",
-      "sha256": "9ed105786911d2a8d5ce6923d5b42c4a0ce0f7c036e6058bc4df1552572fab72"
+      "sha256": "3934b717fb8c6240ba34357f6a3031422a94568a3e27671cef33ba1bbf81352c"
     },
     {
       "path": "port/guide/lang/fa_tr/mr.txt",
-      "sha256": "5a3ab150e1a9e5e9a5f6fcdc96cf3c769f9ba6a73ea6078bcfa9dff66ce01954"
+      "sha256": "8f7c00b6bed5d8c199942daa47cc2f70b14cc7f67745c0473392866d175ea8c6"
     },
     {
       "path": "port/guide/lang/fa_tr/ms.txt",
-      "sha256": "c3b6c8f3e5da0400d0de7e39674060d662fd779f9786e5f2fd007677a346cf9d"
+      "sha256": "6ffab3dd07edf9893f73aadb9ba04cfb01b9c41af1c14a57a601b2b04b04de22"
     },
     {
       "path": "port/guide/lang/fa_tr/my.txt",
-      "sha256": "7035769bf4572667441d64414cc9f6eb544dd0dabdfcf51f787c2ea3397f8fca"
+      "sha256": "173dc4f9fdaccae23b65e9884e9dd03597fa433166bf09547ad4a94b95ae2a7a"
     },
     {
       "path": "port/guide/lang/fa_tr/nb.txt",
-      "sha256": "5ba12b8afba551e723c783b0a822f5a567767d8a5433db93ce9b1918d7a52f9c"
+      "sha256": "72e261bca0988b6368bc0cd6348638e8052a2bae0a9c84b426670cb24ce87dad"
     },
     {
       "path": "port/guide/lang/fa_tr/nl.txt",
-      "sha256": "893deca7ae75a3bfd677f4ec4682dabdb90ff1fa741402276075cfb287f2b93d"
+      "sha256": "a5cb1e04bb4f14009ecb95d5360a7909fcb62d3df2a0dc58dd25d6f929988a98"
     },
     {
       "path": "port/guide/lang/fa_tr/pa.txt",
-      "sha256": "17e44ea07d9aecaa9317c1b382e280763750d20bfa903a4698489e37b74e562e"
+      "sha256": "a1b30ea9854b8d37019ffab6c34df303e3d92bbbfef4d46960a02163388b70b7"
     },
     {
       "path": "port/guide/lang/fa_tr/pl.txt",
-      "sha256": "c2c642d09467bddb5fd81bd1fdc3ec5258dbb3f2abcc2f971845404e33e74eaa"
+      "sha256": "62d06785bc6e0e12d00fcf8f4a290eb27dc5c700d54c8b996a6a9bf32232e95e"
     },
     {
       "path": "port/guide/lang/fa_tr/ps.txt",
-      "sha256": "c025229c6d2cce5f2ce9d16567847da7bfa49d3234320f7299b42695be5cc92c"
+      "sha256": "abe3396f70a684510758b402a40a678c2981501387cefb6dbf1fd22e5857363d"
     },
     {
       "path": "port/guide/lang/fa_tr/ro.txt",
-      "sha256": "ae7f3af0a9ec18efae3826ea6e51a89a2c9cd48616f20f1150f0a4dea56100ff"
+      "sha256": "4e52ca47fccfd524c5726a56929b4da95975737ef4b68a6ec5ddfd12db651b15"
     },
     {
       "path": "port/guide/lang/fa_tr/ru.txt",
-      "sha256": "5434c448db95d50f8681ea5d0d40c5367fe8ff8ab781720565ee19951bd421cd"
+      "sha256": "cd60fd86032e113ee113c357d24a1760b7950bacd9983cea543b47e66d16568b"
     },
     {
       "path": "port/guide/lang/fa_tr/sk.txt",
-      "sha256": "cbeab04522f817b9b2e102e746c17ebd171448864cd8fc41bdfeceeb0cef029d"
+      "sha256": "f5032ab8674d36e60767170fcc5919f006c1dc6c41e5ab96e4d51ea1d867404e"
     },
     {
       "path": "port/guide/lang/fa_tr/sl.txt",
-      "sha256": "c50eb4d4157b199c7a01c02c3cbe96aca945c8671568e47df86dc05997a991a7"
+      "sha256": "fe5123d9bbbbd17e8000807a8fc931ec7e8e255f33bdfbca772eeba6cf92666e"
     },
     {
       "path": "port/guide/lang/fa_tr/sr.txt",
-      "sha256": "a8743e94274568ddc81b87cf10e24ebff7d2f0a3bbea10ec50b3f4ca0c12e133"
+      "sha256": "bfe039cf6b2723069dd0bba702e4a70ee75239fa66786747f2ef07d0d482ebbe"
     },
     {
       "path": "port/guide/lang/fa_tr/sv.txt",
-      "sha256": "f48c6674689d0d26a29de23b56ecd67ebd8158c1358e3239b9049ba3a5bc0caf"
+      "sha256": "3708bcc705ad6f3a87556c73f62a4106ef8f854ecae04036c072774a74caafc8"
     },
     {
       "path": "port/guide/lang/fa_tr/sw.txt",
-      "sha256": "9a5e6eade4b5557306c0a2f1b999ef76b839fb231dd1f4e2926c4873e867c193"
+      "sha256": "a5c0fdf70aab01313eae0d782a50945e921363003e093c98f5a252dda9242d8c"
     },
     {
       "path": "port/guide/lang/fa_tr/ta.txt",
-      "sha256": "62f2fd026dada12ee459da1b44b75afa10220e9efb0357bd3ca0f27addeb5c90"
+      "sha256": "b2e11d312e2655cfbae999ceeb0c91faf1e3aa45951b9a574a30bd0cfa176b0f"
     },
     {
       "path": "port/guide/lang/fa_tr/te.txt",
-      "sha256": "14a0152cfda79af868fe4a644c0a4159a0699fdf2d9234eeec5f0a33adada200"
+      "sha256": "da2e28f3da0fa227492c7442ca4ab23183a53e86b84c648c6d53e8649077142d"
     },
     {
       "path": "port/guide/lang/fa_tr/th.txt",
-      "sha256": "9366cdbfae5c1235ed2c8f068f710854e5e261b180ddc6e718ded6894ad17262"
+      "sha256": "6df88a7278f5e88ffa04556c92c68929eb1672e03fb45ce2c822363c9c5d9792"
     },
     {
       "path": "port/guide/lang/fa_tr/tr.txt",
-      "sha256": "d944dd7da26759de19210e520792d66c62f15682b672531bc1513e9144189200"
+      "sha256": "4bf17007721c43ac55972e8138e210cc5f0dd89522c60f29608651f0229c7429"
     },
     {
       "path": "port/guide/lang/fa_tr/uk.txt",
-      "sha256": "7b25aa2a41beacd3b8e0053d2c7910980144f3de4915e12282c9bfa042d0a8c4"
+      "sha256": "62990ac0c532a70f3670b103650c1932ae1fc69112ada66c0e22468f6c84e027"
     },
     {
       "path": "port/guide/lang/fa_tr/ur.txt",
-      "sha256": "ce332fd833a1e4a0ceb4ac4f6f4f99224821116195a63023f9d2e0a3b0f7da3f"
+      "sha256": "34e99d51fb8706e5723cb8fa39fb36cb9e70cd2f6ef540024c63c0854a367ebd"
     },
     {
       "path": "port/guide/lang/fa_tr/uz.txt",
-      "sha256": "f83cc367b369f87c3257ed39bdf4be36e1720c493dfd7106aa9d901666cc9a99"
+      "sha256": "6ede9c7c27fd0ce8c6c72dda224b0355d6eba207fd10a039e9aedc42ec1b9afd"
     },
     {
       "path": "port/guide/lang/fa_tr/vi.txt",
-      "sha256": "3639a9b1bc9d42f1e126dd70ff2929e96efc833db996a2b12908cc17f5cfb8dc"
+      "sha256": "ad7ed28793ce9c62d18dbf1fba274f331b4e8c9ff7b9756ec8980145b0079830"
     },
     {
       "path": "port/guide/lang/fa_tr/zh.txt",
-      "sha256": "53ae634d15641bca7792d03ea06726a69ade0fefecce6f9b50740e499599ee16"
+      "sha256": "e217f69678fc544b73444f6de6ecdc05edf82f17ef9ed9639809b5fd58c1dad4"
     },
     {
       "path": "port/guide/lang/fa_tr/zht.txt",
-      "sha256": "7b0be3be206282509856b6ce2992e63ddedb1803a1ed1d8c0d0bb0e98baa1227"
+      "sha256": "8eb4d9812fcda616a7f29135a99f1a6c89660b4a289fc182958040d867d64f65"
     },
     {
       "path": "port/guide/lang/guide_fonts.h",
@@ -597,7 +605,7 @@
     },
     {
       "path": "port/guide/lang/guide_lang.tsv",
-      "sha256": "b1f4c5a39a308b799ab374b1468e8446688df320544be21f1a4f74286b411c2c"
+      "sha256": "448b9e272097f24a803e738d3476586f580f11cbcb6e06e2acb3d6f70221144a"
     },
     {
       "path": "port/guide/lang/guide_lang_codes.inc",
@@ -605,7 +613,7 @@
     },
     {
       "path": "port/guide/lang/guide_lang_table.inc",
-      "sha256": "813801c076a6345610eb38a58c34cb64af81e99efdf2d04eb727ce9fb0c149c3"
+      "sha256": "3384e761783c93225755e6362f0b978e94ffdd7c7974b540b0f11368725eb4bf"
     },
     {
       "path": "port/guide/lang/guide_lang_ui.h",
@@ -1961,7 +1969,7 @@
     },
     {
       "path": "port/guide/main.cpp",
-      "sha256": "22f36f50018b0346d0021736056bb062ee7c8e5ab788e785de496445a9ff3d2a"
+      "sha256": "be1d2010360008f7b356bc6ec19f5016ba2c835213cd27c585b876a45dca1df2"
     },
     {
       "path": "port/guide/manual_wheel_title.cpp",
@@ -1969,11 +1977,15 @@
     },
     {
       "path": "port/guide/matchmaking.inc",
-      "sha256": "4703d4ceccfac16da6de8e1a094463ca3f7728011f071c8ba1a8f8a3357b6905"
+      "sha256": "3a3a78d3b9d94982c746dc73f3ca0d6e576e895457b255f84a58f3f1c508930f"
+    },
+    {
+      "path": "port/guide/migrate_host.inc",
+      "sha256": "088ebcd793e65b8f76c6408cd651d4808534aea1514e7a96615b0945a3c1d953"
     },
     {
       "path": "port/guide/mod_manifest_preview.h",
-      "sha256": "667abf9ce57d107143fa9171e2ad9d79a3990b456ba1fc710fed59e0dcd91c62"
+      "sha256": "eeba781cbdf0107d29ca55cf3f65cd625d3cccc35cd02373005852adef4bca58"
     },
     {
       "path": "port/guide/native_car_badge_roles.h",
@@ -1985,7 +1997,7 @@
     },
     {
       "path": "port/guide/native_car_prompt_bindings.h",
-      "sha256": "cfd17fad78ed99258865766fff92163aee756fd8a68e79a37115fb073b3f0a38"
+      "sha256": "cfbd4634a44d07fec34b01f5825703ec50d1c967cbfb2f4c2a080e0a8440c96f"
     },
     {
       "path": "port/guide/native_car_prompt_ui_publisher.h",
@@ -2005,7 +2017,7 @@
     },
     {
       "path": "port/guide/native_mouse.h",
-      "sha256": "754425104727dd0d95f418b56460c9bcd5735b6578b2ed049d2cece343cd6af6"
+      "sha256": "c7163548eb990808ddc6d0c93eaf59efd8219d2486d1ab40e5d04e022a8160a9"
     },
     {
       "path": "port/guide/native_prompt_edge_picker.h",
@@ -2016,8 +2028,12 @@
       "sha256": "246ab21433aa24bf172142d1268e460bd96fa824c2fe3ecf9f19098782c46b95"
     },
     {
+      "path": "port/guide/net_fixes.cmake",
+      "sha256": "df92f168e8fe631b42c885a6a1bafb64f9af78ffeeaf9a6d5b9996a819a4b65e"
+    },
+    {
       "path": "port/guide/net_tcp.inc",
-      "sha256": "8d17d4601ab2ed3156443348ca0782d38554f0fbfa79c6d4315fc9a3b72e3762"
+      "sha256": "e8b3d3447e4d5ad3eee028d4c9bc2ce16780eaa99c2eca73547526ea278283f0"
     },
     {
       "path": "port/guide/one_pass_race.cpp",
@@ -2505,7 +2521,7 @@
     },
     {
       "path": "port/guide/r130_host/guide/full_auto_founders.h",
-      "sha256": "2b61750ff9dbf0e505059e7ceeee05da05b2172e1046c163ed136777c99d15dc"
+      "sha256": "f447d737694744f4d33869e1c38e850d2df64efe576dbd01665bb8ee267a65da"
     },
     {
       "path": "port/guide/r130_host/guide/full_auto_platform_icons.inc",
@@ -2513,11 +2529,11 @@
     },
     {
       "path": "port/guide/r130_host/guide/full_auto_sidebar_plus20.inc",
-      "sha256": "b37c5354bf2887efa2db76e76d728d5a9abbc680e34ef842efc22929eec76d24"
+      "sha256": "c942883080fdc45bed5667fc4340879940fea326aeef760326e7635c57556a97"
     },
     {
       "path": "port/guide/r130_host/guide/guide.cpp",
-      "sha256": "ed042f91e92f285f91c6c4685d6b8dd080ad4a6ded4922c89e133e8566675603"
+      "sha256": "b18738468bd654d275f1f009705d381d3305703f9504901173ede2847b40ad85"
     },
     {
       "path": "port/guide/r130_host/guide/q0/full_auto_obs_post_countdown.h",
@@ -2549,7 +2565,7 @@
     },
     {
       "path": "port/guide/r130_host/guide/q1/native_mouse.h",
-      "sha256": "a9848fc3b10240a2d165cd70b31cbbc372292fe911f193b0648faa5082f5fea2"
+      "sha256": "429c8c1b4071b4d4eefb52fd3c82e013b25f7c816b9cab78999bba5056f23be4"
     },
     {
       "path": "port/guide/r130_host/guide/q1/poll_codec.h",
@@ -2609,7 +2625,7 @@
     },
     {
       "path": "port/guide/r130_host/native_mouse/native_mouse.cpp",
-      "sha256": "fb2c2f63537c7b1e94de68bdbaf11e85152aea2f50f30f1793a22d4cb5f8721c"
+      "sha256": "3db2a0f33bc9dd49493bd13ec511c7d305a17d89e3a99e393f755b131f33d95b"
     },
     {
       "path": "port/guide/r130_host/native_mouse/prompt-pointer-intent.h",
@@ -2681,7 +2697,7 @@
     },
     {
       "path": "port/guide/r130_host/native_mouse/q6/native_mouse.h",
-      "sha256": "a9848fc3b10240a2d165cd70b31cbbc372292fe911f193b0648faa5082f5fea2"
+      "sha256": "429c8c1b4071b4d4eefb52fd3c82e013b25f7c816b9cab78999bba5056f23be4"
     },
     {
       "path": "port/guide/r130_host/native_mouse/q6/poll_codec.h",
@@ -2705,7 +2721,7 @@
     },
     {
       "path": "port/guide/racer_keyboard.h",
-      "sha256": "938c0d8f93adaa4310ecc01748e136073652a93746bf82f790d897f31e252d85"
+      "sha256": "675a84a127ce7556b894d0b1fec6a97f9ce137a19523774cd061eef5bbcf7396"
     },
     {
       "path": "port/guide/ranked_registration.inc",
@@ -2745,7 +2761,7 @@
     },
     {
       "path": "port/guide/smooth_slowmo.cpp",
-      "sha256": "9d2d99d571b60925b21fa5e419537e1b348ff9d1c06f5b4ef8653a2675360e32"
+      "sha256": "02107137bdddddb051924a835f9c944dcc17dbe51969855d21115b23d207f508"
     },
     {
       "path": "port/guide/soundtrack/app_music_scope.h",
@@ -2980,6 +2996,10 @@
       "sha256": "865250180ba1b52f19e54b73699160d2a64a8bbbeb83fb489408c52d11bbf3cf"
     },
     {
+      "path": "port/guide/uno_cross_game.h",
+      "sha256": "68912be1d359c27dd18257a1b6b6a1a54ee7db9c6b75430ac5d69bd0ed8d6273"
+    },
+    {
       "path": "port/guide/uno_guide_audio.cpp",
       "sha256": "6a206cbe92d5d7039f53e58cd9b8117515fa85067237e3363caf561f68a919dd"
     },
@@ -2989,11 +3009,11 @@
     },
     {
       "path": "port/guide/uno_keyboard.cpp",
-      "sha256": "aeff7225d11e7ff31ffe0b83177eafed37d901af93e1010b47bb00b5afc9c070"
+      "sha256": "34f162e42dbb0ed6a279991bba463b1e91d8d563705eb1229f46438bf5342096"
     },
     {
       "path": "port/guide/uno_keyboard.h",
-      "sha256": "77a1e57e64bd5c1c1954ecd21088d50bbce03ef1369ba3f3c2a5a57ee3558885"
+      "sha256": "585a3e49c1d1f63c26a302f5f6b40e9a5b3b54dc4b410a9c14fe211a72236931"
     },
     {
       "path": "port/guide/uno_keyboard_icons.h",
@@ -3005,11 +3025,15 @@
     },
     {
       "path": "port/guide/uno_name_filter.h",
-      "sha256": "83b1ea30b23b20a73381c070e5faf0e5b2548ae24a6da92bec5d1cb022fef261"
+      "sha256": "797f497efed1b28713b60b7cca66ef7b5e73d60f908d447e65c07ca4948980bd"
+    },
+    {
+      "path": "port/guide/uno_path_probe.h",
+      "sha256": "96a42b138c9f13e0697a5b4b57b24fb185e66bbdf9ba2900e312ce493015d170"
     },
     {
       "path": "port/guide/uno_public_profile.h",
-      "sha256": "107e8386e12ce60ed02f1c0b8636188fe127edcd6ac6c2105bbae47f957b30a7"
+      "sha256": "976b7812d921215feb153e2a67bdc63c58684e06270757267729e4774d595ad4"
     },
     {
       "path": "port/guide/uno_sent_requests.h",
@@ -3041,11 +3065,11 @@
     },
     {
       "path": "port/guide/voice_chat.h",
-      "sha256": "139c15fb7a50dde5804aa7011540e58415b59a46b95c97543b3ba2a31b2c1c41"
+      "sha256": "4c2822d00b737f47788d546f4e34b4f68c317cf3dc0603b5c8ff5b19e68fbbf2"
     },
     {
       "path": "port/guide/voice_chat.inc",
-      "sha256": "5b5391d74ad5ec4ba1877a1accfa4d22c377d59d1597c345acf0b0b599c1e0cc"
+      "sha256": "553b3ac2b1f7e9cde498fd4ee04070b2efe79d95cada2daf33162a090639629a"
     },
     {
       "path": "port/guide/vr_screen.h",
@@ -3069,7 +3093,7 @@
     },
     {
       "path": "port/recomplauncher.json",
-      "sha256": "20b72fea6febd9b549344443754efb01ec973ce68da446652d2d4061a821bd9c"
+      "sha256": "cdab0a3d49127469a2aed9f145786a013a4b3681caff887fa18d97cf09da088e"
     },
     {
       "path": "port/thirdparty/recomp_achievements/LICENSE",
@@ -3649,7 +3673,7 @@
     },
     {
       "path": "port/thirdparty/rexliveless/src/net.cpp",
-      "sha256": "854eb394c4114a04e8856afb858b0e0981972a6db8ad8b8009671888cd9e652b"
+      "sha256": "5e03f73215fc9c01e6766972c1328781d2bf95df63b89c1b0ab9e332cb4fb78a"
     },
     {
       "path": "port/thirdparty/rexliveless/src/net.h",
@@ -3793,7 +3817,7 @@
     },
     {
       "path": "tools/sdk/bin/rexgpu-xenos-d3d12.dll",
-      "sha256": "4831ebd0b4cec466c57e36b03ae5b525419e4ade2b3572017301d753ce16dd3f"
+      "sha256": "65a52de237f14c968952c5c1716bff55a15b6746ac64277c4a3db6efdb3e07ca"
     },
     {
       "path": "tools/sdk/bin/rexgpu-xenos-null.dll",
@@ -3833,7 +3857,7 @@
     },
     {
       "path": "tools/sdk/bin/rexui.dll",
-      "sha256": "e924993ee279a4012b3d02cdc45a795cdf01db63689f2f4be3c7a9bd25c6ee97"
+      "sha256": "8da6b300c14c247bd1b4d93fc0c2bc395ab41309705daa111ba12f1899b2b713"
     },
     {
       "path": "tools/sdk/bin/rexxam.dll",

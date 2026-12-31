@@ -8,337 +8,334 @@
 8	Chữ mờ
 9	Nút
 10	Phòng chờ đang hoạt động
-11	Biển số
-12	Đề can
-13	Màu sơn
-14	Đã chấp nhận lời mời. Full Auto sẽ thử tham gia.
-15	Chưa trực tuyến
-16	Đã đăng nhập RexLiveless
-17	Full Auto trực tuyến
-18	Đăng xuất?
-19	Thành tích
-20	Tin nhắn
-21	Thông báo
-22	Đội ngũ thực hiện
-23	Gán phím
-24	Chi tiết tiến độ
-25	Avatar Xbox 360
-26	Trò chơi này không hỗ trợ avatar.
-27	Trò chơi này không hỗ trợ avatar Xbox 360.
-28	Chế độ streamer đang bật
-29	Hướng dẫn RexLiveless, tin nhắn, lời mời và chi tiết phòng chờ được ẩn tại đây.
-30	Các ứng dụng khác và lớp phủ của hệ thống không bị ẩn.
-31	Tắt lớp phủ OBS
-32	Bật lớp phủ OBS
-33	Lớp phủ OBS cục bộ không lắng nghe.
-34	Discord Rich Presence: không khả dụng (chưa cài thư viện máy tính tùy chọn).
-35	Đóng Hướng dẫn
-36	Tắt chế độ streamer
-37	Bật chế độ streamer
-38	Đăng nhập để xem các trò đã chơi.
-39	Quay lại các trò đã chơi
-40	Chưa mở khóa thành tích nào.
-41	Đang tải trò chơi…
-42	Chưa có trò nào đã chơi.
-43	Trạng thái mạng: {}
-44	Đồng bộ thành tích đạt được trên máy
-45	Phiên bản Hướng dẫn: 1.0
-46	Đăng nhập để quản lý tài khoản.
-47	Thoát Full Auto?
-48	Bạn không còn đăng nhập RexLiveless. Quay lại Full Auto và chọn Xbox Live để đăng nhập.
-49	Hồ sơ RexLiveless đã đăng nhập nhưng chưa kết nối được dịch vụ. Kiểm tra kết nối rồi thử Xbox Live lại.
-50	Đã kết nối RexLiveless. Quay lại Full Auto và chọn Xbox Live để tiếp tục.
-51	Quay lại Full Auto
-52	DLC chính thức
-53	Full Auto chưa từng phát hành DLC nội dung chơi chính thức.
-54	Mod cục bộ không chính thức
-55	Mod cục bộ
-56	Không truy cập được thư mục nội dung trên máy.
-57	Làm mới mod
-58	Không truy cập được thư mục mod này.
-59	Đang kiểm tra các thư mục mod…
-60	Không tìm thấy tệp khai báo mod được hỗ trợ.
-61	Không có bản xem trước trên máy.
-62	Đang kiểm tra bản xem trước…
-63	Màu sơn
-64	Đề can
-65	Bảng tên
-66	Biển số
-67	Chỉ hiển thị bộ được đánh dấu đầu tiên.
-68	Chỉ xem trước. Các tệp này không được áp lên xe hay chia sẻ trực tuyến.
-69	Chỉ xem trước
-70	Xem trước đồ trang trí đang tắt. Bật Hiện đồ trang trí trong cài đặt trò chơi.
-71	Chưa chọn đồ trang trí
-72	Đã mở khóa. Chọn lần nữa để trang bị.
-73	Không có ảnh xem trước.
-74	Lựa chọn phần thưởng
-75	Không biển số
-76	Không đề can
-77	Không bảng tên
-78	Sơn nguyên bản
-79	Chơi liên tiếp: 7 ngày
-80	Chơi liên tiếp: 30 ngày
-81	Ghim xem trước phần thưởng
-82	Xem trước huy hiệu quốc gia. Việc duyệt không đặt cờ trong phòng chờ.
-83	Xem trước huy hiệu quốc gia
-84	Không cờ
-85	Nhạc tùy chỉnh không khả dụng cho hồ sơ đang dùng trên máy.
-86	Không có đường âm thanh.
-87	Nhạc nền gốc
-88	Đang chuẩn bị bài hát…
-89	Đang chờ chuyển giao nhạc nền…
-90	Đang phát: {}
-91	Đang khôi phục nhạc nền gốc…
-92	Nhạc tùy chỉnh không xác nhận được đường âm thanh an toàn.
-93	Tắt (nhạc nền gốc)
-94	Phát ngẫu nhiên
-95	Không tìm thấy bài WAV nào.
-96	Bài hát
-97	Trạng thái Discord: bật
-98	Trạng thái Discord: tắt
-99	Đồ họa
-100	Hiển thị trên màn hình
-101	Trợ năng
-102	F6 mở thẳng cài đặt trò chơi. Thay đổi được lưu trên máy.
-103	Đã lưu. Khởi động lại Full Auto để áp dụng.
-104	Không lưu được cài đặt Full Auto. Tệp hiện có không thay đổi.
-105	Cài đặt này bị khóa bởi lần khởi chạy hiện tại.
-106	Khởi động lại Full Auto để áp dụng cài đặt này.
-107	Đang lưu…
-108	Hiệu chỉnh hồng ngoại Wii Remote
-109	Hiệu chỉnh ngắm bằng Wii Remote
-110	Đặt thanh cảm biến có nguồn gần màn hình. Chọn một Wii Remote rồi bắt đầu hiệu chỉnh. Giữ yên tại mỗi điểm đánh dấu và chọn Ghi.
-111	Tìm Wii Remote
-112	Không tìm thấy Wii Remote tương thích.
-113	Chọn một Wii Remote.
-114	Chọn Wii Remote
-115	Wii Remote {}
-116	Tay cầm Wii
-117	Tải hiệu chỉnh đã lưu
-118	Đã tải hiệu chỉnh đã lưu cho tay cầm này.
-119	Chưa có hiệu chỉnh đã lưu cho hồ sơ và Wii Remote này.
-120	Bắt đầu hiệu chỉnh
-121	Đang chờ tín hiệu mới từ thanh cảm biến.
-122	Chọn một Wii Remote đã kết nối rồi thử lại.
-123	Ghi
-124	Điểm ngắm ổn định. Chọn Ghi.
-125	Đã lưu hiệu chỉnh. Tải lại sau khi kết nối lại.
-126	Đã ghi hiệu chỉnh cho lần kết nối này. Không lưu được để dùng lại cho tay cầm này.
-127	Hiệu chỉnh thất bại. Kiểm tra thanh cảm biến rồi thử lại.
-128	Đã hủy hiệu chỉnh. Kết nối lại và chọn lại tay cầm.
-129	Giữ yên tay cầm đến khi điểm đánh dấu sẵn sàng.
-130	Cần có hồ sơ người chơi trên máy.
-131	Hiệu chỉnh Wii Remote
-132	Hiệu chỉnh một Wii Remote
-133	Chuyển sang cửa sổ trò chơi và làm mới thiết bị. Đã hủy hiệu chỉnh.
-134	Cầm Wii Remote nằm ngang. Lái bằng cách nghiêng áp dụng cho đua đơn ngoại tuyến. Tay cầm có ID cố định có thể nhớ hiệu chỉnh trên tài khoản Windows này.
-135	Làm mới Wii Remote
-136	Không tìm thấy Wii Remote tương thích không gắn phụ kiện.
-137	Tay cầm
-138	Bắt đầu hiệu chỉnh
-139	Không thể bắt đầu. Kiểm tra tay cầm đã kết nối không gắn phụ kiện rồi làm mới.
-140	Giữ tay cầm ở giữa.
-141	Nghiêng sang trái và giữ.
-142	Nghiêng sang phải và giữ.
-143	Ghi vị trí
-144	Chưa ghi được vị trí. Giữ đúng tư thế yêu cầu rồi thử lại.
-145	Dùng hiệu chỉnh này
-146	Không xác nhận được hiệu chỉnh.
-147	Đã lưu hiệu chỉnh trên máy này. Bật lái nghiêng bằng Wii trong mục Điều khiển.
-148	Đã hiệu chỉnh cho phiên này. Bật lái nghiêng bằng Wii trong mục Điều khiển.
-149	Đóng thiết lập Wii
-150	Số tay bằng vô lăng và cần số: bật
-151	Số tay bằng vô lăng và cần số: tắt
-152	Bật số tay để dùng cần số đã gán hoặc lẫy trên vô lăng. Bàn đạp rời vẫn dùng được với số tự động.
-153	Lái nghiêng bằng Wii Remote: bật
-154	Lái nghiêng bằng Wii Remote: tắt
-155	Trỏ trong Hướng dẫn bằng Wii: bật
-156	Trỏ trong Hướng dẫn bằng Wii: tắt
-157	Bàn đạp và cần số rời
-158	Thiết lập vô lăng cần cửa sổ đang hoạt động và thư mục cài đặt được hỗ trợ.
-159	Nhập tối đa hai tên phím, cách nhau bằng dấu phẩy.
-160	Nhập tên phím hợp lệ, cách nhau bằng dấu phẩy.
-161	Tùy chỉnh
-162	Đặt lại trang này?
-163	Làm mới phòng chờ
-164	Hiện không có phiên Full Auto nào.
-165	Chủ phòng không rõ
-166	Thi đấu
-167	Mời bạn bè
-168	Chọn một người bạn đang trực tuyến
-169	Không đọc được chủ đề Hướng dẫn đã lưu.
-170	Không lưu được ảnh nền.
-171	Đã lưu chủ đề Hướng dẫn trên máy này.
-172	Không lưu được chủ đề.
-173	Chế độ: tối
-174	Chế độ: sáng
-175	Chủ đề: {}
-176	Hiện chủ đề nhạy cảm: bật
-177	Hiện chủ đề nhạy cảm: tắt
-178	Âm thanh Hướng dẫn: bật
-179	Âm thanh Hướng dẫn: tắt
-180	Tin nhắn từ: chỉ bạn bè
-181	Tin nhắn từ: mọi người
-182	Thông báo bật lên: bật
-183	Thông báo bật lên: tắt
-184	Trò chuyện thoại: đã tắt
-185	Đồng bộ thành tích: bật
-186	Đồng bộ thành tích: tắt
-187	Không kèm âm thanh Hướng dẫn tùy chọn.
-188	Bỏ thích chủ đề
-189	Tên chủ đề
-190	Chia sẻ chủ đề lên RexLiveless
-191	Đang sửa: {}
-192	Độ đục của nền
-193	Độ mờ ảnh nền
-194	Đường dẫn ảnh nền PNG hoặc JPEG
-195	Tải ảnh nền
-196	Chọn PNG hoặc JPEG dưới 8 MiB, mỗi cạnh tối đa 4096 điểm ảnh.
-197	Xóa ảnh nền
-198	Lưu chủ đề
-199	Đã áp dụng chủ đề cộng đồng. Lưu lại để giữ trên máy này.
-200	Không đọc được chủ đề cộng đồng này.
-201	Chọn một PNG đọc được dưới 1 MiB.
-202	Chọn PNG 256 × 256.
-203	Đăng nhập để đổi ảnh người chơi.
-204	Ảnh người chơi {}
-205	Kết nối RexLiveless để duyệt ảnh người chơi.
-206	Tìm trò chơi
-207	Quay lại kho ảnh
-208	Trước
-209	Tiếp
-210	Đã ngắt kết nối
-211	Máy chủ tùy chỉnh:
-212	Đăng nhập để thêm bạn.
-213	Thêm bạn
-214	Gửi lời mời kết bạn
-215	Đăng nhập để xem lời mời kết bạn.
-216	Không có lời mời kết bạn đang chờ.
-217	{}  (do bạn gửi)
-218	Vừa xong
-219	Đăng nhập để xem hồ sơ.
-220	Không xem được thẻ của người chơi này. Hãy kết bạn để xem.
-221	Đăng nhập để xem người chơi gần đây.
-222	Chơi một trận trực tuyến để thấy người chơi ở đây.
-223	Người chơi RexLiveless
-224	Đang tải hồ sơ người chơi…
-225	Đăng nhập để xem bạn bè.
-226	Mời vào đua
-227	Đăng nhập để xem tin nhắn.
-228	Nhấn lần nữa để xóa
-229	Xóa khỏi thiết bị này
-230	Đang tìm phiên được mời.
-231	Không thể tham gia phiên Full Auto đó.
-232	Chọn một thử thách để xem phần thưởng.
-233	Tổng thời gian chơi: {}
-234	Thiết bị này
-235	Tổng thời gian chơi: không có
-236	Thành tích đua trên thiết bị này
-237	Số cuộc đua đã hoàn thành: {#}    Số cuộc thắng: {#}
-238	Chưa có số liệu cục bộ đã xác minh.
-239	Thành tích được tải cùng trò chơi.
-240	Dữ liệu thành tích Full Auto chưa sẵn sàng. Kiểm tra hoặc sửa bản cài đặt.
-241	Không có thành tích này.
-242	Đã mở khóa
-243	Chọn bảng xếp hạng
-244	Đăng nhập RexLiveless hoặc chơi ngoại tuyến.
-245	Chế độ hiển thị
-246	Cửa sổ
-247	VSync
-248	Độ sắc nét khi vẽ trò chơi. Tự động theo độ phân giải màn hình nền. Giảm xuống nếu card đồ họa không giữ được 60 FPS. Full Auto được làm cho 720p và phóng theo bội số nguyên, nên 1080p được vẽ ở 1440p rồi thu lại. Khởi động lại Full Auto để áp dụng.
-249	Tự động (độ phân giải màn hình nền)
-250	720p (gốc)
-251	Đặt ngôn ngữ cho Hướng dẫn trong trò chơi và chữ riêng của Full Auto, nếu trò chơi có ngôn ngữ đó. Khởi động lại để áp dụng.
-252	Khóa tốc độ khung hình
-253	Giữ trò chơi ở 60 hoặc 30 khung hình mỗi giây. 60 mượt hơn. 30 dễ giữ hơn khi đua đông trên máy yếu. Đổi từ Hướng dẫn trong trò chơi có hiệu lực ngay.
-254	Lọc bất đẳng hướng
-255	Theo trò chơi gốc
-256	Trình kết xuất
-257	Mặc định là DirectX 12, giữ được 60 FPS. Vulkan chậm hơn: cuộc đua có thể tụt xa dưới 60, nhất là ở 4K và khi biên dịch shader lần đầu. Khởi động lại Full Auto sau khi đổi.
-258	Hiện bộ đếm FPS
-259	Bộ đếm khung hình nhỏ cạnh đồng hồ trong menu và khi đua.
-260	Hiện đồng hồ ở góc trên bên phải.
-261	Hiện số trận đang diễn ra ở menu chính.
-262	Hiện thông điệp trong ngày
-263	Hiện thông điệp trong ngày ở menu chính.
-264	Hiện dòng tác giả và lời cảm ơn ở menu chính.
-265	Hiện dải tin chạy
-266	Hiện dải tin chạy cạnh đồng hồ.
-267	Hiện thử thách cuối tuần và theo mùa
-268	Hiện thẻ thử thách ở menu chính.
-269	Hiện thông báo thành tích và mở khóa.
-270	Hiện ảnh xem trước tùy chọn trong Hướng dẫn RexLiveless. Xem trước không trang bị hay chia sẻ đồ trang trí.
-271	Ẩn nội dung và thông báo của Hướng dẫn RexLiveless khi phát trực tiếp. Không ẩn ứng dụng hay lớp phủ khác.
-272	Nguồn trình duyệt OBS
-273	Nhãn hoạt động công khai tùy chọn từ nguồn trình duyệt cục bộ. Cần chế độ streamer; không chia sẻ dữ liệu tài khoản hay trận đấu.
-274	Tay cầm bằng bàn phím và chuột
-275	Phản hồi tay cầm nâng cao (cần khởi động lại)
-276	Thêm rung cò bấm trên tay cầm SDL tương thích. Rung thường của trò chơi vẫn hoạt động khi tắt mục này.
-277	Vùng chết cần trái (%) (cần khởi động lại)
-278	Bỏ qua chuyển động nhỏ của cần trái trên tay cầm SDL. Không đổi cần phải hay vô lăng. Khởi động lại Full Auto để áp dụng.
-279	Mặc định: phím ` / ~ dưới Esc (không giữ Shift).
-280	Mở Hướng dẫn RexLiveless
-281	Ga / cò phải
-282	Phanh / cò trái
-283	Đánh lái trái
-284	Đánh lái phải
-285	Nút A
-286	Nút B
-287	Nút X
-288	Nút Y
-289	Nút vai trái
-290	Nút vai phải
-291	Âm thanh mono
-292	Trộn âm thanh trò chơi thành hai kênh trước trái và phải giống nhau.
-293	Đầu ra HDR
-294	Dùng Direct3D 12 scRGB khi HDR của Windows đang bật trên màn hình.
-295	Độ trắng giấy HDR (nit)
-296	Độ sáng màu trắng trong HDR. Có thể chỉnh mà không khởi động lại phiên HDR.
-297	Mức đen HDR (bước 0,001 nit)
-298	Chỉ nâng mức đen HDR nếu mất chi tiết tối. 0 giữ đen tuyệt đối; 1000 là 1 nit.
-299	Thị giác màu
-300	Chỉnh màu trò chơi trong trình kết xuất Direct3D 12.
-301	Tương phản cao
-302	Tăng tương phản hình ảnh trong trình kết xuất Direct3D 12.
-303	Ký hiệu nút gốc trong menu (cần khởi động lại)
-304	Đổi ảnh nút gốc được tải ở lần khởi chạy sau. Không gán lại nút. Hướng dẫn RexLiveless theo dõi thiết bị đang dùng riêng.
-305	Tự động (thiết bị dùng cuối)
-306	Steam Controller đời đầu
-307	Bàn di của Steam Controller
-308	Dùng bàn di nào cũng được trên phần cứng thế hệ hai được hỗ trợ. Nếu Steam Input cung cấp chuột, hãy chọn Steam Input, gán một bàn di làm chuột và cú nhấn làm chuột trái. Tắt chỉ vô hiệu con trỏ tích hợp.
-309	Bàn di phải (tự động)
-310	Bàn di trái
-311	Chuột Steam Input và ký hiệu nút
-312	Tắt (con trỏ thường)
-313	Màn hình ảo VR (cần khởi động lại)
-314	Hiện trò chơi trên màn hình ảo trong kính Windows OpenXR. Mở Meta Horizon Link, Air Link hoặc SteamVR trước và để cửa sổ trò chơi hiển thị, được chọn trên máy tính.
-315	Con trỏ VR (cần khởi động lại)
-316	Cách trỏ vào menu trong VR. Tay và ánh mắt cần kính và phần mềm hỗ trợ; nếu không sẽ dùng tay cầm.
-317	Tay cầm
-318	Bàn tay (chỉ và chụm ngón)
-319	Ánh mắt (nhìn giữ để chọn)
-320	Thời gian nhìn giữ trong VR (ms) (cần khởi động lại)
-321	Cần nhìn một mục bao lâu để chọn. Chỉ cho con trỏ bằng mắt.
-322	Hiện hoạt động công khai ở menu, phòng chờ hoặc cuộc đua trên Discord khi có thể. Chế độ streamer sẽ tắt mục này.
-323	Mở Hướng dẫn và chọn Tùy chọn > Cập nhật và khởi động lại.
-324	Xem trước ngoại tuyến
-325	Chưa trực tuyến
-326	Thử thách ({}): thắng 100 cuộc đua
-327	Thử thách cuối tuần: {}
-328	Đã mở khóa {#} / {#}  |  {#} / {#} G
-329	ĐANG KHÓA
-330	ĐÃ MỞ KHÓA
-331	ĐANG DÙNG
-332	Đăng xuất khỏi RexLiveless?
-333	Xem trước phần thưởng: {}
-334	Nếu không biết độ sáng HDR (nit) của màn hình, hãy xem trang web của nhà sản xuất.
-335	Tăng độ sáng đỉnh đến khi logo ở ô trên biến mất, rồi lùi một nấc.
-336	Chỉ tăng màu đen đến khi logo ở ô dưới vừa đủ thấy. Giữ 0 nếu bạn đã thấy.
-337	Các ô hiện cạnh Hướng dẫn khi bật đầu ra HDR. Cần Windows HDR và DirectX 12.
-338	Trắng giấy quyết định độ sáng của menu và màu trắng. Ô giữa hiển thị mức này.
-339	Độ bão hòa thay đổi độ đậm của màu. 100 là màu gốc của game.
-340	Độ sáng đỉnh HDR (nit)
-341	Độ bão hòa HDR (%)
-342	Không viền
-343	Màn hình
-344	Bỏ qua video mở đầu
+11	Đề can
+12	Màu sơn
+13	Đã chấp nhận lời mời. Full Auto sẽ thử tham gia.
+14	Chưa trực tuyến
+15	Đã đăng nhập RexLiveless
+16	Full Auto trực tuyến
+17	Đăng xuất?
+18	Thành tích
+19	Tin nhắn
+20	Thông báo
+21	Đội ngũ thực hiện
+22	Gán phím
+23	Chi tiết tiến độ
+24	Avatar Xbox 360
+25	Trò chơi này không hỗ trợ avatar.
+26	Trò chơi này không hỗ trợ avatar Xbox 360.
+27	Chế độ streamer đang bật
+28	Hướng dẫn RexLiveless, tin nhắn, lời mời và chi tiết phòng chờ được ẩn tại đây.
+29	Các ứng dụng khác và lớp phủ của hệ thống không bị ẩn.
+30	Tắt lớp phủ OBS
+31	Bật lớp phủ OBS
+32	Lớp phủ OBS cục bộ không lắng nghe.
+33	Discord Rich Presence: không khả dụng (chưa cài thư viện máy tính tùy chọn).
+34	Đóng Hướng dẫn
+35	Tắt chế độ streamer
+36	Bật chế độ streamer
+37	Đăng nhập để xem các trò đã chơi.
+38	Quay lại các trò đã chơi
+39	Chưa mở khóa thành tích nào.
+40	Đang tải trò chơi…
+41	Chưa có trò nào đã chơi.
+42	Trạng thái mạng: {}
+43	Đồng bộ thành tích đạt được trên máy
+44	Phiên bản Hướng dẫn: 1.0
+45	Đăng nhập để quản lý tài khoản.
+46	Thoát Full Auto?
+47	Bạn không còn đăng nhập RexLiveless. Quay lại Full Auto và chọn Xbox Live để đăng nhập.
+48	Hồ sơ RexLiveless đã đăng nhập nhưng chưa kết nối được dịch vụ. Kiểm tra kết nối rồi thử Xbox Live lại.
+49	Đã kết nối RexLiveless. Quay lại Full Auto và chọn Xbox Live để tiếp tục.
+50	Quay lại Full Auto
+51	DLC chính thức
+52	Full Auto chưa từng phát hành DLC nội dung chơi chính thức.
+53	Mod cục bộ không chính thức
+54	Mod cục bộ
+55	Không truy cập được thư mục nội dung trên máy.
+56	Làm mới mod
+57	Không truy cập được thư mục mod này.
+58	Đang kiểm tra các thư mục mod…
+59	Không tìm thấy tệp khai báo mod được hỗ trợ.
+60	Không có bản xem trước trên máy.
+61	Đang kiểm tra bản xem trước…
+62	Màu sơn
+63	Đề can
+64	Bảng tên
+65	Chỉ hiển thị bộ được đánh dấu đầu tiên.
+66	Chỉ xem trước. Các tệp này không được áp lên xe hay chia sẻ trực tuyến.
+67	Chỉ xem trước
+68	Xem trước đồ trang trí đang tắt. Bật Hiện đồ trang trí trong cài đặt trò chơi.
+69	Chưa chọn đồ trang trí
+70	Đã mở khóa. Chọn lần nữa để trang bị.
+71	Không có ảnh xem trước.
+72	Lựa chọn phần thưởng
+73	Không đề can
+74	Không bảng tên
+75	Sơn nguyên bản
+76	Chơi liên tiếp: 7 ngày
+77	Chơi liên tiếp: 30 ngày
+78	Ghim xem trước phần thưởng
+79	Xem trước huy hiệu quốc gia. Việc duyệt không đặt cờ trong phòng chờ.
+80	Xem trước huy hiệu quốc gia
+81	Không cờ
+82	Nhạc tùy chỉnh không khả dụng cho hồ sơ đang dùng trên máy.
+83	Không có đường âm thanh.
+84	Nhạc nền gốc
+85	Đang chuẩn bị bài hát…
+86	Đang chờ chuyển giao nhạc nền…
+87	Đang phát: {}
+88	Đang khôi phục nhạc nền gốc…
+89	Nhạc tùy chỉnh không xác nhận được đường âm thanh an toàn.
+90	Tắt (nhạc nền gốc)
+91	Phát ngẫu nhiên
+92	Không tìm thấy bài WAV nào.
+93	Bài hát
+94	Trạng thái Discord: bật
+95	Trạng thái Discord: tắt
+96	Đồ họa
+97	Hiển thị trên màn hình
+98	Trợ năng
+99	F6 mở thẳng cài đặt trò chơi. Thay đổi được lưu trên máy.
+100	Đã lưu. Khởi động lại Full Auto để áp dụng.
+101	Không lưu được cài đặt Full Auto. Tệp hiện có không thay đổi.
+102	Cài đặt này bị khóa bởi lần khởi chạy hiện tại.
+103	Khởi động lại Full Auto để áp dụng cài đặt này.
+104	Đang lưu…
+105	Hiệu chỉnh hồng ngoại Wii Remote
+106	Hiệu chỉnh ngắm bằng Wii Remote
+107	Đặt thanh cảm biến có nguồn gần màn hình. Chọn một Wii Remote rồi bắt đầu hiệu chỉnh. Giữ yên tại mỗi điểm đánh dấu và chọn Ghi.
+108	Tìm Wii Remote
+109	Không tìm thấy Wii Remote tương thích.
+110	Chọn một Wii Remote.
+111	Chọn Wii Remote
+112	Wii Remote {}
+113	Tay cầm Wii
+114	Tải hiệu chỉnh đã lưu
+115	Đã tải hiệu chỉnh đã lưu cho tay cầm này.
+116	Chưa có hiệu chỉnh đã lưu cho hồ sơ và Wii Remote này.
+117	Bắt đầu hiệu chỉnh
+118	Đang chờ tín hiệu mới từ thanh cảm biến.
+119	Chọn một Wii Remote đã kết nối rồi thử lại.
+120	Ghi
+121	Điểm ngắm ổn định. Chọn Ghi.
+122	Đã lưu hiệu chỉnh. Tải lại sau khi kết nối lại.
+123	Đã ghi hiệu chỉnh cho lần kết nối này. Không lưu được để dùng lại cho tay cầm này.
+124	Hiệu chỉnh thất bại. Kiểm tra thanh cảm biến rồi thử lại.
+125	Đã hủy hiệu chỉnh. Kết nối lại và chọn lại tay cầm.
+126	Giữ yên tay cầm đến khi điểm đánh dấu sẵn sàng.
+127	Cần có hồ sơ người chơi trên máy.
+128	Hiệu chỉnh Wii Remote
+129	Hiệu chỉnh một Wii Remote
+130	Chuyển sang cửa sổ trò chơi và làm mới thiết bị. Đã hủy hiệu chỉnh.
+131	Cầm Wii Remote nằm ngang. Lái bằng cách nghiêng áp dụng cho đua đơn ngoại tuyến. Tay cầm có ID cố định có thể nhớ hiệu chỉnh trên tài khoản Windows này.
+132	Làm mới Wii Remote
+133	Không tìm thấy Wii Remote tương thích không gắn phụ kiện.
+134	Tay cầm
+135	Bắt đầu hiệu chỉnh
+136	Không thể bắt đầu. Kiểm tra tay cầm đã kết nối không gắn phụ kiện rồi làm mới.
+137	Giữ tay cầm ở giữa.
+138	Nghiêng sang trái và giữ.
+139	Nghiêng sang phải và giữ.
+140	Ghi vị trí
+141	Chưa ghi được vị trí. Giữ đúng tư thế yêu cầu rồi thử lại.
+142	Dùng hiệu chỉnh này
+143	Không xác nhận được hiệu chỉnh.
+144	Đã lưu hiệu chỉnh trên máy này. Bật lái nghiêng bằng Wii trong mục Điều khiển.
+145	Đã hiệu chỉnh cho phiên này. Bật lái nghiêng bằng Wii trong mục Điều khiển.
+146	Đóng thiết lập Wii
+147	Số tay bằng vô lăng và cần số: bật
+148	Số tay bằng vô lăng và cần số: tắt
+149	Bật số tay để dùng cần số đã gán hoặc lẫy trên vô lăng. Bàn đạp rời vẫn dùng được với số tự động.
+150	Lái nghiêng bằng Wii Remote: bật
+151	Lái nghiêng bằng Wii Remote: tắt
+152	Trỏ trong Hướng dẫn bằng Wii: bật
+153	Trỏ trong Hướng dẫn bằng Wii: tắt
+154	Bàn đạp và cần số rời
+155	Thiết lập vô lăng cần cửa sổ đang hoạt động và thư mục cài đặt được hỗ trợ.
+156	Nhập tối đa hai tên phím, cách nhau bằng dấu phẩy.
+157	Nhập tên phím hợp lệ, cách nhau bằng dấu phẩy.
+158	Tùy chỉnh
+159	Đặt lại trang này?
+160	Làm mới phòng chờ
+161	Hiện không có phiên Full Auto nào.
+162	Chủ phòng không rõ
+163	Thi đấu
+164	Mời bạn bè
+165	Chọn một người bạn đang trực tuyến
+166	Không đọc được chủ đề Hướng dẫn đã lưu.
+167	Không lưu được ảnh nền.
+168	Đã lưu chủ đề Hướng dẫn trên máy này.
+169	Không lưu được chủ đề.
+170	Chế độ: tối
+171	Chế độ: sáng
+172	Chủ đề: {}
+173	Hiện chủ đề nhạy cảm: bật
+174	Hiện chủ đề nhạy cảm: tắt
+175	Âm thanh Hướng dẫn: bật
+176	Âm thanh Hướng dẫn: tắt
+177	Tin nhắn từ: chỉ bạn bè
+178	Tin nhắn từ: mọi người
+179	Thông báo bật lên: bật
+180	Thông báo bật lên: tắt
+181	Trò chuyện thoại: đã tắt
+182	Đồng bộ thành tích: bật
+183	Đồng bộ thành tích: tắt
+184	Không kèm âm thanh Hướng dẫn tùy chọn.
+185	Bỏ thích chủ đề
+186	Tên chủ đề
+187	Chia sẻ chủ đề lên RexLiveless
+188	Đang sửa: {}
+189	Độ đục của nền
+190	Độ mờ ảnh nền
+191	Đường dẫn ảnh nền PNG hoặc JPEG
+192	Tải ảnh nền
+193	Chọn PNG hoặc JPEG dưới 8 MiB, mỗi cạnh tối đa 4096 điểm ảnh.
+194	Xóa ảnh nền
+195	Lưu chủ đề
+196	Đã áp dụng chủ đề cộng đồng. Lưu lại để giữ trên máy này.
+197	Không đọc được chủ đề cộng đồng này.
+198	Chọn một PNG đọc được dưới 1 MiB.
+199	Chọn PNG 256 × 256.
+200	Đăng nhập để đổi ảnh người chơi.
+201	Ảnh người chơi {}
+202	Kết nối RexLiveless để duyệt ảnh người chơi.
+203	Tìm trò chơi
+204	Quay lại kho ảnh
+205	Trước
+206	Tiếp
+207	Đã ngắt kết nối
+208	Máy chủ tùy chỉnh:
+209	Đăng nhập để thêm bạn.
+210	Thêm bạn
+211	Gửi lời mời kết bạn
+212	Đăng nhập để xem lời mời kết bạn.
+213	Không có lời mời kết bạn đang chờ.
+214	{}  (do bạn gửi)
+215	Vừa xong
+216	Đăng nhập để xem hồ sơ.
+217	Không xem được thẻ của người chơi này. Hãy kết bạn để xem.
+218	Đăng nhập để xem người chơi gần đây.
+219	Chơi một trận trực tuyến để thấy người chơi ở đây.
+220	Người chơi RexLiveless
+221	Đang tải hồ sơ người chơi…
+222	Đăng nhập để xem bạn bè.
+223	Mời vào đua
+224	Đăng nhập để xem tin nhắn.
+225	Nhấn lần nữa để xóa
+226	Xóa khỏi thiết bị này
+227	Đang tìm phiên được mời.
+228	Không thể tham gia phiên Full Auto đó.
+229	Chọn một thử thách để xem phần thưởng.
+230	Tổng thời gian chơi: {}
+231	Thiết bị này
+232	Tổng thời gian chơi: không có
+233	Thành tích đua trên thiết bị này
+234	Số cuộc đua đã hoàn thành: {#}    Số cuộc thắng: {#}
+235	Chưa có số liệu cục bộ đã xác minh.
+236	Thành tích được tải cùng trò chơi.
+237	Dữ liệu thành tích Full Auto chưa sẵn sàng. Kiểm tra hoặc sửa bản cài đặt.
+238	Không có thành tích này.
+239	Đã mở khóa
+240	Chọn bảng xếp hạng
+241	Đăng nhập RexLiveless hoặc chơi ngoại tuyến.
+242	Chế độ hiển thị
+243	Cửa sổ
+244	VSync
+245	Độ sắc nét khi vẽ trò chơi. Tự động theo độ phân giải màn hình nền. Giảm xuống nếu card đồ họa không giữ được 60 FPS. Full Auto được làm cho 720p và phóng theo bội số nguyên, nên 1080p được vẽ ở 1440p rồi thu lại. Khởi động lại Full Auto để áp dụng.
+246	Tự động (độ phân giải màn hình nền)
+247	720p (gốc)
+248	Đặt ngôn ngữ cho Hướng dẫn trong trò chơi và chữ riêng của Full Auto, nếu trò chơi có ngôn ngữ đó. Khởi động lại để áp dụng.
+249	Khóa tốc độ khung hình
+250	Giữ trò chơi ở 60 hoặc 30 khung hình mỗi giây. 60 mượt hơn. 30 dễ giữ hơn khi đua đông trên máy yếu. Đổi từ Hướng dẫn trong trò chơi có hiệu lực ngay.
+251	Lọc bất đẳng hướng
+252	Theo trò chơi gốc
+253	Trình kết xuất
+254	Mặc định là DirectX 12, giữ được 60 FPS. Vulkan chậm hơn: cuộc đua có thể tụt xa dưới 60, nhất là ở 4K và khi biên dịch shader lần đầu. Khởi động lại Full Auto sau khi đổi.
+255	Hiện bộ đếm FPS
+256	Bộ đếm khung hình nhỏ cạnh đồng hồ trong menu và khi đua.
+257	Hiện đồng hồ ở góc trên bên phải.
+258	Hiện số trận đang diễn ra ở menu chính.
+259	Hiện thông điệp trong ngày
+260	Hiện thông điệp trong ngày ở menu chính.
+261	Hiện dòng tác giả và lời cảm ơn ở menu chính.
+262	Hiện dải tin chạy
+263	Hiện dải tin chạy cạnh đồng hồ.
+264	Hiện thử thách cuối tuần và theo mùa
+265	Hiện thẻ thử thách ở menu chính.
+266	Hiện thông báo thành tích và mở khóa.
+267	Hiện ảnh xem trước tùy chọn trong Hướng dẫn RexLiveless. Xem trước không trang bị hay chia sẻ đồ trang trí.
+268	Ẩn nội dung và thông báo của Hướng dẫn RexLiveless khi phát trực tiếp. Không ẩn ứng dụng hay lớp phủ khác.
+269	Nguồn trình duyệt OBS
+270	Nhãn hoạt động công khai tùy chọn từ nguồn trình duyệt cục bộ. Cần chế độ streamer; không chia sẻ dữ liệu tài khoản hay trận đấu.
+271	Tay cầm bằng bàn phím và chuột
+272	Phản hồi tay cầm nâng cao (cần khởi động lại)
+273	Thêm rung cò bấm trên tay cầm SDL tương thích. Rung thường của trò chơi vẫn hoạt động khi tắt mục này.
+274	Vùng chết cần trái (%) (cần khởi động lại)
+275	Bỏ qua chuyển động nhỏ của cần trái trên tay cầm SDL. Không đổi cần phải hay vô lăng. Khởi động lại Full Auto để áp dụng.
+276	Mặc định: phím ` / ~ dưới Esc (không giữ Shift).
+277	Mở Hướng dẫn RexLiveless
+278	Ga / cò phải
+279	Phanh / cò trái
+280	Đánh lái trái
+281	Đánh lái phải
+282	Nút A
+283	Nút B
+284	Nút X
+285	Nút Y
+286	Nút vai trái
+287	Nút vai phải
+288	Âm thanh mono
+289	Trộn âm thanh trò chơi thành hai kênh trước trái và phải giống nhau.
+290	Đầu ra HDR
+291	Dùng Direct3D 12 scRGB khi HDR của Windows đang bật trên màn hình.
+292	Độ trắng giấy HDR (nit)
+293	Độ sáng màu trắng trong HDR. Có thể chỉnh mà không khởi động lại phiên HDR.
+294	Mức đen HDR (bước 0,001 nit)
+295	Chỉ nâng mức đen HDR nếu mất chi tiết tối. 0 giữ đen tuyệt đối; 1000 là 1 nit.
+296	Thị giác màu
+297	Chỉnh màu trò chơi trong trình kết xuất Direct3D 12.
+298	Tương phản cao
+299	Tăng tương phản hình ảnh trong trình kết xuất Direct3D 12.
+300	Ký hiệu nút gốc trong menu (cần khởi động lại)
+301	Đổi ảnh nút gốc được tải ở lần khởi chạy sau. Không gán lại nút. Hướng dẫn RexLiveless theo dõi thiết bị đang dùng riêng.
+302	Tự động (thiết bị dùng cuối)
+303	Steam Controller đời đầu
+304	Bàn di của Steam Controller
+305	Dùng bàn di nào cũng được trên phần cứng thế hệ hai được hỗ trợ. Nếu Steam Input cung cấp chuột, hãy chọn Steam Input, gán một bàn di làm chuột và cú nhấn làm chuột trái. Tắt chỉ vô hiệu con trỏ tích hợp.
+306	Bàn di phải (tự động)
+307	Bàn di trái
+308	Chuột Steam Input và ký hiệu nút
+309	Tắt (con trỏ thường)
+310	Màn hình ảo VR (cần khởi động lại)
+311	Hiện trò chơi trên màn hình ảo trong kính Windows OpenXR. Mở Meta Horizon Link, Air Link hoặc SteamVR trước và để cửa sổ trò chơi hiển thị, được chọn trên máy tính.
+312	Con trỏ VR (cần khởi động lại)
+313	Cách trỏ vào menu trong VR. Tay và ánh mắt cần kính và phần mềm hỗ trợ; nếu không sẽ dùng tay cầm.
+314	Tay cầm
+315	Bàn tay (chỉ và chụm ngón)
+316	Ánh mắt (nhìn giữ để chọn)
+317	Thời gian nhìn giữ trong VR (ms) (cần khởi động lại)
+318	Cần nhìn một mục bao lâu để chọn. Chỉ cho con trỏ bằng mắt.
+319	Hiện hoạt động công khai ở menu, phòng chờ hoặc cuộc đua trên Discord khi có thể. Chế độ streamer sẽ tắt mục này.
+320	Mở Hướng dẫn và chọn Tùy chọn > Cập nhật và khởi động lại.
+321	Xem trước ngoại tuyến
+322	Chưa trực tuyến
+323	Thử thách ({}): thắng 100 cuộc đua
+324	Thử thách cuối tuần: {}
+325	Đã mở khóa {#} / {#}  |  {#} / {#} G
+326	ĐANG KHÓA
+327	ĐÃ MỞ KHÓA
+328	ĐANG DÙNG
+329	Đăng xuất khỏi RexLiveless?
+330	Xem trước phần thưởng: {}
+331	Nếu không biết độ sáng HDR (nit) của màn hình, hãy xem trang web của nhà sản xuất.
+332	Tăng độ sáng đỉnh đến khi logo ở ô trên biến mất, rồi lùi một nấc.
+333	Chỉ tăng màu đen đến khi logo ở ô dưới vừa đủ thấy. Giữ 0 nếu bạn đã thấy.
+334	Các ô hiện cạnh Hướng dẫn khi bật đầu ra HDR. Cần Windows HDR và DirectX 12.
+335	Trắng giấy quyết định độ sáng của menu và màu trắng. Ô giữa hiển thị mức này.
+336	Độ bão hòa thay đổi độ đậm của màu. 100 là màu gốc của game.
+337	Độ sáng đỉnh HDR (nit)
+338	Độ bão hòa HDR (%)
+339	Không viền
+340	Màn hình
+341	Bỏ qua video mở đầu

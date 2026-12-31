@@ -178,8 +178,18 @@ try {
     }
     $lock.Dispose()
     $lock = $null
-    & $prep --play "--out=$out" | Out-Host
-    exit $LASTEXITCODE
+    # Start the game with no console of its own, then let this window close. A start that fails
+    # straight away is reported in a box, since there is no window left to read.
+    $start = New-Object Diagnostics.ProcessStartInfo -Property @{
+        FileName = $prep; Arguments = "--play `"--out=$out`""; UseShellExecute = $false; CreateNoWindow = $true }
+    $play = [Diagnostics.Process]::Start($start)
+    if ($play.WaitForExit(8000) -and $play.ExitCode -ne 0) {
+        Add-Type -AssemblyName System.Windows.Forms
+        [void][Windows.Forms.MessageBox]::Show("Full Auto could not start (exit $($play.ExitCode)).",
+            'Full Auto', 'OK', 'Error')
+        exit $play.ExitCode
+    }
+    exit 0
 } catch {
     [Console]::Error.WriteLine($_.Exception.Message)
     exit 1

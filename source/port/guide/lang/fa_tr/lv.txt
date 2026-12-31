@@ -8,337 +8,334 @@
 8	Blāvs teksts
 9	Pogas
 10	Aktīvās vestibili
-11	Numura zīmes
-12	Uzlīmes
-13	Krāsojumi
-14	Uzaicinājums pieņemts. Full Auto mēģinās pievienoties.
-15	Nav tiešsaistē
-16	Pierakstījies RexLiveless
-17	Full Auto tiešsaistē
-18	Izrakstīties?
-19	Sasniegums
-20	Ziņa
-21	Paziņojums
-22	Veidotāji
-23	Taustiņu piesaistes
-24	Sīkāk par progresu
-25	Xbox 360 avatāri
-26	Šī spēle neatbalsta avatārus.
-27	Šī spēle neatbalsta Xbox 360 avatārus.
-28	Straumētāja režīms ieslēgts
-29	RexLiveless ceļvedis, ziņas, uzaicinājumi un vestibila informācija šeit ir paslēpti.
-30	Citas lietotnes un sistēmas pārklājumi netiek slēpti.
-31	Izslēgt OBS pārklājumu
-32	Ieslēgt OBS pārklājumu
-33	Vietējais OBS pārklājums neklausās.
-34	Discord Rich Presence: nav pieejams (izvēles datora bibliotēka nav instalēta).
-35	Aizvērt ceļvedi
-36	Izslēgt straumētāja režīmu
-37	Ieslēgt straumētāja režīmu
-38	Pierakstieties, lai redzētu spēlētās spēles.
-39	Atpakaļ uz spēlētajām spēlēm
-40	Vēl nav atbloķētu sasniegumu.
-41	Ielādē spēles…
-42	Vēl nav spēlētu spēļu.
-43	Tīkla stāvoklis: {}
-44	Sinhronizēt lokāli iegūtos sasniegumus
-45	Ceļveža versija: 1.0
-46	Pierakstieties, lai pārvaldītu kontu.
-47	Iziet no Full Auto?
-48	Jūs vairs neesat pierakstījies RexLiveless. Atgriezieties Full Auto un izvēlieties Xbox Live, lai pierakstītos.
-49	Jūsu RexLiveless profils ir pierakstīts, bet pakalpojums nav savienots. Pārbaudiet savienojumu un mēģiniet Xbox Live vēlreiz.
-50	Savienots ar RexLiveless. Atgriezieties Full Auto un izvēlieties Xbox Live, lai turpinātu.
-51	Atpakaļ uz Full Auto
-52	Oficiāls DLC
-53	Full Auto nav izdots neviens oficiāls spēles satura DLC.
-54	Neoficiāli lokālie modi
-55	Lokālie modi
-56	Lokālā satura mape nav pieejama.
-57	Atsvaidzināt modus
-58	Šī lokālā modu mape nav pieejama.
-59	Pārbauda lokālās modu mapes…
-60	Atbalstīti modu manifesti nav atrasti.
-61	Lokālais priekšskatījums nav pieejams.
-62	Pārbauda priekšskatījumu…
-63	Krāsojums
-64	Uzlīme
-65	Vārda plāksnīte
-66	Numura zīme
-67	Tiek rādīts tikai pirmais atzīmētais komplekts.
-68	Tikai priekšskatījums. Šie faili netiek lietoti automašīnām un netiek kopīgoti tiešsaistē.
-69	Tikai priekšskatījums
-70	Rotājumu priekšskatījumi ir izslēgti. Spēles iestatījumos ieslēdziet “Rādīt rotājumus”.
-71	Rotājums nav izvēlēts
-72	Atbloķēts. Izvēlieties vēlreiz, lai uzliktu.
-73	Attēla priekšskatījums nav pieejams.
-74	Balvu izvēle
-75	Bez numura zīmes
-76	Bez uzlīmes
-77	Bez vārda plāksnītes
-78	Oriģinālā krāsa
-79	Spēlēšana pēc kārtas: 7 dienas
-80	Spēlēšana pēc kārtas: 30 dienas
-81	Piespraustais balvas priekšskatījums
-82	Valsts nozīmītes priekšskatījums. Pārlūkošana neiestata karogu vestibilā.
-83	Valstu nozīmīšu priekšskatījumi
-84	Bez karoga
-85	Pielāgotā mūzika aktīvajam lokālajam profilam nav pieejama.
-86	Audio ceļš nav pieejams.
-87	Oriģinālais skaņu celiņš
-88	Sagatavo skaņdarbu…
-89	Gaida skaņu celiņa nodošanu…
-90	Skan: {}
-91	Atjauno oriģinālo skaņu celiņu…
-92	Pielāgotā mūzika nevarēja apstiprināt drošu audio ceļu.
-93	Izslēgts (oriģinālais skaņu celiņš)
-94	Jaukt skaņdarbus
-95	WAV skaņdarbi nav atrasti.
-96	Skaņdarbi
-97	Statuss Discord: ieslēgts
-98	Statuss Discord: izslēgts
-99	Grafika
-100	Ekrāna elementi
-101	Pieejamība
-102	F6 uzreiz atver spēles iestatījumus. Izmaiņas saglabājas lokāli.
-103	Saglabāts. Lai lietotu izmaiņas, restartējiet Full Auto.
-104	Full Auto iestatījumus neizdevās saglabāt. Esošais fails nav mainīts.
-105	Šo iestatījumu ir bloķējusi pašreizējā palaišana.
-106	Lai lietotu šo iestatījumu, restartējiet Full Auto.
-107	Saglabā…
-108	Wii Remote infrasarkanā kalibrēšana
-109	Kalibrēt Wii Remote tēmēšanu
-110	Novietojiet pie ekrāna sensoru joslu ar barošanu. Izvēlieties Wii Remote un sāciet kalibrēšanu. Pie katras atzīmes turiet to nekustīgi un izvēlieties “Fiksēt”.
-111	Meklēt Wii Remote pultis
-112	Saderīgs Wii Remote nav atrasts.
-113	Izvēlieties Wii Remote.
-114	Izvēlieties Wii Remote
-115	Wii Remote {}
-116	Pults
-117	Ielādēt saglabāto kalibrāciju
-118	Šīs pults saglabātā kalibrācija ir ielādēta.
-119	Šim profilam un Wii Remote nav saglabātas kalibrācijas.
-120	Sākt kalibrēšanu
-121	Gaida jaunu sensoru joslas signālu.
-122	Izvēlieties pievienotu Wii Remote un mēģiniet vēlreiz.
-123	Fiksēt
-124	Tēmēklis ir stabils. Izvēlieties “Fiksēt”.
-125	Kalibrācija saglabāta. Ielādējiet to pēc atkārtotas pievienošanas.
-126	Kalibrācija fiksēta šim savienojumam. Šai pultij neizdevās saglabāt atkārtoti lietojamu kalibrāciju.
-127	Kalibrēšana neizdevās. Pārbaudiet sensoru joslu un mēģiniet vēlreiz.
-128	Kalibrēšana atcelta. Pievienojiet no jauna un vēlreiz izvēlieties pulti.
-129	Turiet pulti nekustīgi, līdz atzīme ir gatava.
-130	Nepieciešams lokāls spēlētāja profils.
-131	Wii Remote kalibrēšana
-132	Kalibrēt Wii Remote
-133	Pārejiet uz spēles logu un atsvaidziniet ierīces. Kalibrēšana atcelta.
-134	Turiet Wii Remote horizontāli. Stūrēšana ar sasvēršanu darbojas viena spēlētāja bezsaistes sacīkstēs. Pults ar pastāvīgu ID var atcerēties kalibrāciju šajā Windows kontā.
-135	Atsvaidzināt Wii Remote pultis
-136	Saderīgs Wii Remote bez piederumiem nav atrasts.
-137	Kontrolieris
-138	Sākt kalibrēšanu
-139	Nevar sākt. Pārbaudiet, vai pults pievienota bez piederumiem, un atsvaidziniet.
-140	Turiet pulti vidū.
-141	Sasveriet pa kreisi un turiet.
-142	Sasveriet pa labi un turiet.
-143	Fiksēt pozīciju
-144	Pozīcija nav fiksēta. Noturiet prasīto stāvokli un mēģiniet vēlreiz.
-145	Lietot šo kalibrāciju
-146	Kalibrāciju neizdevās apstiprināt.
-147	Kalibrācija saglabāta šajā datorā. Sadaļā “Vadība” ieslēdziet Wii stūrēšanu ar sasvēršanu.
-148	Kalibrēts šai sesijai. Sadaļā “Vadība” ieslēdziet Wii stūrēšanu ar sasvēršanu.
-149	Aizvērt Wii iestatīšanu
-150	Manuālā kārba ar stūri un sviru: ieslēgta
-151	Manuālā kārba ar stūri un sviru: izslēgta
-152	Ieslēdziet manuālo kārbu, lai lietotu piesaistīto sviru vai stūres lāpstiņas. Atsevišķi pedāļi darbojas arī ar automātisko.
-153	Wii Remote stūrēšana ar sasvēršanu: ieslēgta
-154	Wii Remote stūrēšana ar sasvēršanu: izslēgta
-155	Rādīšana ceļvedī ar Wii: ieslēgta
-156	Rādīšana ceļvedī ar Wii: izslēgta
-157	Atsevišķi pedāļi un pārnesumu svira
-158	Stūres iestatīšanai vajag aktīvu logu un atbalstītu lokālo iestatījumu mapi.
-159	Ievadiet ne vairāk kā divus taustiņu nosaukumus, atdalītus ar komatu.
-160	Ievadiet derīgus taustiņu nosaukumus, atdalītus ar komatiem.
-161	Pielāgots
-162	Atiestatīt šo lapu?
-163	Atsvaidzināt vestibilus
-164	Pašlaik nav nevienas Full Auto sesijas.
-165	Nezināms saimnieks
-166	Sacensību
-167	Uzaicināt draugu
-168	Izvēlieties tiešsaistē esošu draugu
-169	Saglabāto ceļveža motīvu neizdevās nolasīt.
-170	Fona attēlu neizdevās saglabāt.
-171	Ceļveža motīvs saglabāts šajā datorā.
-172	Motīvu neizdevās saglabāt.
-173	Režīms: tumšs
-174	Režīms: gaišs
-175	Motīvs: {}
-176	Rādīt sensitīvus motīvus: jā
-177	Rādīt sensitīvus motīvus: nē
-178	Ceļveža skaņas: ieslēgtas
-179	Ceļveža skaņas: izslēgtas
-180	Ziņas: tikai no draugiem
-181	Ziņas: no visiem
-182	Uznirstošie paziņojumi: ieslēgti
-183	Uznirstošie paziņojumi: izslēgti
-184	Balss tērzēšana: atspējota
-185	Sasniegumu sinhronizācija: ieslēgta
-186	Sasniegumu sinhronizācija: izslēgta
-187	Izvēles ceļveža skaņas nav iekļautas.
-188	Noņemt motīva “Patīk”
-189	Motīva nosaukums
-190	Kopīgot motīvu RexLiveless
-191	Rediģē: {}
-192	Fona necaurredzamība
-193	Fona attēla izplūdums
-194	PNG vai JPEG fona ceļš
-195	Ielādēt fonu
-196	Izvēlieties PNG vai JPEG līdz 8 MiB un ne vairāk kā 4096 pikseļus malā.
-197	Noņemt fonu
-198	Saglabāt motīvu
-199	Kopienas motīvs lietots. Saglabājiet to, lai paliek šajā datorā.
-200	Šo kopienas motīvu neizdevās nolasīt.
-201	Izvēlieties nolasāmu PNG, mazāku par 1 MiB.
-202	Izvēlieties 256 × 256 PNG.
-203	Pierakstieties, lai mainītu spēlētāja attēlu.
-204	Spēlētāja attēls {}
-205	Izveidojiet savienojumu ar RexLiveless, lai pārlūkotu spēlētāju attēlus.
-206	Meklēt spēles
-207	Atpakaļ uz attēlu datubāzi
-208	Iepriekšējais
-209	Nākamais
-210	Atvienots
-211	Savs serveris:
-212	Pierakstieties, lai pievienotu draugu.
-213	Pievienot draugu
-214	Sūtīt draudzības pieprasījumu
-215	Pierakstieties, lai redzētu draudzības pieprasījumus.
-216	Nav gaidošu draudzības pieprasījumu.
-217	{}  (jūs nosūtījāt)
-218	Tikko
-219	Pierakstieties, lai skatītu profilus.
-220	Šī spēlētāja karte nav pieejama. Pievienojiet draugiem, lai to redzētu.
-221	Pierakstieties, lai redzētu nesenos spēlētājus.
-222	Izspēlējiet maču tiešsaistē, lai šeit redzētu spēlētājus.
-223	RexLiveless spēlētājs
-224	Ielādē spēlētāja profilu…
-225	Pierakstieties, lai redzētu draugus.
-226	Uzaicināt uz sacīksti
-227	Pierakstieties, lai redzētu ziņas.
-228	Nospiediet vēlreiz, lai dzēstu
-229	Dzēš no šīs ierīces
-230	Meklē uzaicinājuma sesiju.
-231	Neizdevās pievienoties šai Full Auto sesijai.
-232	Izceliet izaicinājumu, lai redzētu balvu.
-233	Kopējais spēles laiks: {}
-234	Šī ierīce
-235	Kopējais spēles laiks: nav pieejams
-236	Sacīkšu statistika šajā ierīcē
-237	Pabeigtas sacīkstes: {#}    Uzvaras: {#}
-238	Pārbaudītas lokālās statistikas vēl nav.
-239	Sasniegumi ielādējas kopā ar spēli.
-240	Full Auto sasniegumu dati nav gatavi. Pārbaudiet vai salabojiet spēles instalāciju.
-241	Sasniegums nav pieejams.
-242	Atbloķēts
-243	Izvēlieties līderu tabulu
-244	Pierakstieties RexLiveless vai spēlējiet bezsaistē.
-245	Ekrāna režīms
-246	Logā
-247	VSync
-248	Cik asi spēle tiek zīmēta. “Automātiski” atbilst darbvirsmas izšķirtspējai. Samaziniet, ja grafikas karte neiztur 60 FPS. Full Auto veidots 720p un mērogojas veselos soļos, tāpēc 1080p tiek zīmēts 1440p un samazināts. Lietošanai restartējiet Full Auto.
-249	Automātiski (darbvirsmas izšķirtspēja)
-250	720p (oriģinālā)
-251	Iestata spēles ceļveža un pašas Full Auto tekstu valodu, ja spēlē šī valoda ir. Lietošanai restartējiet.
-252	Fiksēt kadru ātrumu
-253	Tur spēli pie 60 vai 30 kadriem sekundē. 60 ir plūdenāk. 30 vieglāk noturēt pārpildītās sacīkstēs lēnākos datoros. No spēles ceļveža stājas spēkā uzreiz.
-254	Anizotropā filtrēšana
-255	Kā oriģinālajā spēlē
-256	Renderētājs
-257	Noklusējums ir DirectX 12, tas notur 60 FPS. Vulkan ir lēnāks: sacīkstēs var nokrist krietni zem 60, īpaši 4K un pirmajā ēnotāju kompilēšanā. Pēc maiņas restartējiet Full Auto.
-258	Rādīt FPS skaitītāju
-259	Mazs kadru skaitītājs pie pulksteņa izvēlnēs un sacīkstēs.
-260	Rādīt pulksteni augšā pa labi.
-261	Rādīt aktīvo maču skaitu galvenajā izvēlnē.
-262	Rādīt dienas ziņu
-263	Rādīt dienas ziņu galvenajā izvēlnē.
-264	Galvenajā izvēlnē rādīt rindas par veidotāju un pateicības.
-265	Rādīt skrejošo joslu
-266	Rādīt skrejošo tekstu pie pulksteņa.
-267	Rādīt nedēļas nogales un sezonas izaicinājumus
-268	Rādīt izaicinājumu kartītes galvenajā izvēlnē.
-269	Rādīt sasniegumu un atbloķēšanas uznirstošos logus.
-270	Rādīt izvēles attēlu priekšskatījumus RexLiveless ceļvedī. Priekšskatījums rotājumus neuzliek un nekopīgo.
-271	Straumējot slēpt RexLiveless ceļveža saturu un uznirstošos logus. Citas lietotnes un pārklājumus neslēpj.
-272	OBS pārlūka avots
-273	Izvēles publiska aktivitātes birka no lokāla pārlūka avota. Vajag straumētāja režīmu; konta un maču dati netiek kopīgoti.
-274	Spēļu pults ar tastatūru un peli
-275	Uzlabota pults atsauksme (vajag restartēt)
-276	Pievieno mēlīšu vibrāciju saderīgām SDL pultīm. Parastā spēles vibrācija darbojas arī, kad tas izslēgts.
-277	Kreisās sviras nejutīgā zona (%) (vajag restartēt)
-278	Ignorē sīkas kreisās sviras kustības SDL pultīs. Labo sviru un stūri nemaina. Lietošanai restartējiet Full Auto.
-279	Noklusējums: taustiņš ` / ~ zem Esc (bez Shift).
-280	Atvērt RexLiveless ceļvedi
-281	Gāze / labā mēlīte
-282	Bremze / kreisā mēlīte
-283	Stūrēt pa kreisi
-284	Stūrēt pa labi
-285	A poga
-286	B poga
-287	X poga
-288	Y poga
-289	Kreisā pleca poga
-290	Labā pleca poga
-291	Mono skaņa
-292	Sajauc spēles skaņu vienādos priekšējos kreisajā un labajā kanālā.
-293	HDR izvade
-294	Lieto Direct3D 12 scRGB, kad ekrānā ieslēgts Windows HDR.
-295	HDR papīra baltais (niti)
-296	Baltā spilgtums HDR režīmā. Maināms bez HDR sesijas restartēšanas.
-297	HDR melnā līmenis (0,001 nita soļi)
-298	Celiet HDR melno tikai, ja pazūd tumšās detaļas. 0 saglabā pilnīgi melnu; 1000 ir 1 nits.
-299	Krāsu redze
-300	Pielāgo spēles krāsas Direct3D 12 renderētājā.
-301	Augsts kontrasts
-302	Palielina spēles attēla kontrastu Direct3D 12 renderētājā.
-303	Oriģinālās pogu norādes izvēlnēs (vajag restartēt)
-304	Maina oriģinālos pogu attēlus, ko ielādē nākamajā palaišanā. Pogas nepārsaista. RexLiveless ceļvedis aktīvajai ierīcei seko atsevišķi.
-305	Automātiski (pēdējā ierīce)
-306	Oriģinālais Steam Controller
-307	Steam Controller skārienpaliktnis
-308	Lietojiet jebkuru skārienpaliktni atbalstītā otrās paaudzes aparatūrā. Ja peli nodrošina Steam Input, izvēlieties Steam Input un piesaistiet paliktni kā peli, bet tā nospiešanu kā kreiso klikšķi. “Izslēgts” atspējo tikai iebūvēto rādītāju.
-309	Labais paliktnis (automātiski)
-310	Kreisais paliktnis
-311	Steam Input pele un pogu norādes
-312	Izslēgts (parasts rādītājs)
-313	VR virtuālais ekrāns (vajag restartēt)
-314	Rāda spēli virtuālā ekrānā Windows OpenXR brillēs. Vispirms palaidiet Meta Horizon Link, Air Link vai SteamVR un datorā turiet spēles logu redzamu un atlasītu.
-315	VR rādītājs (vajag restartēt)
-316	Kā rādīt uz izvēlnēm VR. Rokām un skatienam vajag brilles un programmatūru, kas tos atbalsta; citādi lieto kontrolierus.
-317	Kontrolieri
-318	Rokas (rādīt un saspiest pirkstus)
-319	Skatiens (turēt, lai izvēlētos)
-320	VR skatiena ilgums (ms) (vajag restartēt)
-321	Cik ilgi skatīties uz vienumu, lai to izvēlētos. Tikai skatiena rādītājam.
-322	Kad iespējams, Discord rādīt publisko aktivitāti izvēlnē, vestibilā vai sacīkstē. Straumētāja režīms to izslēdz.
-323	Atveriet ceļvedi un izvēlieties “Preferences” > “Atjaunināt un restartēt”.
-324	Priekšskatījums bezsaistē
-325	Nav tiešsaistē
-326	Izaicinājums ({}): uzvari 100 sacīkstēs
-327	Nedēļas nogales izaicinājums: {}
-328	Atbloķēti: {#} / {#}  |  {#} / {#} G
-329	BLOĶĒTS
-330	ATBLOĶĒTS
-331	UZLIKTS
-332	Izrakstīties no RexLiveless?
-333	Balvas priekšskatījums: {}
-334	Ja nezināt ekrāna HDR spilgtumu (nitus), pārbaudiet ražotāja vietni.
-335	Palieliniet maksimālo spilgtumu, līdz logotips augšējā kvadrātā pazūd, tad atkāpieties par soli.
-336	Palieliniet melno tikai līdz logotips apakšējā kvadrātā ir tikko redzams. Ja to jau redzat, atstājiet 0.
-337	Kvadrāti redzami blakus Ceļvedim, kad ieslēgta HDR izvade. Nepieciešams Windows HDR un DirectX 12.
-338	Papīra baltais nosaka izvēlņu un baltā spilgtumu. To rāda vidējais kvadrāts.
-339	Piesātinājums maina krāsu stiprumu. 100 ir spēles krāsa.
-340	HDR maksimālais spilgtums (niti)
-341	HDR piesātinājums (%)
-342	Bez apmalēm
-343	Monitors
-344	Izlaist ievada video
+11	Uzlīmes
+12	Krāsojumi
+13	Uzaicinājums pieņemts. Full Auto mēģinās pievienoties.
+14	Nav tiešsaistē
+15	Pierakstījies RexLiveless
+16	Full Auto tiešsaistē
+17	Izrakstīties?
+18	Sasniegums
+19	Ziņa
+20	Paziņojums
+21	Veidotāji
+22	Taustiņu piesaistes
+23	Sīkāk par progresu
+24	Xbox 360 avatāri
+25	Šī spēle neatbalsta avatārus.
+26	Šī spēle neatbalsta Xbox 360 avatārus.
+27	Straumētāja režīms ieslēgts
+28	RexLiveless ceļvedis, ziņas, uzaicinājumi un vestibila informācija šeit ir paslēpti.
+29	Citas lietotnes un sistēmas pārklājumi netiek slēpti.
+30	Izslēgt OBS pārklājumu
+31	Ieslēgt OBS pārklājumu
+32	Vietējais OBS pārklājums neklausās.
+33	Discord Rich Presence: nav pieejams (izvēles datora bibliotēka nav instalēta).
+34	Aizvērt ceļvedi
+35	Izslēgt straumētāja režīmu
+36	Ieslēgt straumētāja režīmu
+37	Pierakstieties, lai redzētu spēlētās spēles.
+38	Atpakaļ uz spēlētajām spēlēm
+39	Vēl nav atbloķētu sasniegumu.
+40	Ielādē spēles…
+41	Vēl nav spēlētu spēļu.
+42	Tīkla stāvoklis: {}
+43	Sinhronizēt lokāli iegūtos sasniegumus
+44	Ceļveža versija: 1.0
+45	Pierakstieties, lai pārvaldītu kontu.
+46	Iziet no Full Auto?
+47	Jūs vairs neesat pierakstījies RexLiveless. Atgriezieties Full Auto un izvēlieties Xbox Live, lai pierakstītos.
+48	Jūsu RexLiveless profils ir pierakstīts, bet pakalpojums nav savienots. Pārbaudiet savienojumu un mēģiniet Xbox Live vēlreiz.
+49	Savienots ar RexLiveless. Atgriezieties Full Auto un izvēlieties Xbox Live, lai turpinātu.
+50	Atpakaļ uz Full Auto
+51	Oficiāls DLC
+52	Full Auto nav izdots neviens oficiāls spēles satura DLC.
+53	Neoficiāli lokālie modi
+54	Lokālie modi
+55	Lokālā satura mape nav pieejama.
+56	Atsvaidzināt modus
+57	Šī lokālā modu mape nav pieejama.
+58	Pārbauda lokālās modu mapes…
+59	Atbalstīti modu manifesti nav atrasti.
+60	Lokālais priekšskatījums nav pieejams.
+61	Pārbauda priekšskatījumu…
+62	Krāsojums
+63	Uzlīme
+64	Vārda plāksnīte
+65	Tiek rādīts tikai pirmais atzīmētais komplekts.
+66	Tikai priekšskatījums. Šie faili netiek lietoti automašīnām un netiek kopīgoti tiešsaistē.
+67	Tikai priekšskatījums
+68	Rotājumu priekšskatījumi ir izslēgti. Spēles iestatījumos ieslēdziet “Rādīt rotājumus”.
+69	Rotājums nav izvēlēts
+70	Atbloķēts. Izvēlieties vēlreiz, lai uzliktu.
+71	Attēla priekšskatījums nav pieejams.
+72	Balvu izvēle
+73	Bez uzlīmes
+74	Bez vārda plāksnītes
+75	Oriģinālā krāsa
+76	Spēlēšana pēc kārtas: 7 dienas
+77	Spēlēšana pēc kārtas: 30 dienas
+78	Piespraustais balvas priekšskatījums
+79	Valsts nozīmītes priekšskatījums. Pārlūkošana neiestata karogu vestibilā.
+80	Valstu nozīmīšu priekšskatījumi
+81	Bez karoga
+82	Pielāgotā mūzika aktīvajam lokālajam profilam nav pieejama.
+83	Audio ceļš nav pieejams.
+84	Oriģinālais skaņu celiņš
+85	Sagatavo skaņdarbu…
+86	Gaida skaņu celiņa nodošanu…
+87	Skan: {}
+88	Atjauno oriģinālo skaņu celiņu…
+89	Pielāgotā mūzika nevarēja apstiprināt drošu audio ceļu.
+90	Izslēgts (oriģinālais skaņu celiņš)
+91	Jaukt skaņdarbus
+92	WAV skaņdarbi nav atrasti.
+93	Skaņdarbi
+94	Statuss Discord: ieslēgts
+95	Statuss Discord: izslēgts
+96	Grafika
+97	Ekrāna elementi
+98	Pieejamība
+99	F6 uzreiz atver spēles iestatījumus. Izmaiņas saglabājas lokāli.
+100	Saglabāts. Lai lietotu izmaiņas, restartējiet Full Auto.
+101	Full Auto iestatījumus neizdevās saglabāt. Esošais fails nav mainīts.
+102	Šo iestatījumu ir bloķējusi pašreizējā palaišana.
+103	Lai lietotu šo iestatījumu, restartējiet Full Auto.
+104	Saglabā…
+105	Wii Remote infrasarkanā kalibrēšana
+106	Kalibrēt Wii Remote tēmēšanu
+107	Novietojiet pie ekrāna sensoru joslu ar barošanu. Izvēlieties Wii Remote un sāciet kalibrēšanu. Pie katras atzīmes turiet to nekustīgi un izvēlieties “Fiksēt”.
+108	Meklēt Wii Remote pultis
+109	Saderīgs Wii Remote nav atrasts.
+110	Izvēlieties Wii Remote.
+111	Izvēlieties Wii Remote
+112	Wii Remote {}
+113	Pults
+114	Ielādēt saglabāto kalibrāciju
+115	Šīs pults saglabātā kalibrācija ir ielādēta.
+116	Šim profilam un Wii Remote nav saglabātas kalibrācijas.
+117	Sākt kalibrēšanu
+118	Gaida jaunu sensoru joslas signālu.
+119	Izvēlieties pievienotu Wii Remote un mēģiniet vēlreiz.
+120	Fiksēt
+121	Tēmēklis ir stabils. Izvēlieties “Fiksēt”.
+122	Kalibrācija saglabāta. Ielādējiet to pēc atkārtotas pievienošanas.
+123	Kalibrācija fiksēta šim savienojumam. Šai pultij neizdevās saglabāt atkārtoti lietojamu kalibrāciju.
+124	Kalibrēšana neizdevās. Pārbaudiet sensoru joslu un mēģiniet vēlreiz.
+125	Kalibrēšana atcelta. Pievienojiet no jauna un vēlreiz izvēlieties pulti.
+126	Turiet pulti nekustīgi, līdz atzīme ir gatava.
+127	Nepieciešams lokāls spēlētāja profils.
+128	Wii Remote kalibrēšana
+129	Kalibrēt Wii Remote
+130	Pārejiet uz spēles logu un atsvaidziniet ierīces. Kalibrēšana atcelta.
+131	Turiet Wii Remote horizontāli. Stūrēšana ar sasvēršanu darbojas viena spēlētāja bezsaistes sacīkstēs. Pults ar pastāvīgu ID var atcerēties kalibrāciju šajā Windows kontā.
+132	Atsvaidzināt Wii Remote pultis
+133	Saderīgs Wii Remote bez piederumiem nav atrasts.
+134	Kontrolieris
+135	Sākt kalibrēšanu
+136	Nevar sākt. Pārbaudiet, vai pults pievienota bez piederumiem, un atsvaidziniet.
+137	Turiet pulti vidū.
+138	Sasveriet pa kreisi un turiet.
+139	Sasveriet pa labi un turiet.
+140	Fiksēt pozīciju
+141	Pozīcija nav fiksēta. Noturiet prasīto stāvokli un mēģiniet vēlreiz.
+142	Lietot šo kalibrāciju
+143	Kalibrāciju neizdevās apstiprināt.
+144	Kalibrācija saglabāta šajā datorā. Sadaļā “Vadība” ieslēdziet Wii stūrēšanu ar sasvēršanu.
+145	Kalibrēts šai sesijai. Sadaļā “Vadība” ieslēdziet Wii stūrēšanu ar sasvēršanu.
+146	Aizvērt Wii iestatīšanu
+147	Manuālā kārba ar stūri un sviru: ieslēgta
+148	Manuālā kārba ar stūri un sviru: izslēgta
+149	Ieslēdziet manuālo kārbu, lai lietotu piesaistīto sviru vai stūres lāpstiņas. Atsevišķi pedāļi darbojas arī ar automātisko.
+150	Wii Remote stūrēšana ar sasvēršanu: ieslēgta
+151	Wii Remote stūrēšana ar sasvēršanu: izslēgta
+152	Rādīšana ceļvedī ar Wii: ieslēgta
+153	Rādīšana ceļvedī ar Wii: izslēgta
+154	Atsevišķi pedāļi un pārnesumu svira
+155	Stūres iestatīšanai vajag aktīvu logu un atbalstītu lokālo iestatījumu mapi.
+156	Ievadiet ne vairāk kā divus taustiņu nosaukumus, atdalītus ar komatu.
+157	Ievadiet derīgus taustiņu nosaukumus, atdalītus ar komatiem.
+158	Pielāgots
+159	Atiestatīt šo lapu?
+160	Atsvaidzināt vestibilus
+161	Pašlaik nav nevienas Full Auto sesijas.
+162	Nezināms saimnieks
+163	Sacensību
+164	Uzaicināt draugu
+165	Izvēlieties tiešsaistē esošu draugu
+166	Saglabāto ceļveža motīvu neizdevās nolasīt.
+167	Fona attēlu neizdevās saglabāt.
+168	Ceļveža motīvs saglabāts šajā datorā.
+169	Motīvu neizdevās saglabāt.
+170	Režīms: tumšs
+171	Režīms: gaišs
+172	Motīvs: {}
+173	Rādīt sensitīvus motīvus: jā
+174	Rādīt sensitīvus motīvus: nē
+175	Ceļveža skaņas: ieslēgtas
+176	Ceļveža skaņas: izslēgtas
+177	Ziņas: tikai no draugiem
+178	Ziņas: no visiem
+179	Uznirstošie paziņojumi: ieslēgti
+180	Uznirstošie paziņojumi: izslēgti
+181	Balss tērzēšana: atspējota
+182	Sasniegumu sinhronizācija: ieslēgta
+183	Sasniegumu sinhronizācija: izslēgta
+184	Izvēles ceļveža skaņas nav iekļautas.
+185	Noņemt motīva “Patīk”
+186	Motīva nosaukums
+187	Kopīgot motīvu RexLiveless
+188	Rediģē: {}
+189	Fona necaurredzamība
+190	Fona attēla izplūdums
+191	PNG vai JPEG fona ceļš
+192	Ielādēt fonu
+193	Izvēlieties PNG vai JPEG līdz 8 MiB un ne vairāk kā 4096 pikseļus malā.
+194	Noņemt fonu
+195	Saglabāt motīvu
+196	Kopienas motīvs lietots. Saglabājiet to, lai paliek šajā datorā.
+197	Šo kopienas motīvu neizdevās nolasīt.
+198	Izvēlieties nolasāmu PNG, mazāku par 1 MiB.
+199	Izvēlieties 256 × 256 PNG.
+200	Pierakstieties, lai mainītu spēlētāja attēlu.
+201	Spēlētāja attēls {}
+202	Izveidojiet savienojumu ar RexLiveless, lai pārlūkotu spēlētāju attēlus.
+203	Meklēt spēles
+204	Atpakaļ uz attēlu datubāzi
+205	Iepriekšējais
+206	Nākamais
+207	Atvienots
+208	Savs serveris:
+209	Pierakstieties, lai pievienotu draugu.
+210	Pievienot draugu
+211	Sūtīt draudzības pieprasījumu
+212	Pierakstieties, lai redzētu draudzības pieprasījumus.
+213	Nav gaidošu draudzības pieprasījumu.
+214	{}  (jūs nosūtījāt)
+215	Tikko
+216	Pierakstieties, lai skatītu profilus.
+217	Šī spēlētāja karte nav pieejama. Pievienojiet draugiem, lai to redzētu.
+218	Pierakstieties, lai redzētu nesenos spēlētājus.
+219	Izspēlējiet maču tiešsaistē, lai šeit redzētu spēlētājus.
+220	RexLiveless spēlētājs
+221	Ielādē spēlētāja profilu…
+222	Pierakstieties, lai redzētu draugus.
+223	Uzaicināt uz sacīksti
+224	Pierakstieties, lai redzētu ziņas.
+225	Nospiediet vēlreiz, lai dzēstu
+226	Dzēš no šīs ierīces
+227	Meklē uzaicinājuma sesiju.
+228	Neizdevās pievienoties šai Full Auto sesijai.
+229	Izceliet izaicinājumu, lai redzētu balvu.
+230	Kopējais spēles laiks: {}
+231	Šī ierīce
+232	Kopējais spēles laiks: nav pieejams
+233	Sacīkšu statistika šajā ierīcē
+234	Pabeigtas sacīkstes: {#}    Uzvaras: {#}
+235	Pārbaudītas lokālās statistikas vēl nav.
+236	Sasniegumi ielādējas kopā ar spēli.
+237	Full Auto sasniegumu dati nav gatavi. Pārbaudiet vai salabojiet spēles instalāciju.
+238	Sasniegums nav pieejams.
+239	Atbloķēts
+240	Izvēlieties līderu tabulu
+241	Pierakstieties RexLiveless vai spēlējiet bezsaistē.
+242	Ekrāna režīms
+243	Logā
+244	VSync
+245	Cik asi spēle tiek zīmēta. “Automātiski” atbilst darbvirsmas izšķirtspējai. Samaziniet, ja grafikas karte neiztur 60 FPS. Full Auto veidots 720p un mērogojas veselos soļos, tāpēc 1080p tiek zīmēts 1440p un samazināts. Lietošanai restartējiet Full Auto.
+246	Automātiski (darbvirsmas izšķirtspēja)
+247	720p (oriģinālā)
+248	Iestata spēles ceļveža un pašas Full Auto tekstu valodu, ja spēlē šī valoda ir. Lietošanai restartējiet.
+249	Fiksēt kadru ātrumu
+250	Tur spēli pie 60 vai 30 kadriem sekundē. 60 ir plūdenāk. 30 vieglāk noturēt pārpildītās sacīkstēs lēnākos datoros. No spēles ceļveža stājas spēkā uzreiz.
+251	Anizotropā filtrēšana
+252	Kā oriģinālajā spēlē
+253	Renderētājs
+254	Noklusējums ir DirectX 12, tas notur 60 FPS. Vulkan ir lēnāks: sacīkstēs var nokrist krietni zem 60, īpaši 4K un pirmajā ēnotāju kompilēšanā. Pēc maiņas restartējiet Full Auto.
+255	Rādīt FPS skaitītāju
+256	Mazs kadru skaitītājs pie pulksteņa izvēlnēs un sacīkstēs.
+257	Rādīt pulksteni augšā pa labi.
+258	Rādīt aktīvo maču skaitu galvenajā izvēlnē.
+259	Rādīt dienas ziņu
+260	Rādīt dienas ziņu galvenajā izvēlnē.
+261	Galvenajā izvēlnē rādīt rindas par veidotāju un pateicības.
+262	Rādīt skrejošo joslu
+263	Rādīt skrejošo tekstu pie pulksteņa.
+264	Rādīt nedēļas nogales un sezonas izaicinājumus
+265	Rādīt izaicinājumu kartītes galvenajā izvēlnē.
+266	Rādīt sasniegumu un atbloķēšanas uznirstošos logus.
+267	Rādīt izvēles attēlu priekšskatījumus RexLiveless ceļvedī. Priekšskatījums rotājumus neuzliek un nekopīgo.
+268	Straumējot slēpt RexLiveless ceļveža saturu un uznirstošos logus. Citas lietotnes un pārklājumus neslēpj.
+269	OBS pārlūka avots
+270	Izvēles publiska aktivitātes birka no lokāla pārlūka avota. Vajag straumētāja režīmu; konta un maču dati netiek kopīgoti.
+271	Spēļu pults ar tastatūru un peli
+272	Uzlabota pults atsauksme (vajag restartēt)
+273	Pievieno mēlīšu vibrāciju saderīgām SDL pultīm. Parastā spēles vibrācija darbojas arī, kad tas izslēgts.
+274	Kreisās sviras nejutīgā zona (%) (vajag restartēt)
+275	Ignorē sīkas kreisās sviras kustības SDL pultīs. Labo sviru un stūri nemaina. Lietošanai restartējiet Full Auto.
+276	Noklusējums: taustiņš ` / ~ zem Esc (bez Shift).
+277	Atvērt RexLiveless ceļvedi
+278	Gāze / labā mēlīte
+279	Bremze / kreisā mēlīte
+280	Stūrēt pa kreisi
+281	Stūrēt pa labi
+282	A poga
+283	B poga
+284	X poga
+285	Y poga
+286	Kreisā pleca poga
+287	Labā pleca poga
+288	Mono skaņa
+289	Sajauc spēles skaņu vienādos priekšējos kreisajā un labajā kanālā.
+290	HDR izvade
+291	Lieto Direct3D 12 scRGB, kad ekrānā ieslēgts Windows HDR.
+292	HDR papīra baltais (niti)
+293	Baltā spilgtums HDR režīmā. Maināms bez HDR sesijas restartēšanas.
+294	HDR melnā līmenis (0,001 nita soļi)
+295	Celiet HDR melno tikai, ja pazūd tumšās detaļas. 0 saglabā pilnīgi melnu; 1000 ir 1 nits.
+296	Krāsu redze
+297	Pielāgo spēles krāsas Direct3D 12 renderētājā.
+298	Augsts kontrasts
+299	Palielina spēles attēla kontrastu Direct3D 12 renderētājā.
+300	Oriģinālās pogu norādes izvēlnēs (vajag restartēt)
+301	Maina oriģinālos pogu attēlus, ko ielādē nākamajā palaišanā. Pogas nepārsaista. RexLiveless ceļvedis aktīvajai ierīcei seko atsevišķi.
+302	Automātiski (pēdējā ierīce)
+303	Oriģinālais Steam Controller
+304	Steam Controller skārienpaliktnis
+305	Lietojiet jebkuru skārienpaliktni atbalstītā otrās paaudzes aparatūrā. Ja peli nodrošina Steam Input, izvēlieties Steam Input un piesaistiet paliktni kā peli, bet tā nospiešanu kā kreiso klikšķi. “Izslēgts” atspējo tikai iebūvēto rādītāju.
+306	Labais paliktnis (automātiski)
+307	Kreisais paliktnis
+308	Steam Input pele un pogu norādes
+309	Izslēgts (parasts rādītājs)
+310	VR virtuālais ekrāns (vajag restartēt)
+311	Rāda spēli virtuālā ekrānā Windows OpenXR brillēs. Vispirms palaidiet Meta Horizon Link, Air Link vai SteamVR un datorā turiet spēles logu redzamu un atlasītu.
+312	VR rādītājs (vajag restartēt)
+313	Kā rādīt uz izvēlnēm VR. Rokām un skatienam vajag brilles un programmatūru, kas tos atbalsta; citādi lieto kontrolierus.
+314	Kontrolieri
+315	Rokas (rādīt un saspiest pirkstus)
+316	Skatiens (turēt, lai izvēlētos)
+317	VR skatiena ilgums (ms) (vajag restartēt)
+318	Cik ilgi skatīties uz vienumu, lai to izvēlētos. Tikai skatiena rādītājam.
+319	Kad iespējams, Discord rādīt publisko aktivitāti izvēlnē, vestibilā vai sacīkstē. Straumētāja režīms to izslēdz.
+320	Atveriet ceļvedi un izvēlieties “Preferences” > “Atjaunināt un restartēt”.
+321	Priekšskatījums bezsaistē
+322	Nav tiešsaistē
+323	Izaicinājums ({}): uzvari 100 sacīkstēs
+324	Nedēļas nogales izaicinājums: {}
+325	Atbloķēti: {#} / {#}  |  {#} / {#} G
+326	BLOĶĒTS
+327	ATBLOĶĒTS
+328	UZLIKTS
+329	Izrakstīties no RexLiveless?
+330	Balvas priekšskatījums: {}
+331	Ja nezināt ekrāna HDR spilgtumu (nitus), pārbaudiet ražotāja vietni.
+332	Palieliniet maksimālo spilgtumu, līdz logotips augšējā kvadrātā pazūd, tad atkāpieties par soli.
+333	Palieliniet melno tikai līdz logotips apakšējā kvadrātā ir tikko redzams. Ja to jau redzat, atstājiet 0.
+334	Kvadrāti redzami blakus Ceļvedim, kad ieslēgta HDR izvade. Nepieciešams Windows HDR un DirectX 12.
+335	Papīra baltais nosaka izvēlņu un baltā spilgtumu. To rāda vidējais kvadrāts.
+336	Piesātinājums maina krāsu stiprumu. 100 ir spēles krāsa.
+337	HDR maksimālais spilgtums (niti)
+338	HDR piesātinājums (%)
+339	Bez apmalēm
+340	Monitors
+341	Izlaist ievada video

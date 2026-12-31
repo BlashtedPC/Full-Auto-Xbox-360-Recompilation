@@ -3,6 +3,7 @@
 #include "voice.h"
 #include "voice_chat.h"
 
+#include <map>
 #include <thread>
 #include <unordered_set>
 
@@ -19,6 +20,22 @@ std::unordered_set<uint64_t> g_voice_mutes;
 std::mutex g_voice_worker_mutex;
 std::jthread g_voice_worker;
 
+// Level cards: "FAC3", then gamertag and level, each a length byte and text.
+std::mutex g_cards_mutex;
+std::string g_own_card;
+std::map<uint64_t, std::pair<std::chrono::steady_clock::time_point, chat::Card>> g_cards;
+
+bool ReadCard(const uint8_t* p, size_t size, chat::Card& card) {
+  if (size < 4 || std::memcmp(p, "FAC3", 4) != 0) return false;
+  size_t at = 4;
+  for (std::string* field : {&card.gamertag, &card.level}) {
+    if (at >= size || p[at] > 24 || at + 1 + p[at] > size) return false;
+    field->assign(reinterpret_cast<const char*>(p) + at + 1, p[at]);
+    at += 1 + p[at];
+  }
+  return at == size;
+}
+
 // The other players of the match: a LIVE session key and game traffic in the last 30 seconds.
 std::vector<std::pair<uint32_t, uint64_t>> VoicePlayers(uint64_t me, std::chrono::steady_clock::time_point now) {
   std::vector<std::pair<uint32_t, uint64_t>> playing;
@@ -28,6 +45,17 @@ std::vector<std::pair<uint32_t, uint64_t>> VoicePlayers(uint64_t me, std::chrono
         now - peer.voice_last_game_packet < std::chrono::seconds(30))
       playing.emplace_back(token, peer.addr.Xuid());
   return playing;
+}
+
+// Everyone this game holds a LIVE session key with.
+std::vector<uint32_t> SessionPlayers() {
+  const auto me = live::Snapshot();
+  std::vector<uint32_t> players;
+  std::lock_guard lock(g_peers_mutex);
+  for (const auto& [token, peer] : g_peers)
+    if ((peer.kid[0] & 0xF0) == 0x80 && peer.addr.Xuid() && peer.addr.Xuid() != me.me.xuid)
+      players.push_back(token);
+  return players;
 }
 
 void ReceiveVoice(Sock& socket, voice::Session& talk, std::chrono::steady_clock::time_point now) {
@@ -53,7 +81,10 @@ void ReceiveVoice(Sock& socket, voice::Session& talk, std::chrono::steady_clock:
     uint32_t sequence = 0;
     uint16_t port = 0;
     const size_t header = ParseHeader(p, size, &sender, &kid, &sequence, &port);
-    if (!header || port != kVoicePort || !voice::IsVoice(p + header, size - header)) continue;
+    if (!header || port != kVoicePort) continue;
+    chat::Card card;
+    const bool carded = ReadCard(p + header, size - header, card);
+    if (!carded && !voice::IsVoice(p + header, size - header)) continue;
     // Only from someone the title itself is in this match with, at the address it is heard from.
     uint32_t token = 0;
     {
@@ -63,7 +94,14 @@ void ReceiveVoice(Sock& socket, voice::Session& talk, std::chrono::steady_clock:
             (relayed || (peer.observed_ip ? peer.observed_ip == source.sin_addr.s_addr
                                           : IsLocalAddress(source.sin_addr.s_addr)))) token = candidate;
     }
-    if (token && !IsDuplicate(token, sequence)) talk.Receive(token, p + header, size - header, now);
+    if (!token || IsDuplicate(token, sequence)) continue;
+    if (carded) {
+      card.xuid = sender.Xuid();
+      std::lock_guard lock(g_cards_mutex);
+      g_cards[card.xuid] = {now, std::move(card)};
+    } else {
+      talk.Receive(token, p + header, size - header, now);
+    }
   }
 }
 
@@ -83,7 +121,7 @@ void VoiceWorker(std::stop_token stop) {
     return;
   }
   REXKRNL_INFO("Full Auto voice chat listening on port {}", socket.host_port);
-  std::chrono::steady_clock::time_point next_register{}, next_members{};
+  std::chrono::steady_clock::time_point next_register{}, next_members{}, next_card{};
   voice::Session talk;
   std::vector<voice::Session::Member> members;
   while (!stop.stop_requested()) {
@@ -93,11 +131,11 @@ void VoiceWorker(std::stop_token stop) {
                                         .talk_held = chat::PttHeld(),
                                         .friends_only = chat::settings.voice_friends_only.Get(),
                                         .volume = chat::settings.voice_chat_volume.Get()};
-    if (config.enabled && now >= next_register) {
+    if (now >= next_register) {
       if (const Relay relay = CurrentRelay(); relay.ok) RegisterWithRelay(socket.fd, kVoicePort, relay);
       next_register = now + std::chrono::seconds(4);
     }
-    if (config.enabled && now >= next_members) {
+    if (now >= next_members) {
       next_members = now + std::chrono::milliseconds(500);
       members.clear();
       const auto me = live::Snapshot();
@@ -110,11 +148,25 @@ void VoiceWorker(std::stop_token stop) {
       }
     }
     ReceiveVoice(socket, talk, now);
-    talk.Tick(now, config, members, [&](uint32_t token, const uint8_t* data, size_t size) {
+    // Cards go to every player of a session, not only those voice counts as playing: a player
+    // who has only joined is reached over TCP, which that check does not see.
+    if (now >= next_card) {
+      next_card = now + std::chrono::seconds(1);
+      std::string card;
+      {
+        std::lock_guard lock(g_cards_mutex);
+        card = g_own_card;
+      }
+      if (!card.empty())
+        for (const uint32_t token : SessionPlayers())
+          SendDatagram(socket, reinterpret_cast<const uint8_t*>(card.data()), uint32_t(card.size()),
+                       {kVoicePort, token});
+    }
+    if (config.enabled) talk.Tick(now, config, members, [&](uint32_t token, const uint8_t* data, size_t size) {
       SendDatagram(socket, data, uint32_t(size), {kVoicePort, token});
     });
     // 20 ms voice frames need a short wait; idle does not.
-    std::this_thread::sleep_for(std::chrono::milliseconds(config.enabled && !members.empty() ? 10 : 100));
+    std::this_thread::sleep_for(std::chrono::milliseconds(config.enabled && !members.empty() ? 10 : 50));
   }
   CloseNative(socket.fd);
 }
@@ -123,7 +175,6 @@ void VoiceWorker(std::stop_token stop) {
 
 namespace full_auto::voice_chat {
 void Start() {
-  if (!settings.voice_chat.Get()) return;
   std::lock_guard lock(rexglue_guide::net::g_voice_worker_mutex);
   if (!rexglue_guide::net::g_voice_worker.joinable())
     rexglue_guide::net::g_voice_worker = std::jthread(rexglue_guide::net::VoiceWorker);
@@ -131,6 +182,24 @@ void Start() {
 void Stop() {
   std::lock_guard lock(rexglue_guide::net::g_voice_worker_mutex);
   rexglue_guide::net::g_voice_worker = {};
+}
+void SetOwnCard(const std::string& gamertag, const std::string& level) {
+  std::string card = "FAC3";
+  for (const std::string* field : {&gamertag, &level}) {
+    const size_t length = std::min<size_t>(field->size(), 24);
+    card += char(length);
+    card.append(*field, 0, length);
+  }
+  std::lock_guard lock(rexglue_guide::net::g_cards_mutex);
+  rexglue_guide::net::g_own_card = std::move(card);
+}
+std::vector<Card> PeerCards() {
+  const auto now = std::chrono::steady_clock::now();
+  std::vector<Card> cards;
+  std::lock_guard lock(rexglue_guide::net::g_cards_mutex);
+  for (const auto& [xuid, entry] : rexglue_guide::net::g_cards)
+    if (now - entry.first < std::chrono::seconds(6)) cards.push_back(entry.second);
+  return cards;
 }
 bool Muted(std::uint64_t xuid) {
   std::lock_guard lock(rexglue_guide::net::g_voice_mutes_mutex);

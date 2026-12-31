@@ -537,18 +537,28 @@
         {
           "label": "Windowed",
           "set": {
-            "ui/fullscreen": "false"
+            "ui/fullscreen": "false",
+            "ui/fullscreen_exclusive": "false"
           }
         },
         {
           "label": "Borderless",
           "set": {
-            "ui/fullscreen": "true"
+            "ui/fullscreen": "true",
+            "ui/fullscreen_exclusive": "false"
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "ui/fullscreen": "true",
+            "ui/fullscreen_exclusive": "true"
           }
         }
       ],
       "defaults": {
-        "ui/fullscreen": "true"
+        "ui/fullscreen": "true",
+        "ui/fullscreen_exclusive": "false"
       }
     },
     {
@@ -1094,9 +1104,9 @@
     },
     {
       "id": "streamer_mode",
-      "label": "Streamer Mode",
+      "label": "Hide Notifications",
       "group": "Display",
-      "help": "Hide RexLiveless Guide content and pop-ups while streaming. Does not hide other apps or desktop overlays.",
+      "help": "Hides message, invite and friend request pop-ups. The Guide opens as usual.",
       "choices": [
         {
           "label": "Off",
@@ -1113,29 +1123,6 @@
       ],
       "defaults": {
         "full_auto/streamer_mode": "false"
-      }
-    },
-    {
-      "id": "obs_overlay",
-      "label": "OBS Browser Source",
-      "group": "Display",
-      "help": "Optional public activity label from a localhost Browser Source. Requires Streamer Mode; no accounts or match details are shared.",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "full_auto/obs_overlay": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "full_auto/obs_overlay": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "full_auto/obs_overlay": "false"
       }
     },
     {

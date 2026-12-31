@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace full_auto::voice_chat {
 class Settings final : public rex::SettingOwner {
@@ -31,6 +32,15 @@ inline bool PttHeld() {
   const auto then = ptt_lease.load(std::memory_order_acquire), now = NowMs();
   return then > 0 && now >= then && now - then <= 200;
 }
+
+// Who is at what level, for the lobby list. The same socket carries it, so the transport runs
+// for this even with voice chat off.
+struct Card {
+  std::uint64_t xuid = 0;
+  std::string gamertag, level;
+};
+void SetOwnCard(const std::string& gamertag, const std::string& level);
+std::vector<Card> PeerCards();  // the other players of the match heard from lately
 
 // Defined in voice_chat.inc, part of the network translation unit. Start is cheap to call every frame.
 void Start();

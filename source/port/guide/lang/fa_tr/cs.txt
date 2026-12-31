@@ -8,337 +8,334 @@
 8	Tlumený text
 9	Tlačítka
 10	Aktivní lobby
-11	Registrační značky
-12	Samolepky
-13	Laky
-14	Pozvánka přijata. Full Auto se pokusí připojit.
-15	Nejste online
-16	Přihlášeno k RexLiveless
-17	Full Auto online
-18	Odhlásit se?
-19	Úspěch
-20	Zpráva
-21	Oznámení
-22	Titulky
-23	Přiřazení kláves
-24	Podrobnosti o postupu
-25	Avataři pro Xbox 360
-26	Tato hra nepodporuje avatary.
-27	Tato hra nepodporuje avatary pro Xbox 360.
-28	Režim streamera je zapnutý
-29	Průvodce RexLiveless, zprávy, pozvánky a podrobnosti lobby jsou zde skryté.
-30	Ostatní aplikace a systémové překryvy skryté nejsou.
-31	Vypnout překryv pro OBS
-32	Zapnout překryv pro OBS
-33	Místní překryv pro OBS nenaslouchá.
-34	Discord Rich Presence: nedostupné (volitelná knihovna pro počítač není nainstalovaná).
-35	Zavřít průvodce
-36	Vypnout režim streamera
-37	Zapnout režim streamera
-38	Pro zobrazení hraných her se přihlaste.
-39	Zpět na hrané hry
-40	Zatím nejsou odemčené žádné úspěchy.
-41	Načítání her…
-42	Zatím žádné hrané hry.
-43	Stav sítě: {}
-44	Synchronizovat místně získané úspěchy
-45	Verze průvodce: 1.0
-46	Pro správu účtu se přihlaste.
-47	Ukončit Full Auto?
-48	Už nejste přihlášeni k RexLiveless. Vraťte se do Full Auto a výběrem Xbox Live se přihlaste.
-49	Váš profil RexLiveless je přihlášený, ale služba není připojená. Zkontrolujte připojení a zkuste Xbox Live znovu.
-50	Připojeno k RexLiveless. Vraťte se do Full Auto a pokračujte výběrem Xbox Live.
-51	Zpět do Full Auto
-52	Oficiální DLC
-53	Pro Full Auto nevyšlo žádné oficiální herní DLC.
-54	Neoficiální místní mody
-55	Místní mody
-56	Místní složka obsahu není dostupná.
-57	Obnovit mody
-58	Tato místní složka modů není dostupná.
-59	Kontrola místních složek modů…
-60	Nenalezeny žádné podporované manifesty modů.
-61	Místní náhled není dostupný.
-62	Kontrola náhledu…
-63	Lak
-64	Samolepka
-65	Jmenovka
-66	Registrační značka
-67	Zobrazí se jen první zaškrtnutá sada.
-68	Pouze náhled. Tyto soubory se nepoužijí na auta ani se nesdílejí online.
-69	Pouze náhled
-70	Náhledy kosmetických prvků jsou vypnuté. Zapněte Zobrazovat kosmetické prvky v nastavení hry.
-71	Není vybraný žádný kosmetický prvek
-72	Odemčeno. Dalším výběrem nasadíte.
-73	Náhled obrázku není dostupný.
-74	Výběr odměn
-75	Bez registrační značky
-76	Bez samolepky
-77	Bez jmenovky
-78	Původní lak
-79	Hraní v řadě: 7 dní
-80	Hraní v řadě: 30 dní
-81	Připnutý náhled odměny
-82	Náhled odznaku země. Procházením se nenastavuje vlajka v lobby.
-83	Náhledy odznaků zemí
-84	Bez vlajky
-85	Vlastní hudba není pro aktivní místní profil dostupná.
-86	Zvuková cesta není dostupná.
-87	Původní soundtrack
-88	Příprava skladby…
-89	Čekání na předání soundtracku…
-90	Hraje: {}
-91	Obnovování původního soundtracku…
-92	Vlastní hudba nemohla potvrdit bezpečnou zvukovou cestu.
-93	Vypnuto (původní soundtrack)
-94	Náhodné pořadí
-95	Nenalezeny žádné skladby WAV.
-96	Skladby
-97	Stav na Discordu: zapnutý
-98	Stav na Discordu: vypnutý
-99	Grafika
-100	Zobrazení na obrazovce
-101	Přístupnost
-102	F6 otevře přímo nastavení hry. Změny se ukládají místně.
-103	Uloženo. Změny se projeví po restartu Full Auto.
-104	Nastavení Full Auto se nepodařilo uložit. Stávající soubor zůstal beze změny.
-105	Toto nastavení je uzamčené aktuálním spuštěním.
-106	Nastavení se projeví po restartu Full Auto.
-107	Ukládání…
-108	Infračervená kalibrace Wii Remote
-109	Kalibrovat míření Wii Remote
-110	Umístěte napájenou senzorovou lištu k obrazovce. Vyberte Wii Remote a spusťte kalibraci. U každé značky ho držte v klidu a zvolte Zachytit.
-111	Hledat ovladače Wii Remote
-112	Nenalezen žádný kompatibilní Wii Remote.
-113	Vyberte Wii Remote.
-114	Vybrat Wii Remote
-115	Wii Remote {}
-116	Ovladač
-117	Načíst uloženou kalibraci
-118	Uložená kalibrace pro tento ovladač byla načtena.
-119	Pro tento profil a Wii Remote není uložená kalibrace.
-120	Spustit kalibraci
-121	Čekání na nový signál ze senzorové lišty.
-122	Vyberte připojený Wii Remote a zkuste to znovu.
-123	Zachytit
-124	Míření je stabilní. Zvolte Zachytit.
-125	Kalibrace uložena. Po opětovném připojení ji načtěte.
-126	Kalibrace zachycena pro toto připojení. Pro tento ovladač se nepodařilo uložit kalibraci pro další použití.
-127	Kalibrace se nezdařila. Zkontrolujte senzorovou lištu a zkuste to znovu.
-128	Kalibrace zrušena. Připojte se znovu a vyberte ovladač.
-129	Držte ovladač v klidu, dokud nebude značka připravená.
-130	Je potřeba místní hráčský profil.
-131	Kalibrace Wii Remote
-132	Zkalibrovat Wii Remote
-133	Přepněte do okna hry a obnovte zařízení. Kalibrace byla zrušena.
-134	Držte Wii Remote vodorovně. Řízení nakláněním platí pro sólové závody offline. Ovladač se stálým ID si může kalibraci pod tímto účtem Windows zapamatovat.
-135	Obnovit ovladače Wii Remote
-136	Nenalezen žádný kompatibilní Wii Remote bez příslušenství.
-137	Ovladač
-138	Spustit kalibraci
-139	Nelze spustit. Zkontrolujte, že je ovladač připojený bez příslušenství, a obnovte seznam.
-140	Držte ovladač uprostřed.
-141	Nakloňte doleva a držte.
-142	Nakloňte doprava a držte.
-143	Zachytit polohu
-144	Poloha nezachycena. Držte požadovanou polohu a zkuste to znovu.
-145	Použít tuto kalibraci
-146	Kalibraci se nepodařilo potvrdit.
-147	Kalibrace uložena v tomto počítači. V ovládání zapněte řízení nakláněním Wii.
-148	Zkalibrováno pro tuto relaci. V ovládání zapněte řízení nakláněním Wii.
-149	Zavřít nastavení Wii
-150	Manuální řazení s volantem a pákou: zapnuto
-151	Manuální řazení s volantem a pákou: vypnuto
-152	Pro použití přiřazené řadicí páky nebo pádel zapněte manuální řazení. Samostatné pedály fungují i s automatem.
-153	Řízení nakláněním Wii Remote: zapnuto
-154	Řízení nakláněním Wii Remote: vypnuto
-155	Ukazování v průvodci pomocí Wii: zapnuto
-156	Ukazování v průvodci pomocí Wii: vypnuto
-157	Samostatné pedály a řadicí páka
-158	Nastavení volantu vyžaduje aktivní okno a podporovanou místní složku nastavení.
-159	Zadejte nejvýše dva názvy kláves oddělené čárkou.
-160	Zadejte platné názvy kláves oddělené čárkami.
-161	Vlastní
-162	Obnovit tuto stránku?
-163	Obnovit lobby
-164	Žádné relace Full Auto teď nejsou uvedené.
-165	Neznámý hostitel
-166	Soutěžní
-167	Pozvat přítele
-168	Vyberte přítele, který je online
-169	Uložený motiv průvodce nelze přečíst.
-170	Obrázek pozadí nelze uložit.
-171	Motiv průvodce uložen v tomto počítači.
-172	Motiv nelze uložit.
-173	Režim: tmavý
-174	Režim: světlý
-175	Motiv: {}
-176	Zobrazovat citlivé motivy: zapnuto
-177	Zobrazovat citlivé motivy: vypnuto
-178	Zvuky průvodce: zapnuté
-179	Zvuky průvodce: vypnuté
-180	Zprávy od: jen od přátel
-181	Zprávy od: od všech
-182	Vyskakovací oznámení: zapnutá
-183	Vyskakovací oznámení: vypnutá
-184	Hlasový chat: vypnutý
-185	Synchronizace úspěchů: zapnutá
-186	Synchronizace úspěchů: vypnutá
-187	Volitelné zvuky průvodce nejsou součástí.
-188	Zrušit To se mi líbí
-189	Název motivu
-190	Sdílet motiv na RexLiveless
-191	Úprava: {}
-192	Krytí pozadí
-193	Rozmazání obrázku na pozadí
-194	Cesta k pozadí PNG nebo JPEG
-195	Načíst pozadí
-196	Vyberte PNG nebo JPEG do 8 MiB a nejvýše 4096 pixelů na stranu.
-197	Odstranit pozadí
-198	Uložit motiv
-199	Komunitní motiv použit. Uložte ho, aby v tomto počítači zůstal.
-200	Tento komunitní motiv nelze přečíst.
-201	Vyberte čitelný PNG menší než 1 MiB.
-202	Vyberte PNG 256 × 256.
-203	Pro změnu obrázku hráče se přihlaste.
-204	Obrázek hráče {}
-205	Pro procházení obrázků hráčů se připojte k RexLiveless.
-206	Hledat hry
-207	Zpět do databáze obrázků
-208	Předchozí
-209	Další
-210	Odpojeno
-211	Vlastní server:
-212	Pro přidání přítele se přihlaste.
-213	Přidat přítele
-214	Poslat žádost o přátelství
-215	Pro zobrazení žádostí o přátelství se přihlaste.
-216	Žádné čekající žádosti o přátelství.
-217	{}  (odesláno vámi)
-218	Právě teď
-219	Pro zobrazení profilů se přihlaste.
-220	Karta tohoto hráče není dostupná. Přidejte si ho do přátel, abyste ji viděli.
-221	Pro zobrazení nedávných hráčů se přihlaste.
-222	Zahrajte si zápas online a uvidíte tu hráče.
-223	Hráč RexLiveless
-224	Načítání profilu hráče…
-225	Pro zobrazení přátel se přihlaste.
-226	Pozvat do závodu
-227	Pro zobrazení zpráv se přihlaste.
-228	Dalším stisknutím smažete
-229	Smaže z tohoto zařízení
-230	Hledání relace z pozvánky.
-231	K této relaci Full Auto se nepodařilo připojit.
-232	Najeďte na výzvu a uvidíte odměnu.
-233	Celková doba hraní: {}
-234	Toto zařízení
-235	Celková doba hraní: nedostupná
-236	Záznamy závodů na tomto zařízení
-237	Dokončené závody: {#}    Vyhrané závody: {#}
-238	Zatím žádné ověřené místní záznamy.
-239	Úspěchy se načtou se hrou.
-240	Data úspěchů Full Auto nejsou připravená. Zkontrolujte nebo opravte instalaci hry.
-241	Úspěch není dostupný.
-242	Odemčeno
-243	Vyberte žebříček
-244	Přihlaste se k RexLiveless nebo hrajte offline.
-245	Režim zobrazení
-246	V okně
-247	VSync
-248	Jak ostře se hra vykresluje. Automaticky odpovídá rozlišení plochy. Snižte, pokud grafická karta neudrží 60 FPS. Full Auto vzniklo pro 720p a škáluje se po celých násobcích, takže 1080p se kreslí ve 1440p a zmenší. Projeví se po restartu Full Auto.
-249	Automaticky (rozlišení plochy)
-250	720p (původní)
-251	Nastavuje jazyk průvodce ve hře a vlastních textů Full Auto, pokud hra ten jazyk má. Projeví se po restartu.
-252	Uzamknout snímkovou frekvenci
-253	Drží hru na 60 nebo 30 snímcích za sekundu. 60 je plynulejší. 30 se na slabších počítačích snáz udrží v rušných závodech. Z průvodce ve hře se projeví hned.
-254	Anizotropní filtrování
-255	Jako v původní hře
-256	Renderer
-257	Výchozí je DirectX 12, který drží 60 FPS. Vulkan je pomalejší: závody mohou spadnout hluboko pod 60, hlavně ve 4K a při první kompilaci shaderů. Po změně rendereru restartujte Full Auto.
-258	Zobrazovat počítadlo FPS
-259	Malé počítadlo snímků vedle hodin v nabídkách a závodech.
-260	Zobrazovat hodiny vpravo nahoře.
-261	Zobrazovat počet probíhajících zápasů v hlavní nabídce.
-262	Zobrazovat zprávu dne
-263	Zobrazovat zprávu dne v hlavní nabídce.
-264	Zobrazovat v hlavní nabídce řádky o tvůrci a poděkování.
-265	Zobrazovat běžící text
-266	Zobrazovat běžící text vedle hodin.
-267	Zobrazovat víkendové a sezónní výzvy
-268	Zobrazovat karty výzev v hlavní nabídce.
-269	Zobrazovat vyskakovací okna o úspěších a odemčení.
-270	Zobrazovat volitelné náhledy obrázků v průvodci RexLiveless. Náhled nic nenasazuje ani nesdílí.
-271	Skrýt obsah a vyskakovací okna průvodce RexLiveless při streamování. Jiné aplikace ani překryvy se neskryjí.
-272	Zdroj prohlížeče pro OBS
-273	Volitelný veřejný štítek aktivity z místního zdroje prohlížeče. Vyžaduje režim streamera; údaje o účtu ani zápasech se nesdílejí.
-274	Gamepad z klávesnice a myši
-275	Rozšířená odezva ovladače (vyžaduje restart)
-276	Přidá vibrace spouští na kompatibilních ovladačích SDL. Běžné vibrace hry fungují i po vypnutí.
-277	Mrtvá zóna levé páčky (%) (vyžaduje restart)
-278	Ignoruje drobné pohyby levé páčky na ovladačích SDL. Nemění pravou páčku ani volant. Projeví se po restartu Full Auto.
-279	Výchozí: klávesa ` / ~ pod Esc (bez Shiftu).
-280	Otevřít průvodce RexLiveless
-281	Plyn / pravá spoušť
-282	Brzda / levá spoušť
-283	Zatočit doleva
-284	Zatočit doprava
-285	Tlačítko A
-286	Tlačítko B
-287	Tlačítko X
-288	Tlačítko Y
-289	Levé ramenní tlačítko
-290	Pravé ramenní tlačítko
-291	Mono zvuk
-292	Smíchá zvuk hry do stejného levého a pravého předního kanálu.
-293	Výstup HDR
-294	Používá Direct3D 12 scRGB, když je na displeji aktivní HDR ve Windows.
-295	Bílá papíru v HDR (nity)
-296	Jas bílé v HDR. Lze měnit bez restartu relace HDR.
-297	Úroveň černé v HDR (kroky 0,001 nitu)
-298	Černou v HDR zvyšte jen tehdy, když mizí tmavé detaily. 0 zachová naprostou černou; 1000 je 1 nit.
-299	Barevné vidění
-300	Upraví barvy hry v rendereru Direct3D 12.
-301	Vysoký kontrast
-302	Zvýší kontrast obrazu hry v rendereru Direct3D 12.
-303	Původní nápovědy tlačítek v nabídkách (vyžaduje restart)
-304	Změní původní obrázky tlačítek načtené při dalším spuštění. Tlačítka nepřemapuje. Průvodce RexLiveless se řídí aktivním zařízením samostatně.
-305	Automaticky (poslední zařízení)
-306	Původní Steam Controller
-307	Trackpad ovladače Steam Controller
-308	Použijte některý trackpad na podporovaném hardwaru druhé generace. Pokud myš poskytuje Steam Input, vyberte Steam Input a přiřaďte plochu jako myš a její stisk jako levé kliknutí. Vypnuto zakáže jen vestavěný ukazatel.
-309	Pravý trackpad (automaticky)
-310	Levý trackpad
-311	Myš Steam Input a nápovědy tlačítek
-312	Vypnuto (běžný ukazatel)
-313	Virtuální obrazovka VR (vyžaduje restart)
-314	Zobrazí hru na virtuální obrazovce v náhlavní soupravě Windows OpenXR. Nejdřív spusťte Meta Horizon Link, Air Link nebo SteamVR a nechte okno hry na počítači viditelné a vybrané.
-315	Ukazatel VR (vyžaduje restart)
-316	Jak ukazovat v nabídkách ve VR. Ruce a pohled očí vyžadují soupravu a software, které je podporují; jinak se použijí ovladače.
-317	Ovladače
-318	Ruce (ukázat a sevřít prsty)
-319	Pohled očí (podržením vybrat)
-320	Doba pohledu ve VR (ms) (vyžaduje restart)
-321	Jak dlouho se na položku dívat, aby se vybrala. Jen pro ukazatel pohledem.
-322	Když to jde, zobrazovat na Discordu veřejnou aktivitu v nabídce, lobby nebo závodě. Režim streamera to vypne.
-323	Otevřete průvodce a zvolte Předvolby > Aktualizovat a restartovat.
-324	Náhled offline
-325	Nejste online
-326	Výzva ({}): vyhraj 100 závodů
-327	Víkendová výzva: {}
-328	Odemčeno: {#} / {#}  |  {#} / {#} G
-329	ZAMČENO
-330	ODEMČENO
-331	NASAZENO
-332	Odhlásit se z RexLiveless?
-333	Náhled odměny: {}
-334	Pokud neznáte HDR jas (nity) své obrazovky, podívejte se na web výrobce.
-335	Zvyšujte špičkový jas, dokud logo v horním čtverci nezmizí, pak se vraťte o krok.
-336	Zvyšujte černou jen do chvíle, kdy je logo v dolním čtverci sotva vidět. Pokud ho už vidíte, nechte 0.
-337	Čtverce se zobrazují vedle Průvodce při zapnutém výstupu HDR. Je potřeba Windows HDR a DirectX 12.
-338	Papírová bílá určuje jas nabídek a bílé. Ukazuje ji prostřední čtverec.
-339	Sytost mění sílu barev. 100 jsou barvy hry.
-340	Špičkový jas HDR (nity)
-341	Sytost HDR (%)
-342	Bez okrajů
-343	Monitor
-344	Přeskočit úvodní videa
+11	Samolepky
+12	Laky
+13	Pozvánka přijata. Full Auto se pokusí připojit.
+14	Nejste online
+15	Přihlášeno k RexLiveless
+16	Full Auto online
+17	Odhlásit se?
+18	Úspěch
+19	Zpráva
+20	Oznámení
+21	Titulky
+22	Přiřazení kláves
+23	Podrobnosti o postupu
+24	Avataři pro Xbox 360
+25	Tato hra nepodporuje avatary.
+26	Tato hra nepodporuje avatary pro Xbox 360.
+27	Režim streamera je zapnutý
+28	Průvodce RexLiveless, zprávy, pozvánky a podrobnosti lobby jsou zde skryté.
+29	Ostatní aplikace a systémové překryvy skryté nejsou.
+30	Vypnout překryv pro OBS
+31	Zapnout překryv pro OBS
+32	Místní překryv pro OBS nenaslouchá.
+33	Discord Rich Presence: nedostupné (volitelná knihovna pro počítač není nainstalovaná).
+34	Zavřít průvodce
+35	Vypnout režim streamera
+36	Zapnout režim streamera
+37	Pro zobrazení hraných her se přihlaste.
+38	Zpět na hrané hry
+39	Zatím nejsou odemčené žádné úspěchy.
+40	Načítání her…
+41	Zatím žádné hrané hry.
+42	Stav sítě: {}
+43	Synchronizovat místně získané úspěchy
+44	Verze průvodce: 1.0
+45	Pro správu účtu se přihlaste.
+46	Ukončit Full Auto?
+47	Už nejste přihlášeni k RexLiveless. Vraťte se do Full Auto a výběrem Xbox Live se přihlaste.
+48	Váš profil RexLiveless je přihlášený, ale služba není připojená. Zkontrolujte připojení a zkuste Xbox Live znovu.
+49	Připojeno k RexLiveless. Vraťte se do Full Auto a pokračujte výběrem Xbox Live.
+50	Zpět do Full Auto
+51	Oficiální DLC
+52	Pro Full Auto nevyšlo žádné oficiální herní DLC.
+53	Neoficiální místní mody
+54	Místní mody
+55	Místní složka obsahu není dostupná.
+56	Obnovit mody
+57	Tato místní složka modů není dostupná.
+58	Kontrola místních složek modů…
+59	Nenalezeny žádné podporované manifesty modů.
+60	Místní náhled není dostupný.
+61	Kontrola náhledu…
+62	Lak
+63	Samolepka
+64	Jmenovka
+65	Zobrazí se jen první zaškrtnutá sada.
+66	Pouze náhled. Tyto soubory se nepoužijí na auta ani se nesdílejí online.
+67	Pouze náhled
+68	Náhledy kosmetických prvků jsou vypnuté. Zapněte Zobrazovat kosmetické prvky v nastavení hry.
+69	Není vybraný žádný kosmetický prvek
+70	Odemčeno. Dalším výběrem nasadíte.
+71	Náhled obrázku není dostupný.
+72	Výběr odměn
+73	Bez samolepky
+74	Bez jmenovky
+75	Původní lak
+76	Hraní v řadě: 7 dní
+77	Hraní v řadě: 30 dní
+78	Připnutý náhled odměny
+79	Náhled odznaku země. Procházením se nenastavuje vlajka v lobby.
+80	Náhledy odznaků zemí
+81	Bez vlajky
+82	Vlastní hudba není pro aktivní místní profil dostupná.
+83	Zvuková cesta není dostupná.
+84	Původní soundtrack
+85	Příprava skladby…
+86	Čekání na předání soundtracku…
+87	Hraje: {}
+88	Obnovování původního soundtracku…
+89	Vlastní hudba nemohla potvrdit bezpečnou zvukovou cestu.
+90	Vypnuto (původní soundtrack)
+91	Náhodné pořadí
+92	Nenalezeny žádné skladby WAV.
+93	Skladby
+94	Stav na Discordu: zapnutý
+95	Stav na Discordu: vypnutý
+96	Grafika
+97	Zobrazení na obrazovce
+98	Přístupnost
+99	F6 otevře přímo nastavení hry. Změny se ukládají místně.
+100	Uloženo. Změny se projeví po restartu Full Auto.
+101	Nastavení Full Auto se nepodařilo uložit. Stávající soubor zůstal beze změny.
+102	Toto nastavení je uzamčené aktuálním spuštěním.
+103	Nastavení se projeví po restartu Full Auto.
+104	Ukládání…
+105	Infračervená kalibrace Wii Remote
+106	Kalibrovat míření Wii Remote
+107	Umístěte napájenou senzorovou lištu k obrazovce. Vyberte Wii Remote a spusťte kalibraci. U každé značky ho držte v klidu a zvolte Zachytit.
+108	Hledat ovladače Wii Remote
+109	Nenalezen žádný kompatibilní Wii Remote.
+110	Vyberte Wii Remote.
+111	Vybrat Wii Remote
+112	Wii Remote {}
+113	Ovladač
+114	Načíst uloženou kalibraci
+115	Uložená kalibrace pro tento ovladač byla načtena.
+116	Pro tento profil a Wii Remote není uložená kalibrace.
+117	Spustit kalibraci
+118	Čekání na nový signál ze senzorové lišty.
+119	Vyberte připojený Wii Remote a zkuste to znovu.
+120	Zachytit
+121	Míření je stabilní. Zvolte Zachytit.
+122	Kalibrace uložena. Po opětovném připojení ji načtěte.
+123	Kalibrace zachycena pro toto připojení. Pro tento ovladač se nepodařilo uložit kalibraci pro další použití.
+124	Kalibrace se nezdařila. Zkontrolujte senzorovou lištu a zkuste to znovu.
+125	Kalibrace zrušena. Připojte se znovu a vyberte ovladač.
+126	Držte ovladač v klidu, dokud nebude značka připravená.
+127	Je potřeba místní hráčský profil.
+128	Kalibrace Wii Remote
+129	Zkalibrovat Wii Remote
+130	Přepněte do okna hry a obnovte zařízení. Kalibrace byla zrušena.
+131	Držte Wii Remote vodorovně. Řízení nakláněním platí pro sólové závody offline. Ovladač se stálým ID si může kalibraci pod tímto účtem Windows zapamatovat.
+132	Obnovit ovladače Wii Remote
+133	Nenalezen žádný kompatibilní Wii Remote bez příslušenství.
+134	Ovladač
+135	Spustit kalibraci
+136	Nelze spustit. Zkontrolujte, že je ovladač připojený bez příslušenství, a obnovte seznam.
+137	Držte ovladač uprostřed.
+138	Nakloňte doleva a držte.
+139	Nakloňte doprava a držte.
+140	Zachytit polohu
+141	Poloha nezachycena. Držte požadovanou polohu a zkuste to znovu.
+142	Použít tuto kalibraci
+143	Kalibraci se nepodařilo potvrdit.
+144	Kalibrace uložena v tomto počítači. V ovládání zapněte řízení nakláněním Wii.
+145	Zkalibrováno pro tuto relaci. V ovládání zapněte řízení nakláněním Wii.
+146	Zavřít nastavení Wii
+147	Manuální řazení s volantem a pákou: zapnuto
+148	Manuální řazení s volantem a pákou: vypnuto
+149	Pro použití přiřazené řadicí páky nebo pádel zapněte manuální řazení. Samostatné pedály fungují i s automatem.
+150	Řízení nakláněním Wii Remote: zapnuto
+151	Řízení nakláněním Wii Remote: vypnuto
+152	Ukazování v průvodci pomocí Wii: zapnuto
+153	Ukazování v průvodci pomocí Wii: vypnuto
+154	Samostatné pedály a řadicí páka
+155	Nastavení volantu vyžaduje aktivní okno a podporovanou místní složku nastavení.
+156	Zadejte nejvýše dva názvy kláves oddělené čárkou.
+157	Zadejte platné názvy kláves oddělené čárkami.
+158	Vlastní
+159	Obnovit tuto stránku?
+160	Obnovit lobby
+161	Žádné relace Full Auto teď nejsou uvedené.
+162	Neznámý hostitel
+163	Soutěžní
+164	Pozvat přítele
+165	Vyberte přítele, který je online
+166	Uložený motiv průvodce nelze přečíst.
+167	Obrázek pozadí nelze uložit.
+168	Motiv průvodce uložen v tomto počítači.
+169	Motiv nelze uložit.
+170	Režim: tmavý
+171	Režim: světlý
+172	Motiv: {}
+173	Zobrazovat citlivé motivy: zapnuto
+174	Zobrazovat citlivé motivy: vypnuto
+175	Zvuky průvodce: zapnuté
+176	Zvuky průvodce: vypnuté
+177	Zprávy od: jen od přátel
+178	Zprávy od: od všech
+179	Vyskakovací oznámení: zapnutá
+180	Vyskakovací oznámení: vypnutá
+181	Hlasový chat: vypnutý
+182	Synchronizace úspěchů: zapnutá
+183	Synchronizace úspěchů: vypnutá
+184	Volitelné zvuky průvodce nejsou součástí.
+185	Zrušit To se mi líbí
+186	Název motivu
+187	Sdílet motiv na RexLiveless
+188	Úprava: {}
+189	Krytí pozadí
+190	Rozmazání obrázku na pozadí
+191	Cesta k pozadí PNG nebo JPEG
+192	Načíst pozadí
+193	Vyberte PNG nebo JPEG do 8 MiB a nejvýše 4096 pixelů na stranu.
+194	Odstranit pozadí
+195	Uložit motiv
+196	Komunitní motiv použit. Uložte ho, aby v tomto počítači zůstal.
+197	Tento komunitní motiv nelze přečíst.
+198	Vyberte čitelný PNG menší než 1 MiB.
+199	Vyberte PNG 256 × 256.
+200	Pro změnu obrázku hráče se přihlaste.
+201	Obrázek hráče {}
+202	Pro procházení obrázků hráčů se připojte k RexLiveless.
+203	Hledat hry
+204	Zpět do databáze obrázků
+205	Předchozí
+206	Další
+207	Odpojeno
+208	Vlastní server:
+209	Pro přidání přítele se přihlaste.
+210	Přidat přítele
+211	Poslat žádost o přátelství
+212	Pro zobrazení žádostí o přátelství se přihlaste.
+213	Žádné čekající žádosti o přátelství.
+214	{}  (odesláno vámi)
+215	Právě teď
+216	Pro zobrazení profilů se přihlaste.
+217	Karta tohoto hráče není dostupná. Přidejte si ho do přátel, abyste ji viděli.
+218	Pro zobrazení nedávných hráčů se přihlaste.
+219	Zahrajte si zápas online a uvidíte tu hráče.
+220	Hráč RexLiveless
+221	Načítání profilu hráče…
+222	Pro zobrazení přátel se přihlaste.
+223	Pozvat do závodu
+224	Pro zobrazení zpráv se přihlaste.
+225	Dalším stisknutím smažete
+226	Smaže z tohoto zařízení
+227	Hledání relace z pozvánky.
+228	K této relaci Full Auto se nepodařilo připojit.
+229	Najeďte na výzvu a uvidíte odměnu.
+230	Celková doba hraní: {}
+231	Toto zařízení
+232	Celková doba hraní: nedostupná
+233	Záznamy závodů na tomto zařízení
+234	Dokončené závody: {#}    Vyhrané závody: {#}
+235	Zatím žádné ověřené místní záznamy.
+236	Úspěchy se načtou se hrou.
+237	Data úspěchů Full Auto nejsou připravená. Zkontrolujte nebo opravte instalaci hry.
+238	Úspěch není dostupný.
+239	Odemčeno
+240	Vyberte žebříček
+241	Přihlaste se k RexLiveless nebo hrajte offline.
+242	Režim zobrazení
+243	V okně
+244	VSync
+245	Jak ostře se hra vykresluje. Automaticky odpovídá rozlišení plochy. Snižte, pokud grafická karta neudrží 60 FPS. Full Auto vzniklo pro 720p a škáluje se po celých násobcích, takže 1080p se kreslí ve 1440p a zmenší. Projeví se po restartu Full Auto.
+246	Automaticky (rozlišení plochy)
+247	720p (původní)
+248	Nastavuje jazyk průvodce ve hře a vlastních textů Full Auto, pokud hra ten jazyk má. Projeví se po restartu.
+249	Uzamknout snímkovou frekvenci
+250	Drží hru na 60 nebo 30 snímcích za sekundu. 60 je plynulejší. 30 se na slabších počítačích snáz udrží v rušných závodech. Z průvodce ve hře se projeví hned.
+251	Anizotropní filtrování
+252	Jako v původní hře
+253	Renderer
+254	Výchozí je DirectX 12, který drží 60 FPS. Vulkan je pomalejší: závody mohou spadnout hluboko pod 60, hlavně ve 4K a při první kompilaci shaderů. Po změně rendereru restartujte Full Auto.
+255	Zobrazovat počítadlo FPS
+256	Malé počítadlo snímků vedle hodin v nabídkách a závodech.
+257	Zobrazovat hodiny vpravo nahoře.
+258	Zobrazovat počet probíhajících zápasů v hlavní nabídce.
+259	Zobrazovat zprávu dne
+260	Zobrazovat zprávu dne v hlavní nabídce.
+261	Zobrazovat v hlavní nabídce řádky o tvůrci a poděkování.
+262	Zobrazovat běžící text
+263	Zobrazovat běžící text vedle hodin.
+264	Zobrazovat víkendové a sezónní výzvy
+265	Zobrazovat karty výzev v hlavní nabídce.
+266	Zobrazovat vyskakovací okna o úspěších a odemčení.
+267	Zobrazovat volitelné náhledy obrázků v průvodci RexLiveless. Náhled nic nenasazuje ani nesdílí.
+268	Skrýt obsah a vyskakovací okna průvodce RexLiveless při streamování. Jiné aplikace ani překryvy se neskryjí.
+269	Zdroj prohlížeče pro OBS
+270	Volitelný veřejný štítek aktivity z místního zdroje prohlížeče. Vyžaduje režim streamera; údaje o účtu ani zápasech se nesdílejí.
+271	Gamepad z klávesnice a myši
+272	Rozšířená odezva ovladače (vyžaduje restart)
+273	Přidá vibrace spouští na kompatibilních ovladačích SDL. Běžné vibrace hry fungují i po vypnutí.
+274	Mrtvá zóna levé páčky (%) (vyžaduje restart)
+275	Ignoruje drobné pohyby levé páčky na ovladačích SDL. Nemění pravou páčku ani volant. Projeví se po restartu Full Auto.
+276	Výchozí: klávesa ` / ~ pod Esc (bez Shiftu).
+277	Otevřít průvodce RexLiveless
+278	Plyn / pravá spoušť
+279	Brzda / levá spoušť
+280	Zatočit doleva
+281	Zatočit doprava
+282	Tlačítko A
+283	Tlačítko B
+284	Tlačítko X
+285	Tlačítko Y
+286	Levé ramenní tlačítko
+287	Pravé ramenní tlačítko
+288	Mono zvuk
+289	Smíchá zvuk hry do stejného levého a pravého předního kanálu.
+290	Výstup HDR
+291	Používá Direct3D 12 scRGB, když je na displeji aktivní HDR ve Windows.
+292	Bílá papíru v HDR (nity)
+293	Jas bílé v HDR. Lze měnit bez restartu relace HDR.
+294	Úroveň černé v HDR (kroky 0,001 nitu)
+295	Černou v HDR zvyšte jen tehdy, když mizí tmavé detaily. 0 zachová naprostou černou; 1000 je 1 nit.
+296	Barevné vidění
+297	Upraví barvy hry v rendereru Direct3D 12.
+298	Vysoký kontrast
+299	Zvýší kontrast obrazu hry v rendereru Direct3D 12.
+300	Původní nápovědy tlačítek v nabídkách (vyžaduje restart)
+301	Změní původní obrázky tlačítek načtené při dalším spuštění. Tlačítka nepřemapuje. Průvodce RexLiveless se řídí aktivním zařízením samostatně.
+302	Automaticky (poslední zařízení)
+303	Původní Steam Controller
+304	Trackpad ovladače Steam Controller
+305	Použijte některý trackpad na podporovaném hardwaru druhé generace. Pokud myš poskytuje Steam Input, vyberte Steam Input a přiřaďte plochu jako myš a její stisk jako levé kliknutí. Vypnuto zakáže jen vestavěný ukazatel.
+306	Pravý trackpad (automaticky)
+307	Levý trackpad
+308	Myš Steam Input a nápovědy tlačítek
+309	Vypnuto (běžný ukazatel)
+310	Virtuální obrazovka VR (vyžaduje restart)
+311	Zobrazí hru na virtuální obrazovce v náhlavní soupravě Windows OpenXR. Nejdřív spusťte Meta Horizon Link, Air Link nebo SteamVR a nechte okno hry na počítači viditelné a vybrané.
+312	Ukazatel VR (vyžaduje restart)
+313	Jak ukazovat v nabídkách ve VR. Ruce a pohled očí vyžadují soupravu a software, které je podporují; jinak se použijí ovladače.
+314	Ovladače
+315	Ruce (ukázat a sevřít prsty)
+316	Pohled očí (podržením vybrat)
+317	Doba pohledu ve VR (ms) (vyžaduje restart)
+318	Jak dlouho se na položku dívat, aby se vybrala. Jen pro ukazatel pohledem.
+319	Když to jde, zobrazovat na Discordu veřejnou aktivitu v nabídce, lobby nebo závodě. Režim streamera to vypne.
+320	Otevřete průvodce a zvolte Předvolby > Aktualizovat a restartovat.
+321	Náhled offline
+322	Nejste online
+323	Výzva ({}): vyhraj 100 závodů
+324	Víkendová výzva: {}
+325	Odemčeno: {#} / {#}  |  {#} / {#} G
+326	ZAMČENO
+327	ODEMČENO
+328	NASAZENO
+329	Odhlásit se z RexLiveless?
+330	Náhled odměny: {}
+331	Pokud neznáte HDR jas (nity) své obrazovky, podívejte se na web výrobce.
+332	Zvyšujte špičkový jas, dokud logo v horním čtverci nezmizí, pak se vraťte o krok.
+333	Zvyšujte černou jen do chvíle, kdy je logo v dolním čtverci sotva vidět. Pokud ho už vidíte, nechte 0.
+334	Čtverce se zobrazují vedle Průvodce při zapnutém výstupu HDR. Je potřeba Windows HDR a DirectX 12.
+335	Papírová bílá určuje jas nabídek a bílé. Ukazuje ji prostřední čtverec.
+336	Sytost mění sílu barev. 100 jsou barvy hry.
+337	Špičkový jas HDR (nity)
+338	Sytost HDR (%)
+339	Bez okrajů
+340	Monitor
+341	Přeskočit úvodní videa

@@ -7,7 +7,7 @@ namespace full_auto::mods {
 using Json=nlohmann::json;
 inline constexpr std::size_t kMaximumManifest=8*1024;
 inline constexpr std::string_view kTitleId="534507D5";
-enum class Kind { license_plate,decal,nameplate,paint_job };
+enum class Kind { decal,paint_job };
 struct ManifestPreview {std::string id,label,file_name;Kind kind{};friend bool operator==(const ManifestPreview&,const ManifestPreview&)=default;};
 inline bool SafeId(std::string_view id) {
   if(id.empty()||id.size()>48||id.front()=='-'||id.back()=='-'||
@@ -59,7 +59,7 @@ inline std::optional<ManifestPreview> ReadManifest(std::string_view bytes){
   const auto& preview=j["preview"].get_ref<const std::string&>();
   if(!SafeId(id)||!SafeLabel(name)||!PlainPng(preview))return {};
   const std::optional<Kind> k=kind=="decal"?Kind::decal:kind=="paint_job"?Kind::paint_job:
-    kind=="nameplate"?Kind::nameplate:kind=="license_plate"?Kind::license_plate:std::optional<Kind>{};
+    std::optional<Kind>{};
   if(!k)return {};
   return ManifestPreview{id,name,preview,*k};
 }

@@ -12,6 +12,8 @@
 #include "music_guide_registration.h"
 #include "full_auto_soundtrack.h"
 #include "guide.h"
+#include "cross_game_api.h"
+#include "uno_cross_game.h"
 #include "lang/guide_lang_ui.h"
 #include "local_race_card_port.h"
 #include "stock_record_app_link.h"
@@ -50,6 +52,7 @@
 #include <mutex>
 #include <limits>
 #include <span>
+#include <ranges>
 #include <set>
 #include <string>
 #include <unordered_set>
@@ -92,7 +95,7 @@
 #include "backend.h"
 #include "guest_bridge.h"
 #include "native_mouse.h"
-namespace full_auto { bool CopyLockedCarHoverQuad(float (&out)[8]); }
+namespace full_auto { bool CopyLockedCarHoverQuad(float (&out)[8]); bool LobbyListShown(); }
 #include "full_auto_ticker_model.h"
 #include "uno_country_flags.h"
 #include "async_owned_mod_catalog.h"
@@ -108,12 +111,12 @@ namespace full_auto { bool CopyLockedCarHoverQuad(float (&out)[8]); }
 #include "uno_guide_audio.h"
 #include "full_auto_platform_icons.inc"
 #include "full_auto_founders.h"
+#include "full_auto_career.h"
+#include "full_auto_car_paint.h"
 #include "launcher_scores.h"
 #include "recomp_credits.h"
 #include "uno_shared_toasts.h"
-#include "full_auto_streamer_boundary.h"
 #ifdef _WIN32
-#include "full_auto_obs_server.h"
 #include "full_auto_obs_post_countdown.h"
 #include "discord_desktop_presence.h"
 #include "discord_activity_runtime.h"
@@ -181,9 +184,10 @@ menu::NativeFaceLabel CarBadgeFace(int n) {
 void PublishNativeCarBadges(rex::ui::IUISystem& ui,const uno_keyboard::PadStyle& style,
      std::uint64_t pad,std::uint64_t buttons,bool key,bool mouse,bool keyboard_selected,
      bool guide_visible,bool retro_override) {
-  // Behind the open Guide the last buttons stay on screen; its input is not theirs.
-  if(guide_visible){buttons=0;key=mouse=false;}
-  if(!ui.IsFocused()||(ui.IsExclusiveInputActive()&&!guide_visible)||retro_override){
+  // Behind the open Guide the last buttons stay on screen; its input is not theirs. The same
+  // while the window is in the background (Alt+Tab): controller art must not flash up.
+  if(guide_visible||!ui.IsFocused()){buttons=0;key=mouse=false;}
+  if((ui.IsExclusiveInputActive()&&!guide_visible)||retro_override){
     home_pretyped::Intent(false,false,0,0,0);
     pause_main_last_live_scope=false;
     transition_paint.Clear();car_badge_publisher.Reset();return;
@@ -258,8 +262,7 @@ class FullAutoHudSettings final : public rex::SettingOwner {
   REX_SETTING(bool, show_cosmetics, true, "Show optional cosmetic previews");
   REX_SETTING(std::string, native_prompt_family, "auto", "Native menu prompt artwork preset, applies on next launch");
   REX_SETTING(std::string, steam_trackpad, "right", "Steam Controller pointer: right, left, steam-input, or off");
-  REX_SETTING(bool, streamer_mode, false, "Hide RexLiveless Guide content and private prompts while streaming");
-  REX_SETTING(bool, obs_overlay, false, "Enable the public-only localhost OBS Browser Source (requires Streamer Mode)");
+  REX_SETTING(bool, streamer_mode, false, "Hide message, invite and friend pop-ups");  // Hide Notifications
   REX_SETTING(bool, discord_presence, true, "Show public menu, lobby or race activity in Discord when verified");
   REX_SETTING(bool, show_fps, true, "Show a small FPS counter next to the clock");
   REX_SETTING(bool, show_clock, true, "Show the clock in the top-right corner");
@@ -277,7 +280,6 @@ class FullAutoHudSettings final : public rex::SettingOwner {
 };
 FullAutoHudSettings hud_settings;
 #ifdef _WIN32
-bool obs_browser_listening=false;  // UI thread, no service state or tokens
 #endif
 rex::gpu::IGraphicsSystem* hud_graphics = nullptr;
 rex::hid::IInputSystem* hud_input = nullptr;
@@ -400,6 +402,21 @@ std::string ReadMessageOfTheDay() {
   return message;
 }
 
+// The part of the window the 16:9 game picture covers. Home panels, pop-ups and the clock stay
+// inside it, out of the black bars of a wider or 4:3 window.
+const ImGuiViewport* GamePicture() {
+  static ImGuiViewport picture;
+  const auto* window = ImGui::GetMainViewport();
+  picture = *window;
+  const float unit = std::min(window->Size.x / 16.f, window->Size.y / 9.f);
+  picture.Size = {16.f * unit, 9.f * unit};
+  picture.Pos = {window->Pos.x + (window->Size.x - picture.Size.x) * .5f,
+                 window->Pos.y + (window->Size.y - picture.Size.y) * .5f};
+  picture.WorkPos = picture.Pos;
+  picture.WorkSize = picture.Size;
+  return &picture;
+}
+
 #include "full_auto_sidebar_plus20.inc"
 namespace uno_themes = rexglue_guide::themes;
 #include "uno_shared_frame.inc"
@@ -426,7 +443,7 @@ class ClockDialog final : public rex::ui::DialogBase {
         }
       }
     }
-    const auto& viewport=*ImGui::GetMainViewport();
+    const auto& viewport=*GamePicture();
     const bool ticker_clear=ui_.IsFocused()&&!ui_.IsExclusiveInputActive()&&
         IsNativeHomeHudReady()&&ticker::VerifiedViewport(viewport.Size.x, viewport.Size.y,
                                                         viewport.WorkSize.x, viewport.WorkSize.y);
@@ -641,9 +658,9 @@ class HomeChallengeHud {
     card_text(card,body,body_size,goal,21.f,kPanelCream);
     card_text(card,body,body_size,"Unlock: Seasonal reward",34.f,kPanelMuted);
     // Keep the visual match independent of whether a real result is trusted.
-    const auto meter=challenge_home::SeasonMeter(full_auto::progression_qa::ReadVerifiedSeasonalProgress(
-        recomp::season::LocalDate(time),recomp::season::OSHemisphere(),season_card_->period));
-    progress(card,meter.text,meter.fraction,53.f,50.f);
+    const auto today=full_auto::career::Now(recomp::season::OSHemisphere(),time);
+    const auto wins=(std::min<std::int64_t>)(full_auto::career::Store().SeasonWins(today),full_auto::career::kSeasonWins);
+    progress(card,std::to_string(wins)+"/100",float(wins)/100.f,53.f,50.f);
     const auto& weekend=layout->weekend;
     if (event.live) {
     card_panel(weekend);
@@ -652,7 +669,9 @@ class HomeChallengeHud {
     const std::string weekend_goal(text);
     card_text(weekend,body,body_size,weekend_goal.c_str(),34.f,kPanelCream,card_width-2*pad);
     card_text(weekend,body,body_size,"Unlock: Weekend reward",61.f,kPanelMuted);
-    progress(weekend,"\xE2\x80\x94/"+std::to_string(event.challenge->target),0.f,80.f,77.f);
+    const auto done=(std::min<std::int64_t>)(full_auto::career::Store().WeekendCount(today),event.challenge->target);
+    progress(weekend,std::to_string(done)+"/"+std::to_string(event.challenge->target),
+             float(done)/float(event.challenge->target),80.f,77.f);
     }
     // No ImGui window or input capture: pointer hover cannot steal a menu click.
     const challenge_home::Point pointer{io.MousePos.x,io.MousePos.y};
@@ -735,7 +754,7 @@ GuideDialog* current_guide = nullptr;
 
 enum class GuidePage { kAccount, kFriends, kFriendRequests, kRecentPlayers, kRecentCard, kAddFriend, kMessages, kMessageRecipient, kConversation, kConversationMessage,
                        kNotifications, kNotificationDetail, kLobbies, kAchievements, kAchievementDetail, kProgression, kGamesPlayed, kGamercard,
-                       kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticPlates, kCosmeticDecals, kCosmeticNameplates, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus, kParty, kClubs };
+                       kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticDecals, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus, kParty, kClubs };
 
 struct GuideSection {
   std::string_view name;
@@ -774,9 +793,7 @@ constexpr std::pair<GuidePage, const char*> kSettingsPages[] = {
     {GuidePage::kAccountManagement, "Sign Out"}, {GuidePage::kQuit, "Quit Game"},
 };
 constexpr std::pair<GuidePage, const char*> kCosmeticsPages[] = {
-    {GuidePage::kCosmeticPlates, "License Plates"},
     {GuidePage::kCosmeticDecals, "Decals"},
-    {GuidePage::kCosmeticNameplates, "Nameplates"},
     {GuidePage::kCosmeticPaint, "Paint Jobs"},
     {GuidePage::kCosmeticFlags, "Flags"},
 };
@@ -829,6 +846,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     directory_ = REX_PATHS().user_root.Get().parent_path() /
                  (mock_ ? "rexliveless-mock" : "rexliveless");
     garage_.Load(directory_);
+    career_.Load(directory_ / "career.txt");
     if (!mock_) recent_players::Store().Configure(directory_ / "recent-players.json");
     backend_ = mock_ ? rexglue_guide::CreateMockBackend(directory_)
                      : rexglue_guide::CreateServerBackend(directory_);
@@ -892,16 +910,160 @@ class GuideDialog final : public rex::ui::DialogBase {
   std::map<std::string, GuideTexture, std::less<>> game_tiles_;
   std::set<std::string> hidden_messages_;
   full_auto::founders::Garage garage_;
+  full_auto::career::Career& career_ = full_auto::career::Store();
+  double next_career_poll_ = 0;
+  std::chrono::steady_clock::time_point last_online_{};
+  std::filesystem::file_time_type save_seen_{};
+  std::chrono::sys_days visited_{};
+
+  bool Unlocked(std::string_view id) const { return garage_.Earned(id) || career_.Owns(id); }
+
+  // The game writes its running totals to the profile save; newly counted races become XP and rewards.
+  // Puts the equipped paint job and decal on the car whenever either changes.
+  void SyncCarPaint() {
+    const bool show = hud_settings.show_cosmetics.Get();
+    const std::string paint = show ? garage_.Equipped("paint") : std::string{};
+    const std::string decal = show ? garage_.Equipped("decals") : std::string{};
+    const std::string wanted = paint + "|" + decal;
+    if (wanted == car_paint_) return;
+    car_paint_ = wanted;
+    full_auto::car_paint::Apply(paint, decal);
+  }
+  std::string car_paint_ = "|";
+
+  // Tells the other players of a match this player's level.
+  void SendLevelCard() {
+    if (mock_ || !backend_->signed_in()) return;
+    const std::string gamertag(backend_->me().gamertag);
+    const std::string level = std::to_string(career_.record().level);
+    if (gamertag + "|" + level == level_card_) return;
+    level_card_ = gamertag + "|" + level;
+    voice_chat::SetOwnCard(gamertag, level);
+  }
+  std::string level_card_;
+
+  // Each player's level in front of their gamertag in the online lobby's list.
+  void DrawLobbyLevels(bool guide_visible) {
+    if (mock_ || guide_visible || !backend_->signed_in() || !InOnlineSession() || !full_auto::LobbyListShown()) return;
+    // The title keeps the lobby's gamertags in the order it lists them.
+    constexpr uint32_t kFirstName = 0x82751718u, kStride = 0x580u;
+    const auto cards = voice_chat::PeerCards();
+    const std::string own(backend_->me().gamertag);
+    const auto* picture = GamePicture();
+    const float s = picture->Size.y / 720.0f;
+    auto* draw = ImGui::GetForegroundDrawList();
+    for (int row = 0; row < 8; ++row) {
+      const auto* text = reinterpret_cast<const char*>(GuestOutput(kFirstName + kStride * row, 16));
+      if (!text) return;
+      const std::string name(text, strnlen(text, 16));
+      if (name.empty()) continue;
+      std::string level;
+      if (name == own) {
+        level = std::to_string(career_.record().level);
+      } else {
+        for (const auto& card : cards)
+          if (card.gamertag == name) level = card.level;
+      }
+      // A player on an older version sends no level, so none is shown.
+      if (level.empty() || level.size() > 3 || level.find_first_not_of("0123456789") != std::string::npos) continue;
+      const float size = 14.0f * s;
+      const float wide = uno_frame::Semibold()->CalcTextSizeA(size, FLT_MAX, 0, level.c_str()).x;
+      const float x = picture->Pos.x + 198.0f * s, y = picture->Pos.y + (214.0f + 20.0f * float(row)) * s;
+      draw->AddRectFilled({x - 15 * s, y - 8 * s}, {x + 15 * s, y + 8 * s}, IM_COL32(14, 18, 26, 225), 4 * s);
+      draw->AddText(uno_frame::Semibold(), size, {x - wide * .5f, y - size * .5f}, IM_COL32(255, 214, 92, 255),
+                    level.c_str());
+    }
+  }
+
+  void PollCareer() {
+    const auto clock = std::chrono::steady_clock::now();
+    if (InOnlineSession()) last_online_ = clock;
+    const double now = ImGui::GetTime();
+    if (mock_ || now < next_career_poll_) return;
+    next_career_poll_ = now + 2.0;
+    const auto today = full_auto::career::Now(recomp::season::OSHemisphere());
+    if (today.day != visited_) {
+      visited_ = today.day;
+      career_.Visit(today);
+    }
+    namespace fs = std::filesystem;
+    std::error_code error;
+    fs::path newest;
+    fs::file_time_type written{};
+    for (fs::directory_iterator user(REX_PATHS().user_root.Get(), error), end; !error && user != end; user.increment(error)) {
+      std::error_code inner;
+      for (fs::directory_iterator save(user->path() / "534507D5" / "00000001", inner); !inner && save != end; save.increment(inner)) {
+        if (!save->path().filename().string().starts_with("pprofile")) continue;
+        const auto file = save->path() / save->path().filename();
+        std::error_code missing;
+        const auto time = fs::last_write_time(file, missing);
+        if (!missing && time > written) { written = time; newest = file; }
+      }
+    }
+    if (!newest.empty() && written != save_seen_) {
+      std::ifstream in(newest, std::ios::binary);
+      const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+      if (const auto totals = full_auto::career::ParseSave(text)) {
+        save_seen_ = written;
+        const bool online = last_online_ != std::chrono::steady_clock::time_point{} &&
+                            clock - last_online_ < std::chrono::minutes(3);
+        career_.Observe(today, *totals, online);
+      }
+    }
+    AnnounceCareer();
+  }
+
+  void AnnounceCareer() {
+    using Kind = full_auto::career::News::Kind;
+    for (const auto& news : career_.TakeNews()) {
+      std::string title, detail;
+      if (news.kind == Kind::level) {
+        title = std::format("Level up! Level {}", news.value);
+      } else if (news.kind == Kind::prestige) {
+        title = std::format("Prestige {}", news.value);
+      } else if (news.kind == Kind::master) {
+        title = "Master Prestige";
+      } else {
+        for (const auto& art : full_auto::reward_preview::kAssets) {
+          if (art.id != news.id) continue;
+          title = art.group == "decals" ? "New decal unlocked!"
+              : "New paint job unlocked!";
+          detail = std::string(art.name);
+        }
+        if (title.empty()) continue;
+      }
+      QueueToast(UnoToast{UnoToastKind::kInfo, title, detail});
+    }
+  }
+
+  // What earns a cosmetic, shown under its name.
+  static std::string HowToUnlock(std::string_view id) {
+    if (id.starts_with("prestige-"))
+      return guide_lang::Trs(std::format("Reach Prestige {}", std::atoi(std::string(id.substr(9, 2)).c_str())));
+    if (id.starts_with("master-")) return guide_lang::Trs("Reach level 100 at Prestige 10.");
+    if (id.starts_with("level-"))
+      return guide_lang::Trs(std::format("Reach level {}", std::atoi(std::string(id.substr(6, 2)).c_str())));
+    if (id.starts_with("founders-")) return guide_lang::Trs("Play before March 1, 2027");
+    if (id == "streak-week-decal") return guide_lang::Trs("Consecutive play: 7 days");
+    if (id == "streak-month-livery") return guide_lang::Trs("Consecutive play: 30 days");
+    if (id.ends_with("-livery")) return guide_lang::Trs("Unlock: Seasonal reward");
+    if (id.starts_with("holiday-") || id == "spring-flower-decal" || id == "summer-bee-decal")
+      return guide_lang::Trs("Unlock: Seasonal reward");
+    return guide_lang::Trs("Unlock: Weekend reward");
+  }
   std::string delete_asked_;
   bool hidden_loaded_ = false;
   std::future<std::string> invite_result_;
   uint64_t accepted_notice_ = 0;
   std::optional<rexglue_guide::Notification> opened_notice_;
   std::string invite_status_;
+  std::string cross_title_;  // the other game an invite is for
+  bool thread_to_end_ = false;  // open a message thread at its newest
+  std::future<void> cross_resume_;
+  bool cross_game_done_ = false;
   bool WantsExclusiveInput() const override { return true; }
   bool AllowGuestOverlay(GuestGuidePage page) const {
     if (page == GuestGuidePage::kHomeConnection || page == GuestGuidePage::kHomeSignIn) {
-      if (full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())) return false;
       // Never let the offline demo profile stand in for an online identity.
       if (mock_) return page == GuestGuidePage::kHomeSignIn && !backend_->signed_in();
       // Home intents may have been dequeued before a connection completed.
@@ -912,7 +1074,6 @@ class GuideDialog final : public rex::ui::DialogBase {
     return true;
   }
   void OpenPage(GuestGuidePage page) {
-    if (full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())) return;
     back_pages_.clear();
     switch (page) {
       case GuestGuidePage::kFriends:
@@ -938,6 +1099,13 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuestGuidePage::kAccount:
         section_ = 2;
         page_ = GuidePage::kAccount;
+        break;
+      case GuestGuidePage::kNotifications:
+        section_ = 0;
+        page_ = GuidePage::kNotifications;
+        break;
+      case GuestGuidePage::kPlayerReview:
+        NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
         break;
       case GuestGuidePage::kGamercard: {
         const uint64_t xuid = GuestGamercardXuid();
@@ -975,7 +1143,6 @@ class GuideDialog final : public rex::ui::DialogBase {
   // Local runtime settings require no RexLiveless account or launcher process.
   // Use the existing Settings blade and its real configuration writer.
   void OpenGameSettings() {
-    if (full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())) return;
     keyboard_.Cancel();
     account_form_ = AccountForm::kChooser;
     password_.fill(0);
@@ -999,9 +1166,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       subpage_open_ = !backend_->signed_in();
       page_ = subpage_open_ ? GuidePage::kAccount : SectionPages().front().first;
     }
-    if (!full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())) {
-      if(!OpenCapturedAchievementToast())OpenCapturedMessageToast();
-    }
+    if(!OpenCapturedAchievementToast())OpenCapturedMessageToast();
     open_progress_ = 0.0f;
     if (ImGui::GetCurrentContext()) last_draw_frame_ = ImGui::GetFrameCount();
     focus_window_ = true;
@@ -1036,12 +1201,16 @@ class GuideDialog final : public rex::ui::DialogBase {
   void Tick() {
     FlushGuideSettings();
     WatchAchievements();
+    PollCareer();
+    SyncCarPaint();
+    SendLevelCard();
+    DrawLobbyLevels(IsVisible());
     if (!active_) {
       return;
     }
     const double now = ImGui::GetTime();
     backend_->Update(now);
-    if(!full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())) PollSocialInbox(now);
+    PollSocialInbox(now);
     if (!mock_) {
       const auto snapshot = backend_->Snapshot();
       PublishGuestAccount(snapshot);
@@ -1094,8 +1263,20 @@ class GuideDialog final : public rex::ui::DialogBase {
     if(local_playtime_)local_playtime_->Update(lease,count&&lease.Valid());
   }
 
+  // Once, signed in and at the main menu: note where this game is installed for other games'
+  // invites, and join the one another game handed over.
+  void CrossGameInvite() {
+    if (cross_game_done_ || mock_ || !backend_->signed_in() || !backend_->connected()) return;
+    cross_game_done_ = true;
+    cross_resume_ = std::async(std::launch::async, [] {
+      rexglue_guide::cross_game::RecordThisGame("534507D5", "Full Auto");
+      rexglue_guide::sessions::ResumeCrossGameInvite();
+    });
+  }
+
   void DrawFrontEndStatus() {
-    const auto* view = ImGui::GetMainViewport();
+    CrossGameInvite();
+    const auto* view = GamePicture();
     const double now = ImGui::GetTime();
     if (motd_.empty() || now >= next_motd_read_) {
       motd_ = ReadMessageOfTheDay();
@@ -1170,7 +1351,7 @@ class GuideDialog final : public rex::ui::DialogBase {
   // Says how to move along a row of tiles: the A and D keys, or the scroll wheel.
   void DrawTileHint() {
     if (!TileRowShowing()) return;
-    const auto* view = ImGui::GetMainViewport();
+    const auto* view = GamePicture();
     auto* draw = ImGui::GetForegroundDrawList();
     auto* font = ImGui::GetFont();
     const float unit = view->Size.y / 720.f, side = 30.f * unit;
@@ -1204,27 +1385,28 @@ class GuideDialog final : public rex::ui::DialogBase {
     LegendGlyph shown[16];
     const auto count = RecentLegendGlyphs(shown, 16);
     if (!count) return;
-    const auto* view = ImGui::GetMainViewport();
+    const auto* view = GamePicture();
     auto* draw = ImGui::GetForegroundDrawList();
     for (std::size_t i = 0; i < count; ++i) {
       const auto& g = shown[i];
       if (g.code == 0x5800 || (g.code >= 0x5810 && g.code <= 0x5813)) continue;  // tiles and arrows: click only
       const char* setting = g.code == 0x5806 ? "hid.keybind_left_trigger" : g.code == 0x5807 ? "hid.keybind_right_trigger" :
-                            g.code == 0x5803 ? "hid.keybind_y" : "hid.keybind_b";
+                            g.code == 0x5803 ? "hid.keybind_y" : g.code == 0x5808 ? "hid.keybind_a" : "hid.keybind_b";
       const auto found = REX_SETTINGS().Find(setting);
       std::string label = found ? RacerKeyLabel(std::string((*found)->GetText()), "-") : std::string("-");
       for (std::size_t at; (at = label.find(" / ")) != std::string::npos;) label.replace(at, 3, "\n");
       const float height = (g.y1 - g.y0) * view->Size.y;
       const ImVec2 min(view->Pos.x + g.x0 * view->Size.x, view->Pos.y + g.y0 * view->Size.y);
       // A little larger than the picture underneath, so none of it shows round the edge.
-      const float grow = height * .06f;
+      const float grow = height * (g.code == 0x5808 ? -.09f : .06f);  // the footer A sits inside its button
       const ImVec2 a(min.x - grow, min.y - grow), b(min.x + height + grow, min.y + height + grow);
       draw->AddRectFilled(a, b, IM_COL32(12, 12, 12, 255), height * .12f);
       draw->AddRect(a, b, IM_COL32(240, 240, 240, 255), height * .12f, 0, height * .07f);
       auto* font = ImGui::GetFont();
       float size = height * (label.find('\n') != std::string::npos ? .40f : .70f);
       ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str());
-      if (extent.x > height * .9f) { size *= height * .9f / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str()); }
+      const float room = (b.x - a.x) * .8f;
+      if (extent.x > room) { size *= room / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str()); }
       draw->AddText(font, size, ImVec2((a.x + b.x - extent.x) * .5f, (a.y + b.y - extent.y) * .5f),
                     IM_COL32(255, 255, 255, 255), label.c_str());
     }
@@ -1244,8 +1426,14 @@ class GuideDialog final : public rex::ui::DialogBase {
       keyboard_pressed |= ImGui::IsKeyPressed(static_cast<ImGuiKey>(key), false);
     }
     const bool native_mouse_pressed = TakeNativeMouseActivity();
-    const bool mouse_pressed = native_mouse_pressed || ImGui::IsMouseClicked(ImGuiMouseButton_Left) ||
+    bool mouse_pressed = native_mouse_pressed || ImGui::IsMouseClicked(ImGuiMouseButton_Left) ||
         ImGui::IsMouseClicked(ImGuiMouseButton_Right) || io.MouseWheel != 0.0f;
+    // Alt+Tab and the Windows key, and what arrives as the window comes back, are not the player
+    // picking a device: the prompts hold.
+    static Uint64 settled_at = 0;
+    const Uint64 ticks = SDL_GetTicks();
+    if (!ui_.IsFocused()) settled_at = ticks + 500;
+    if (ticks < settled_at || io.KeyAlt || io.KeySuper) keyboard_pressed = mouse_pressed = false;
     const auto retro_preset=guide_shell.RetroStartupPreset();
     const auto pad_instance=guide_shell.SelectedPad();
     const bool pad_pressed=prompt_cache::PadIntent(guide_shell.HasPad(),buttons,prompt_buttons_,
@@ -1325,7 +1513,6 @@ class GuideDialog final : public rex::ui::DialogBase {
       MailToastOwnerMatches(t,owner,social_generation_,popups_,backend_->connected());
   }
   bool OpenCapturedMessageToast() {
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){WithdrawStreamerPrivateActions();return false;}
     auto captured=std::exchange(captured_mail_,std::nullopt);
     if(!captured||!MailToastMatches(*captured))return false;
     const auto& messages=backend_->messages();
@@ -1335,15 +1522,18 @@ class GuideDialog final : public rex::ui::DialogBase {
     opened_message_=*it;
     message_friend_=it->with;
     backend_->MarkConversationRead(message_friend_);
-    back_pages_={GuidePage::kMessages,GuidePage::kConversation};
-    section_=0;page_=GuidePage::kConversationMessage;subpage_open_=true;focus_nav_=true;
+    back_pages_={GuidePage::kMessages};
+    thread_to_end_=true;
+    section_=0;page_=GuidePage::kConversation;subpage_open_=true;focus_nav_=true;
     toast_queue_.Consume(*captured);visible_mail_.reset();return true;
   }
 
   bool QueueToast(UnoToast toast) {
     if (toast.kind == UnoToastKind::kAchievement && !hud_settings.show_unlock_notifications.Get()) return false;
-    if (full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get()) ||
-        !popups_ || !toast_queue_.Push(std::move(toast))) return false;
+    // "Hide Notifications": no message, invite or friend pop-ups. The setting keeps its old name.
+    if (hud_settings.streamer_mode.Get() && (toast.kind == UnoToastKind::kMessage ||
+        toast.kind == UnoToastKind::kInvite || toast.kind == UnoToastKind::kFriend)) return false;
+    if (!popups_ || !toast_queue_.Push(std::move(toast))) return false;
     guide_audio::Play(guide_audio::Sound::kNotify);
     return true;
   }
@@ -1442,19 +1632,8 @@ class GuideDialog final : public rex::ui::DialogBase {
     return nullptr;
   }
 
-  void WithdrawStreamerPrivateActions() {
-    captured_mail_.reset();visible_mail_.reset();
-    captured_achievement_.reset();visible_achievement_.reset();
-    achievement_toast_pointer.Withdraw();
-    toast_queue_.Clear();
-  }
-
   std::uint64_t startup_toast_epoch_{};
   void DrawToasts(ImGuiIO& io) {
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){
-      WithdrawStreamerPrivateActions();
-      return;
-    }
     // Keep auto sign-in and notification queuing live during boot, but
     // do not show or age the toasts before the game has reached Home.
     const auto epoch=GuideTitleEpoch();
@@ -1479,7 +1658,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       achievement_toast_pointer.Withdraw();return;
     }
     if(MailToastMatches(*toast)&&toast_queue_.Alpha()>.25f)visible_mail_=*toast;
-    const auto* view = ImGui::GetMainViewport();
+    const auto* view = GamePicture();
     const float scale = std::clamp(std::min(view->Size.x / 1920.0f, view->Size.y / 1080.0f), 0.2f, 4.0f);
     const auto px = [scale](float n) { return n * scale; };
     const auto a = toast_queue_.Alpha();
@@ -1509,6 +1688,13 @@ class GuideDialog final : public rex::ui::DialogBase {
             {(p0.x-view->Pos.x)/view->Size.x,(p0.y-view->Pos.y)/view->Size.y,
              (p1.x-view->Pos.x)/view->Size.x,(p1.y-view->Pos.y)/view->Size.y});
     } else achievement_toast_pointer.Withdraw();
+    // Message, invite, friend request and sign-in pop-ups open by mouse click or touch, as with
+    // the Guide button. Not mid-race, where the pointer is hidden and the button fires.
+    if (toast->kind != UnoToastKind::kAchievement && a > .25f && ui_.IsFocused() && !keyboard_.active() &&
+        (!IsFullAutoRaceScene() || HasNativeInRaceMenuShownRecently()) &&
+        ImGui::IsMouseClicked(ImGuiMouseButton_Left, false) && ImGui::IsMouseHoveringRect(p0, p1, false))
+      RequestGuestGuidePage(toast->kind == UnoToastKind::kInfo ? GuestGuidePage::kAccount
+                                                               : GuestGuidePage::kNotifications);
     Shadow(dl, p0, p1, h * 0.5f, px(20), a);
     dl->AddRectFilled(p0, p1, WithAlpha(popup, a), h * 0.5f);
     dl->AddRect(p0, p1, WithAlpha(IM_COL32(255,255,255,30), a), h * 0.5f, 0, px(1.5f));
@@ -1547,7 +1733,7 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
   void DrawOriginalCreditsHeader() {
-    const auto* view = ImGui::GetMainViewport();
+    const auto* view = GamePicture();
     const auto scale = std::clamp(view->Size.y / 1080.0f, 0.25f, 4.0f);
     const auto width = std::min(view->Size.x - 50.0f * scale, 870.0f * scale);
     const auto p0 = ImVec2(view->Pos.x + (view->Size.x - width) / 2, view->Pos.y + 35.0f * scale);
@@ -1585,7 +1771,6 @@ class GuideDialog final : public rex::ui::DialogBase {
       t.generation&&t.generation==GuideTitleEpoch();
   }
   bool CaptureAchievementPointer(){
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){WithdrawStreamerPrivateActions();return false;}
     const auto want=achievement_toast_pointer.Take(FullAutoAchievementToastMs(),
          {0x534507D5u,0,AchievementRouteOwner(),GuideTitleEpoch()},
          !ui_.IsFocused()||ui_.IsExclusiveInputActive()||keyboard_.active());
@@ -1595,14 +1780,12 @@ class GuideDialog final : public rex::ui::DialogBase {
     return true;
   }
   bool CaptureAchievementToast(){
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){WithdrawStreamerPrivateActions();return false;}
     if(!visible_achievement_||keyboard_.active()||
        !AchievementToastMatches(*visible_achievement_))return false;
     captured_achievement_=visible_achievement_;
     return true;
   }
   bool OpenCapturedAchievementToast(){
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){WithdrawStreamerPrivateActions();return false;}
     const auto captured=std::exchange(captured_achievement_,std::nullopt);
     if(!captured||!visible_achievement_||!AchievementToastMatches(*captured)||
        captured->resource_id!=visible_achievement_->resource_id||
@@ -1623,7 +1806,6 @@ class GuideDialog final : public rex::ui::DialogBase {
     return true;
   }
   bool CaptureMessageToast(){
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){WithdrawStreamerPrivateActions();return false;}
     if(!visible_mail_||keyboard_.active()||!MailToastMatches(*visible_mail_))return false;
     captured_mail_=visible_mail_;return true;
   }
@@ -1640,10 +1822,6 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   bool Draw(ImGuiIO& io) override {
     last_draw_frame_ = ImGui::GetFrameCount();
-    if(full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())){
-      WithdrawStreamerPrivateActions();
-      return DrawStreamerShield(io);
-    }
     PumpWiiGuidePointer(io);
     guide_shell.PollNavigation(io, true);
     FollowMouse(io);
@@ -1656,13 +1834,15 @@ class GuideDialog final : public rex::ui::DialogBase {
     } end_wii_frame{wii_ir_control_};
     if (keyboard_.active()) {
       const auto nav = guide_shell.KeyboardInput();
-      keyboard_.Update(nav, io.DisplaySize, io.DeltaTime);
+      const ImGuiViewport* picture = GamePicture();
+      keyboard_.SetOrigin(picture->Pos);
+      keyboard_.Update(nav, picture->Size, io.DeltaTime);
       uno_keyboard::ui::Textures keyboard_textures{[this](std::string_view key) { return PromptTexture(key); }};
       auto keyboard_palette = uno_theme_.palette(dark_theme_);
       const auto& guide_colors = dark_theme_ ? dark_palette_ : light_palette_;
       for (size_t i = 0; i < guide_colors.size(); ++i)
         keyboard_palette.colors[kThemeMapping[i]] = ImGui::ColorConvertFloat4ToU32(guide_colors[i]);
-      keyboard_.Draw(ImGui::GetForegroundDrawList(), keyboard_textures, io.DisplaySize, true,
+      keyboard_.Draw(ImGui::GetForegroundDrawList(), keyboard_textures, picture->Size, true,
                      keyboard_palette);
       return true;
     }
@@ -1707,7 +1887,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     // ease it into place without moving or recoloring the enclosing glass.
     blade_slide_ += -blade_slide_ * std::min(1.0f, io.DeltaTime * 14.0f);
     if (std::abs(blade_slide_) < 0.002f) blade_slide_ = 0.0f;
-    const auto* view = ImGui::GetMainViewport();
+    const auto* view = GamePicture();  // the Guide stays inside the game's picture
     const auto dim = ImVec2(view->WorkPos.x + view->WorkSize.x, view->WorkPos.y + view->WorkSize.y);
     auto* background = ImGui::GetBackgroundDrawList();
     open_progress_ = std::min(1.0f, open_progress_ + io.DeltaTime / 0.18f);
@@ -1723,7 +1903,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     const float width_budget = guide_signin_surface ? 1060.0f :
         uno_frame::GuideDialog::GuideLogicalViewportWidth(std::size(kGuideSections));
     frame.scale = std::min(
-        std::clamp(std::min(io.DisplaySize.x / 1920.0f, io.DisplaySize.y / 1080.0f), 0.2f, 4.0f),
+        std::clamp(std::min(view->Size.x / 1920.0f, view->Size.y / 1080.0f), 0.2f, 4.0f),
         std::min(view->WorkSize.x / width_budget, view->WorkSize.y / 620.0f));
     frame.signed_in = backend_->signed_in();
     frame.pad = guide_shell.UsesPad();
@@ -2065,53 +2245,6 @@ class GuideDialog final : public rex::ui::DialogBase {
   const char* notice_title_ = nullptr;
   const char* notice_text_ = nullptr;
   bool open_notice_ = false;
-
-  bool DrawStreamerShield(ImGuiIO& io) {
-    keyboard_.Cancel();
-    password_.fill(0);password_confirmation_.fill(0);
-    // Never render the regular Guide beneath this window: it can contain text,
-    // profiles and a recomposited native backdrop. Drop any old Guide popups.
-    if(ImGui::GetCurrentContext()->OpenPopupStack.Size)
-      ImGui::ClosePopupToLevel(0,false);
-    guide_shell.PollNavigation(io,true);
-    if(guide_shell.BackPressed() || ImGui::IsKeyPressed(ImGuiKey_Escape,false)){
-      RequestGuideClose();return true;
-    }
-    const auto* view=ImGui::GetMainViewport();
-    ImGui::SetNextWindowPos(view->Pos,ImGuiCond_Always);
-    ImGui::SetNextWindowSize(view->Size,ImGuiCond_Always);
-    ImGui::PushStyleColor(ImGuiCol_WindowBg,IM_COL32(19,23,30,255));
-    constexpr auto flags=ImGuiWindowFlags_NoDecoration|ImGuiWindowFlags_NoMove|
-      ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoBringToFrontOnFocus;
-    if(ImGui::Begin("##FullAutoStreamerShield",nullptr,flags)){
-      ImGui::SetCursorPos(ImVec2(std::max(16.f,view->Size.x*.18f),std::max(16.f,view->Size.y*.24f)));
-      ImGui::BeginGroup();
-      gl::TextUnformatted("Streamer Mode is on");
-      gl::TextUnformatted("RexLiveless Guide, messages, invites and lobby details are hidden here.");
-      gl::TextDisabled("Other apps and system overlays are not hidden.");
-#ifdef _WIN32
-      const bool obs_enabled=hud_settings.obs_overlay.Get();
-      if(gl::Button(obs_enabled?"Turn off OBS overlay":"Turn on OBS overlay"))
-        (void)ChangeGuideSettings({{"full_auto.obs_overlay",obs_enabled?"false":"true"}});
-      if(obs_browser_listening)
-        gl::TextUnformatted(full_auto::streamer_obs::kOverlayURL);
-      else if(obs_enabled) gl::TextDisabled("The local OBS overlay is not listening.");
-      if(!full_auto::streamer::discord_static::ConfiguredProductAppId())
-        gl::TextDisabled("Discord Rich Presence: unavailable (optional desktop runtime not installed).");
-#endif
-      ImGui::Spacing();
-      if(gl::Button("Close Guide"))RequestGuideClose();
-      ImGui::SameLine();
-      if(gl::Button("Turn off Streamer Mode")){
-        (void)ChangeGuideSettings({{"full_auto.streamer_mode","false"}});
-        RequestGuideClose(); // reopen the Guide deliberately to show its details
-      }
-      ImGui::EndGroup();
-    }
-    ImGui::End();
-    ImGui::PopStyleColor();
-    return true;
-  }
 
   void RequestGuideClose() {
     guide_audio::Play(guide_audio::Sound::kClose);
@@ -2554,9 +2687,7 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuidePage::kDownloadContent: DrawDownloadContent(); break;
       case GuidePage::kMyAvatars: gl::TextUnformatted("This game does not support Xbox 360 avatars."); break;
       case GuidePage::kCosmeticFlags: DrawFlagPreviews(); break;
-      case GuidePage::kCosmeticPlates: DrawGarageArtwork("plates"); break;
       case GuidePage::kCosmeticDecals: DrawGarageArtwork("decals"); break;
-      case GuidePage::kCosmeticNameplates: DrawGarageArtwork("nameplates"); break;
       case GuidePage::kCosmeticPaint: DrawGarageArtwork("paint"); break;
       case GuidePage::kAppearance: DrawAppearance(); break;
       case GuidePage::kThemeGallery: DrawThemeGallery(); break;
@@ -2689,8 +2820,6 @@ class GuideDialog final : public rex::ui::DialogBase {
         std::string_view kind="Paint job";
         switch(mod.kind){
           case Kind::decal: kind="Decal"; break;
-          case Kind::nameplate: kind="Nameplate"; break;
-          case Kind::license_plate: kind="License plate"; break;
           case Kind::paint_job: break;
         }
         const auto name=mod.label+" ("+std::string(kind)+")";
@@ -2709,9 +2838,9 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
   void DrawReferenceCosmeticsTabs(uno_frame::GuideDialog& frame) {
     const float s=frame.scale;
-    static constexpr const char* names[]={"License Plates","Decals","Nameplates","Paint Jobs","Flags"};
-    static constexpr std::string_view groups[]={"plates","decals","nameplates","paint"};
-    const float width=std::max(4.f,(ImGui::GetContentRegionAvail().x-16*s)/5.f);
+    static constexpr const char* names[]={"Decals","Paint Jobs","Flags"};
+    static constexpr std::string_view groups[]={"decals","paint"};
+    const float width=std::max(4.f,(ImGui::GetContentRegionAvail().x-8*s)/3.f);
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing,{4*s,2*s});
     ImGui::PushStyleColor(ImGuiCol_Header,ImVec4(0,0,0,0));
     ImGui::PushStyleColor(ImGuiCol_HeaderHovered,ImVec4(0,0,0,0));
@@ -2724,12 +2853,12 @@ class GuideDialog final : public rex::ui::DialogBase {
       const int turn=int(pressed(ImGuiKey_RightArrow,ImGuiKey_D,ImGuiKey_GamepadDpadRight))-
                      int(pressed(ImGuiKey_LeftArrow,ImGuiKey_A,ImGuiKey_GamepadDpadLeft));
       if(turn){
-        cosmetics_tab_=(cosmetics_tab_+turn+5)%5;reward_preview_id_="none";focus_nav_=true;
+        cosmetics_tab_=(cosmetics_tab_+turn+3)%3;reward_preview_id_="none";focus_nav_=true;
         guide_audio::Play(guide_audio::Sound::kSelect);
       }
     }
     ImGui::PushItemFlag(ImGuiItemFlags_NoNav,true); // tabs take clicks, never the focus box
-    for(int i=0;i<5;++i){
+    for(int i=0;i<3;++i){
       if(i)ImGui::SameLine();
       ImGui::PushID(i);
       const auto lo=ImGui::GetCursorScreenPos();
@@ -2752,7 +2881,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     const float available=view->WorkPos.x+view->WorkSize.x-frame.p1.x-34*s;
     const ImVec2 preview_pos{frame.p1.x+20*s,frame.p0.y+14*s};
     const float preview_width=available>=210*s?std::min(320*s,available):0.f;
-    if(cosmetics_tab_==4){DrawFlagPreviews(preview_pos,preview_width);return;}
+    if(cosmetics_tab_==2){DrawFlagPreviews(preview_pos,preview_width);return;}
     DrawGarageArtwork(groups[cosmetics_tab_],preview_pos,preview_width);
   }
   void LoadRewardAtlas() {
@@ -2765,37 +2894,12 @@ class GuideDialog final : public rex::ui::DialogBase {
         std::string_view(reinterpret_cast<const char*>(bytes), sizeof(bytes)));
   }
 
-  // The player's own equipped nameplate and license plate, under their player card.
-  void DrawEquippedCosmetics() {
-    using namespace full_auto::reward_preview;
-    if (!hud_settings.show_cosmetics.Get()) return;
-    const float s = guide_row_scale_;
-    bool first = true;
-    for (const char* group : {"nameplates", "plates"}) {
-      const std::string id = garage_.Equipped(group);
-      for (const auto& art : kAssets) {
-        if (art.id != id) continue;
-        LoadRewardAtlas();
-        if (!reward_preview_texture_) return;
-        const auto columns = static_cast<unsigned>(kColumns);
-        const auto x = art.slot % columns, y = art.slot / columns;
-        if (!first) ImGui::SameLine();
-        first = false;
-        ImGui::Image(reward_preview_texture_->GetTexRef(), {144.0f * s, 90.0f * s},
-                     {(x + 0.5f / 192) / kColumns, (y + 0.5f / 120) / kRows},
-                     {(x + 1 - 0.5f / 192) / kColumns, (y + 1 - 0.5f / 120) / kRows});
-      }
-    }
-  }
-
   void DrawGarageArtwork(std::string_view group, ImVec2 external_pos={},float external_width=0.f) {
     using namespace full_auto::reward_preview;
     if(!hud_settings.show_cosmetics.Get()){
       gl::TextDisabled("Cosmetic previews are off. Turn on Show Cosmetics under Game Settings.");
       return;
     }
-    const auto garage_readout = full_auto::rewards::garage::title_garage_readout.Read(
-        full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get()));
     LoadRewardAtlas();
     const std::string equipped = garage_.Equipped(group);
     const Asset* preview = nullptr;
@@ -2807,23 +2911,14 @@ class GuideDialog final : public rex::ui::DialogBase {
     if (!preview) return;
     const bool no_preview=reward_preview_id_.empty()||reward_preview_id_=="none";
     const auto draw_art=[&](float height_portion) {
-      if(no_preview){gl::TextDisabled("No cosmetic selected");return;}
-      gl::TextWrapped("%s",preview->name.data());
-      using RewardStatus = full_auto::rewards::garage::Status;
-      const auto shown = garage_.Earned(preview->id) ? RewardStatus::earned_local : garage_readout.For(preview->id);
-      if (equipped == preview->id) gl::TextDisabled("Equipped");
-      else switch (shown) {
-        case RewardStatus::locked_local: gl::TextDisabled("Locked"); break;
-        case RewardStatus::earned_local:
-        case RewardStatus::equipped_local: gl::TextDisabled("Unlocked. Select it again to equip."); break;
-default: gl::TextDisabled("Locked"); break;
-      }
+      ImGui::PushFont(nullptr,20.f*guide_row_scale_);  // the list's large text would push the artwork out
+      if(no_preview){gl::TextWrapped("%s","No cosmetic selected");ImGui::PopFont();return;}
       if (reward_preview_texture_) {
         constexpr unsigned columns = static_cast<unsigned>(kColumns);
         const auto x = preview->slot % columns;
         const auto y = preview->slot / columns;
         const auto region=ImGui::GetContentRegionAvail();
-        const float width = (std::min)({region.x, 262.0f * guide_row_scale_,
+        const float width = (std::min)({region.x, 300.0f * guide_row_scale_,
                                        region.y * height_portion * (192.0f / 120.0f)});
         if (width > 0.0f) {
           ImGui::Image(reward_preview_texture_->GetTexRef(), {width, width * (120.0f / 192.0f)},
@@ -2833,11 +2928,22 @@ default: gl::TextDisabled("Locked"); break;
       } else {
         gl::TextDisabled("Artwork preview is unavailable.");
       }
+      gl::TextWrapped("%s",preview->name.data());
+      using RewardStatus = full_auto::rewards::garage::Status;
+      const auto shown = Unlocked(preview->id) ? RewardStatus::earned_local : RewardStatus::locked_local;
+      if (equipped == preview->id) gl::TextDisabled("Equipped");
+      else switch (shown) {
+        case RewardStatus::locked_local: gl::TextDisabled("Locked"); break;
+        case RewardStatus::earned_local:
+        case RewardStatus::equipped_local: gl::TextDisabled("Unlocked. Select it again to equip."); break;
+default: gl::TextDisabled("Locked"); break;
+      }
+      ImGui::PopFont();
     };
     const auto draw_rows=[&](float list_width) {
       if (ImGui::BeginChild("Reward choices", {list_width, 0}, ImGuiChildFlags_NavFlattened)) {
-        const char* empty_label=group=="plates"?"No license plate":group=="decals"?"No decal":
-            group=="nameplates"?"No nameplate":"Original paint";
+        const char* empty_label=group=="decals"?"No decal":
+            "Original paint";
         const float s=guide_row_scale_;
         auto* dl=ImGui::GetWindowDrawList();
         const auto& palette=uno_theme_.palette(dark_theme_).colors;
@@ -2852,15 +2958,15 @@ default: gl::TextDisabled("Locked"); break;
         if(focus_nav_){ImGui::SetKeyboardFocusHere();focus_nav_=false;}
         if(gl::Selectable("##no-cosmetic",false,ImGuiSelectableFlags_None,{0,54*s})){reward_preview_id_="none";garage_.Equip(group,{});}
         const auto empty_hi=ImGui::GetItemRectMax();
+        if(ImGui::IsItemFocused())reward_preview_id_="none";
         lit(empty_lo,empty_hi,no_preview||ImGui::IsItemFocused()||ImGui::IsItemHovered(),false);
-        uno_frame::Text(dl,uno_frame::Regular(),26*s,{empty_lo.x+72*s,(empty_lo.y+empty_hi.y-26*s)*.5f},palette[uno_themes::kText],empty_label);
+        uno_frame::Text(dl,uno_frame::Regular(),26*s,{empty_lo.x+100*s,(empty_lo.y+empty_hi.y-26*s)*.5f},palette[uno_themes::kText],empty_label);
         using RewardStatus=full_auto::rewards::garage::Status;
         // Preserve the catalog order within earned and locked/unknown groups.
         // Browsing is only a local preview; no fake unlock or automatic equipment.
         for(int pass=0;pass<2;++pass)for (const auto& art : kAssets) {
           if (art.group != group) continue;
-          const auto status=garage_readout.For(art.id);
-          const bool earned=garage_.Earned(art.id)||status==RewardStatus::earned_local||status==RewardStatus::equipped_local;
+          const bool earned=Unlocked(art.id);
           if(earned!=(pass==0))continue;
           const bool locked=!earned;  // As UNO: whatever is not earned looks locked.
           ImGui::PushID(art.id.data());
@@ -2870,12 +2976,13 @@ default: gl::TextDisabled("Locked"); break;
             if(earned)garage_.Equip(group,equipped==art.id?std::string_view{}:art.id);
           }
           const auto hi=ImGui::GetItemRectMax();const auto cy=(lo.y+hi.y)*.5f;
+          if(ImGui::IsItemFocused())reward_preview_id_=art.id;  // the preview follows the highlight
           const bool selected=(!no_preview&&art.id==preview->id)||ImGui::IsItemHovered()||ImGui::IsItemFocused();
           lit(lo,hi,selected,locked);
           if(reward_preview_texture_){
             const unsigned cx=art.slot%static_cast<unsigned>(kColumns);
             const unsigned ry=art.slot/static_cast<unsigned>(kColumns);
-            dl->AddImage(reward_preview_texture_->GetTexRef(),{lo.x+18*s,cy-14*s},{lo.x+62*s,cy+14*s},
+            dl->AddImage(reward_preview_texture_->GetTexRef(),{lo.x+6*s,cy-27*s},{lo.x+92*s,cy+27*s},
               {(cx+.5f/192)/kColumns,(ry+.5f/120)/kRows},{(cx+1-.5f/192)/kColumns,(ry+1-.5f/120)/kRows},
               locked?IM_COL32(255,255,255,120):IM_COL32_WHITE);
           }
@@ -2886,12 +2993,12 @@ default: gl::TextDisabled("Locked"); break;
             uno_frame::Caps(dl,uno_frame::Semibold(),14*s,{right-dw,cy-7*s},palette[uno_themes::kTextDim],status_text,1.2f*s);
             right-=dw+16*s;
           }
-          const std::string_view desc=art.id=="streak-week-decal"?"Consecutive play: 7 days":
-             art.id=="streak-month-livery"?"Consecutive play: 30 days":"";
+          const std::string how=HowToUnlock(art.id);
+          const std::string_view desc=how;
           const auto ink=palette[locked?uno_themes::kTextDim:uno_themes::kText];
-          dl->PushClipRect({lo.x+72*s,lo.y},{std::max(lo.x+72*s,right),hi.y},true);
-          uno_frame::Text(dl,uno_frame::Regular(),24*s,{lo.x+72*s,desc.empty()?cy-12*s:lo.y+3*s},ink,art.name.data());
-          if(!desc.empty())uno_frame::Text(dl,uno_frame::Regular(),15*s,{lo.x+72*s,lo.y+31*s},palette[uno_themes::kTextDim],desc);
+          dl->PushClipRect({lo.x+100*s,lo.y},{std::max(lo.x+100*s,right),hi.y},true);
+          uno_frame::Text(dl,uno_frame::Regular(),24*s,{lo.x+100*s,desc.empty()?cy-12*s:lo.y+3*s},ink,art.name.data());
+          if(!desc.empty())uno_frame::Text(dl,uno_frame::Regular(),15*s,{lo.x+100*s,lo.y+31*s},palette[uno_themes::kTextDim],desc);
           dl->PopClipRect();
           ImGui::PopID();
         }
@@ -3038,11 +3145,10 @@ default: gl::TextDisabled("Locked"); break;
   }
 
   void DrawConfig() {
-    if(DrawSignInRow("full-auto-streamer-mode","Turn on Streamer Mode")){
-      if(ChangeGuideSettings({{"full_auto.streamer_mode","true"}})){
-        WithdrawStreamerPrivateActions();
-        RequestGuideClose();
-      }
+    const bool hidden=hud_settings.streamer_mode.Get();
+    const std::string hide_label=guide_lang::Trs("Hide Notifications")+": "+guide_lang::Trs(hidden?"On":"Off");
+    if(DrawSignInRow("full-auto-hide-notifications",hide_label.c_str())){
+      ChangeGuideSettings({{"full_auto.streamer_mode",hidden?"false":"true"}});
       return;
     }
 #ifdef _WIN32
@@ -4407,8 +4513,7 @@ default: gl::TextDisabled("Locked"); break;
       line(uno_frame::Regular(),px(18),x,lo.y+band+px(12),dim,motto);
     }
     ImGui::Dummy({0,std::max(0.0f, px(192) - ImGui::GetStyle().ItemSpacing.y)});
-    if (backend_->signed_in() && profile.gamertag == backend_->me().gamertag) DrawEquippedCosmetics();
-    if (!profile.motto.empty() && right - tx <= px(320)) gl::TextWrapped("%s", profile.motto.c_str());
+    if (backend_->signed_in() && profile.gamertag == backend_->me().gamertag)    if (!profile.motto.empty() && right - tx <= px(320)) gl::TextWrapped("%s", profile.motto.c_str());
   }
 
   bool PlatformMark(ImDrawList* dl, const std::string& platform, ImVec2 min, float size) {
@@ -4726,6 +4831,7 @@ default: gl::TextDisabled("Locked"); break;
     message_friend_=std::move(who);
     opened_message_.reset();
     backend_->MarkConversationRead(message_friend_);
+    thread_to_end_ = true;
     PushPage(GuidePage::kConversation);
   }
 
@@ -4761,7 +4867,11 @@ default: gl::TextDisabled("Locked"); break;
     for (const auto& f:backend_->friends()) {
       const auto& who=f.profile.gamertag;
       if (DrawMessageRow(who.c_str(),who,FriendPresenceLabel(f),{},f.profile.gamerpic,false,!f.online)) {
-        ComposeMessage(who);
+        // Someone already written to: their thread, where Send Message is.
+        if (std::ranges::any_of(backend_->messages(), [&](const auto& m) { return m.with == who; }))
+          OpenConversation(who);
+        else
+          ComposeMessage(who);
         return;
       }
     }
@@ -4773,13 +4883,10 @@ default: gl::TextDisabled("Locked"); break;
   void DrawConversation() {
     if (!backend_->signed_in() || message_friend_.empty()) return;
     const bool ready=backend_->connected() && !social_->pending;
-    if (DrawMessageRow("reply-to-conversation","Reply","",{},-1,false,!ready,ready)) {
-      ComposeMessage(message_friend_);
-      return;
-    }
     const auto& hidden=HiddenMessages();
     std::vector<std::string> shown;
-    for (const auto& m:backend_->messages()) {
+    // A chat: oldest first, newest at the bottom, with Send Message as the last row.
+    for (const auto& m:std::views::reverse(backend_->messages())) {
       if (m.with!=message_friend_ || hidden.contains(MessageKey(m.id))) continue;
       shown.push_back(MessageKey(m.id));
       const auto id=std::to_string(m.id);
@@ -4802,6 +4909,13 @@ default: gl::TextDisabled("Locked"); break;
       }
       delete_asked_=message_friend_;
     }
+    const bool to_end=std::exchange(thread_to_end_,false);
+    if (to_end) ImGui::SetKeyboardFocusHere();
+    if (DrawMessageRow("send-in-conversation","Send Message","",{},-1,false,!ready,ready)) {
+      ComposeMessage(message_friend_);
+      return;
+    }
+    if (to_end) ImGui::SetScrollHereY(1.f);
     if (!social_->message.empty()) gl::TextWrapped("%s",social_->message.c_str());
   }
 
@@ -4835,7 +4949,6 @@ default: gl::TextDisabled("Locked"); break;
     gl::TextDisabled("%s",NotificationAge(m.time).c_str());
     gl::TextWrapped("%s",m.text.c_str());
     const bool ready=backend_->connected() && !social_->pending;
-    if (DrawMessageRow("reply-selected-message","Reply","",{},-1,false,!ready,ready)) ComposeMessage(m.with);
     if (DrawMessageRow("delete-selected-message","Delete Message","Removes it from this device")) {
       HideMessages({MessageKey(m.id)});
       BackPage();
@@ -4931,7 +5044,39 @@ default: gl::TextDisabled("Locked"); break;
           return std::string_view("0123456789abcdefABCDEF").find(c) != std::string_view::npos;
         });
     ImGui::BeginDisabled(mock_ || !valid || invite_result_.valid() || !backend_->connected());
-    if (DrawSignInRow("join", "Join Game")) {
+    bool join = DrawSignInRow("join", "Join Game");
+    if (join) {
+      std::string playing;
+      for (const auto& f : backend_->friends())
+        if (f.profile.xuid == notice.from_xuid) playing = f.title_id;
+      if (auto other = rexglue_guide::sessions::OtherGameOfInvite(notice.session_id, playing); !other.empty()) {
+        join = false;
+        cross_title_ = std::move(other);
+        if (rexglue_guide::cross_game::Find(cross_title_)) gl::OpenPopup("Game Invite");
+        else invite_status_ = "The game for this invite isn't installed on this device, so you can't accept the invite.";
+      }
+    }
+    if (gl::BeginPopupModal("Game Invite", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+      gl::TextWrapped("This game will close and the other one will start. Any progress since your last save will be lost.");
+      if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
+      if (gl::Button("Cancel") || guide_shell.BackPressed() || ImGui::IsKeyPressed(ImGuiKey_Escape, false))
+        ImGui::CloseCurrentPopup();
+      ImGui::SameLine();
+      if (gl::Button("Join Game")) {
+        ImGui::CloseCurrentPopup();
+        const auto game = rexglue_guide::cross_game::Find(cross_title_);
+        if (game && rexglue_guide::cross_game::Leave(cross_title_, {notice.session_id, notice.from_xuid},
+                                                    backend_->me().xuid) &&
+            rexglue_guide::cross_game::Start(*game)) {
+          backend_->Dismiss(notice.id);
+          rex::app::RequestShutdown(0);
+        } else {
+          invite_status_ = "The other game couldn't be started.";
+        }
+      }
+      ImGui::EndPopup();
+    }
+    if (join) {
       accepted_notice_ = notice.id;
       invite_status_ = "Finding the invited session.";
       invite_result_ = std::async(std::launch::async, [session = notice.session_id,
@@ -5018,14 +5163,18 @@ default: gl::TextDisabled("Locked"); break;
   }
 
   void DrawProgressionRaceRecordSummary() {
-    const auto record=full_auto::progression_qa::ReadLocalRaceCard();
-    gl::TextDisabled("Race record on this device");
-    if(record) {
-      const auto summary = std::format("Races finished: {}    Races won: {}", record->completed_races, record->wins);
-      gl::TextWrapped("%s", summary.c_str());
-    } else {
-      gl::TextWrapped("No verified local race record is available yet.");
-    }
+    const auto& record = career_.record();
+    const auto level = guide_lang::Trs(std::format("Level {}", record.level)) +
+        (record.prestige ? "    " + guide_lang::Trs(std::format("Prestige {}", record.prestige)) : std::string{}) +
+        (record.master ? "    " + guide_lang::Trs("Master Prestige") : std::string{});
+    gl::TextUnformatted(level.c_str());
+    const auto cost = full_auto::career::LevelCost(record.level);
+    const float fraction = record.level >= full_auto::career::kMaxLevel ? 1.f : float(record.xp) / float(cost);
+    const auto xp = record.level >= full_auto::career::kMaxLevel ? std::string("MAX")
+                                                               : std::format("{} / {} XP", record.xp, cost);
+    ImGui::ProgressBar(fraction, {(std::min)(ImGui::GetContentRegionAvail().x, 420.0f * guide_row_scale_), 0}, xp.c_str());
+    const auto summary = std::format("Races finished: {}    Races won: {}", record.races, record.wins);
+    gl::TextWrapped("%s", summary.c_str());
     ImGui::Spacing();
   }
 
@@ -5322,8 +5471,7 @@ class GuideService final : public rex::ui::DialogBase {
   explicit GuideService(rex::ui::IUISystem& ui) : ui_(ui) {}
 #ifdef _WIN32
   ~GuideService() override {
-    obs_state_.Configure(false,false);
-    obs_server_.Stop();
+    CloseHostedLobby();
     using P=full_auto::streamer::discord_static::Presence;
     const auto start=P::Clock::now();
     discord_presence_.BeginShutdown(start);
@@ -5331,7 +5479,6 @@ class GuideService final : public rex::ui::DialogBase {
       discord_presence_.Tick(P::Clock::now());
       if(!discord_presence_.Closed())std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
-    obs_browser_listening=false;
   }
 #endif
  private:
@@ -5351,7 +5498,7 @@ class GuideService final : public rex::ui::DialogBase {
     const auto* runtime=rex::kernel::GetProcessRuntime();
     return full_auto::discord_presence::HasDynamicRuntime()&&
       full_auto::discord_presence::Allowed(runtime&&runtime->IsRunning()&&runtime->GetTitleID()==0x534507D5u,
-        hud_settings.discord_presence.Get(),ui_.IsExclusiveInputActive(),hud_settings.streamer_mode.Get());
+        hud_settings.discord_presence.Get(),ui_.IsExclusiveInputActive(),false);
   }
   void UpdateStaticDiscordPresence() {
     using P=full_auto::streamer::discord_static::Presence;
@@ -5387,44 +5534,7 @@ class GuideService final : public rex::ui::DialogBase {
     dynamic_presence_.Update(false,{FA_DISCORD_GENERIC,0,0});
     full_auto::streamer::discord_static::UpdatePresence(discord_presence_, {
         authorized_title, hud_settings.discord_presence.Get(), ui_.IsFocused(),
-        ui_.IsExclusiveInputActive(), hud_settings.streamer_mode.Get()}, now);
-  }
-  full_auto::streamer_obs::State obs_state_;
-  full_auto::streamer_obs::BrowserSource obs_server_{obs_state_};
-  full_auto::streamer_obs::PublicPhase obs_phase_=full_auto::streamer_obs::PublicPhase::kUnknown;
-  std::uint64_t obs_title_epoch_{},obs_race_attempt_{};
-  bool obs_start_attempted_{};
-  void UpdateObsBrowserSource(std::uint64_t title,bool guide_visible) {
-    using namespace full_auto::streamer_obs;
-    const auto* runtime=rex::kernel::GetProcessRuntime();
-    const bool full_auto=runtime&&runtime->IsRunning()&&runtime->GetTitleID()==0x534507D5u&&title;
-    auto scope=obs_state_.Configure(full_auto&&hud_settings.streamer_mode.Get(),hud_settings.obs_overlay.Get());
-    auto phase=PublicPhase::kUnknown;
-    std::uint64_t race_attempt=0;
-    const bool allowed=obs_state_.Enabled()&&ui_.IsFocused()&&!guide_visible&&
-        !ui_.IsExclusiveInputActive()&&!HasNativeInRaceMenuShownRecently();
-    const bool home=allowed&&IsNativeHomeHudReady();
-    const bool race_area=allowed&&IsFullAutoRaceScene();
-    const bool request=allowed&&!home&&race_area;
-    RequestStockTickObsProof(request||(WantsDynamicPresence()&&IsFullAutoRaceScene()));
-    if(home&&!race_area)phase=PublicPhase::kMainMenu;
-    else if(request&&(race_attempt=ReadVerifiedPostCountdownObsAttempt(runtime)))phase=PublicPhase::kRace;
-    if(obs_title_epoch_!=title||obs_phase_!=phase||obs_race_attempt_!=race_attempt){
-      scope=obs_state_.Invalidate();
-      obs_title_epoch_=title;obs_phase_=phase;obs_race_attempt_=race_attempt;
-    }
-    if(!obs_state_.Enabled()){
-      if(obs_start_attempted_)obs_server_.Stop();
-      obs_start_attempted_=false;
-      obs_browser_listening=false;
-      return;
-    }
-    if(!obs_start_attempted_){
-      obs_start_attempted_=true;
-      obs_browser_listening=obs_server_.Start();
-    }
-    if(obs_browser_listening&&phase!=PublicPhase::kUnknown)
-      (void)obs_state_.Publish(scope,phase);
+        ui_.IsExclusiveInputActive(), false}, now);
   }
 #endif
  public:
@@ -5434,7 +5544,7 @@ class GuideService final : public rex::ui::DialogBase {
     const auto ui_epoch = GuideTitleEpoch();
     const bool guide_visible = current_guide && current_guide->IsVisible();
 #ifdef _WIN32
-    UpdateObsBrowserSource(ui_epoch,guide_visible);
+    full_auto::streamer_obs::RequestStockTickObsProof(WantsDynamicPresence()&&IsFullAutoRaceScene());
     UpdateStaticDiscordPresence();
     if(guide_visible||!ui_.IsFocused()||ui_.IsExclusiveInputActive())
       car_badge_publisher.Reset(); // revoke same frame
@@ -5576,13 +5686,11 @@ class GuideService final : public rex::ui::DialogBase {
     // text input, an exclusive guest input owner, or a stale title epoch.
     const bool settings_open = ui_.IsFocused() && !io.KeyShift && !ui_.IsExclusiveInputActive() &&
         current_guide && current_guide->GuideKeyboardAvailable() &&
-        !full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get()) &&
         !controller_open && !keyboard_open && !toast_pointer_open && GuideKeyboardPressed("F6");
     if (settings_open) {
       ui_.PostTask([ui = &ui_, ui_epoch] {
         if (ui_epoch == GuideTitleEpoch() && current_guide && ui->IsFocused() &&
-            !ui->IsExclusiveInputActive() &&
-            !full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get())) {
+            !ui->IsExclusiveInputActive()) {
           ui->ShowOverlay(kOverlayName, true);
           current_guide->OpenGameSettings();
         }
@@ -5617,8 +5725,7 @@ class GuideService final : public rex::ui::DialogBase {
       ui_.PostTask([ui = &ui_, page, ui_epoch] {
         if (ui_epoch == GuideTitleEpoch() && current_guide && current_guide->AllowGuestOverlay(page)) {
           ui->ShowOverlay(kOverlayName, true);
-          if(!full_auto::streamer_boundary::Withhold(hud_settings.streamer_mode.Get()))
-            current_guide->OpenPage(page);
+          current_guide->OpenPage(page);
         }
       });
     }

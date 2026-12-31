@@ -76,8 +76,8 @@ void DrawClock(const ImGuiViewport& viewport, const char* fps, bool ticker_clear
 struct UnoHudSidebar { ImVec2 top_left; float right; float pad; };
 std::optional<UnoHudSidebar> DrawUnoHud(const ImGuiIO& io, const ImGuiViewport* viewport, const char* match_count,
                 const char* message, const char* creator, const char* thanks) {
-  const float viewport_scale = std::clamp(std::min(io.DisplaySize.y / 1080.0f,
-                                                    io.DisplaySize.x / 1920.0f), 0.2f, 3.0f);
+  const float viewport_scale = std::clamp(std::min(viewport->Size.y / 1080.0f,
+                                                    viewport->Size.x / 1920.0f), 0.2f, 3.0f);
   const float scale = (0.72f * 1.2f * 1.2f * 1.2f) * viewport_scale;
   const float margin = 24.0f * viewport_scale;
   const float pad = 13.0f * scale;

@@ -2,6 +2,8 @@
 
 #include <memory>
 #include <string_view>
+#include <cstdint>
+#include <vector>
 
 struct ImTextureData;
 
@@ -11,5 +13,7 @@ struct GuideTextureDeleter {
 };
 using GuideTexture = std::unique_ptr<ImTextureData, GuideTextureDeleter>;
 
+// Straight RGBA pixels of an embedded PNG.
+bool DecodeGuidePixels(std::string_view bytes, std::vector<uint8_t>& out, int& width, int& height);
 GuideTexture DecodeGuideTexture(std::string_view bytes, float blur = 0.0f);
 }  // namespace full_auto
