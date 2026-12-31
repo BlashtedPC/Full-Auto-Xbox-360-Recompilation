@@ -10,7 +10,7 @@
   Originally developed by Pseudo Interactive, the Xbox 360 combat racing classic Full Auto (2006) returns as a native PC experience. Race through destructible streets and use various weaponry to blast your opponents out of the way. 
 </p>
 
-<p align="center"><strong>This release is for Windows only. Linux and Android will arrive in the future.</strong></p>
+<p align="center"><strong>This release is for Windows only. Linux will arrive in the future.</strong></p>
 
 ---
 
@@ -47,7 +47,7 @@
 - **Wii Remote and Nunchuk:** Hold the Wii Remote sideways and tilt it to steer, just like a Wii Wheel. With a compatible IR sensor bar, point at menus using a tilting glove cursor and save your calibration between sessions. Use the D-pad or Nunchuk thumbstick to navigate, press **A** to select, or press **Home** to open the **RexLiveless Guide**.
 - **GameCube and WaveBird:** Race with a wired GameCube controller or a wireless WaveBird through a compatible USB adapter. Menus and the **RexLiveless Guide** show GameCube button prompts.
 - **Adaptive controllers:** Play with the **Xbox Adaptive Controller** or **PlayStation Access controller**, with controller-specific prompts and support for custom mappings.
-- **VR virtual screen:** Play Full Auto on an optional virtual screen on Windows, with Linux/Steam Deck and compatible Android headsets covered as those ports become available. Supported Meta Quest, SteamVR, and other headset/runtime combinations use controller pointing and matching button prompts. Hand pinch and opt-in gaze selection are available for the menus where the headset and runtime support them.
+- **VR virtual screen:** Play Full Auto on an optional virtual screen on Windows, with Linux/Steam Deck covered as that port becomes available. Supported Meta Quest, SteamVR, and other headset/runtime combinations use controller pointing and matching button prompts. Hand pinch and opt-in gaze selection are available for the menus where the headset and runtime support them.
 - Fine-tune the picture with full-screen or windowed mode, DirectX 12 (recommended) or Vulkan rendering, standard FXAA, anisotropic filtering, VSync, 60 FPS gameplay on DirectX 12 (slow motion included) with an optional 30 FPS lock, and render resolutions up to 8K. 
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well.
 
