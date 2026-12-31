@@ -1129,7 +1129,7 @@
       "id": "discord_presence",
       "label": "Discord Rich Presence",
       "group": "Display",
-      "help": "Show public menu, lobby or race activity in Discord when available. Streamer Mode turns this off while active.",
+      "help": "Show public menu, lobby or race activity in Discord when available.",
       "choices": [
         {
           "label": "Off",
