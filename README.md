@@ -102,6 +102,10 @@
 </p>
 
 <p align="center">
+  <strong>Supported disc and title update:</strong> Setup checks both files and accepts only the Full Auto disc this recomp was built and played with, plus Title Update #1. That disc is not region-locked. Other pressings, including a European one, have not been tried, and Germany-only and Japan-only discs are not supported.
+</p>
+
+<p align="center">
   <strong>Windows:</strong> RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
