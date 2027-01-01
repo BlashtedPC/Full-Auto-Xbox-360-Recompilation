@@ -18,6 +18,9 @@ static_assert(voice::kLargestPacket + kHeaderSize + kRelayHeaderSize <= kVoiceDa
 std::mutex g_voice_mutes_mutex;
 std::unordered_set<uint64_t> g_voice_mutes;
 std::mutex g_voice_worker_mutex;
+// When each player was last heard talking; 0 is this player.
+std::mutex g_talking_mutex;
+std::map<uint64_t, std::chrono::steady_clock::time_point> g_talking;
 std::jthread g_voice_worker;
 
 // Level cards: "FAC3", then gamertag and level, each a length byte and text.
@@ -42,7 +45,7 @@ std::vector<std::pair<uint32_t, uint64_t>> VoicePlayers(uint64_t me, std::chrono
   std::lock_guard lock(g_peers_mutex);
   for (const auto& [token, peer] : g_peers)
     if ((peer.kid[0] & 0xF0) == 0x80 && peer.addr.Xuid() && peer.addr.Xuid() != me &&
-        now - peer.voice_last_game_packet < std::chrono::seconds(30))
+        (now - peer.voice_last_game_packet < std::chrono::seconds(30) || !peer.voice_tcp.expired()))
       playing.emplace_back(token, peer.addr.Xuid());
   return playing;
 }
@@ -162,9 +165,17 @@ void VoiceWorker(std::stop_token stop) {
           SendDatagram(socket, reinterpret_cast<const uint8_t*>(card.data()), uint32_t(card.size()),
                        {kVoicePort, token});
     }
-    if (config.enabled) talk.Tick(now, config, members, [&](uint32_t token, const uint8_t* data, size_t size) {
+    // Also when off: that is when it lets go of the microphone and speakers.
+    talk.Tick(now, config, members, [&](uint32_t token, const uint8_t* data, size_t size) {
       SendDatagram(socket, data, uint32_t(size), {kVoicePort, token});
     });
+    if (config.enabled) {
+      std::vector<std::pair<uint32_t, uint64_t>> tokens = VoicePlayers(live::Snapshot().me.xuid, now);
+      std::lock_guard lock(g_talking_mutex);
+      if (talk.SelfTalking(now)) g_talking[0] = now;
+      for (const auto& [token, xuid] : tokens)
+        if (talk.Talking(token, now)) g_talking[xuid] = now;
+    }
     // 20 ms voice frames need a short wait; idle does not.
     std::this_thread::sleep_for(std::chrono::milliseconds(config.enabled && !members.empty() ? 10 : 50));
   }
@@ -200,6 +211,12 @@ std::vector<Card> PeerCards() {
   for (const auto& [xuid, entry] : rexglue_guide::net::g_cards)
     if (now - entry.first < std::chrono::seconds(6)) cards.push_back(entry.second);
   return cards;
+}
+bool Talking(std::uint64_t xuid) {
+  std::lock_guard lock(rexglue_guide::net::g_talking_mutex);
+  const auto found = rexglue_guide::net::g_talking.find(xuid);
+  return found != rexglue_guide::net::g_talking.end() &&
+         std::chrono::steady_clock::now() - found->second < std::chrono::milliseconds(200);
 }
 bool Muted(std::uint64_t xuid) {
   std::lock_guard lock(rexglue_guide::net::g_voice_mutes_mutex);

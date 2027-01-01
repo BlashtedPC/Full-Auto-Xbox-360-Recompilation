@@ -65,6 +65,7 @@
 #include "uno_message_privacy.h"
 #include "uno_name_filter.h"
 #include "uno_public_profile.h"
+#include "uno_gamer_zone.h"
 #include "uno_sent_requests.h"
 #include "voice_chat.h"
 #include <nlohmann/json.hpp>
@@ -754,7 +755,7 @@ GuideDialog* current_guide = nullptr;
 
 enum class GuidePage { kAccount, kFriends, kFriendRequests, kRecentPlayers, kRecentCard, kAddFriend, kMessages, kMessageRecipient, kConversation, kConversationMessage,
                        kNotifications, kNotificationDetail, kLobbies, kAchievements, kAchievementDetail, kProgression, kGamesPlayed, kGamercard,
-                       kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticDecals, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus, kParty, kClubs };
+                       kAppearance, kThemeGallery, kThemeDesigner, kSystem, kConfig, kGameSettings, kConfigGroup, kConfigBindings, kCustomMusic, kAccountManagement, kGamerpics, kGamerpicArchive, kCredits, kQuit, kDownloadContent, kCosmeticDecals, kCosmeticPaint, kCosmeticFlags, kMyAvatars, kXboxConnectionStatus, kParty, kClubs, kCompareGames, kCompare };
 
 struct GuideSection {
   std::string_view name;
@@ -972,6 +973,55 @@ class GuideDialog final : public rex::ui::DialogBase {
       draw->AddRectFilled({x - 15 * s, y - 8 * s}, {x + 15 * s, y + 8 * s}, IM_COL32(14, 18, 26, 225), 4 * s);
       draw->AddText(uno_frame::Semibold(), size, {x - wide * .5f, y - size * .5f}, IM_COL32(255, 214, 92, 255),
                     level.c_str());
+    }
+  }
+
+  // The speaker mark on whoever is talking: beside their row in the online lobby (left of the
+  // level), and with their gamertag on the left edge everywhere else in an online match.
+  void DrawTalkingMarks(bool guide_visible) {
+    if (mock_ || guide_visible || !backend_->signed_in() || !InOnlineSession() ||
+        !voice_chat::settings.voice_chat.Get()) return;
+    std::vector<std::pair<std::string, std::uint64_t>> players{{std::string(backend_->me().gamertag), 0}};
+    for (const auto& card : voice_chat::PeerCards()) players.emplace_back(card.gamertag, card.xuid);
+    const auto* picture = GamePicture();
+    const float s = picture->Size.y / 720.0f;
+    auto* draw = ImGui::GetForegroundDrawList();
+    const auto mark = [&](float x, float y) {  // centre
+      const ImU32 white = IM_COL32(255, 255, 255, 255), green = IM_COL32(110, 232, 120, 255);
+      const auto at = [&](float dx, float dy) { return ImVec2{x + dx * s, y + dy * s}; };
+      draw->AddRectFilled(at(-9, -9), at(9, 9), IM_COL32(14, 12, 24, 235), 4 * s);
+      draw->AddRect(at(-9, -9), at(9, 9), green, 4 * s, 0, 1.4f * s);
+      draw->AddRectFilled(at(-6, -2.5f), at(-3.5f, 2.5f), white);
+      const ImVec2 cone[] = {at(-3.5f, -2.5f), at(0, -5.5f), at(0, 5.5f), at(-3.5f, 2.5f)};
+      draw->AddConvexPolyFilled(cone, 4, white);
+      for (const float radius : {2.5f, 5.0f}) {
+        draw->PathArcTo(at(0.5f, 0), radius * s, -0.85f, 0.85f, 8);
+        draw->PathStroke(green, 0, 1.3f * s);
+      }
+    };
+    if (full_auto::LobbyListShown()) {
+      constexpr uint32_t kFirstName = 0x82751718u, kStride = 0x580u;
+      for (int row = 0; row < 8; ++row) {
+        const auto* text = reinterpret_cast<const char*>(GuestOutput(kFirstName + kStride * row, 16));
+        if (!text) return;
+        const std::string name(text, strnlen(text, 16));
+        for (const auto& [gamertag, xuid] : players)
+          if (!name.empty() && gamertag == name && voice_chat::Talking(xuid))
+            mark(picture->Pos.x + 172.0f * s, picture->Pos.y + (214.0f + 20.0f * float(row)) * s);
+      }
+      return;
+    }
+    float y = picture->Pos.y + 300.0f * s;
+    for (const auto& [gamertag, xuid] : players) {
+      if (!voice_chat::Talking(xuid)) continue;
+      const float size = 14.0f * s;
+      const float wide = uno_frame::Semibold()->CalcTextSizeA(size, FLT_MAX, 0, gamertag.c_str()).x;
+      const float x = picture->Pos.x + 24.0f * s;
+      draw->AddRectFilled({x - 12 * s, y - 12 * s}, {x + 20 * s + wide, y + 12 * s}, IM_COL32(14, 18, 26, 200), 5 * s);
+      mark(x, y);
+      draw->AddText(uno_frame::Semibold(), size, {x + 14 * s, y - size * .5f}, IM_COL32(255, 255, 255, 255),
+                    gamertag.c_str());
+      y += 28.0f * s;
     }
   }
 
@@ -1205,6 +1255,7 @@ class GuideDialog final : public rex::ui::DialogBase {
     SyncCarPaint();
     SendLevelCard();
     DrawLobbyLevels(IsVisible());
+    DrawTalkingMarks(IsVisible());
     if (!active_) {
       return;
     }
@@ -2116,6 +2167,8 @@ class GuideDialog final : public rex::ui::DialogBase {
           if (page_ == GuidePage::kConversationMessage) heading = "Message";
           if (page_ == GuidePage::kNotificationDetail) heading = "Notification";
           if (page_ == GuidePage::kFriendRequests) heading = "Friend Requests";
+          if (page_ == GuidePage::kCompareGames) heading = "Compare Achievements";
+          if (page_ == GuidePage::kCompare && compare_) heading = compare_->title_name.c_str();
           if (page_ == GuidePage::kConfig) heading = "Config";
           if (page_ == GuidePage::kLobbies) heading = "Active Lobbies";
           if (page_ == GuidePage::kXboxConnectionStatus) heading = "Xbox Live";
@@ -2616,6 +2669,8 @@ class GuideDialog final : public rex::ui::DialogBase {
       case GuidePage::kGamesPlayed: DrawGamesPlayed(); break;
       case GuidePage::kGamercard: DrawGamercard(); break;
       case GuidePage::kClubs: DrawClubs(); break;
+      case GuidePage::kCompareGames: DrawCompareGames(); break;
+      case GuidePage::kCompare: DrawCompare(); break;
       case GuidePage::kGamerpics: DrawGamerpics(); break;
       case GuidePage::kGamerpicArchive: DrawGamerpicArchive(); break;
       case GuidePage::kSystem:
@@ -3048,6 +3103,9 @@ default: gl::TextDisabled("Locked"); break;
           reinterpret_cast<const char*>(bytes),sizeof(bytes)));
     }
     gl::TextWrapped("Country badge preview. Browsing does not set a lobby flag.");
+    // The search lasts while the list is on screen: come back and it is empty.
+    if (ImGui::GetFrameCount() - flag_search_frame_ > 2) flag_search_.fill(0);
+    flag_search_frame_ = ImGui::GetFrameCount();
     gl::InputTextWithHint("##country search","Find country",flag_search_.data(),flag_search_.size());
     const auto fold=[](std::string s){
       for(auto& c:s)if(c>='A'&&c<='Z')c=char(c+'a'-'A');
@@ -3057,7 +3115,12 @@ default: gl::TextDisabled("Locked"); break;
     static const auto order=[]{
       std::array<unsigned,uno::kCountryFlagNames.size()> ids{};
       for(unsigned i=0;i<ids.size();++i)ids[i]=i;
-      std::ranges::sort(ids,{},[](unsigned i){return uno::kCountryFlagNames[i];});
+      // United States, Canada and United Kingdom first, then everyone else A to Z.
+      std::ranges::sort(ids,{},[](unsigned i){
+        const std::string_view name=uno::kCountryFlagNames[i];
+        const int top=name.ends_with("(US)")?0:name.ends_with("(CA)")?1:name.ends_with("(GB)")?2:3;
+        return std::pair{top,name};
+      });
       return ids;
     }();
     if(ImGui::BeginChild("Country badge previews",{0,0},ImGuiChildFlags_NavFlattened)){
@@ -3145,16 +3208,21 @@ default: gl::TextDisabled("Locked"); break;
   }
 
   void DrawConfig() {
+    // All nine rows must fit the panel without scrolling.
+    const struct TightRows {
+      TightRows() { ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(ImGui::GetStyle().ItemSpacing.x, 0.0f)); }
+      ~TightRows() { ImGui::PopStyleVar(); }
+    } tight_rows;
     const bool hidden=hud_settings.streamer_mode.Get();
     const std::string hide_label=guide_lang::Trs("Hide Notifications")+": "+guide_lang::Trs(hidden?"On":"Off");
-    if(DrawSignInRow("full-auto-hide-notifications",hide_label.c_str())){
+    if(DrawSignInRow("full-auto-hide-notifications",hide_label.c_str(),45.0f)){
       ChangeGuideSettings({{"full_auto.streamer_mode",hidden?"false":"true"}});
       return;
     }
 #ifdef _WIN32
     if(full_auto::streamer::discord_static::ConfiguredProductAppId()){
       const bool enabled=hud_settings.discord_presence.Get();
-      if(DrawSignInRow("full-auto-discord-presence",enabled?"Discord presence: On":"Discord presence: Off")){
+      if(DrawSignInRow("full-auto-discord-presence",enabled?"Discord presence: On":"Discord presence: Off",45.0f)){
         ChangeGuideSettings({{"full_auto.discord_presence",enabled?"false":"true"}});
         return;
       }
@@ -3164,13 +3232,12 @@ default: gl::TextDisabled("Locked"); break;
 #endif
     static constexpr std::array groups{"Display", "Graphics", "Audio", "Controls", "Keyboard & Mouse", "On-Screen Display", "Accessibility"};
     for (const auto* label : groups) {
-      if (DrawSignInRow(label, label)) {
+      if (DrawSignInRow(label, label, 45.0f)) {
         config_group_label_ = label;
         PushPage(GuidePage::kConfigGroup);
         return;
       }
     }
-    gl::TextWrapped("F6 opens Game Settings directly. Changes are saved locally.");
     if (!config_status_.empty()) gl::TextWrapped("%s", config_status_.c_str());
   }
 
@@ -3205,14 +3272,19 @@ default: gl::TextDisabled("Locked"); break;
       if (!check) { config_status_ = check.error().message; return false; }
       restart |= opt->IsFrozen();
     }
-    // Keep linked resolution choices and group resets together on the next launch.
-    restart |= changes.size() > 1;
+    // Keep linked resolution choices and group resets together on the next launch. Voice chat's
+    // two switches are one choice that takes effect at once.
+    const bool voice = std::all_of(changes.begin(), changes.end(), [](const auto& change) {
+      return std::string_view(change.first).starts_with("full_auto.voice_");
+    });
+    restart |= changes.size() > 1 && !voice;
     if (!restart) {
-      const auto& [key, value] = *changes.begin();
-      auto applied = REX_SETTINGS().SetText(key, SettingText(value));
-      if (!applied) { config_status_ = applied.error().message; return false; }
-      auto opt = REX_SETTINGS().Find(key);
-      restart = opt && (*opt)->IsRestartPending();
+      for (const auto& [key, value] : changes) {
+        auto applied = REX_SETTINGS().SetText(key, SettingText(value));
+        if (!applied) { config_status_ = applied.error().message; return false; }
+        auto opt = REX_SETTINGS().Find(key);
+        restart |= opt && (*opt)->IsRestartPending();
+      }
     }
     for (const auto& [key, value] : changes) {
       config_pending_.insert_or_assign(key, value);
@@ -3802,8 +3874,21 @@ default: gl::TextDisabled("Locked"); break;
     if (full_auto::version_gate::CanUpdateAndRestart() &&
         DrawSignInRow("update", "Update and Restart") && full_auto::version_gate::StartUpdateAndRestart())
       rex::app::RequestShutdown(0);
-    DrawSignInRow("voice", "Voice Chat: Disabled");
-    gl::TextWrapped("RexLiveless does not currently support voice chat capabilities at this time.");
+    {
+      const bool on = voice_chat::settings.voice_chat.Get();
+      const bool friends = on && voice_chat::settings.voice_friends_only.Get();
+      const std::string shown = guide_lang::Trs("Voice Chat") + ": " +
+          guide_lang::Trs(friends ? "Friends Only" : on ? "On" : "Off");
+      // Off, On, Friends Only.
+      if (DrawSignInRow("voice", shown.c_str()))
+        ChangeGuideSettings({{"full_auto.voice_chat", friends ? "false" : "true"},
+                             {"full_auto.voice_friends_only", on && !friends ? "true" : "false"}});
+      if (on && !voice_chat::settings.voice_open_mic.Get()) {
+        const std::string talk = guide_lang::Trs("Push to talk") + ": " +
+            uno::keys::LocalName(voice_chat::settings.push_to_talk_key.Get());
+        gl::TextDisabled("%s", talk.c_str());
+      }
+    }
     if (backend_->signed_in() &&
         DrawSignInRow("sync", sync_achievements_ ? "Sync Achievement Unlocks: On" : "Sync Achievement Unlocks: Off"))
       sync_achievements_ = !sync_achievements_;
@@ -4328,6 +4413,14 @@ default: gl::TextDisabled("Locked"); break;
               }
             }});
       }
+      const int zone = rexglue_guide::zones::Load(directory_, profile.xuid);
+      const std::string zone_row = guide_lang::Trs("Gamer Zone") + ": " + guide_lang::Trs(rexglue_guide::zones::kNames[zone]);
+      if (DrawSignInRow("self-zone", zone_row.c_str())) {
+        const int next = (zone + 1) % rexglue_guide::zones::kCount;
+        rexglue_guide::zones::Save(directory_, profile.xuid, next);
+        if (!mock_ && backend_->connected())
+          backend_->SetMotto(std::string("\x01" "zone:") + rexglue_guide::zones::kNames[next]);
+      }
     } else {
       ImGui::BeginDisabled(account_->pending);
       if (account_form_ == AccountForm::kChooser) {
@@ -4512,6 +4605,13 @@ default: gl::TextDisabled("Locked"); break;
       const float x = std::max(tx + px(240),right-width);
       line(uno_frame::Regular(),px(18),x,lo.y+band+px(12),dim,motto);
     }
+    const int zone = self ? rexglue_guide::zones::Load(directory_, profile.xuid)
+                          : rexglue_guide::zones::Remote(profile.xuid);
+    if (zone > 0) {
+      const auto shown = guide_lang::Trs(rexglue_guide::zones::kNames[zone]);
+      const float width = uno_frame::Measure(uno_frame::Semibold(), px(18), shown).x;
+      line(uno_frame::Semibold(), px(18), right - width, hi.y - px(26), IM_COL32(245, 205, 96, 255), shown);
+    }
     ImGui::Dummy({0,std::max(0.0f, px(192) - ImGui::GetStyle().ItemSpacing.y)});
     if (backend_->signed_in() && profile.gamertag == backend_->me().gamertag)    if (!profile.motto.empty() && right - tx <= px(320)) gl::TextWrapped("%s", profile.motto.c_str());
   }
@@ -4568,31 +4668,26 @@ default: gl::TextDisabled("Locked"); break;
       } else {
         gl::TextUnformatted("This player's card isn't available. Add them as a friend to see it.");
       }
+      const std::string name = rexglue_guide::KnownGamertag(card_xuid_);
+      if (!name.empty()) {
+        InviteRows(name, false);
+        if (CompareRow(name)) return;
+      }
       PlayerReviewRows(card_xuid_);
       return;
     }
     const auto& profile = found->profile;
     DrawFriendGamercardHeader(profile, FriendPresenceLabel(*found));
+    InviteRows(profile.gamertag, !found->online);
     if (DrawSignInRow("gamercard-games", "Games", 44.0f)) {
       games_subject_ = profile.gamertag;
       PushPage(GuidePage::kGamesPlayed);
       return;
     }
+    if (CompareRow(profile.gamertag)) return;
     if (DrawSignInRow("gamercard-message", "Send Message", 44.0f)) {
       ComposeMessage(profile.gamertag);
     }
-    PlayerReviewRows(profile.xuid);
-    const auto me = backend_->me().xuid;
-    const auto& lobbies = online_.Lobbies();
-    const auto is_host = [me](const auto& lobby) { return me && lobby.host_xuid == me; };
-    const auto hosted = std::ranges::find_if(lobbies, is_host);
-    const bool can_invite = !mock_ && found->online && backend_->connected() &&
-                            hosted != lobbies.end() && std::ranges::count_if(lobbies, is_host) == 1;
-    ImGui::BeginDisabled(!can_invite || social_->pending);
-    if (DrawSignInRow("gamercard-invite", "Invite to Game", 44.0f, can_invite && !social_->pending))
-      backend_->SendInvite(profile.gamertag, hosted->id, Track(social_));
-    ImGui::EndDisabled();
-    if (!social_->message.empty()) gl::TextWrapped("%s", social_->message.c_str());
     ImGui::BeginDisabled(!backend_->connected());
     if (DrawSignInRow("gamercard-remove", "Remove Friend", 44.0f, backend_->connected())) gl::OpenPopup("Remove Friend?");
     ImGui::EndDisabled();
@@ -4609,6 +4704,7 @@ default: gl::TextDisabled("Locked"); break;
       if (gl::Button("Cancel")) ImGui::CloseCurrentPopup();
       ImGui::EndPopup();
     }
+    PlayerReviewRows(profile.xuid);
   }
 
   // Adapt UNO v1.6's Recent Players rows without importing UNO's match protocol.
@@ -4668,7 +4764,13 @@ default: gl::TextDisabled("Locked"); break;
     } else {
       gl::TextDisabled("Loading this player's profile...");
     }
-    if (backend_->me().xuid != peer.xuid) PlayerReviewRows(peer.xuid);
+    if (backend_->me().xuid != peer.xuid) {
+      if (!peer.gamertag.empty()) {
+        InviteRows(peer.gamertag, false);
+        if (CompareRow(peer.gamertag)) return;
+      }
+      PlayerReviewRows(peer.xuid);
+    }
   }
 
   // For menus kept in their 360 places before RexLiveless can do what they offer.
@@ -4693,10 +4795,192 @@ default: gl::TextDisabled("Locked"); break;
   void PlayerReviewRows(uint64_t xuid) {
     if (xuid && DrawSignInRow("gamercard-mute", voice_chat::Muted(xuid) ? "Unmute Voice" : "Mute Voice", 44.0f))
       voice_chat::SetMuted(xuid, !voice_chat::Muted(xuid));
+    if (DrawSignInRow("view-friends", "View Friends", 44.0f))
+      NotSupported("View Friends", "RexLiveless does not currently support viewing another player's friends.");
     if (DrawSignInRow("send-feedback", "Send Feedback", 44.0f))
       NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
     if (DrawSignInRow("report-player", "Report Player", 44.0f))
       NotSupported("Report Player", "RexLiveless does not currently support reporting players.");
+  }
+
+  // Invite to Game, then Invite to Party, on top of another player's card.
+  void InviteRows(const std::string& gamertag, bool offline_friend) {
+    const auto me = backend_->me().xuid;
+    const auto& lobbies = online_.Lobbies();
+    const auto is_host = [me](const auto& lobby) { return me && lobby.host_xuid == me; };
+    const auto hosted = std::ranges::find_if(lobbies, is_host);
+    const bool can_invite = !mock_ && !offline_friend && backend_->connected() &&
+                            hosted != lobbies.end() && std::ranges::count_if(lobbies, is_host) == 1;
+    ImGui::BeginDisabled(!can_invite || social_->pending);
+    if (DrawSignInRow("gamercard-invite", "Invite to Game", 44.0f, can_invite && !social_->pending))
+      backend_->SendInvite(gamertag, hosted->id, Track(social_));
+    ImGui::EndDisabled();
+    if (!social_->message.empty()) gl::TextWrapped("%s", social_->message.c_str());
+    if (DrawSignInRow("gamercard-party", "Invite to Party", 44.0f))
+      NotSupported("Party", "RexLiveless does not currently support party chat.");
+  }
+
+  bool CompareRow(const std::string& gamertag) {
+    if (!DrawSignInRow("gamercard-compare", "Compare Achievements", 44.0f)) return false;
+    compare_ = std::make_shared<CompareState>();
+    compare_->them = gamertag;
+    PushPage(GuidePage::kCompareGames);
+    return true;
+  }
+
+  // Compare Achievements: what each request brought back. Kept alive by its callbacks.
+  struct CompareState {
+    std::string them, title, title_name, error;
+    bool games_asked = false, detail_asked = false;
+    int games_pending = 0, detail_pending = 0;
+    std::vector<rexglue_guide::PlayedGame> mine, theirs;
+    rexglue_guide::PlayedGameDetail my_detail, their_detail;
+  };
+  std::shared_ptr<CompareState> compare_;
+  static constexpr const char* kOwnTitle = "534507D5";
+
+  // The running game first, then theirs, then yours.
+  void DrawCompareGames() {
+    if (!compare_ || !backend_->signed_in()) return;
+    const auto state = compare_;
+    if (!state->games_asked) {
+      state->games_asked = true;
+      state->games_pending = 2;
+      for (const bool them : {true, false}) {
+        backend_->PlayerGames(them ? state->them : backend_->me().gamertag,
+            [state, them](const rexglue_guide::Result& result, std::vector<rexglue_guide::PlayedGame> games) {
+              (them ? state->theirs : state->mine) = std::move(games);
+              if (!result.ok) state->error = result.error;
+              --state->games_pending;
+            });
+      }
+    }
+    if (state->games_pending) {
+      gl::TextUnformatted("Loading games...");
+      return;
+    }
+    if (!state->error.empty()) gl::TextWrapped("%s", state->error.c_str());
+    struct Entry { std::string id, name; int64_t icon = 0; };
+    std::vector<Entry> entries{{kOwnTitle, "Full Auto", 0}};
+    for (const auto* list : {&state->theirs, &state->mine}) {
+      for (const auto& game : *list) {
+        const auto same = std::ranges::find_if(entries, [&](const auto& e) { return e.id == game.title_id; });
+        if (same == entries.end()) entries.push_back({game.title_id, game.name, game.icon});
+        else if (!same->icon) same->icon = game.icon;
+      }
+    }
+    for (const auto& entry : entries) {
+      ImGui::PushID(entry.id.c_str());
+      const bool chosen = DrawGameRow("compare", entry.name, {}, GameTileIcon(entry.id, entry.icon), false);
+      ImGui::PopID();
+      if (chosen && entry.id.size() == 8 &&
+          entry.id.find_first_not_of("0123456789abcdefABCDEF") == std::string::npos) {
+        state->title = entry.id;
+        state->title_name = entry.name;
+        state->detail_asked = false;
+        state->my_detail = {};
+        state->their_detail = {};
+        PushPage(GuidePage::kCompare);
+        return;
+      }
+    }
+  }
+
+  // You on the left, them on the right: a star for each one earned, a dash for the rest.
+  void DrawCompare() {
+    if (!compare_ || !backend_->signed_in() || compare_->title.empty()) return;
+    const auto state = compare_;
+    const bool running = state->title == kOwnTitle;
+    if (!state->detail_asked) {
+      state->detail_asked = true;
+      state->detail_pending = running ? 1 : 2;
+      for (const bool them : {true, false}) {
+        if (!them && running) continue;
+        const auto requested = state->title;
+        backend_->PlayerGame(them ? state->them : backend_->me().gamertag, requested,
+            [state, them, requested](const rexglue_guide::Result& result, rexglue_guide::PlayedGameDetail detail) {
+              if (state->title != requested) return;
+              (them ? state->their_detail : state->my_detail) = std::move(detail);
+              if (!result.ok) state->error = result.error;
+              --state->detail_pending;
+            });
+      }
+    }
+    if (state->detail_pending > 0) {
+      gl::TextUnformatted("Loading...");
+      return;
+    }
+    struct Item { std::string label; uint32_t score = 0; bool me = false, them = false; };
+    std::map<uint32_t, Item> items;
+    // The running game lists all of its achievements, unlocked or not.
+    if (auto* runtime = running ? rex::kernel::GetProcessRuntime() : nullptr) {
+      auto& manager = runtime->GetAchievementManager();
+      for (const auto& x : manager.ListAchievements())
+        items[x.id] = {x.label, x.gamerscore, manager.IsUnlocked(x.id), false};
+    }
+    for (const bool them : {false, true}) {
+      for (const auto& x : (them ? state->their_detail : state->my_detail).achievements) {
+        auto& item = items[x.id];
+        if (item.label.empty()) item.label = x.label, item.score = x.gamerscore;
+        (them ? item.them : item.me) = true;
+      }
+    }
+    uint32_t totals[2] = {};
+    for (const auto& [id, item] : items) {
+      if (item.me) totals[0] += item.score;
+      if (item.them) totals[1] += item.score;
+    }
+    const float s = guide_row_scale_, column = 86.0f * s;
+    using namespace uno_frame;
+    auto* draw = ImGui::GetWindowDrawList();
+    const auto ink = ImGui::GetColorU32(ImGuiCol_Text);
+    const auto dim = ImGui::GetColorU32(ImGuiCol_TextDisabled);
+    {
+      const auto lo = ImGui::GetCursorScreenPos();
+      const float right = lo.x + ImGui::GetContentRegionAvail().x - 34.0f * s;
+      for (int i = 0; i < 2; ++i) {
+        const float cx = right - column * (1.5f - float(i));
+        int picture = i == 0 ? backend_->me().gamerpic : -1;
+        if (i == 1) {
+          const auto friends = backend_->friends();
+          const auto found = std::ranges::find_if(friends, [&](const auto& f) { return f.profile.gamertag == state->them; });
+          if (found != friends.end()) picture = found->profile.gamerpic;
+          else if (const auto profile = rexglue_guide::PublicProfile(state->them)) picture = profile->gamerpic;
+        }
+        UnoToast artwork{};
+        artwork.gamerpic = picture;
+        if (auto* texture = picture >= 0 ? ToastIcon(artwork) : nullptr)
+          draw->AddImageRounded(texture->GetTexRef(), {cx - 22 * s, lo.y}, {cx + 22 * s, lo.y + 44 * s},
+                                {0, 0}, {1, 1}, IM_COL32_WHITE, 4 * s);
+        const std::string score = std::to_string(totals[i]) + " G";
+        Text(draw, Regular(), 18 * s, {cx - Measure(Regular(), 18 * s, score).x / 2, lo.y + 46 * s}, dim, score);
+      }
+      Text(draw, Semibold(), 20 * s, {lo.x + 12 * s, lo.y + 20 * s}, ink, state->them);
+      ImGui::Dummy({0, 70 * s});
+    }
+    if (!state->error.empty()) gl::TextWrapped("%s", state->error.c_str());
+    for (const auto& [id, item] : items) {
+      ImGui::PushID(static_cast<int>(id));
+      DrawGameRow("compare-item", item.label, std::to_string(item.score) + " G", nullptr, false, true);
+      ImGui::PopID();
+      if (!ImGui::IsItemVisible()) continue;
+      const auto hi = ImGui::GetItemRectMax();
+      const float right = hi.x - 34.0f * s, cy = (ImGui::GetItemRectMin().y + hi.y) * 0.5f;
+      for (int i = 0; i < 2; ++i) {
+        const ImVec2 c(right - column * (1.5f - float(i)), cy);
+        if (!(i == 0 ? item.me : item.them)) {
+          draw->AddRectFilled({c.x - 9 * s, c.y - 2 * s}, {c.x + 9 * s, c.y + 2 * s}, dim);
+          continue;
+        }
+        const auto point = [&](int j) {
+          const float angle = -1.57079633f + 0.62831853f * float(j);
+          const float r = 13.0f * s * ((j % 2) ? 0.45f : 1.0f);
+          return ImVec2(c.x + std::cos(angle) * r, c.y + std::sin(angle) * r);
+        };
+        for (int j = 0; j < 10; ++j) draw->AddTriangleFilled(c, point(j), point(j + 1), IM_COL32(255, 209, 90, 255));
+      }
+    }
+    if (items.empty()) gl::TextUnformatted("No achievements unlocked yet.");
   }
 
   // The club page every member sees; Club Settings sits under it for the owner
@@ -5327,6 +5611,7 @@ default: gl::TextDisabled("Locked"); break;
   std::string_view reward_preview_id_;
   int cosmetics_tab_=0; 
   std::array<char,64> flag_search_{};
+  int flag_search_frame_ = 0;
   int flag_preview_selection_=-1;
   bool reward_preview_attempted_{},flag_preview_attempted_{};
 

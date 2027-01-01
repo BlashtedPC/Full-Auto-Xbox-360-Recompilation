@@ -1,7 +1,6 @@
 #pragma once
-// Voice chat (voice.h does the talking; voice_chat.inc carries it). Off by default, and the Guide shows it as
-// Disabled: RexLiveless does not support voice chat, so this is the players' end kept ready. None of these
-// settings is shown in the Guide.
+// Voice chat (voice.h does the talking; voice_chat.inc carries it). Off until the player turns it on, in the Guide
+// or the launcher settings.
 #include <rex/settings_registry.h>
 
 #include <atomic>
@@ -18,7 +17,7 @@ class Settings final : public rex::SettingOwner {
   REX_SETTING(bool, voice_open_mic, false, "Transmit without holding the talk key");
   REX_SETTING(bool, voice_friends_only, false, "Limit voice chat to RexLiveless friends");
   REX_SETTING(rex::i32, voice_chat_volume, 100, "Incoming voice volume", rex::Range{0, 100});
-  REX_SETTING(std::string, push_to_talk_key, "T", "Hold this key to transmit voice");
+  REX_SETTING(std::string, push_to_talk_key, "G", "Hold this key to transmit voice");
 };
 inline Settings settings;
 
@@ -45,6 +44,8 @@ std::vector<Card> PeerCards();  // the other players of the match heard from lat
 // Defined in voice_chat.inc, part of the network translation unit. Start is cheap to call every frame.
 void Start();
 void Stop();
+// Heard talking just now? 0 asks about this player's own microphone.
+bool Talking(std::uint64_t xuid);
 bool Muted(std::uint64_t xuid);
 void SetMuted(std::uint64_t xuid, bool muted);
 }  // namespace full_auto::voice_chat

@@ -89,7 +89,21 @@ inline void TextWrapped(const char* format, ...) {
   ImGui::PopTextWrapPos();
 }
 
+// A theme's button colour can be as light as its text (white key faces), which left the label invisible.
+struct ReadableButton {
+  int pushed = 0;
+  ReadableButton() {
+    const ImVec4 fill = ImGui::GetStyleColorVec4(ImGuiCol_Button);
+    if (fill.x * .299f + fill.y * .587f + fill.z * .114f <= .6f) return;
+    ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(.08f, .09f, .11f, 1));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(fill.x * .85f, fill.y * .85f, fill.z * .85f, 1));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(fill.x * .7f, fill.y * .7f, fill.z * .7f, 1));
+    pushed = 3;
+  }
+  ~ReadableButton() { ImGui::PopStyleColor(pushed); }
+};
 inline bool Button(const char* label, const ImVec2& size = ImVec2(0, 0)) {
+  const ReadableButton readable;
   return ImGui::Button(Label(label).c_str(), size);
 }
 
@@ -111,7 +125,10 @@ inline bool BeginPopupModal(const char* name, bool* open = nullptr, ImGuiWindowF
   return ImGui::BeginPopupModal(Label(name).c_str(), open, flags);
 }
 
-inline bool SmallButton(const char* label) { return ImGui::SmallButton(Label(label).c_str()); }
+inline bool SmallButton(const char* label) {
+  const ReadableButton readable;
+  return ImGui::SmallButton(Label(label).c_str());
+}
 inline void SeparatorText(const char* label) { ImGui::SeparatorText(Label(label).c_str()); }
 inline bool InputText(const char* label, char* buffer, size_t size, ImGuiInputTextFlags flags = 0) {
   return ImGui::InputText(Label(label).c_str(), buffer, size, flags);

@@ -54,6 +54,11 @@ extern "C" REX_FUNC(__imp__NetDll_accept) {
   accepted->fd = fd;
   accepted->type = 1;
   accepted->nonblocking = socket->nonblocking;
+  if (address) {
+    std::lock_guard peers_lock(g_peers_mutex);
+    if (const auto other = g_peers.find(Load32(full_auto::GuestOutput(address, 16) + 4)); other != g_peers.end())
+      other->second.voice_tcp = accepted;
+  }
   std::lock_guard lock(g_socks_mutex);
   const auto handle = g_next_handle;
   g_next_handle += 4;

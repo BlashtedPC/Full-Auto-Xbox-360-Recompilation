@@ -150,7 +150,7 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequestEx) {
       string(REPLACE "  const sockaddr_in addr = Native(htonl(INADDR_ANY), port);" "  const sockaddr_in addr = Native(BindAddress(), port);" source "${source}")
       string(REPLACE "  const uint32_t lan = LanAddress();\n  a.ina = lan ? lan : htonl(INADDR_LOOPBACK);" "  const uint32_t lan = BindAddress() ? BindAddress() : LanAddress();\n  a.ina = lan ? lan : htonl(INADDR_LOOPBACK);" source "${source}")
       # Voice chat (voice_chat.inc) talks to the players the title has heard from recently.
-      string(REPLACE "  std::array<ObservedPort, 4> observed_ports{};\n};" "  std::array<ObservedPort, 4> observed_ports{};\n  std::chrono::steady_clock::time_point voice_last_game_packet{};\n};" source "${source}")
+      string(REPLACE "  std::array<ObservedPort, 4> observed_ports{};\n};" "  std::array<ObservedPort, 4> observed_ports{};\n  std::chrono::steady_clock::time_point voice_last_game_packet{};\n  std::weak_ptr<void> voice_tcp{};\n};" source "${source}")
       string(REPLACE "        const uint32_t token = TokenForReceived(sender, kid);" [=[        const uint32_t token = TokenForReceived(sender, kid);
         if (kid[0] && sender.Xuid()) {
           std::lock_guard lock(g_peers_mutex);

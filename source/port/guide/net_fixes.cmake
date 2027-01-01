@@ -228,6 +228,9 @@ string(REPLACE "${net_find}" [==[
       ip = peer.addr.ina_online == mine ? peer.addr.ina : peer.addr.ina_online;
     }
     to = Native(ip, uint16_t(name.port + offset));
+    // The lobby talks over TCP only, so voice counts a live connection as playing together.
+    std::lock_guard peers_lock(g_peers_mutex);
+    if (const auto other = g_peers.find(name.addr); other != g_peers.end()) other->second.voice_tcp = s;
   }
   if (connect(s->fd, reinterpret_cast<const sockaddr*>(&to), sizeof(to)) != 0) {
     t_last_error = NativeError();
