@@ -37,8 +37,9 @@ inline bool PttHeld() {
 struct Card {
   std::uint64_t xuid = 0;
   std::string gamertag, level;
+  unsigned flag = 0;  // one-based country flag, 0 for none
 };
-void SetOwnCard(const std::string& gamertag, const std::string& level);
+void SetOwnCard(const std::string& gamertag, const std::string& level, unsigned flag);
 std::vector<Card> PeerCards();  // the other players of the match heard from lately
 
 // Defined in voice_chat.inc, part of the network translation unit. Start is cheap to call every frame.
@@ -46,6 +47,8 @@ void Start();
 void Stop();
 // Heard talking just now? 0 asks about this player's own microphone.
 bool Talking(std::uint64_t xuid);
+// What the game's own lobby speaker should show for this gamertag: 1 talking, 0 muted, -1 leave it alone.
+int LobbyIcon(const std::string& gamertag);
 bool Muted(std::uint64_t xuid);
 void SetMuted(std::uint64_t xuid, bool muted);
 }  // namespace full_auto::voice_chat

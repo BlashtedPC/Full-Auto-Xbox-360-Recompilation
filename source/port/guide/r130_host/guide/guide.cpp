@@ -937,11 +937,29 @@ class GuideDialog final : public rex::ui::DialogBase {
     if (mock_ || !backend_->signed_in()) return;
     const std::string gamertag(backend_->me().gamertag);
     const std::string level = std::to_string(career_.record().level);
-    if (gamertag + "|" + level == level_card_) return;
-    level_card_ = gamertag + "|" + level;
-    voice_chat::SetOwnCard(gamertag, level);
+    const unsigned flag = EquippedFlag();
+    const std::string wanted = gamertag + "|" + level + "|" + std::to_string(flag);
+    if (wanted == level_card_) return;
+    level_card_ = wanted;
+    voice_chat::SetOwnCard(gamertag, level, flag);
   }
   std::string level_card_;
+
+  // One-based, as in uno_country_flags.h; 0 is no flag.
+  unsigned EquippedFlag() const {
+    const auto id = std::strtoul(garage_.Equipped("flags").c_str(), nullptr, 10);
+    return id <= uno::kCountryFlagNames.size() ? unsigned(id) : 0;
+  }
+  auto FlagTexture() {
+    static constexpr unsigned char bytes[] = {
+#include "uno_country_flag_atlas.inc"
+    };
+    if (!flag_preview_attempted_) {
+      flag_preview_attempted_ = true;
+      flag_preview_texture_ = DecodeGuideTexture(std::string_view(reinterpret_cast<const char*>(bytes), sizeof(bytes)));
+    }
+    return flag_preview_texture_.get();
+  }
 
   // Each player's level in front of their gamertag in the online lobby's list.
   void DrawLobbyLevels(bool guide_visible) {
@@ -959,11 +977,21 @@ class GuideDialog final : public rex::ui::DialogBase {
       const std::string name(text, strnlen(text, 16));
       if (name.empty()) continue;
       std::string level;
+      unsigned flag = 0;
       if (name == own) {
         level = std::to_string(career_.record().level);
+        flag = EquippedFlag();
       } else {
         for (const auto& card : cards)
-          if (card.gamertag == name) level = card.level;
+          if (card.gamertag == name) level = card.level, flag = card.flag;
+      }
+      if (flag && flag <= uno::kCountryFlagNames.size() && hud_settings.show_cosmetics.Get()) {
+        if (auto* flags = FlagTexture()) {
+          const float fx = picture->Pos.x + 466.0f * s, fy = picture->Pos.y + (214.0f + 20.0f * float(row)) * s;
+          const unsigned cx = (flag - 1) % 16, cy = (flag - 1) / 16;
+          draw->AddImage(flags->GetTexRef(), {fx, fy - 8 * s}, {fx + 21 * s, fy + 8 * s},
+                         {(cx + .03f) / 16, (cy + .03f) / 16}, {(cx + .97f) / 16, (cy + .97f) / 16});
+        }
       }
       // A player on an older version sends no level, so none is shown.
       if (level.empty() || level.size() > 3 || level.find_first_not_of("0123456789") != std::string::npos) continue;
@@ -976,8 +1004,8 @@ class GuideDialog final : public rex::ui::DialogBase {
     }
   }
 
-  // The speaker mark on whoever is talking: beside their row in the online lobby (left of the
-  // level), and with their gamertag on the left edge everywhere else in an online match.
+  // Whoever is talking, by gamertag on the left edge, during an online match. The lobby has the
+  // game's own speaker pictures instead.
   void DrawTalkingMarks(bool guide_visible) {
     if (mock_ || guide_visible || !backend_->signed_in() || !InOnlineSession() ||
         !voice_chat::settings.voice_chat.Get()) return;
@@ -999,18 +1027,7 @@ class GuideDialog final : public rex::ui::DialogBase {
         draw->PathStroke(green, 0, 1.3f * s);
       }
     };
-    if (full_auto::LobbyListShown()) {
-      constexpr uint32_t kFirstName = 0x82751718u, kStride = 0x580u;
-      for (int row = 0; row < 8; ++row) {
-        const auto* text = reinterpret_cast<const char*>(GuestOutput(kFirstName + kStride * row, 16));
-        if (!text) return;
-        const std::string name(text, strnlen(text, 16));
-        for (const auto& [gamertag, xuid] : players)
-          if (!name.empty() && gamertag == name && voice_chat::Talking(xuid))
-            mark(picture->Pos.x + 172.0f * s, picture->Pos.y + (214.0f + 20.0f * float(row)) * s);
-      }
-      return;
-    }
+    if (full_auto::LobbyListShown()) return;  // the game's own speaker pictures show it there (guest_bridge.cpp)
     float y = picture->Pos.y + 300.0f * s;
     for (const auto& [gamertag, xuid] : players) {
       if (!voice_chat::Talking(xuid)) continue;
@@ -1327,6 +1344,8 @@ class GuideDialog final : public rex::ui::DialogBase {
 
   void DrawFrontEndStatus() {
     CrossGameInvite();
+    // Main menu only: the lobby is a front-end scene too, and an accepted invite goes straight to it.
+    if (!IsNativeHomeHudReady()) { home_challenge_hud.Reset(); return; }
     const auto* view = GamePicture();
     const double now = ImGui::GetTime();
     if (motd_.empty() || now >= next_motd_read_) {
@@ -1399,14 +1418,22 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
   // The player's keys over the button pictures the game has no keyboard version of.
+  // Behind the open Guide the keys go under its shading, so the game keeps showing the player's keys.
+  ImDrawList* KeysDrawList() { return IsVisible() ? ImGui::GetBackgroundDrawList() : ImGui::GetForegroundDrawList(); }
+
   // Says how to move along a row of tiles: the A and D keys, or the scroll wheel.
   void DrawTileHint() {
     if (!TileRowShowing()) return;
     const auto* view = GamePicture();
-    auto* draw = ImGui::GetForegroundDrawList();
+    auto* draw = KeysDrawList();
     auto* font = ImGui::GetFont();
     const float unit = view->Size.y / 720.f, side = 30.f * unit;
-    float x = view->Pos.x + view->Size.x * .628f;
+    // The word after the glyph ends short of the Settings prompt; longer translations grow to the left.
+    const std::string word = guide_lang::Trs("Navigate");
+    auto* lettering = uno_frame::Semibold();
+    const float word_size = 19.f * unit;
+    const float word_wide = uno_frame::Measure(lettering, word_size, word).x;
+    float x = view->Pos.x + view->Size.x * (945.f / 1280.f) - (2.f * (side + 6.f * unit) + 46.f * unit + word_wide);
     const float y = view->Pos.y + view->Size.y * (631.f / 720.f) - side * .5f;
     const ImU32 ink = IM_COL32(240, 240, 240, 255), back = IM_COL32(12, 12, 12, 255);
     for (const char* setting : {"hid.keybind_lstick_left", "hid.keybind_lstick_right"}) {
@@ -1428,16 +1455,17 @@ class GuideDialog final : public rex::ui::DialogBase {
     draw->AddRectFilled(ImVec2(cx - 2.f * unit, cy - 10.f * unit), ImVec2(cx + 2.f * unit, cy - 1.f * unit), ink, 2.f * unit);
     draw->AddTriangleFilled(ImVec2(cx + 14.f * unit, cy - 3.f * unit), ImVec2(cx + 22.f * unit, cy - 3.f * unit), ImVec2(cx + 18.f * unit, cy - 10.f * unit), ink);
     draw->AddTriangleFilled(ImVec2(cx + 14.f * unit, cy + 3.f * unit), ImVec2(cx + 22.f * unit, cy + 3.f * unit), ImVec2(cx + 18.f * unit, cy + 10.f * unit), ink);
+    uno_frame::Text(draw, lettering, word_size, {cx + 30.f * unit, cy - word_size * .5f}, ink, word);
   }
 
   void DrawLegendKeys() {
-    if (prompt_pad_ || IsVisible()) return;
+    if (prompt_pad_) return;
     DrawTileHint();
     LegendGlyph shown[16];
     const auto count = RecentLegendGlyphs(shown, 16);
     if (!count) return;
     const auto* view = GamePicture();
-    auto* draw = ImGui::GetForegroundDrawList();
+    auto* draw = KeysDrawList();
     for (std::size_t i = 0; i < count; ++i) {
       const auto& g = shown[i];
       if (g.code == 0x5800 || (g.code >= 0x5810 && g.code <= 0x5813)) continue;  // tiles and arrows: click only
@@ -3094,15 +3122,8 @@ default: gl::TextDisabled("Locked"); break;
       gl::TextDisabled("Cosmetic previews are off. Turn on Show Cosmetics under Game Settings.");
       return;
     }
-    static constexpr unsigned char bytes[] = {
-#include "uno_country_flag_atlas.inc"
-    };
-    if(!flag_preview_attempted_){
-      flag_preview_attempted_=true;
-      flag_preview_texture_=DecodeGuideTexture(std::string_view(
-          reinterpret_cast<const char*>(bytes),sizeof(bytes)));
-    }
-    gl::TextWrapped("Country badge preview. Browsing does not set a lobby flag.");
+    FlagTexture();
+    flag_preview_selection_=int(EquippedFlag())-1;
     // The search lasts while the list is on screen: come back and it is empty.
     if (ImGui::GetFrameCount() - flag_search_frame_ > 2) flag_search_.fill(0);
     flag_search_frame_ = ImGui::GetFrameCount();
@@ -3125,7 +3146,7 @@ default: gl::TextDisabled("Locked"); break;
     }();
     if(ImGui::BeginChild("Country badge previews",{0,0},ImGuiChildFlags_NavFlattened)){
       if(focus_nav_){ImGui::SetKeyboardFocusHere();focus_nav_=false;}
-      if(gl::Selectable("No flag",flag_preview_selection_<0))flag_preview_selection_=-1;
+      if(gl::Selectable("No flag",flag_preview_selection_<0))garage_.Equip("flags",{});
       for(const auto i:order){
         const auto name=uno::kCountryFlagNames[i];
         if(!query.empty()&&fold(std::string(name)).find(query)==std::string::npos)continue;
@@ -3137,7 +3158,7 @@ default: gl::TextDisabled("Locked"); break;
         }
         ImGui::PushID(static_cast<int>(i));
         if(gl::Selectable(std::string(name).c_str(),flag_preview_selection_==static_cast<int>(i)))
-          flag_preview_selection_=static_cast<int>(i);
+          garage_.Equip("flags",std::to_string(i+1));
         ImGui::PopID();
       }
     }
@@ -3162,7 +3183,6 @@ default: gl::TextDisabled("Locked"); break;
               {(x+.03f)/16,(y+.03f)/16},{(x+.97f)/16,(y+.97f)/16});
           }
         }
-        gl::TextDisabled("Preview only");
       }
       ImGui::End();ImGui::PopStyleVar();ImGui::PopStyleColor(2);
     }
@@ -4952,6 +4972,13 @@ default: gl::TextDisabled("Locked"); break;
         if (auto* texture = picture >= 0 ? ToastIcon(artwork) : nullptr)
           draw->AddImageRounded(texture->GetTexRef(), {cx - 22 * s, lo.y}, {cx + 22 * s, lo.y + 44 * s},
                                 {0, 0}, {1, 1}, IM_COL32_WHITE, 4 * s);
+        else {
+          const std::string name = i == 0 ? std::string(backend_->me().gamertag) : state->them;
+          const std::string initial = name.substr(0, 1);
+          draw->AddRectFilled({cx - 22 * s, lo.y}, {cx + 22 * s, lo.y + 44 * s}, IM_COL32(110, 120, 135, 110), 4 * s);
+          const auto wide = Measure(Semibold(), 24 * s, initial);
+          Text(draw, Semibold(), 24 * s, {cx - wide.x / 2, lo.y + 22 * s - wide.y / 2}, ink, initial);
+        }
         const std::string score = std::to_string(totals[i]) + " G";
         Text(draw, Regular(), 18 * s, {cx - Measure(Regular(), 18 * s, score).x / 2, lo.y + 46 * s}, dim, score);
       }
@@ -6004,6 +6031,7 @@ class GuideService final : public rex::ui::DialogBase {
         }
       } else if (current_guide->IsVisible() && ui_.IsFocused()) {
         current_guide->KeepPromptFamily();
+        current_guide->DrawLegendKeys();
       }
     }
     if (const auto page = TakeGuestGuideRequest(); page != GuestGuidePage::kNone) {

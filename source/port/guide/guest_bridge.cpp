@@ -3,6 +3,7 @@
 #include "boot_media_timeline.h"
 #include <rex/xam/input.h>
 #include "guest_bridge.h"
+#include "voice_chat.h"
 #include "stock_record_native.h"
 #include "native_mouse.h"
 #include "full_auto_crash.h"
@@ -780,4 +781,32 @@ extern "C" REX_FUNC(__imp__XMsgInProcessCall) {
     }
   }
   CallOriginal("__imp__XMsgInProcessCall", ctx, base);
+}
+
+// The lobby's own speaker pictures, fed by our voice chat. The game fetches a row by number and then
+// sets its pictures with "has voice" in r4 and "talking" in r5, both false without an Xbox headset.
+// The row's gamertag is in the title's own lobby name list, which the levels and flags read too.
+namespace {
+constexpr uint32_t kLobbyNames = 0x82751718u, kLobbyNameStride = 0x580u;
+thread_local uint32_t t_lobby_row = 8;
+}  // namespace
+
+extern "C" REX_FUNC(__imp__sub_8210B340);
+extern "C" REX_FUNC(sub_8210B340) {
+  t_lobby_row = ctx.r4.u32;
+  __imp__sub_8210B340(ctx, base);
+}
+
+extern "C" REX_FUNC(__imp__sub_8210AFB8);
+extern "C" REX_FUNC(sub_8210AFB8) {
+  // An empty row passes itself as its record; a departed player's name can still be in the list.
+  if (const uint32_t row = t_lobby_row; row < 8 && ctx.r3.u32 != ctx.r31.u32) {
+    const auto* text = reinterpret_cast<const char*>(base + kLobbyNames + kLobbyNameStride * row);
+    const std::string name(text, strnlen(text, 16));
+    if (const int icon = full_auto::voice_chat::LobbyIcon(name); icon >= 0) {
+      ctx.r4.u64 = 1;
+      ctx.r5.u64 = uint64_t(icon);
+    }
+  }
+  __imp__sub_8210AFB8(ctx, base);
 }

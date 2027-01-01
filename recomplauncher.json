@@ -1149,6 +1149,77 @@
       }
     },
     {
+      "id": "voice_chat",
+      "label": "Voice Chat",
+      "group": "Audio",
+      "help": "In-game voice chat with the players in your match. Hold G to talk.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/voice_chat": "false",
+            "full_auto/voice_friends_only": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/voice_chat": "true",
+            "full_auto/voice_friends_only": "false"
+          }
+        },
+        {
+          "label": "Friends Only",
+          "set": {
+            "full_auto/voice_chat": "true",
+            "full_auto/voice_friends_only": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/voice_chat": "false",
+        "full_auto/voice_friends_only": "false"
+      }
+    },
+    {
+      "id": "voice_open_mic",
+      "label": "Open Microphone (optional)",
+      "group": "Audio",
+      "help": "Off: hold the push to talk key (G) to speak.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "full_auto/voice_open_mic": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "full_auto/voice_open_mic": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "full_auto/voice_open_mic": "false"
+      }
+    },
+    {
+      "id": "voice_chat_volume",
+      "label": "Voice Chat Volume (%)",
+      "group": "Audio",
+      "slider": {
+        "key": "full_auto/voice_chat_volume",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%.0f%%"
+      },
+      "defaults": {
+        "full_auto/voice_chat_volume": "100"
+      }
+    },
+    {
       "id": "mono_audio",
       "label": "Mono audio",
       "group": "Audio",

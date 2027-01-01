@@ -16,10 +16,10 @@ No license is assigned to the original game or its assets. This document does no
 
 Text shaping in the Guide uses HarfBuzz 15.2.0 under the "Old MIT" license: `source/port/guide/lang/harfbuzz/COPYING`.
 
-## Voice chat
-
-Voice chat (from the next release) uses Opus 1.6.1 (BSD, `source/port/guide/voice_dsp/libs/opus/COPYING`), WebRTC audio processing 2.1 (BSD, with its patent grant: `source/port/guide/voice_dsp/libs/webrtc/COPYING`, `webrtc/LICENSE` and `webrtc/PATENTS` there) and Abseil 20240722.0 (Apache 2.0, `source/port/guide/voice_dsp/libs/abseil-cpp/LICENSE`).
-
 ## XexTool
 
 The Windows download includes Team Resurgent's XexTool (https://github.com/Team-Resurgent/XexTool), GPL v3 as stated by its README; source at that link.
+
+## Voice chat
+
+Voice chat uses Opus 1.6.1 (BSD, `source/port/guide/voice_dsp/libs/opus/COPYING`), WebRTC audio processing 2.1 (BSD, with its patent grant: `source/port/guide/voice_dsp/libs/webrtc/COPYING`, `webrtc/LICENSE` and `webrtc/PATENTS` there) and Abseil 20240722.0 (Apache 2.0, `source/port/guide/voice_dsp/libs/abseil-cpp/LICENSE`).
