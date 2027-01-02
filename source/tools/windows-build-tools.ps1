@@ -74,7 +74,7 @@ function Install-RecompBuildTools([string]$VsWhere) {
     New-Item -Path $folder -ItemType Directory | Out-Null
     [Console]::WriteLine('progress 0.28 Downloading Microsoft Visual Studio Build Tools')
     $download = @{
-      Uri = 'https://aka.ms/vs/17/release/vs_BuildTools.exe'
+      Uri = 'https://aka.ms/vs/stable/vs_buildtools.exe'
       UseBasicParsing = $true
       OutFile = $installer
       TimeoutSec = 90
@@ -93,7 +93,7 @@ function Install-RecompBuildTools([string]$VsWhere) {
       '--add', 'Microsoft.VisualStudio.Component.VC.CMake.Project',
       '--add', 'Microsoft.VisualStudio.Component.VC.Llvm.Clang')
     if (Test-Path -LiteralPath $VsWhere -PathType Leaf) {
-      $existing = & $VsWhere -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17.0,18.0)' -property installationPath
+      $existing = & $VsWhere -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[18.0,19.0)' -property installationPath
       if ($existing) { $arguments = @('modify', '--installPath', ('"{0}"' -f $existing)) + $arguments }
     }
 

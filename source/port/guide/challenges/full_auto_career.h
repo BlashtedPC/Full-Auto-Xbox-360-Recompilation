@@ -26,8 +26,8 @@ using namespace std::chrono;
 
 inline constexpr int kMaxLevel = 100, kMaxPrestige = 10;
 inline constexpr unsigned kSeasonWins = 100;
-// XP to go from this level to the next: about a hundred races to each Prestige.
-inline std::int64_t LevelCost(int level) { return 2500 + 25ll * level; }
+// XP to go from this level to the next: about three hundred races to each Prestige.
+inline std::int64_t LevelCost(int level) { return 7500 + 75ll * level; }
 
 struct Totals {
   std::uint64_t id = 0;  // the game's own profile

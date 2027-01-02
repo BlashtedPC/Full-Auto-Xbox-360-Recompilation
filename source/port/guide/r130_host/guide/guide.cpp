@@ -256,7 +256,6 @@ void FollowMouse(const ImGuiIO& io) {
 }
 
 constexpr char kClockName[] = "full_auto_clock";
-bool guide_owns_clock = false;  // UI thread; avoid the second HUD clock over the Guide.
 class FullAutoHudSettings final : public rex::SettingOwner {
  public:
   FullAutoHudSettings() : SettingOwner("full_auto") {}
@@ -426,10 +425,6 @@ class ClockDialog final : public rex::ui::DialogBase {
  public:
   explicit ClockDialog(rex::ui::IUISystem& ui) : ui_(ui) {}
   bool Draw(ImGuiIO& io) override {
-    if (guide_owns_clock) {
-      ResetFullAutoTickerTiming();
-      return true;
-    }
     const bool show_fps = hud_settings.show_fps.Get();
     if (show_fps && hud_graphics) {
       const auto now = ImGui::GetTime();
@@ -445,7 +440,7 @@ class ClockDialog final : public rex::ui::DialogBase {
       }
     }
     const auto& viewport=*GamePicture();
-    const bool ticker_clear=ui_.IsFocused()&&!ui_.IsExclusiveInputActive()&&
+    const bool ticker_clear=ui_.IsFocused()&&
         IsNativeHomeHudReady()&&ticker::VerifiedViewport(viewport.Size.x, viewport.Size.y,
                                                         viewport.WorkSize.x, viewport.WorkSize.y);
     DrawClock(viewport, show_fps ? label_ : nullptr,ticker_clear);
@@ -887,7 +882,6 @@ class GuideDialog final : public rex::ui::DialogBase {
   }
 
   ~GuideDialog() override {
-    guide_owns_clock = false;
     FlushGuideSettings(true);
     StopAchievementWatch();
     if (!mock_) recent_players::Store().Flush();
@@ -987,7 +981,8 @@ class GuideDialog final : public rex::ui::DialogBase {
       }
       if (flag && flag <= uno::kCountryFlagNames.size() && hud_settings.show_cosmetics.Get()) {
         if (auto* flags = FlagTexture()) {
-          const float fx = picture->Pos.x + 466.0f * s, fy = picture->Pos.y + (214.0f + 20.0f * float(row)) * s;
+          // At the right end of the row: a 15-letter gamertag fills the space before the car.
+          const float fx = picture->Pos.x + 914.0f * s, fy = picture->Pos.y + (214.0f + 20.0f * float(row)) * s;
           const unsigned cx = (flag - 1) % 16, cy = (flag - 1) / 16;
           draw->AddImage(flags->GetTexRef(), {fx, fy - 8 * s}, {fx + 21 * s, fy + 8 * s},
                          {(cx + .03f) / 16, (cy + .03f) / 16}, {(cx + .97f) / 16, (cy + .97f) / 16});
@@ -995,10 +990,13 @@ class GuideDialog final : public rex::ui::DialogBase {
       }
       // A player on an older version sends no level, so none is shown.
       if (level.empty() || level.size() > 3 || level.find_first_not_of("0123456789") != std::string::npos) continue;
-      const float size = 14.0f * s;
-      const float wide = uno_frame::Semibold()->CalcTextSizeA(size, FLT_MAX, 0, level.c_str()).x;
+      // "Lv." so that nobody reads the number as a ping.
+      level.insert(0, "Lv. ");
+      float size = 12.5f * s;
+      float wide = uno_frame::Semibold()->CalcTextSizeA(size, FLT_MAX, 0, level.c_str()).x;
+      if (wide > 35.0f * s) size *= 35.0f * s / wide, wide = 35.0f * s;
       const float x = picture->Pos.x + 198.0f * s, y = picture->Pos.y + (214.0f + 20.0f * float(row)) * s;
-      draw->AddRectFilled({x - 15 * s, y - 8 * s}, {x + 15 * s, y + 8 * s}, IM_COL32(14, 18, 26, 225), 4 * s);
+      draw->AddRectFilled({x - 19 * s, y - 8 * s}, {x + 19 * s, y + 8 * s}, IM_COL32(14, 18, 26, 225), 4 * s);
       draw->AddText(uno_frame::Semibold(), size, {x - wide * .5f, y - size * .5f}, IM_COL32(255, 214, 92, 255),
                     level.c_str());
     }
@@ -1221,7 +1219,6 @@ class GuideDialog final : public rex::ui::DialogBase {
     focus_nav_ = true;
   }
   void OnShow() override {
-    guide_owns_clock = true;
     active_ = true;
     keyboard_.Cancel();
     account_form_ = AccountForm::kChooser;
@@ -1256,7 +1253,6 @@ class GuideDialog final : public rex::ui::DialogBase {
     wii_setup_device_=0;
     wii_options_.clear();
     ClearLocalModCatalog();
-    guide_owns_clock = false;
     FlushGuideSettings(true);
     keyboard_.Cancel();
     last_draw_frame_ = -100;
@@ -1421,31 +1417,47 @@ class GuideDialog final : public rex::ui::DialogBase {
   // Behind the open Guide the keys go under its shading, so the game keeps showing the player's keys.
   ImDrawList* KeysDrawList() { return IsVisible() ? ImGui::GetBackgroundDrawList() : ImGui::GetForegroundDrawList(); }
 
+  // A square keycap with one or two lines ("Enter\nLMB"), in the Guide's smooth font.
+  static void DrawKeycap(ImDrawList* draw, ImVec2 a, float side, const std::string& label) {
+    const ImVec2 b(a.x + side, a.y + side), mid(a.x + side * .5f, a.y + side * .5f);
+    // Black, because the game darkens its own button pictures by varying amounts and black stays
+    // black; the ink matches what is left of the drawn badges' white.
+    draw->AddRectFilled(a, b, IM_COL32(0, 0, 0, 255));
+    draw->AddRect(a, b, IM_COL32(235, 235, 235, 255), 0.f, 0, side * .05f);
+    auto* font = uno_frame::Semibold();
+    const auto cut = label.find('\n');
+    const bool two = cut != std::string::npos;
+    const std::array<std::string, 2> lines{label.substr(0, cut), two ? label.substr(cut + 1) : std::string()};
+    for (int i = 0; i < (two ? 2 : 1); ++i) {
+      float size = side * (two ? .40f : .66f);
+      ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, lines[i].c_str());
+      const float room = side * .86f;
+      if (extent.x > room) { size *= room / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, lines[i].c_str()); }
+      const float y = mid.y + (two ? (i ? .2f : -.2f) * side : 0.f) - extent.y * .5f;
+      draw->AddText(font, size, ImVec2(mid.x - extent.x * .5f, y), IM_COL32(235, 235, 235, 255), lines[i].c_str());
+    }
+  }
+
   // Says how to move along a row of tiles: the A and D keys, or the scroll wheel.
   void DrawTileHint() {
     if (!TileRowShowing()) return;
     const auto* view = GamePicture();
     auto* draw = KeysDrawList();
-    auto* font = ImGui::GetFont();
-    const float unit = view->Size.y / 720.f, side = 30.f * unit;
+    const float unit = view->Size.y / 720.f, side = 37.f * unit;
     // The word after the glyph ends short of the Settings prompt; longer translations grow to the left.
     const std::string word = guide_lang::Trs("Navigate");
     auto* lettering = uno_frame::Semibold();
     const float word_size = 19.f * unit;
     const float word_wide = uno_frame::Measure(lettering, word_size, word).x;
     float x = view->Pos.x + view->Size.x * (945.f / 1280.f) - (2.f * (side + 6.f * unit) + 46.f * unit + word_wide);
-    const float y = view->Pos.y + view->Size.y * (631.f / 720.f) - side * .5f;
+    // Below the game's own prompts: in line with them it covered "Change Skin" on the car screen.
+    const float y = view->Pos.y + view->Size.y * (678.f / 720.f) - side * .5f;
     const ImU32 ink = IM_COL32(240, 240, 240, 255), back = IM_COL32(12, 12, 12, 255);
     for (const char* setting : {"hid.keybind_lstick_left", "hid.keybind_lstick_right"}) {
       const auto found = REX_SETTINGS().Find(setting);
       std::string label = found ? RacerKeyLabel(std::string((*found)->GetText()), "-") : std::string("-");
       if (const auto at = label.find(" / "); at != std::string::npos) label.resize(at);
-      draw->AddRectFilled(ImVec2(x, y), ImVec2(x + side, y + side), back, 4.f * unit);
-      draw->AddRect(ImVec2(x, y), ImVec2(x + side, y + side), ink, 4.f * unit, 0, 2.f * unit);
-      float size = side * .7f;
-      ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str());
-      if (extent.x > side * .9f) { size *= side * .9f / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str()); }
-      draw->AddText(font, size, ImVec2(x + (side - extent.x) * .5f, y + (side - extent.y) * .5f), ink, label.c_str());
+      DrawKeycap(draw, ImVec2(x, y), side, label);
       x += side + 6.f * unit;
     }
     // A mouse with its wheel, and arrows above and below it.
@@ -1476,18 +1488,11 @@ class GuideDialog final : public rex::ui::DialogBase {
       for (std::size_t at; (at = label.find(" / ")) != std::string::npos;) label.replace(at, 3, "\n");
       const float height = (g.y1 - g.y0) * view->Size.y;
       const ImVec2 min(view->Pos.x + g.x0 * view->Size.x, view->Pos.y + g.y0 * view->Size.y);
-      // A little larger than the picture underneath, so none of it shows round the edge.
-      const float grow = height * (g.code == 0x5808 ? -.09f : .06f);  // the footer A sits inside its button
-      const ImVec2 a(min.x - grow, min.y - grow), b(min.x + height + grow, min.y + height + grow);
-      draw->AddRectFilled(a, b, IM_COL32(12, 12, 12, 255), height * .12f);
-      draw->AddRect(a, b, IM_COL32(240, 240, 240, 255), height * .12f, 0, height * .07f);
-      auto* font = ImGui::GetFont();
-      float size = height * (label.find('\n') != std::string::npos ? .40f : .70f);
-      ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str());
-      const float room = (b.x - a.x) * .8f;
-      if (extent.x > room) { size *= room / extent.x; extent = font->CalcTextSizeA(size, FLT_MAX, 0.f, label.c_str()); }
-      draw->AddText(font, size, ImVec2((a.x + b.x - extent.x) * .5f, (a.y + b.y - extent.y) * .5f),
-                    IM_COL32(255, 255, 255, 255), label.c_str());
+      // The same square keycap as the drawn badges (car_keyboard_badge_rasterizer.h), just large
+      // enough to cover the controller picture underneath. The footer A's picture is smaller than its
+      // rectangle, and the box there lines up exactly with the drawn badge.
+      const float side = height * (g.code == 0x5808 ? .90f : .92f);
+      DrawKeycap(draw, ImVec2(min.x + (height - side) * .5f, min.y + (height - side) * .5f), side, label);
     }
   }
 
@@ -5820,27 +5825,8 @@ class GuideService final : public rex::ui::DialogBase {
     if(full_auto::discord_presence::HasDynamicRuntime()) {
       // Never publish through both providers simultaneously.
       full_auto::streamer::discord_static::UpdatePresence(discord_presence_, {false,false,false,false,true},now);
-      using namespace full_auto::discord_presence;
-      const auto current_epoch=GuideTitleEpoch();
-      if(current_epoch!=discord_activity_title_epoch_){dynamic_presence_.Update(false,{FA_DISCORD_GENERIC,0,0});discord_activity_title_epoch_=current_epoch;}
-      const bool enabled=current_epoch&&WantsDynamicPresence();
-      auto session=NativeSessionState::none;
-      if(enabled) {
-        const auto account=rexglue_guide::live::Snapshot();
-        if(account.connected&&account.signed_in) {
-          const auto phase=recent_players::Store().ActivityPhase(recent_players::ScopeOf(account));
-          using SessionPhase=recent_players::PublicSessionPhase;
-          if(phase==SessionPhase::waiting)session=NativeSessionState::waiting;
-          else if(phase==SessionPhase::running)session=NativeSessionState::running;
-          else if(phase==SessionPhase::ambiguous)session=NativeSessionState::ambiguous;
-        }
-      }
-      const bool race=enabled&&IsFullAutoRaceScene();
-      const bool menu=enabled&&IsFullAutoFrontEnd()&&!race;
-      const bool home=menu&&IsNativeHomeHudReady();
-      const bool solo=enabled&&race&&session==NativeSessionState::none&&
-        full_auto::discord_presence::HasVerifiedSoloRace(runtime);
-      dynamic_presence_.Update(enabled,ResolveActivity({authorized_title,menu,home,race,solo,session}));
+      // The game's own Xbox Live lines; see rich_presence.h.
+      dynamic_presence_.Update(authorized_title&&hud_settings.discord_presence.Get(),{FA_DISCORD_GENERIC,0,0});
       return;
     }
     dynamic_presence_.Update(false,{FA_DISCORD_GENERIC,0,0});
@@ -6021,10 +6007,12 @@ class GuideService final : public rex::ui::DialogBase {
       current_guide->Tick();
       if (IsFullAutoCreditsIntro()) current_guide->DrawOriginalCreditsHeader();
       current_guide->DrawToasts(io);
-      if (!ui_.IsExclusiveInputActive()) {
-        const bool menu = IsFrontEndReady();
-        if (menu) current_guide->DrawFrontEndStatus();
+      // Our panels stay on screen behind the Guide and its sign-in page.
+      if (!ui_.IsExclusiveInputActive() || current_guide->IsVisible()) {
+        if (IsFrontEndReady()) current_guide->DrawFrontEndStatus();
         else home_challenge_hud.Reset();
+      }
+      if (!ui_.IsExclusiveInputActive()) {
         current_guide->DrawLegendKeys();
         if (ui_.IsFocused()) {
           current_guide->UpdatePromptFamily();
@@ -6327,6 +6315,12 @@ extern "C" __declspec(dllexport) unsigned FullAutoNativeCarPromptCaptionV2(
     if(!current||current->base.sequence!=sequence||
        current->base.family!=static_cast<std::uint32_t>(PromptDeviceFamily::keyboard)||
        !(ScopedNativeFooterMask(current->base.scene)&(1u<<role)))return 0;
+    // The car and weapon screens put a left-shoulder picture beside the local record, where it
+    // has nothing to open: leave it empty there.
+    if(role==static_cast<std::uint32_t>(CarPromptRole::previous_tab)&&!full_auto::LobbyListShown()&&
+       (!IsExtendedFooterScene(current->base.scene)||IsLoadoutFooterScene(current->base.scene))){
+      std::memset(out,0,capacity);return capacity;
+    }
     const auto row=current->roles[role];
     if(row.kind!=BadgeWireKind::binding_text||row.role!=role||
        !row.caption_bytes||row.caption_bytes>=row.caption.size())return 0;

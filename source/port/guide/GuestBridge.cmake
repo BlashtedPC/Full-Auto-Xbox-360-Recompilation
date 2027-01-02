@@ -55,6 +55,7 @@ function(full_auto_attach_guest_bridge target backend here)
         message(FATAL_ERROR "Could not apply Full Auto's host handover")
       endif()
       string(PREPEND source "#include \"recent_players.h\"\n")
+      string(PREPEND source "#include \"rich_presence.h\"\n")
       string(REPLACE "  g_sessions[handle] = s;" [=[  g_sessions[handle] = s;
   const auto owner = rexglue_guide::live::Snapshot();
   full_auto::recent_players::Store().Create(
@@ -69,7 +70,7 @@ function(full_auto_attach_guest_bridge target backend here)
       string(REPLACE "CallOriginal(\"__imp__XMsgStartIORequest\", ctx, base);" "CallOriginal(original, ctx, base);" source "${source}")
       string(REPLACE "      case 0x000B001C:" "      case 0x000B0016:  // XSessionSearch (same prefix, no num_users)\n      case 0x000B001C:" source "${source}")
       string(REPLACE "      case 0x000B0014:  // start\n      case 0x000B0015:  // end" "      case 0x000B0014:  // start\n      case 0x000B0015:  // end\n        if (signed_in) return Complete(ctx, overlapped, ctx.r7.u32 == 16 && full_auto::GuestAddress(ctx.r6.u32, 16) ? SetSessionInProgress(buf, message == 0x000B0014) : 0x80070057u);\n        break;" source "${source}")
-      string(REPLACE "  if (app == 0xFB && buf) {" "  if (app == 0xFB && buf) {\n    if (std::getenv(\"FULL_AUTO_LIVE_TRACE\")) REXKRNL_INFO(\"Full Auto XGI request {:08X} ({} bytes)\", message, ctx.r7.u32);" source "${source}")
+      string(REPLACE "  if (app == 0xFB && buf) {" "  if (app == 0xFB && buf) {\n    if (std::getenv(\"FULL_AUTO_LIVE_TRACE\")) REXKRNL_INFO(\"Full Auto XGI request {:08X} ({} bytes)\", message, ctx.r7.u32);\n    if (message == 0x000B0006 && ctx.r7.u32 >= 24 && full_auto::rich::Set(Load32(buf + 16), Load32(buf + 20))) REXKRNL_INFO(\"Full Auto presence context {:X} = {}\", Load32(buf + 16), Load32(buf + 20));" source "${source}")
       string(REPLACE "  uint8_t* out = At(out_ptr);\n  if (!out) return kSuccess;\n  Store32(out, 0);\n  Store32(out + 4, 0);" "  if (!out_ptr) return kSuccess;\n  uint8_t* out = out_size >= 8 ? full_auto::GuestOutput(out_ptr, out_size) : nullptr;\n  if (!out) return 0x8007007A;\n  Store32(out, 0);\n  Store32(out + 4, 0);" source "${source}")
       string(REPLACE "std::min<uint32_t>(uint32_t(sessions.size()), max_results)" "std::min({uint32_t(sessions.size()), max_results, (out_size - 8) / 0x5C})" source "${source}")
       string(REPLACE "uint32_t SessionSearch(const uint8_t* buf) {" "#include \"session_match.inc\"\n\nuint32_t SessionSearch(const uint8_t* buf, uint32_t io_size) {" source "${source}")

@@ -1177,7 +1177,7 @@
         }
       ],
       "defaults": {
-        "full_auto/voice_chat": "false",
+        "full_auto/voice_chat": "true",
         "full_auto/voice_friends_only": "false"
       }
     },

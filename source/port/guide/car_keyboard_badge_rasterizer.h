@@ -39,31 +39,33 @@ class CarKeyboardBadgeRasterizer {
       if(g.GetLastStatus()!=Gdiplus::Ok)return {};
       g.Clear(Gdiplus::Color(0,0,0,0));
       g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
-      g.SetTextRenderingHint(Gdiplus::TextRenderingHintAntiAliasGridFit);
-      Gdiplus::SolidBrush plate(Gdiplus::Color(236,27,25,35));
-      Gdiplus::Pen outline(Gdiplus::Color(247,239,237,229),1.8f);
-      Gdiplus::SolidBrush title(Gdiplus::Color(255,252,248,239));
-      g.FillRectangle(&plate,3.f,7.f,44.f,36.f);
-      g.DrawRectangle(&outline,3.f,7.f,44.f,36.f);
+      g.SetTextRenderingHint(Gdiplus::TextRenderingHintAntiAlias);
+      Gdiplus::SolidBrush plate(Gdiplus::Color(255,0,0,0));
+      Gdiplus::Pen outline(Gdiplus::Color(255,255,255,255),2.4f);
+      Gdiplus::SolidBrush title(Gdiplus::Color(255,255,255,255));
+      // A square keycap, the same shape and font as the Guide's own key boxes.
+      g.FillRectangle(&plate,2.f,2.f,46.f,46.f);
+      g.DrawRectangle(&outline,2.f,2.f,46.f,46.f);
       const bool two=!lines[1].empty();
       Gdiplus::StringFormat center;
       center.SetAlignment(Gdiplus::StringAlignmentCenter);
       center.SetLineAlignment(Gdiplus::StringAlignmentCenter);
       center.SetFormatFlags(Gdiplus::StringFormatFlagsNoWrap);
-      const auto* face=Gdiplus::FontFamily::GenericSansSerif();
+      const Gdiplus::FontFamily segoe(L"Segoe UI Semibold");
+      const auto* face=segoe.IsAvailable()?&segoe:Gdiplus::FontFamily::GenericSansSerif();
       if(!face)return {};
       for(unsigned i=0;i<(two?2u:1u);++i) {
         std::wstring word(lines[i].begin(),lines[i].end());
         if(word.empty())return {};
         const auto count=static_cast<INT>(word.size());
-        const float top=!two?8.f:i?25.f:8.f;
-        const float row=two?17.f:34.f;
+        const float top=!two?8.f:i?25.f:5.f;
+        const float row=two?20.f:34.f;
         Gdiplus::RectF area(4.f,top,42.f,row);
         // GDI+ drops trailing characters when the whole label does not fit.
         // Measure it without the badge constraint, then shrink the whole label.
         bool drawn=false;
         for(float size=two?14.f:23.f;size>=3.f;size-=0.5f){
-          Gdiplus::Font type(face,size,Gdiplus::FontStyleBold,Gdiplus::UnitPixel);
+          Gdiplus::Font type(face,size,segoe.IsAvailable()?Gdiplus::FontStyleRegular:Gdiplus::FontStyleBold,Gdiplus::UnitPixel);
           if(type.GetLastStatus()!=Gdiplus::Ok)return {};
           Gdiplus::RectF measured;
           INT fitted=0,line_count=0;

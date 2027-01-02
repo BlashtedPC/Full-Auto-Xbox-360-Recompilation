@@ -1,5 +1,5 @@
 #pragma once
-// Voice chat (voice.h does the talking; voice_chat.inc carries it). Off until the player turns it on, in the Guide
+// Voice chat (voice.h does the talking; voice_chat.inc carries it). On by default; the player can turn it off in the Guide
 // or the launcher settings.
 #include <rex/settings_registry.h>
 
@@ -13,7 +13,7 @@ namespace full_auto::voice_chat {
 class Settings final : public rex::SettingOwner {
  public:
   Settings() : SettingOwner("full_auto") {}
-  REX_SETTING(bool, voice_chat, false, "Enable online voice chat");
+  REX_SETTING(bool, voice_chat, true, "Enable online voice chat");
   REX_SETTING(bool, voice_open_mic, false, "Transmit without holding the talk key");
   REX_SETTING(bool, voice_friends_only, false, "Limit voice chat to RexLiveless friends");
   REX_SETTING(rex::i32, voice_chat_volume, 100, "Incoming voice volume", rex::Range{0, 100});
